@@ -30,6 +30,7 @@ export const bankMeldingen: Mission = {
         { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of het tandwiel', 'Zoek ‘vingerafdruk’, ‘Face ID’ of ‘biometrie’', 'Zet het aan'] },
         { type: 'p', text: 'Uw bankapp vraagt daarbij uw geheime code van de app. Dat is in orde: u typt ze zelf in uw eigen app.' },
         { type: 'tip', text: 'Zo hoeft u uw code niet te typen op plaatsen waar iemand kan meekijken.' },
+        { type: 'ok', text: 'uw bankapp opent met uw vinger of gezicht.' },
       ],
     },
     {
@@ -38,18 +39,22 @@ export const bankMeldingen: Mission = {
         { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of het tandwiel', 'Zoek ‘Meldingen’, ‘Berichten’ of ‘Notificaties’'] },
         { type: 'p', text: 'Elke bank doet het een beetje anders. Zet minstens deze meldingen aan:' },
         { type: 'list', items: ['elke betaling met uw kaart', 'elke overschrijving', 'aanmelden op een nieuw toestel'] },
+        { type: 'tip', text: 'Vindt u het niet? Vraag het in uw bankkantoor of aan de klantendienst. Bel daarvoor niet naar Fraudstop: dat is alleen voor noodgevallen.' },
       ],
     },
     {
       title: 'Laat uw gsm de meldingen toe',
       blocks: [{ type: 'p', text: 'Uw gsm moet de bankapp ook toestaan om meldingen te tonen.' }],
-      ios: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'uw bankapp', 'Sta meldingen toe'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'App-meldingen', 'uw bankapp'] }],
+      ios: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'] }],
+      android: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'App-meldingen', 'Zet de schakelaar bij uw bankapp aan'] }],
     },
     {
       title: 'Wat doet u bij een vreemde melding?',
       blocks: [
-        { type: 'list', items: ['Blokkeer uw kaart in de app, als dat kan.', 'Bel Fraudstop: 078 170 170, of het echte nummer van uw bank.', 'Doe daarna aangifte bij de politie.'] },
+        { type: 'p', text: 'Probeer het eens: betaal iets kleins met uw kaart, bijvoorbeeld in de winkel. Krijgt u binnen een minuut een melding? Dan werkt het.' },
+        { type: 'p', text: 'Ziet u ooit een betaling die u niet deed:' },
+        { type: 'list', items: ['Blokkeer uw kaart in de app, als dat kan.', 'Bel Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Doe daarna aangifte bij de politie.'] },
+        { type: 'ok', text: 'u een melding kreeg bij uw laatste betaling.' },
       ],
     },
   ],
@@ -78,13 +83,19 @@ export const bankLimieten: Mission = {
   steps: [
     {
       title: 'Bekijk uw limieten',
-      blocks: [{ type: 'p', text: 'Zoek in uw bankapp naar ‘Limieten’. Er is meestal een limiet voor overschrijvingen en een voor uw kaart.' }],
+      blocks: [
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of uw kaart', 'Zoek ‘Limieten’'] },
+        { type: 'p', text: 'Er is meestal een limiet voor overschrijvingen, en een voor uw kaart (betalen en geld afhalen). Noteer wat er nu staat.' },
+        { type: 'tip', text: 'Vindt u het niet? Typ ‘limiet’ in het zoekvak van de app, als er een is. Of vraag het in uw bankkantoor.' },
+      ],
     },
     {
       title: 'Kies wat u echt nodig hebt',
       blocks: [
         { type: 'p', text: 'Hoeveel betaalt u gewoonlijk per week? Denk aan huur, boodschappen en rekeningen. Kies een limiet net daarboven.' },
+        { type: 'p', text: 'Een limiet verlagen gaat meestal meteen. Uw bankapp vraagt dan uw code of vinger: dat is normaal.' },
         { type: 'tip', text: 'Een wachttijd als u de limiet verhoogt, is een bescherming. Zo hebt u tijd om na te denken.' },
+        { type: 'ok', text: 'uw nieuwe limieten in de app staan.' },
       ],
     },
     {
@@ -121,12 +132,12 @@ export const bankNooit: Mission = {
   id: 'bank-nooit',
   room: 'kluis',
   title: 'Wat uw bank nooit vraagt',
-  minutes: 5,
+  minutes: 10,
   why: [
-    'Oplichters doen zich voor als uw bank, Card Stop, de politie of de FSMA. Ze zijn vriendelijk, overtuigend en hebben haast.',
-    'Er zijn vier dingen die een echte bank nooit vraagt. Kent u die, dan herkent u bijna elke truc.',
+    'De meeste bankfraude in België begint met een telefoontje van ‘uw bank’, ‘Card Stop’ of ‘de fraudedienst’. De beller is vriendelijk, weet uw naam en soms zelfs uw rekeningnummer, en heeft haast.',
+    'Er zijn vier dingen die een echte bank nooit vraagt. En er is één manier om veilig terug te bellen.',
   ],
-  needs: ['5 minuten'],
+  needs: ['10 minuten'],
   steps: [
     {
       title: 'Vier dingen die nooit gebeuren',
@@ -134,13 +145,27 @@ export const bankNooit: Mission = {
         {
           type: 'list',
           items: [
-            'Geld overzetten naar een ‘veilige rekening’.',
-            'Codes doorgeven: van uw kaartlezer, uw bankapp, itsme of een sms.',
+            'Geld overzetten naar een ‘veilige rekening’, ‘een reserverekening’ of ‘uw nieuwe rekening’.',
+            'Codes doorgeven: van uw kaartlezer, uw bankapp, itsme of een sms. Of iets bevestigen in uw app omdat de beller dat vraagt.',
             'Een app installeren zodat ‘een medewerker kan meekijken’.',
-            'Uw bankkaart meegeven aan een koerier, of in een envelop steken.',
+            'Uw bankkaart of pincode meegeven aan een koerier, of in een envelop steken.',
           ],
         },
         { type: 'warn', text: 'Vraagt iemand een van deze vier? Dan is het oplichting. Hoe echt het ook lijkt.' },
+      ],
+    },
+    {
+      title: 'Het nummer op uw scherm bewijst niets',
+      blocks: [
+        { type: 'p', text: 'Oplichters kunnen een vals nummer laten verschijnen: het echte nummer van uw bank, of zelfs ‘KBC’ of ‘Politie’. Dat heet ‘spoofing’. Ook een sms kan tussen de echte berichten van uw bank verschijnen.' },
+        { type: 'p', text: 'En ze weten vaak al iets over u: uw naam, uw adres, uw bank. Dat komt uit gelekte gegevens. Het bewijst niet dat ze van de bank zijn.' },
+      ],
+    },
+    {
+      title: 'Zo belt u veilig terug',
+      blocks: [
+        { type: 'list', items: ['Haak in. U mag dat altijd, ook midden in een zin.', 'Wacht een minuut, of bel met een ander toestel. Bij sommige vaste telefoons blijft de lijn even open: dan hoort u de oplichter opnieuw.', 'Bel zelf het nummer op de achterkant van uw bankkaart, of op uw noodkaart.', 'Vraag of er echt iets aan de hand is.'] },
+        { type: 'p', text: 'Een echte bankmedewerker vindt dat altijd goed. Een oplichter probeert u aan de lijn te houden: ‘Niet inhaken, anders verliest u alles.’ Dat is het teken.' },
       ],
     },
     {
@@ -148,10 +173,10 @@ export const bankNooit: Mission = {
       blocks: [
         {
           type: 'example',
-          from: 'Sms van “Bank”',
-          message: 'Uw bankkaart vervalt vandaag. Verleng ze hier om blokkering te voorkomen: bank-kaart-verlengen.be',
+          from: 'Oproep, het nummer van uw bank op het scherm',
+          message: '“Hier de fraudedienst. Er zijn verdachte betalingen op uw rekening. Om uw geld te beschermen, zetten we het samen over naar een veilige rekening. Blijf aan de lijn.”',
           answer: 'scam',
-          explain: 'Een nieuwe kaart komt vanzelf met de post. Een bank stuurt geen link om iets te ‘verlengen’.',
+          explain: 'Een veilige rekening bestaat niet. Het nummer op het scherm kan vals zijn. Haak in en bel zelf terug.',
         },
         {
           type: 'example',
@@ -159,6 +184,13 @@ export const bankNooit: Mission = {
           message: '“Hier Card Stop. Uw kaart is gekopieerd. Een collega komt ze vanavond bij u ophalen, steek ze in een envelop met uw pincode.”',
           answer: 'scam',
           explain: 'Niemand komt ooit uw kaart ophalen. Uw pincode geeft u aan niemand.',
+        },
+        {
+          type: 'example',
+          from: 'Sms van “Bank”',
+          message: 'Uw bankkaart vervalt vandaag. Verleng ze hier om blokkering te voorkomen: bank-kaart-verlengen.be',
+          answer: 'scam',
+          explain: 'Een nieuwe kaart komt vanzelf met de post. Een bank stuurt geen link om iets te ‘verlengen’.',
         },
         {
           type: 'example',
@@ -172,13 +204,14 @@ export const bankNooit: Mission = {
     {
       title: 'Is het toch gebeurd?',
       blocks: [
-        { type: 'p', text: 'Schaam u niet: oplichters zijn professionals. Snel handelen helpt.' },
+        { type: 'p', text: 'Schaam u niet: oplichters zijn professionals, en het overkomt ook slimme mensen. Snel handelen helpt: soms kan het geld nog tegengehouden worden.' },
+        { type: 'list', items: ['Bel meteen Fraudstop: 078 170 170, of de fraudelijn van uw bank.', 'Doe aangifte bij de politie en vraag het nummer van het pv.'] },
         { type: 'link', label: 'Er ging iets mis: wat nu?', href: '#/hulp' },
       ],
     },
   ],
   doneTitle: 'U kent de trucs',
-  doneText: ['Twijfelt u? Hang op en bel zelf uw bank, met het nummer uit uw contacten. Wie haast maakt, is verdacht.'],
+  doneText: ['Twijfelt u? Haak in en bel zelf uw bank, met het nummer op uw kaart. Wie haast maakt, is verdacht.'],
   checkedOn: null,
 };
 
@@ -188,7 +221,7 @@ export const naamcheck: Mission = {
   title: 'De naamcontrole bij overschrijvingen',
   minutes: 5,
   why: [
-    'Sinds oktober 2025 kijkt uw bank bij een overschrijving of de naam van de ontvanger past bij het rekeningnummer.',
+    'Sinds oktober 2025 kijkt uw bank bij elke overschrijving of de naam van de ontvanger past bij het rekeningnummer.',
     'Oplichters sturen vaak een rekeningnummer dat bij iemand anders hoort. De naamcontrole verraadt dat, als u erop let.',
   ],
   needs: ['5 minuten'],
@@ -196,22 +229,30 @@ export const naamcheck: Mission = {
     {
       title: 'Wat ziet u bij een overschrijving?',
       blocks: [
-        { type: 'p', text: 'Na het invullen ziet u een van deze drie berichten. De woorden verschillen per bank:' },
+        { type: 'p', text: 'U vult de naam en het rekeningnummer in. Nog voor u bevestigt, toont uw bank een van deze drie berichten. De woorden verschillen per bank:' },
         {
           type: 'list',
           items: [
             'De naam klopt: u mag verder.',
-            'De naam klopt bijna: de bank toont de juiste naam. Kijk goed of dat de persoon is die u verwacht.',
+            'De naam klopt bijna: de bank toont de juiste naam. Kijk goed of dat de persoon of de firma is die u verwacht.',
             'De naam klopt niet: stop.',
           ],
         },
+        { type: 'tip', text: 'Probeer het eens bij uw volgende gewone overschrijving, bijvoorbeeld een rekening van uw energieleverancier. Dan weet u hoe het eruitziet.' },
       ],
     },
     {
       title: 'De regel: klopt het niet, dan stopt u',
       blocks: [
         { type: 'p', text: 'Bel de ontvanger zelf op, op een nummer dat u al had. Vraag of het rekeningnummer klopt.' },
+        { type: 'warn', text: 'Gaat u toch verder na een waarschuwing, en blijkt het oplichting? Dan krijgt u uw geld meestal niet terug. U werd immers gewaarschuwd.' },
         { type: 'warn', text: 'Zegt iemand vooraf: ‘U zult een waarschuwing zien, dat is normaal’? Dat is een leugen. Stop.' },
+      ],
+    },
+    {
+      title: 'Een nieuw rekeningnummer?',
+      blocks: [
+        { type: 'p', text: 'Krijgt u een mail of brief van een firma, uw verhuurder of een vakman: ‘Ons rekeningnummer is veranderd’? Bel hen dan eerst op, op het nummer dat u al had. Niet op het nummer in die mail.' },
         {
           type: 'example',
           from: 'WhatsApp, nieuw nummer',
@@ -235,20 +276,29 @@ export const betaalapps: Mission = {
   why: [
     'Betalen met uw gsm is handig, en meestal veilig. Oplichters gebruiken het wel graag: met valse betaalverzoeken, QR-codes en webwinkels die niet bestaan.',
   ],
-  changes: ['Uw betaalapps hebben een eigen wachtwoord en een tweede slot.', 'U weet hoe u een valse webwinkel herkent.'],
+  changes: ['Uw betaalapps met een eigen account krijgen een eigen wachtwoord en een tweede slot.', 'U weet wat u bevestigt in uw bankapp, en hoe u een valse webwinkel herkent.'],
   needs: ['Uw gsm'],
   steps: [
     {
-      title: 'Wero, Bancontact en PayPal',
+      title: 'Welke betaalapps hebt u?',
       blocks: [
-        { type: 'p', text: 'Payconiq verdwijnt. In de plaats komen Wero en de Bancontact-app. Die werken via uw eigen bank, met dezelfde beveiliging.' },
-        { type: 'p', text: 'Gebruikt u PayPal of een andere betaalapp met een eigen account? Geef die een eigen wachtwoord en zet het tweede slot aan, in de instellingen bij ‘Beveiliging’.' },
+        { type: 'p', text: 'Payconiq bestaat niet meer onder die naam. De app heet nu Bancontact Pay. Daarnaast is er Wero, dat in de app van de meeste banken zit. Ze werken met uw eigen bankrekening en dezelfde beveiliging. U hoeft er niets extra voor te doen.' },
+        { type: 'p', text: 'Gebruikt u PayPal of een andere betaalapp met een eigen account en wachtwoord? Geef die een eigen wachtwoord, en zet het tweede slot aan:' },
+        { type: 'path', items: ['PayPal-app', 'Tik op uw foto of het tandwiel', 'Aanmelden en beveiliging', 'Verificatie in twee stappen'] },
+        { type: 'tip', text: 'Gebruikt u geen PayPal? Ga dan verder.' },
+      ],
+    },
+    {
+      title: 'Lees wat u bevestigt',
+      blocks: [
+        { type: 'p', text: 'Koopt u iets online, dan vraagt uw bankapp vaak om de betaling te bevestigen. Lees dan eerst twee dingen: het bedrag, en de naam van de winkel. Klopt een van de twee niet? Tik op ‘Weigeren’.' },
+        { type: 'warn', text: 'Bevestig nooit iets in uw bankapp dat u niet zelf, op dat moment, gestart hebt. Ook niet ‘om een terugbetaling te ontvangen’ of ‘om uw rekening te beveiligen’.' },
       ],
     },
     {
       title: 'Om geld te ontvangen, doet u niets',
       blocks: [
-        { type: 'p', text: 'Verkoopt u iets? De koper betaalt u. U hoeft daarvoor nooit een code te scannen, een link te openen of iets te bevestigen.' },
+        { type: 'p', text: 'Verkoopt u iets? De koper betaalt u. U hoeft daarvoor nooit een code te scannen, een link te openen, kaartgegevens in te vullen of iets te bevestigen.' },
         {
           type: 'example',
           from: 'Koper via 2dehands',
@@ -261,15 +311,16 @@ export const betaalapps: Mission = {
     {
       title: 'Is die webwinkel echt?',
       blocks: [
-        { type: 'list', items: ['Is de prijs veel te mooi?', 'Is de winkel pas sinds kort bekend?', 'Moet u overschrijven naar een buitenlandse rekening?'] },
-        { type: 'p', text: 'Zoek de naam van de winkel samen met het woord ‘oplichting’ of ‘reviews’. Betaal liever met uw kaart of met Bancontact, dan kan uw bank soms nog helpen.' },
+        { type: 'p', text: 'Drie vragen voor u betaalt bij een winkel die u niet kent:' },
+        { type: 'list', items: ['Is de prijs veel te mooi, of staat er ‘alles moet weg’?', 'Kent niemand de winkel, of bestaat hij pas sinds kort?', 'Moet u overschrijven, liefst naar een buitenlandse rekening, in plaats van met uw kaart te betalen?'] },
+        { type: 'p', text: 'Zoek de naam van de winkel samen met het woord ‘oplichting’ of ‘reviews’. Betaal liever met uw bankkaart of kredietkaart: dan kan uw bank soms nog helpen als het pakje niet komt.' },
       ],
     },
     {
       title: 'Let op met QR-codes',
       blocks: [
-        { type: 'p', text: 'Oplichters plakken soms een valse QR-code over een echte, bijvoorbeeld op een parkeerautomaat.' },
-        { type: 'tip', text: 'Kijk na het scannen welke website of welke naam er verschijnt, vóór u betaalt.' },
+        { type: 'p', text: 'Oplichters plakken soms een valse QR-code over een echte, bijvoorbeeld op een parkeerautomaat of een laadpaal. Of ze sturen er een per brief of mail.' },
+        { type: 'p', text: 'Kijk na het scannen welke website of welke naam er verschijnt, vóór u iets invult of betaalt. Parkeert u? Gebruik liever de parkeerapp die u al hebt, of betaal aan de automaat.' },
       ],
     },
   ],
@@ -295,34 +346,37 @@ export const beleggen: Mission = {
         {
           type: 'list',
           items: [
-            'Een advertentie of WhatsApp-groep met ‘experts’ die snelle winst beloven, soms met ‘AI-trading’.',
-            'U begint met een klein bedrag. U ziet het ‘groeien’ op een website.',
-            'U legt er meer bij. Wilt u geld terug, dan moet u eerst ‘belastingen’ of ‘kosten’ betalen.',
-            'Het geld komt nooit terug.',
+            'Een advertentie, een nepartikel met een bekende Belg, of een WhatsApp-groep met ‘experts’ die snelle winst beloven, soms met ‘AI-trading’.',
+            'U begint met een klein bedrag, vaak € 250. Een vriendelijke ‘adviseur’ belt u en helpt u. U ziet uw geld ‘groeien’ op een website.',
+            'U legt er meer bij. Soms vraagt de adviseur een app te installeren ‘om te helpen’.',
+            'Wilt u geld terug, dan moet u eerst ‘belastingen’ of ‘kosten’ betalen. Het geld komt nooit terug.',
           ],
         },
+        { type: 'tip', text: 'Een bekende Belg die in een advertentie zegt hoe hij rijk werd? Die advertentie is altijd vals. Bekende mensen doen dat niet.' },
       ],
     },
     {
       title: 'Controleer altijd bij de FSMA',
       blocks: [
-        { type: 'p', text: 'De FSMA is de Belgische toezichthouder. Op haar website ziet u of een bedrijf mag werken in België, en welke bedrijven oplichters zijn.' },
-        { type: 'link', label: 'Open fsma.be', href: 'https://www.fsma.be' },
-        { type: 'tip', text: 'Gebruik de zoekfunctie op de website. Staat het bedrijf er niet bij als toegelaten? Betaal niet.' },
+        { type: 'p', text: 'De FSMA is de Belgische toezichthouder op beleggingen. Op haar website staat welke bedrijven mogen werken in België, en een lijst met waarschuwingen voor bedrijven die oplichters zijn.' },
+        { type: 'link', label: 'Open de waarschuwingen van de FSMA', href: 'https://www.fsma.be/nl/waarschuwingen-administratieve-sancties' },
+        { type: 'p', text: 'Typ de naam van het bedrijf of de website in het zoekvak.' },
+        { type: 'list', items: ['Staat het bij de waarschuwingen? Betaal niet.', 'Staat het er niet? Dat betekent niet dat het veilig is. Nieuwe oplichters staan er nog niet op. Vraag raad aan uw eigen bank, in het kantoor.'] },
       ],
     },
     {
       title: 'Pas op voor ‘herstel’',
       blocks: [
-        { type: 'p', text: 'Wie opgelicht is, wordt vaak opnieuw gebeld: door iemand die zegt dat hij uw geld kan terughalen, tegen betaling. Soms doet hij zich voor als de FSMA, de politie of een advocaat.' },
-        { type: 'warn', text: 'De FSMA en de politie vragen nooit geld om uw geld terug te halen.' },
+        { type: 'p', text: 'Wie opgelicht is, wordt vaak opnieuw gebeld: door iemand die zegt dat hij uw geld kan terughalen, tegen betaling. Soms doet hij zich voor als de FSMA, de politie, een advocaat of Europol.' },
+        { type: 'warn', text: 'De FSMA en de politie vragen nooit geld om uw geld terug te halen. Wie dat vraagt, is dezelfde oplichter.' },
       ],
     },
     {
       title: 'Hebt u crypto?',
       blocks: [
-        { type: 'p', text: 'Uw herstelzin (de 12 of 24 woorden) is de sleutel tot uw crypto. Bewaar ze op papier, thuis.' },
-        { type: 'warn', text: 'Typ die woorden nooit op een website en geef ze aan niemand. Ook niet aan ‘de helpdesk’.' },
+        { type: 'p', text: 'Uw herstelzin (de 12 of 24 woorden) is de sleutel tot uw crypto. Wie die woorden heeft, heeft uw crypto. Bewaar ze op papier, thuis, bij uw reservesleutels.' },
+        { type: 'warn', text: 'Typ die woorden nooit op een website, en geef ze aan niemand. Ook niet aan ‘de helpdesk’ of ‘de beurs’. Geen enkele echte dienst vraagt ze.' },
+        { type: 'tip', text: 'Hebt u geen crypto? Dan mag u deze stap overslaan.' },
       ],
     },
   ],

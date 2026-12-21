@@ -75,6 +75,15 @@ function BlockView({ block }: { block: Block }) {
       return <BankApp />;
     case 'system-check':
       return <SystemCheck />;
+    case 'ok':
+      return (
+        <div class="note good">
+          <Icon name="check" size={22} />
+          <span>
+            <strong>Gelukt als:</strong> {block.text}
+          </span>
+        </div>
+      );
   }
 }
 

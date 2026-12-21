@@ -68,7 +68,7 @@ export const noodkaart: Mission = {
         { type: 'p', text: 'Open uw noodkaart. Tik daar op ‘Afdrukken’. Leg de kaart thuis op een vaste plek, bijvoorbeeld bij uw andere belangrijke papieren.' },
         { type: 'link', label: 'Open uw noodkaart', href: '#/noodkaart' },
         { type: 'tip', text: 'Geen printer? Schrijf de nummers over op een kaartje, of vraag het in de bibliotheek of een digibank (bel 1700).' },
-        { type: 'p', text: 'Gelukt als: u de kaart op papier hebt, en de nummers in uw contacten staan.' },
+        { type: 'ok', text: 'u de kaart op papier hebt, en de nummers in uw contacten staan.' },
       ],
     },
   ],
@@ -165,7 +165,7 @@ export const oplichting: Mission = {
       blocks: [
         { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af. Belt of schrijft iemand ‘van de familie’ om geld? Vraag dan naar het codewoord.' },
         { type: 'tip', text: 'Spreek het woord af in persoon of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden, bijvoorbeeld de naam van een oude knuffel.' },
-        { type: 'p', text: 'Gelukt als: u met minstens één familielid een codewoord hebt afgesproken. Wilt u dat later doen? Tik toch op ‘Gelukt’ en spreek het deze week af.' },
+        { type: 'ok', text: 'u met minstens één familielid een codewoord hebt afgesproken. Wilt u dat later doen? Tik toch op ‘Gelukt’ en spreek het deze week af.' },
       ],
     },
   ],
@@ -200,12 +200,12 @@ export const updates: Mission = {
       ios: [
         { type: 'path', items: ['Instellingen', 'Algemeen', 'Software-update'] },
         { type: 'p', text: 'Staat er ‘Werk nu bij’ of ‘Download en installeer’? Tik erop. Uw gsm vraagt dan uw code. Dat is in orde: het is uw eigen gsm die vraagt.' },
-        { type: 'p', text: 'Gelukt als: er staat ‘iOS is bijgewerkt’ of ‘Uw software is bijgewerkt’.' },
+        { type: 'ok', text: 'er staat ‘iOS is bijgewerkt’ of ‘Uw software is bijgewerkt’.' },
       ],
       android: [
         { type: 'path', items: ['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
         { type: 'p', text: 'Vindt u het niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update.' },
-        { type: 'p', text: 'Gelukt als: er staat dat uw software up-to-date is.' },
+        { type: 'ok', text: 'er staat dat uw software up-to-date is.' },
       ],
     },
     {
@@ -299,7 +299,7 @@ export const schermslot: Mission = {
       ios: [
         { type: 'path', items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'] },
         { type: 'p', text: 'Typ uw code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
-        { type: 'p', text: 'Gelukt als: uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aan staat.' },
+        { type: 'ok', text: 'uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aan staat.' },
       ],
       android: [
         { type: 'path', items: ['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Type schermvergrendeling of Schermvergrendeling', 'Pincode'] },
@@ -350,7 +350,7 @@ export const schermslot: Mission = {
       title: 'Een handige gewoonte',
       blocks: [
         { type: 'p', text: 'Legt u uw gsm neer? Druk één keer kort op de knop aan de zijkant. Uw gsm gaat dan meteen op slot.' },
-        { type: 'p', text: 'Gelukt als: uw gsm na een druk op de zijknop uw code, vinger of gezicht vraagt.' },
+        { type: 'ok', text: 'uw gsm na een druk op de zijknop uw code, vinger of gezicht vraagt.' },
       ],
     },
   ],

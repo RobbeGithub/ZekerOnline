@@ -8,8 +8,8 @@ export const aiApps: Mission = {
   title: 'AI-apps: wat leren ze van u?',
   minutes: 10,
   why: [
-    'Chatbots zoals ChatGPT, Gemini en Copilot zijn handig. Maar wat u erin typt, kan bewaard worden en gebruikt om de AI verder te trainen.',
-    'Bij sommige staat dat standaard aan. U mag het zelf uitzetten.',
+    'Chatbots zoals ChatGPT, Gemini en Copilot zijn handig. Maar wat u erin typt, kan bewaard worden en gebruikt om de AI verder te trainen. Soms leest daarbij een medewerker mee.',
+    'Bij sommige staat dat standaard aan. U mag het zelf uitzetten. De app werkt daarna gewoon verder.',
   ],
   changes: ['Wat u typt, wordt niet meer gebruikt om de AI te trainen.', 'U ziet wat de app over u onthoudt, en wist wat u niet wilt.'],
   needs: ['Uw gsm of computer met de AI-app'],
@@ -17,7 +17,7 @@ export const aiApps: Mission = {
   choose: {
     question: 'Welke AI-app gebruikt u het meest?',
     options: [
-      { id: 'chatgpt', label: 'ChatGPT' },
+      { id: 'chatgpt', label: 'ChatGPT', hint: 'Van OpenAI' },
       { id: 'gemini', label: 'Gemini', hint: 'Van Google' },
       { id: 'copilot', label: 'Copilot', hint: 'Van Microsoft' },
       { id: 'meta', label: 'Meta AI', hint: 'In WhatsApp, Facebook of Instagram' },
@@ -27,43 +27,46 @@ export const aiApps: Mission = {
   steps: [
     {
       title: 'Zet de training uit',
-      blocks: [],
+      blocks: [{ type: 'p', text: 'Menu’s van AI-apps veranderen vaak. Vindt u een knop niet meteen? Zoek naar het woord dat hier staat.' }],
       byChoice: {
         chatgpt: [
-          { type: 'path', items: ['ChatGPT', 'uw naam of ☰', 'Instellingen', 'Gegevensbeheer', 'Verbeter het model voor iedereen'] },
-          { type: 'p', text: 'Zet dat uit.' },
+          { type: 'path', items: ['Open ChatGPT', 'Tik op ☰ linksboven, dan op uw naam onderaan', 'Instellingen', 'Gegevensbeheer', 'Het model verbeteren voor iedereen: uit'] },
+          { type: 'ok', text: 'de schakelaar uitstaat.' },
         ],
         gemini: [
-          { type: 'path', items: ['Gemini', 'uw foto', 'Gemini-apps-activiteit'] },
-          { type: 'p', text: 'Zet ‘Activiteit bewaren’ uit. Dan bewaart Google uw gesprekken niet langer dan nodig.' },
+          { type: 'path', items: ['Open Gemini', 'Tik op uw foto rechtsboven', 'Gemini-apps-activiteit (soms: ‘Activiteit bewaren’)', 'Uitzetten'] },
+          { type: 'p', text: 'Google bewaart uw gesprekken dan niet langer dan een paar dagen, en gebruikt ze niet meer om Gemini te verbeteren. Gemini onthoudt dan wel minder van vorige gesprekken.' },
+          { type: 'ok', text: 'er ‘Uit’ staat.' },
         ],
         copilot: [
-          { type: 'path', items: ['Copilot', 'uw foto', 'Instellingen', 'Privacy', 'Modeltraining'] },
-          { type: 'p', text: 'Zet training op tekst en spraak uit.' },
+          { type: 'path', items: ['Open Copilot', 'Tik op uw foto of ☰', 'Instellingen', 'Privacy', 'Modeltraining op tekst: uit', 'Modeltraining op spraak: uit'] },
+          { type: 'ok', text: 'beide schakelaars uitstaan.' },
         ],
         meta: [
-          { type: 'p', text: 'Meta AI zit in WhatsApp, Facebook en Instagram. U kunt het niet helemaal uitzetten. U kunt wel bezwaar maken tegen het gebruik van uw openbare berichten voor training, via het Privacycentrum van Facebook of Instagram.' },
-          { type: 'link', label: 'Zie de missie Facebook', href: '#/missie/facebook' },
+          { type: 'p', text: 'Meta AI zit in WhatsApp, Facebook en Instagram. U kunt het niet helemaal uitzetten. U kunt wel bezwaar maken tegen het gebruik van uw openbare berichten voor training, via het Privacycentrum.' },
+          { type: 'link', label: 'Naar de opdracht ‘Zet Facebook goed in’', href: '#/missie/facebook' },
+          { type: 'tip', text: 'Wat u zelf in een gesprek met Meta AI typt, kan Meta gebruiken. Typ er dus niets persoonlijks in.' },
         ],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen naar ‘training’, ‘gegevens’ of ‘privacy’. Staat er iets als ‘Help ons verbeteren’? Zet het uit.' }],
+        andere: [{ type: 'p', text: 'Zoek in de instellingen naar ‘training’, ‘gegevens’, ‘gegevensbeheer’ of ‘privacy’. Staat er iets als ‘Help ons verbeteren’ of ‘Verbeter het model’? Zet het uit.' }],
       },
     },
     {
       title: 'Wat onthoudt de app over u?',
-      blocks: [{ type: 'p', text: 'Sommige apps onthouden dingen over u, zoals uw naam, uw familie of uw gezondheid. Kijk wat er staat, en wis wat u niet wilt.' }],
+      blocks: [{ type: 'p', text: 'Sommige apps onthouden dingen over u, zoals uw naam, uw familie of uw gezondheid. Kijk wat er staat, en wis wat u niet wilt dat de app weet.' }],
       byChoice: {
-        chatgpt: [{ type: 'path', items: ['Instellingen', 'Personalisatie', 'Geheugen', 'Beheren'] }],
-        gemini: [{ type: 'path', items: ['uw foto', 'Instellingen', 'zoek “opgeslagen info” of “persoonlijke context”'] }],
-        copilot: [{ type: 'path', items: ['Instellingen', 'Privacy', 'zoek “geheugen” of “personalisatie”'] }],
-        meta: [{ type: 'p', text: 'Typ in een gesprek met Meta AI geen persoonlijke gegevens.' }],
-        andere: [{ type: 'p', text: 'Zoek naar ‘geheugen’ of ‘memory’.' }],
+        chatgpt: [{ type: 'path', items: ['Instellingen', 'Personalisatie', 'Geheugen', 'Beheren'] }, { type: 'p', text: 'Tik op het vuilnisbakje naast iets dat u wilt laten vergeten.' }],
+        gemini: [{ type: 'path', items: ['Tik op uw foto', 'Instellingen', 'Persoonlijke context (of: Opgeslagen informatie)'] }],
+        copilot: [{ type: 'path', items: ['Instellingen', 'Privacy', 'Geheugen of Personalisatie'] }],
+        meta: [{ type: 'p', text: 'Typ in een gesprek met Meta AI geen persoonlijke gegevens, zoals uw adres, uw gezondheid of uw bank.' }],
+        andere: [{ type: 'p', text: 'Zoek naar ‘geheugen’, ‘memory’ of ‘personalisatie’.' }],
       },
     },
     {
       title: 'Een tweede slot op uw account',
       blocks: [
-        { type: 'p', text: 'Logt u in met uw Google-, Microsoft- of Apple-account? Dan beschermt het tweede slot van dat account ook uw AI-app.' },
-        { type: 'p', text: 'Hebt u een apart account, met eigen wachtwoord? Zoek in de instellingen naar ‘Beveiliging’ en zet de verificatie in twee stappen aan.' },
+        { type: 'p', text: 'Logt u in op de AI-app met uw Google-, Microsoft- of Apple-account? Dan beschermt het tweede slot van dat account ook uw AI-app. Dat hebt u al gedaan in de Voordeur.' },
+        { type: 'p', text: 'Hebt u een apart account, met een eigen wachtwoord? Zoek in de instellingen naar ‘Beveiliging’ en zet de verificatie in twee stappen aan. Schrijf de reservecodes in uw boekje.' },
+        { type: 'ok', text: 'uw AI-app beschermd is met een tweede slot.' },
       ],
     },
   ],
@@ -79,7 +82,7 @@ export const aiNooit: Mission = {
   minutes: 5,
   why: [
     'Een chatbot lijkt een gesprek met een vriend. Maar het is een dienst van een bedrijf, en wat u typt, kan bewaard worden.',
-    'Oplichters gebruiken AI ook: voor valse apps, valse beleggingen en zelfs nagemaakte stemmen.',
+    'Oplichters gebruiken AI ook: voor valse apps, nepfilmpjes met bekende Belgen en zelfs nagemaakte stemmen.',
   ],
   needs: ['5 minuten'],
   steps: [
@@ -95,72 +98,95 @@ export const aiNooit: Mission = {
             'Privézaken van anderen, zoals de ziekte van een buur.',
           ],
         },
-        { type: 'tip', text: 'Wilt u hulp bij een brief? Laat namen, adressen en nummers weg. Die vult u zelf in.' },
+        { type: 'tip', text: 'Wilt u hulp bij een brief? Laat namen, adressen en nummers weg. Die vult u daarna zelf in.' },
       ],
     },
     {
       title: 'Valse AI-apps',
       blocks: [
         { type: 'p', text: 'In de appwinkels staan namaak-apps met namen als ‘ChatGPT AI Chat Pro’. Ze vragen vaak een duur abonnement.' },
-        { type: 'p', text: 'Kijk bij de maker: OpenAI (ChatGPT), Google (Gemini) of Microsoft (Copilot).' },
+        { type: 'p', text: 'Kijk in de winkel onder de naam van de app bij de maker: OpenAI (ChatGPT), Google (Gemini) of Microsoft (Copilot). Is de maker iemand anders? Installeer ze niet.' },
+        { type: 'tip', text: 'Hebt u al zo’n abonnement? Zeg het op in de App Store of de Play Store, bij ‘Abonnementen’.' },
       ],
     },
     {
-      title: 'Nagemaakte stemmen',
+      title: 'Nepfilmpjes en nagemaakte stemmen',
       blocks: [
-        { type: 'p', text: 'Met AI kunnen oplichters de stem van uw kind of kleinkind namaken, uit een filmpje op sociale media.' },
+        { type: 'p', text: 'Met AI kunnen oplichters filmpjes maken waarin een bekende Belg een belegging aanprijst. En ze kunnen de stem van uw kind of kleinkind namaken, uit een filmpje op sociale media.' },
         {
           type: 'example',
           from: 'Oproep, onbekend nummer',
           message: '“Oma, ik ben het! Ik heb een ongeluk gehad, ik heb dringend geld nodig voor de advocaat. Zeg niets tegen mama.”',
           answer: 'scam',
-          explain: 'Haast, geheimhouding en geld: drie alarmbellen. Hang op en bel uw kleinkind of zijn ouders zelf. Vraag naar uw familiecodewoord.',
+          explain: 'Haast, geheimhouding en geld: drie alarmbellen. Haak in en bel uw kleinkind of zijn ouders zelf. Vraag naar uw familiecodewoord.',
         },
+        { type: 'p', text: 'Hebt u nog geen familiecodewoord? Dat maakt u in de opdracht ‘Leer de regels tegen oplichting’.' },
       ],
     },
   ],
   doneTitle: 'U gebruikt AI met verstand',
-  doneText: ['Hoe echt een stem ook klinkt: bij geld en haast belt u zelf terug.'],
+  doneText: ['Hoe echt een stem of filmpje ook lijkt: bij geld en haast belt u zelf terug.'],
   checkedOn: null,
 };
 
 export const fotoCloud: Mission = {
   id: 'foto-cloud',
   room: 'bureau',
-  title: 'Uw foto’s in de cloud',
+  title: 'Uw foto’s: wie ziet wat?',
   minutes: 10,
   why: [
-    'Uw foto’s staan vaak ook online, in iCloud of Google Foto’s. Dat is goed: zo raakt u ze niet kwijt.',
-    'Maar oude gedeelde albums en links blijven soms jaren open, en foto’s verraden soms waar ze genomen zijn.',
+    'Op uw gsm staan vaak foto’s die niemand mag zien: van uw identiteitskaart, uw bankkaart, een brief met codes. Wie uw gsm of account in handen krijgt, vindt ze meteen.',
+    'En oude gedeelde albums en links blijven soms jaren open.',
   ],
-  changes: ['Alleen mensen die u kiest, zien uw gedeelde foto’s.', 'Foto’s die u deelt, tonen niet meer waar u woont.'],
+  changes: ['Gevoelige foto’s staan achter een extra slot, of zijn weg.', 'Alleen mensen die u kiest, zien uw gedeelde foto’s.', 'Foto’s die u deelt, tonen niet meer waar ze genomen zijn.'],
   needs: ['Uw gsm'],
   steps: [
     {
+      title: 'Zoek gevoelige foto’s',
+      blocks: [
+        { type: 'p', text: 'Uw gsm kan tekst in foto’s herkennen. Typ in het zoekvak van uw foto-app een van deze woorden, één voor één:' },
+        { type: 'list', items: ['identiteitskaart, België of paspoort', 'bankkaart of Bancontact', 'wachtwoord of code', 'schermafbeelding'] },
+        { type: 'p', text: 'Vindt u een foto die niemand mag zien? Verwijder hem, of zet hem achter een extra slot (volgende stap).' },
+      ],
+      ios: [{ type: 'path', items: ['Foto’s', 'Tik op het vergrootglas', 'Typ het woord'] }],
+      android: [{ type: 'path', items: ['Google Foto’s', 'Zoeken (onderaan)', 'Typ het woord'] }],
+    },
+    {
+      title: 'Een extra slot voor wat u wilt bewaren',
+      blocks: [],
+      ios: [
+        { type: 'p', text: 'Op een iPhone staat het album ‘Verborgen’ achter uw gezicht of vinger.' },
+        { type: 'path', items: ['Open de foto', '··· rechtsboven', 'Verberg'] },
+        { type: 'p', text: 'U vindt hem terug in Foto’s › Collecties › Verborgen.' },
+      ],
+      android: [
+        { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger, en komt niet mee in de cloud.' },
+        { type: 'path', items: ['Open de foto', '⋮ rechtsboven', 'Verplaatsen naar Vergrendelde map'] },
+        { type: 'warn', text: 'De Vergrendelde map zit alleen op deze gsm. Gaat uw gsm stuk, dan zijn die foto’s weg. Bewaar dus alleen wat u ook kwijt mag, of maak er een papieren kopie van.' },
+      ],
+    },
+    {
       title: 'Bekijk uw gedeelde albums',
-      blocks: [{ type: 'p', text: 'Stop met delen wat niet meer nodig is, of verwijder mensen die er niet meer bij horen.' }],
-      ios: [{ type: 'path', items: ['Foto’s', 'Albums', 'Gedeelde albums'] }],
-      android: [{ type: 'path', items: ['Google Foto’s', 'Delen'] }],
+      blocks: [{ type: 'p', text: 'Stop met delen wat niet meer nodig is, of verwijder mensen die er niet meer bij horen. Uw eigen foto’s blijven op uw gsm.' }],
+      ios: [{ type: 'path', items: ['Foto’s', 'Schuif naar ‘Gedeelde albums’', 'Tik op een album', 'Tik op de mensen bovenaan om iemand te verwijderen'] }],
+      android: [
+        { type: 'path', items: ['Google Foto’s', 'Delen (onderaan of in het menu)'] },
+        { type: 'p', text: 'U ziet albums en links die u ooit deelde. Tik erop, dan ⋮ › ‘Link delen’ uit, of ‘Album verwijderen’.' },
+      ],
     },
     {
       title: 'Geen locatie bij het delen',
-      blocks: [{ type: 'p', text: 'Een foto kan bewaren waar hij genomen is: bijvoorbeeld bij u thuis.' }],
+      blocks: [{ type: 'p', text: 'Een foto kan bewaren waar hij genomen is: bijvoorbeeld bij u thuis. Wie de foto krijgt, kan dat soms zien.' }],
       ios: [
-        { type: 'p', text: 'Tik bij het delen van een foto bovenaan op ‘Opties’ en zet ‘Locatie’ uit.' },
+        { type: 'p', text: 'Tik bij het delen van een foto bovenaan op ‘Opties’ en zet ‘Locatie’ uit. Dat moet elke keer.' },
       ],
-      android: [{ type: 'path', items: ['Google Foto’s', 'uw foto', 'Instellingen', 'Delen', 'zoek “locatie”'] }],
-    },
-    {
-      title: 'Zijn uw foto’s veilig bewaard?',
-      blocks: [
-        { type: 'p', text: 'Kijk of uw foto’s automatisch een kopie krijgen in de cloud. Zo raakt u ze niet kwijt als uw gsm stuk gaat.' },
+      android: [
+        { type: 'path', items: ['Google Foto’s', 'Tik op uw foto rechtsboven', 'Instellingen voor Foto’s', 'Privacy (of: Delen)', 'Geschatte locatie verwijderen / Locatie niet delen: aan'] },
       ],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'iCloud', 'Foto’s'] }],
-      android: [{ type: 'path', items: ['Google Foto’s', 'uw foto', 'Back-up'] }],
     },
   ],
-  doneTitle: 'Uw foto’s zijn veilig en privé',
-  doneText: ['Deel foto’s liever rechtstreeks met familie dan openbaar.'],
+  doneTitle: 'Uw foto’s zijn privé',
+  doneText: ['Een foto van uw identiteitskaart nodig voor een formulier? Neem hem, gebruik hem, en verwijder hem meteen. Kijk ook in ‘Recent verwijderd’.', 'Zijn uw foto’s veilig bewaard als uw gsm stuk gaat? Dat regelt u in de opdracht ‘Maak een back-up van uw gsm’, in de Noodkit.'],
   checkedOn: null,
 };
 
@@ -170,31 +196,51 @@ export const locatie: Mission = {
   title: 'Wie weet waar u bent?',
   minutes: 10,
   why: [
-    'Veel apps willen weten waar u bent, en sommige mensen ook. Soms deelde u uw locatie ooit, en bent u het vergeten.',
+    'Veel apps willen weten waar u bent, en sommige mensen ook. Soms deelde u uw locatie ooit, en bent u het vergeten. Of iemand zette het aan zonder het te zeggen.',
   ],
-  changes: ['Alleen mensen en apps die u kiest, weten nog waar u bent.'],
+  changes: ['Alleen mensen en apps die u kiest, weten nog waar u bent.', 'Uw gsm waarschuwt als er een onbekend volgtoestel met u meereist.'],
   needs: ['Uw gsm'],
   steps: [
     {
       title: 'Met wie deelt u uw locatie?',
-      blocks: [{ type: 'p', text: 'Kijk met wie u uw locatie deelt. Stop het delen met wie dat niet meer nodig heeft.' }],
-      ios: [{ type: 'path', items: ['app Zoek mijn', 'Personen'] }],
-      android: [{ type: 'path', items: ['Google Maps', 'uw foto', 'Locatie delen'] }],
+      blocks: [{ type: 'p', text: 'Kijk met wie u uw locatie deelt. Stop het delen met wie dat niet meer nodig heeft. Die persoon krijgt daar geen bericht van.' }],
+      ios: [
+        { type: 'path', items: ['Open de app Zoek mijn', 'Personen (onderaan)', 'Tik op een naam', 'Stop met delen van mijn locatie'] },
+        { type: 'p', text: 'Kijk ook in WhatsApp: gesprekken waarin u ‘Live locatie’ deelt, staan in Instellingen › Privacy › Live locatie.' },
+      ],
+      android: [
+        { type: 'path', items: ['Open Google Maps', 'Tik op uw foto rechtsboven', 'Locatie delen', 'Tik op een naam', 'Stoppen'] },
+        { type: 'p', text: 'Kijk ook in WhatsApp: gesprekken waarin u ‘Live locatie’ deelt, staan in Instellingen › Privacy › Live locatie.' },
+      ],
     },
     {
       title: 'Welke apps mogen wat?',
       blocks: [
         { type: 'p', text: 'Kijk welke apps uw locatie, camera, microfoon en contacten mogen gebruiken. Kies ‘Bij gebruik van app’ of ‘Nooit’ voor apps die het niet nodig hebben.' },
-        { type: 'tip', text: 'Een zaklamp-app heeft uw contacten niet nodig. Een kaart-app heeft uw locatie wel nodig.' },
+        { type: 'tip', text: 'Een spelletje heeft uw contacten niet nodig. Een kaart-app heeft uw locatie wel nodig, maar alleen als u ze gebruikt.' },
       ],
-      ios: [{ type: 'path', items: ['Instellingen', 'Privacy en beveiliging', 'Locatievoorzieningen'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “Toestemmingsbeheer”'] }],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Privacy en beveiliging', 'Locatievoorzieningen'] },
+        { type: 'p', text: 'Doe hetzelfde bij Camera, Microfoon en Contacten, op hetzelfde scherm.' },
+      ],
+      android: [{ type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Privacy', 'Toestemmingsbeheer (Samsung: Toestemmingsbeheer onder Privacy)'] }, { type: 'p', text: 'Tik op ‘Locatie’, dan op ‘Camera’, ‘Microfoon’ en ‘Contacten’.' }],
     },
     {
       title: 'Waarschuwing voor onbekende trackers',
-      blocks: [{ type: 'p', text: 'Een klein volgtoestel, zoals een AirTag, kan in uw tas of auto verstopt worden. Uw gsm kan u waarschuwen.' }],
-      ios: [{ type: 'p', text: 'Een iPhone waarschuwt vanzelf, als Bluetooth en Zoek mijn aanstaan.' }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “onbekende trackers”'] }],
+      blocks: [{ type: 'p', text: 'Een klein volgtoestel, zoals een AirTag of een andere tracker, kan in uw tas of auto verstopt worden. Uw gsm kan u waarschuwen als er zo’n onbekend toestel met u meereist.' }],
+      ios: [
+        { type: 'p', text: 'Een iPhone waarschuwt vanzelf, als Bluetooth aanstaat en de meldingen mogen:' },
+        { type: 'path', items: ['Instellingen', 'Meldingen', 'Trackingmeldingen: aan'] },
+      ],
+      android: [{ type: 'path', items: ['Instellingen', 'Veiligheid en noodgevallen', 'Meldingen over onbekende trackers: aan'] }, { type: 'tip', text: 'Vindt u het niet? Typ ‘tracker’ in het zoekvak van Instellingen.' }],
+    },
+    {
+      title: 'Een melding gekregen?',
+      blocks: [
+        { type: 'p', text: 'Tik op de melding. Uw gsm kan de tracker een geluid laten maken, zodat u hem vindt. Soms is het gewoon de tracker van iemand met wie u reist.' },
+        { type: 'p', text: 'Vindt u een tracker die niet van u of uw reisgenoten is? Bel de politie: 101. Voelt u zich in gevaar? Bel 112.' },
+        { type: 'link', label: 'Denkt u dat iemand u in de gaten houdt?', href: '#/bekeken' },
+      ],
     },
   ],
   doneTitle: 'U weet wie weet waar u bent',

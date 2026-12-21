@@ -41,15 +41,24 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | DOC STOP, 00800 2123 2123 (fallback +32 2 518 21 23) | vlaanderen.be, belgium.be |
 | 1712 helpline | Vlaamse overheid (1712.be) |
 | itsme block page my.itsme.be/nl/block | itsme |
-| Windows 10 extended updates until 12 October 2027 | Microsoft |
+| Windows 10 extended updates until 12 October 2027; in the EEA free with a Microsoft account, sign-in at least every 60 days | microsoft.com/windows/extended-security-updates |
 | Name check on transfers since October 2025 | Febelfin, your bank |
 | Bel-me-niet-meer list, Robinson list | vlaanderen.be (ongewenste telefoonoproepen, ongewenst reclamedrukwerk) |
 | FSMA warnings and search | fsma.be |
-| Payconiq replaced by Wero and Bancontact | Bancontact Payconiq Company, your bank |
+| Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin) |
 | Every app link in `src/content/banks.ts` (opens the right official app?) | Tap each link on an iPhone and an Android phone |
 | Microsoft Authenticator links (`email-slot`) | App Store and Play Store, maker Microsoft Corporation |
 | `LATEST_IOS` and `OLD_ANDROID` in `src/components/SystemCheck.tsx` | Apple (new iOS each September), Android security bulletins |
+| iPhone 'Bescherming voor gestolen apparaat' on by default since iOS 26.4 | Apple support (nl-be) |
+| Android 'Diefstalbeveiliging' (Instellingen › Google › Alle services) and 'Vind-plek' (formerly 'Vind mijn apparaat') | Google support |
+| iOS 26 'Screen onbekende afzenders' (Berichten › Filters › Beheer filteren) and 'Screen onbekende bellers' | support.apple.com/nl-be/125068 |
+| Safeonweb browser extension (Chrome Web Store id amialdekbcegcahjcfecabnfcpomibdc) | safeonweb.be, Chrome Web Store |
+| FSMA warnings page fsma.be/nl/waarschuwingen-administratieve-sancties | fsma.be |
+| 'Mijn dossier' (Rijksregister) shows who consulted your data | ibz.rrn.fgov.be |
+| Google right-to-be-forgotten form; 'Resultaten over jou' is not available in Belgium | Google support |
+| Ombudsfin for bank disputes | ombudsfin.be |
+| Menu paths in apps (Facebook, Instagram, TikTok, LinkedIn, ChatGPT, Gemini, Copilot, PayPal, My eBox, itsme) | Check on a real phone; these change often |
 
 Add the date you checked as a comment in `numbers.ts`. Recheck every few months.
 
@@ -71,21 +80,21 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## Mission checklist (version 0.3)
+## Mission checklist (version 0.4)
 
-Tick a box with the date when the mission works on that kind of phone. The first-run column is the order new users get. Missions 1 to 12 were rewritten in 0.3 with the full step pattern; test those first.
+Tick a box with the date when the mission works on that kind of phone. The first-run column is the order new users get. Since 0.4 every mission follows the full step pattern. Start with missions 1 to 12 (the first-run order).
 
 | # first run | Room | Mission (`id`) | Choices | Phone-specific steps | iPhone | Samsung | Other Android |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 6 | Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 | 7 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 |  | Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
-| 12 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
 |  | Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |
+| 12 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
 |  | Voordeur | Is uw e-mailadres gelekt? (`lekken`) |  | yes | | | |
 | 4 | Ramen | Houd uw gsm up-to-date (`updates`) |  | yes | | | |
 | 5 | Ramen | Zet een slot op uw gsm (`schermslot`) |  | yes | | | |
-|  | Ramen | Vind uw gsm terug als hij kwijt is (`toestel-kwijt`) |  | yes | | | |
+|  | Ramen | Bescherm uw gsm tegen verlies en diefstal (`toestel-kwijt`) |  | yes | | | |
 |  | Ramen | Ruim apps op die u niet kent (`apps-opruimen`) |  | yes | | | |
 |  | Ramen | Maak uw computer veilig (`computer`) | Windows, Mac |  | | | |
 |  | Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
@@ -108,12 +117,12 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Woonkamer | Nepaccounts van vrienden herkennen (`nepvrienden`) |  |  | | | |
 |  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Meta AI, Een andere |  | | | |
 |  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
-|  | Bureau | Uw foto’s in de cloud (`foto-cloud`) |  | yes | | | |
+|  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |
 |  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
 |  | Gemeentehuis | Gebruik itsme veilig (`itsme`) |  |  | | | |
 |  | Gemeentehuis | Overheid online: echt of vals? (`overheid`) |  |  | | | |
 |  | Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
-|  | Zolder | Ruim oude accounts op (`oude-accounts`) |  |  | | | |
+|  | Zolder | Ruim oude accounts op (`oude-accounts`) |  | yes | | | |
 |  | Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |
 |  | Zolder | Wat vindt men over u online? (`zoek-uzelf`) |  |  | | | |
 | 1 | Noodkit | Maak uw noodkaart (`noodkaart`) |  | yes | | | |

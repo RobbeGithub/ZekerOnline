@@ -7,38 +7,65 @@ export const backup: Mission = {
   id: 'back-up',
   room: 'noodkit',
   title: 'Maak een back-up van uw gsm',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Een gsm kan stuk gaan, kwijtraken of gestolen worden. Zonder back-up zijn uw foto’s, contacten en berichten dan weg.',
     'Met een back-up zet u alles terug op een nieuwe gsm.',
   ],
-  changes: ['Uw gsm maakt elke nacht vanzelf een kopie, als hij oplaadt en op wifi zit.'],
+  changes: ['Uw gsm maakt vanzelf een kopie, meestal ’s nachts als hij oplaadt en op wifi zit.', 'Uw WhatsApp-gesprekken krijgen een eigen kopie.'],
   needs: ['Uw gsm', 'Wifi', 'Soms wat extra opslag in de cloud, voor een paar euro per maand'],
   steps: [
     {
       title: 'Zet de back-up aan',
       blocks: [],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'iCloud', 'iCloud-reservekopie', 'Maak reservekopie van deze iPhone'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “back-up”', 'Back-up door Google One'] }],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'iCloud-reservekopie', 'Maak reservekopie van deze iPhone: aan'] },
+        { type: 'p', text: 'Tik daarna op ‘Maak nu reservekopie’. De eerste keer kan dat een uur duren. Laat uw gsm aan de lader en op wifi.' },
+        { type: 'ok', text: 'er onder de knop ‘Laatste reservekopie: vandaag’ staat.' },
+      ],
+      android: [
+        { type: 'path', items: ['Instellingen', 'Google', 'Alle services', 'Back-up', 'Back-up door Google One (of: Back-up door Google): aan'] },
+        { type: 'p', text: 'Tik daarna op ‘Nu back-up maken’. Laat uw gsm aan de lader en op wifi.' },
+        { type: 'tip', text: 'Vindt u het niet? Typ ‘back-up’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Accounts en back-up › Back-up maken (Google-account).' },
+        { type: 'ok', text: 'er bij de back-up een datum van vandaag staat.' },
+      ],
     },
     {
       title: 'Zijn uw foto’s mee?',
-      blocks: [{ type: 'p', text: 'Foto’s nemen veel plaats in. Kijk of ze apart een kopie krijgen.' }],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'iCloud', 'Foto’s', 'Synchroniseer deze iPhone'] }],
-      android: [{ type: 'path', items: ['Google Foto’s', 'uw foto', 'Back-up'] }],
+      blocks: [{ type: 'p', text: 'Foto’s krijgen een aparte kopie. Kijk of dat aanstaat.' }],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'Foto’s', 'Synchroniseer deze iPhone: aan'] },
+        { type: 'ok', text: 'de schakelaar aanstaat.' },
+      ],
+      android: [
+        { type: 'path', items: ['Open Google Foto’s', 'Tik op uw foto rechtsboven', 'Back-up aanzetten (of: Back-up is aan)'] },
+        { type: 'ok', text: 'er ‘Back-up voltooid’ of een groen vinkje staat.' },
+      ],
+    },
+    {
+      title: 'Uw WhatsApp-gesprekken',
+      blocks: [
+        { type: 'p', text: 'WhatsApp maakt een aparte kopie van uw gesprekken. Die zit niet altijd in de gewone back-up.' },
+        { type: 'path', items: ['Open WhatsApp', 'Instellingen (iPhone: rechtsonder; Android: ⋮ rechtsboven)', 'Chats', 'Chatback-up', 'Automatische back-up: dagelijks of wekelijks'] },
+        { type: 'p', text: 'Tik daarna op ‘Nu back-up maken’.' },
+        { type: 'tip', text: 'Gebruikt u geen WhatsApp? Sla deze stap over.' },
+        { type: 'ok', text: 'er bij ‘Laatste back-up’ een datum van vandaag staat.' },
+      ],
     },
     {
       title: 'Is er genoeg plaats?',
       blocks: [
-        { type: 'p', text: 'Bij Apple krijgt u gratis 5 GB, bij Google 15 GB. Is dat vol, dan stopt de back-up.' },
-        { type: 'tip', text: 'Extra opslag kost een paar euro per maand. Of vraag iemand die u vertrouwt om uw foto’s op een computer of externe schijf te zetten.' },
+        { type: 'p', text: 'Bij Apple krijgt u gratis 5 GB, bij Google 15 GB. Is dat vol, dan stopt de back-up. Uw gsm toont dan een melding, en in de stappen hierboven staat geen datum van vandaag.' },
+        { type: 'tip', text: 'Extra opslag kost een paar euro per maand (iCloud+ of Google One). Of vraag iemand die u vertrouwt om uw foto’s op een computer of externe schijf te zetten, en ze daarna van uw gsm te halen.' },
+        { type: 'warn', text: 'Een mail of sms ‘Uw opslag is vol, betaal hier om uw foto’s niet te verliezen’? Dat is oplichting. Kijk alleen in de instellingen van uw gsm.' },
       ],
     },
     {
       title: 'Een computer? Ook een back-up',
       blocks: [
-        { type: 'p', text: 'Hebt u een computer met belangrijke bestanden? Zet ze ook op een externe schijf, en haal de schijf daarna los.' },
+        { type: 'p', text: 'Hebt u een computer met belangrijke bestanden, zoals foto’s of brieven? Zet ze ook op een externe schijf, en haal de schijf daarna los. Zo blijft de kopie veilig als de computer stuk gaat.' },
         { type: 'tip', text: 'Probeer eens één bestand terug te zetten. Dan weet u dat het werkt.' },
+        { type: 'p', text: 'Geen computer? Sla deze stap over.' },
       ],
     },
   ],
@@ -84,7 +111,7 @@ export const herstel: Mission = {
       blocks: [
         { type: 'p', text: 'Steek het boekje in een envelop. Schrijf erop: Noodkit. Leg de envelop bij uw andere belangrijke papieren, en bij uw papieren noodkaart.' },
         { type: 'warn', text: 'Niet in uw portefeuille, uw handtas of uw auto. Daar kan het samen met uw gsm gestolen worden.' },
-        { type: 'p', text: 'Gelukt als: het boekje in de envelop zit, en u weet waar de envelop ligt.' },
+        { type: 'ok', text: 'het boekje in de envelop zit, en u weet waar de envelop ligt.' },
       ],
     },
     {
@@ -107,44 +134,49 @@ export const nalatenschap: Mission = {
   id: 'nalatenschap',
   room: 'noodkit',
   title: 'Uw digitale nalatenschap',
-  minutes: 10,
+  minutes: 15,
   why: [
-    'Wat gebeurt er met uw foto’s, e-mail en accounts als u er niet meer bent? Zonder regeling raken uw nabestaanden er vaak niet bij.',
+    'Wat gebeurt er met uw foto’s, e-mail en accounts als u er niet meer bent? Zonder regeling raken uw nabestaanden er vaak niet bij, ook niet bij de foto’s.',
     'U kunt nu al iemand aanduiden. Die krijgt pas toegang na uw overlijden.',
   ],
-  changes: ['Er verandert niets zolang u er bent. Uw contactpersoon krijgt niets te zien.'],
-  needs: ['Uw gsm', 'De naam en het e-mailadres van iemand die u vertrouwt'],
+  changes: ['Er verandert niets zolang u er bent. Uw contactpersoon krijgt nu niets te zien.'],
+  needs: ['Uw gsm', 'De naam en het e-mailadres van iemand die u vertrouwt', 'Uw wachtwoordboekje'],
   steps: [
     {
       title: 'Apple of Google',
       blocks: [],
       ios: [
-        { type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'Inloggen en beveiliging', 'Contact voor digitaal erfgoed'] },
-        { type: 'p', text: 'Voeg een contact toe. Die persoon krijgt een sleutel die u kunt afdrukken of delen.' },
+        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Digitaal erfgoed (of: Contact voor digitaal erfgoed)', 'Voeg contact voor digitaal erfgoed toe'] },
+        { type: 'p', text: 'Kies iemand uit uw contacten. Uw iPhone maakt een ‘toegangssleutel’: een lange code. Die stuurt u naar die persoon via Berichten, of u drukt ze af.' },
+        { type: 'p', text: 'Drukt u ze af? Leg het blad bij uw belangrijke papieren, of geef het aan die persoon.' },
+        { type: 'ok', text: 'de naam van die persoon bij ‘Digitaal erfgoed’ staat.' },
       ],
       android: [
-        { type: 'link', label: 'Open de Inactief account-beheerder van Google', href: 'https://myaccount.google.com/inactive' },
-        { type: 'p', text: 'Kies na hoeveel maanden zonder gebruik iemand verwittigd wordt, en wat die persoon mag zien.' },
+        { type: 'link', label: 'Open Beheer inactief account bij Google', href: 'https://myaccount.google.com/inactive' },
+        { type: 'p', text: 'Kies na hoeveel maanden zonder gebruik Google iemand moet verwittigen, bijvoorbeeld 6 maanden. Voeg die persoon toe met zijn of haar e-mailadres, en kies wat die mag downloaden, zoals uw foto’s.' },
+        { type: 'p', text: 'Google vraagt eerst uw wachtwoord. Dat is in orde: u hebt de pagina zelf geopend.' },
+        { type: 'ok', text: 'Google toont ‘Uw plan is actief’ of ‘Aan’.' },
       ],
     },
     {
       title: 'Facebook',
       blocks: [
-        { type: 'p', text: 'Op Facebook kunt u een erfgoedcontact kiezen. Die kan uw profiel na uw overlijden beheren als herdenkingsprofiel.' },
-        { type: 'path', items: ['Instellingen en privacy', 'Accountcentrum', 'Persoonlijke gegevens', 'Accounteigendom en -beheer', 'Herdenking'] },
+        { type: 'p', text: 'Op Facebook kunt u een contactpersoon voor nalatenschap kiezen. Die kan uw profiel na uw overlijden beheren als herdenkingsprofiel. Of u kiest dat uw account dan verwijderd wordt.' },
+        { type: 'path', items: ['Facebook', 'Instellingen', 'Accountcentrum', 'Persoonlijke gegevens', 'Accounteigendom en -beheer', 'Herdenking'] },
         { type: 'tip', text: 'Geen Facebook? Sla deze stap over.' },
       ],
     },
     {
       title: 'Een briefje voor uw familie',
       blocks: [
-        { type: 'p', text: 'Schrijf op welke accounts u hebt: e-mail, bank, sociale media, abonnementen. Zet erbij waar uw wachtwoordboekje ligt.' },
-        { type: 'warn', text: 'Zet de wachtwoorden zelf niet op het briefje. Leg het briefje bij uw andere belangrijke papieren, zoals uw testament.' },
+        { type: 'p', text: 'Schrijf op welke accounts u hebt: e-mail, bank, sociale media, abonnementen (zoals Netflix of een krant). Zet erbij wat er mee moet gebeuren: opzeggen, bewaren of verwijderen. En waar uw wachtwoordboekje ligt.' },
+        { type: 'warn', text: 'Zet de wachtwoorden zelf niet op het briefje. Leg het briefje bij uw andere belangrijke papieren, zoals uw testament, of geef het aan uw notaris.' },
+        { type: 'tip', text: 'Uw bankrekeningen worden na een overlijden sowieso geblokkeerd tot de erfenis geregeld is. Daarvoor hoeft niemand uw bankcodes te kennen.' },
       ],
     },
   ],
   doneTitle: 'Uw digitale nalatenschap is geregeld',
-  doneText: ['Vertel de persoon die u koos dat u dit gedaan hebt.'],
+  doneText: ['Vertel de persoon die u koos dat u dit gedaan hebt, en waar het briefje ligt.'],
   checkedOn: null,
 };
 
@@ -152,32 +184,40 @@ export const verzekering: Mission = {
   id: 'verzekering',
   room: 'noodkit',
   title: 'Dekt uw verzekering online fraude?',
-  minutes: 5,
+  minutes: 10,
   why: [
-    'Wie opgelicht wordt, krijgt zijn geld niet altijd terug. Hebt u zelf een betaling bevestigd, omdat iemand u bedroog? Dan betaalt de bank vaak niet terug.',
-    'Sommige verzekeringen dekken online fraude of identiteitsdiefstal. Het is goed om te weten wat u hebt.',
+    'Een betaling die u niet zelf deed of bevestigde, moet uw bank in principe terugbetalen, als u het snel meldt.',
+    'Maar hebt u zelf een betaling bevestigd, of een code gegeven, omdat iemand u bedroog? Dan betaalt de bank vaak niet terug. Sommige verzekeringen dekken dat wel, of identiteitsdiefstal.',
   ],
-  needs: ['Uw polis van de brandverzekering of familiale verzekering, of het nummer van uw verzekeraar'],
+  needs: ['Uw polis van de brandverzekering of familiale verzekering, of het nummer van uw verzekeraar of makelaar'],
   steps: [
     {
       title: 'Vraag het aan uw verzekeraar',
       blocks: [
-        { type: 'p', text: 'Bel uw makelaar of verzekeraar, of kijk in uw polis. Vraag:' },
+        { type: 'p', text: 'Bel uw makelaar of verzekeraar, of kijk in uw polis bij ‘cyber’, ‘online’ of ‘identiteit’. Vraag:' },
         {
           type: 'list',
           items: [
-            'Dekt mijn verzekering online fraude of oplichting?',
+            'Dekt mijn verzekering online fraude of oplichting? Tot welk bedrag?',
             'Dekt ze identiteitsdiefstal?',
-            'Heb ik rechtsbijstand, als ik een oplichter wil aanklagen?',
+            'Heb ik rechtsbijstand, als ik mijn geld wil terugvragen van de bank of een oplichter wil aanklagen?',
           ],
         },
+        { type: 'tip', text: 'Hebt u het niet, en wilt u het? Vraag wat het kost. Soms is het een kleine optie bij uw familiale verzekering. Het is geen verplichting.' },
       ],
     },
     {
       title: 'Bewaar bewijs als het misgaat',
       blocks: [
-        { type: 'list', items: ['Schermafbeeldingen van berichten en betalingen.', 'Het nummer van uw aangifte bij de politie (het pv-nummer).', 'Datum en uur van wat er gebeurde.'] },
-        { type: 'tip', text: 'Dat hebt u nodig voor uw bank en voor uw verzekeraar.' },
+        { type: 'list', items: ['Schermafbeeldingen van berichten, het nummer dat belde, en de betalingen in uw bankapp.', 'Het nummer van uw aangifte bij de politie (het pv-nummer).', 'Datum en uur van wat er gebeurde, en met wie u sprak.'] },
+        { type: 'p', text: 'Dat hebt u nodig voor uw bank en voor uw verzekeraar. Verwijder de berichten niet, ook al schaamt u zich.' },
+      ],
+    },
+    {
+      title: 'Is uw bank het niet eens?',
+      blocks: [
+        { type: 'p', text: 'Weigert uw bank terug te betalen, en vindt u dat niet terecht? Dien eerst een klacht in bij de klachtendienst van uw bank, schriftelijk. Krijgt u na een maand geen goed antwoord? Dan kunt u gratis terecht bij Ombudsfin, de ombudsman voor banken.' },
+        { type: 'link', label: 'Open ombudsfin.be', href: 'https://www.ombudsfin.be/nl/' },
       ],
     },
   ],

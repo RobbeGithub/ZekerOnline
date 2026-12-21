@@ -6,7 +6,7 @@ import { ContactsButton } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 
 export function EmergencyCard() {
-  const { card } = useAppState();
+  const { card, platform } = useAppState();
   const bank = bankById(card.bankId);
   const bankName = bank?.name ?? card.bankName;
   const bankPhone = bank?.fraud ?? card.bankPhone;
@@ -48,6 +48,13 @@ export function EmergencyCard() {
                 <dd>{n.value}</dd>
               </div>
             ))}
+            <div>
+              <dt>Gsm kwijt of gestolen?</dt>
+              {platform !== 'android' && <dd class="small-dd">iPhone zoeken: icloud.com/find</dd>}
+              {platform !== 'ios' && <dd class="small-dd">Android zoeken: google.com/android/find</dd>}
+              <dd class="small-dd">itsme blokkeren: my.itsme.be/nl/block</dd>
+              <dd class="small-dd">Simkaart blokkeren: bel uw provider</dd>
+            </div>
             <div>
               <dt>Verdacht bericht? Stuur door naar</dt>
               <dd class="small-dd">{NUMBERS.safeonweb.value}</dd>

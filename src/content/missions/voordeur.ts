@@ -99,7 +99,7 @@ export const emailWachtwoord: Mission = {
       title: 'Kijk of het bewaard is',
       blocks: [
         { type: 'p', text: 'Open de plek waar uw gsm wachtwoorden bewaart, zoals in de vorige stap. Uw gsm vraagt eerst uw code, vinger of gezicht. Zoek de naam van uw e-maildienst. Staat uw nieuwe wachtwoord erbij? Dan is het goed bewaard.' },
-        { type: 'p', text: 'Gelukt als: u het nieuwe wachtwoord terugvindt in uw gsm of in uw boekje.' },
+        { type: 'ok', text: 'u het nieuwe wachtwoord terugvindt in uw gsm of in uw boekje.' },
       ],
     },
     {
@@ -182,7 +182,7 @@ export const emailSlot: Mission = {
       blocks: [
         { type: 'path', items: ['Open Microsoft Authenticator', 'Sta meldingen toe als de app dat vraagt', 'Tik op ‘Aanmelden met Microsoft’ of op + › Persoonlijk account', 'Meld u aan met uw Outlook- of Hotmail-adres'] },
         { type: 'p', text: 'Microsoft stuurt u daarbij misschien een code per sms of e-mail. Typ die zelf in de app. Dat is in orde: u bent zelf bezig met aanmelden.' },
-        { type: 'p', text: 'Gelukt als: uw e-mailadres in de lijst van de app staat.' },
+        { type: 'ok', text: 'uw e-mailadres in de lijst van de app staat.' },
         { type: 'tip', text: 'Zet ook de back-up aan: tik in de app op de drie streepjes of het tandwiel › Instellingen › ‘Back-up in de cloud’ (Android) of ‘iCloud-back-up’ (iPhone). Dan neemt u de app mee naar een nieuwe gsm.' },
       ],
     },
@@ -264,77 +264,96 @@ export const emailControle: Mission = {
   id: 'email-controle',
   room: 'voordeur',
   title: 'Kijk wie er in uw e-mail kan',
-  minutes: 10,
+  minutes: 15,
   why: [
-    'Wie ooit in uw e-mail binnenraakte, kan stil blijven meekijken: via een oud toestel, een app, of een regel die uw mails ongemerkt doorstuurt.',
-    'Dat ziet u niet als u gewoon mailt. Daarom kijken we het samen na.',
+    'Wie ooit in uw e-mail binnenraakte, kan stil blijven meekijken: via een oud toestel, een app die u ooit toegang gaf, of een regel die uw mails ongemerkt doorstuurt.',
+    'Dat ziet u niet als u gewoon mailt. Daarom kijkt u het één keer rustig na.',
   ],
-  changes: ['Toestellen en apps die u niet kent, worden afgemeld.', 'Uw mails gaan nergens anders meer naartoe.'],
-  needs: ['Uw gsm', 'Voor stap 2 liefst een computer of tablet'],
+  changes: [
+    'Toestellen en apps die u niet kent, worden afgemeld. Op uw eigen toestellen blijft u ingelogd.',
+    'Uw mails gaan nergens anders meer naartoe.',
+  ],
+  needs: ['Uw gsm', 'Voor één stap bij Gmail: een computer of tablet. Hebt u die niet? Dan slaat u die stap over.'],
   choose: { question: 'Welk e-mailadres gebruikt u het meest?', options: MAIL_PROVIDERS },
   steps: [
     {
       title: 'Bekijk waar u bent ingelogd',
       blocks: [
-        { type: 'p', text: 'U ziet een lijst met toestellen. Kent u er een niet, of is het een oude gsm die u niet meer hebt? Tik erop en kies ‘Afmelden’ of ‘Verwijderen’.' },
+        { type: 'p', text: 'U ziet een lijst met toestellen en plaatsen waar iemand met uw account ingelogd is. Kijk of u ze allemaal herkent: uw gsm, uw tablet, uw computer.' },
+        { type: 'p', text: 'Staat er een toestel dat u niet kent, of een oude gsm die u niet meer hebt? Tik erop en kies ‘Afmelden’ of ‘Verwijderen’.' },
+        { type: 'tip', text: 'De plaats klopt niet altijd precies. Brussel in plaats van uw eigen gemeente is normaal: dat is waar uw internetprovider zit.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
+        gmail: [{ type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
         outlook: [
-          { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/devices' },
-          { type: 'p', text: 'Kijk ook bij Beveiliging › ‘Aanmeldingsactiviteit’: daar ziet u waar en wanneer iemand inlogde.' },
+          { type: 'link', label: 'Open de lijst met toestellen bij Microsoft', href: 'https://account.microsoft.com/devices' },
+          { type: 'p', text: 'Meld u aan als Microsoft dat vraagt. Krijgt u een code om te bevestigen dat u het bent? Typ die zelf in: u hebt de pagina zelf geopend.' },
+          { type: 'p', text: 'Kijk daarna ook bij de aanmeldingen van de laatste weken:' },
+          { type: 'link', label: 'Open uw recente aanmeldingen', href: 'https://account.live.com/Activity' },
         ],
-        icloud: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'scroll naar beneden: uw toestellen'] }],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw mail op de website naar ‘toestellen’, ‘sessies’ of ‘activiteit’.' }],
+        icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: de lijst met uw toestellen'] }],
+        andere: [{ type: 'p', text: 'Meld u aan op de website van uw e-maildienst (typ het adres zelf) en zoek naar ‘toestellen’, ‘sessies’ of ‘activiteit’. Niet elke dienst toont dit. Vindt u het niet? Ga dan verder.' }],
       },
     },
     {
       title: 'Worden uw mails doorgestuurd?',
       blocks: [
-        { type: 'p', text: 'Kijk of er een adres staat waar uw mails automatisch naartoe gaan, en of er regels zijn die mails verplaatsen of wissen.' },
-        { type: 'warn', text: 'Staat er een adres of regel die u niet kent? Zet het uit en verwijder het. Verander daarna ook uw wachtwoord: dit is een bekend teken dat iemand in uw mail zat.' },
+        { type: 'p', text: 'Een oplichter die even in uw mail zat, stelt soms in dat al uw mails ook naar hem gaan. Of hij maakt een regel die mails van uw bank meteen weggooit. Dat ziet u alleen in de instellingen.' },
+        { type: 'p', text: 'Staat er bij ‘Doorsturen’ een adres dat u niet kent, of een regel die u niet zelf maakte? Zet het uit en verwijder het.' },
       ],
       byChoice: {
         gmail: [
-          { type: 'p', text: 'Dit kan alleen op een computer of tablet, op gmail.com:' },
-          { type: 'path', items: ['tandwiel rechtsboven', 'Alle instellingen bekijken', 'Doorsturen en POP/IMAP'] },
-          { type: 'path', items: ['Alle instellingen bekijken', 'Filters en geblokkeerde adressen'] },
+          { type: 'p', text: 'Dit kan alleen op een computer of tablet, op gmail.com in de browser. Geen computer? Tik op ‘Gelukt, volgende’ en vraag het later aan iemand die u vertrouwt.' },
+          { type: 'path', items: ['Ga naar gmail.com en meld u aan', 'Tandwiel (rechtsboven)', 'Alle instellingen bekijken', 'Tabblad ‘Doorsturen en POP/IMAP’'] },
+          { type: 'path', items: ['Tabblad ‘Filters en geblokkeerde adressen’'] },
         ],
         outlook: [
-          { type: 'p', text: 'Op outlook.com:' },
-          { type: 'path', items: ['tandwiel', 'E-mail', 'Doorsturen'] },
-          { type: 'path', items: ['tandwiel', 'E-mail', 'Regels'] },
+          { type: 'p', text: 'Op outlook.com in de browser, of in de Outlook-app:' },
+          { type: 'path', items: ['Ga naar outlook.com en meld u aan', 'Tandwiel (rechtsboven)', 'E-mail', 'Doorsturen'] },
+          { type: 'path', items: ['E-mail', 'Regels'] },
         ],
         icloud: [
-          { type: 'p', text: 'Op icloud.com/mail, op een computer:' },
-          { type: 'path', items: ['tandwiel', 'Instellingen', 'Doorsturen'] },
+          { type: 'p', text: 'Dit kan op icloud.com/mail, op een computer of tablet:' },
+          { type: 'path', items: ['Ga naar icloud.com/mail en meld u aan', 'Tandwiel', 'Instellingen', 'Doorsturen', 'Regels'] },
         ],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw mail naar ‘doorsturen’ en naar ‘regels’ of ‘filters’.' }],
+        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw mail naar ‘doorsturen’, ‘regels’ of ‘filters’.' }],
       },
     },
     {
       title: 'Welke apps mogen in uw account?',
-      blocks: [{ type: 'p', text: 'Soms gaf u een app ooit toegang tot uw account. Herkent u een app niet, of gebruikt u hem niet meer? Verwijder de toegang.' }],
+      blocks: [
+        { type: 'p', text: 'Soms gaf u een app of website ooit toegang tot uw account, bijvoorbeeld ‘Inloggen met Google’. Herkent u er een niet, of gebruikt u ze niet meer? Verwijder de toegang. Dat doet niets aan uw mails.' },
+      ],
       byChoice: {
         gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Je verbindingen met apps en services van derden'] }],
-        outlook: [{ type: 'link', label: 'Bekijk apps met toegang', href: 'https://account.live.com/consent/Manage' }],
-        icloud: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'Inloggen en beveiliging', 'Inloggen met Apple'] }],
-        andere: [{ type: 'p', text: 'Niet elke provider toont dit. Vindt u het niet, ga dan gewoon door.' }],
+        outlook: [{ type: 'link', label: 'Open de apps met toegang', href: 'https://account.live.com/consent/Manage' }],
+        icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] }],
+        andere: [{ type: 'p', text: 'Niet elke e-maildienst toont dit. Vindt u het niet? Ga dan verder.' }],
       },
     },
     {
       title: 'Doe de beveiligingscheck van Google',
       only: ['gmail'],
       blocks: [
-        { type: 'p', text: 'Google zet alles nog eens op een rij en toont wat beter kan.' },
+        { type: 'p', text: 'Google zet alles nog eens op een rij en toont met een geel of rood teken wat beter kan. Volg de stappen die Google voorstelt.' },
         { type: 'link', label: 'Open de beveiligingscheck', href: 'https://myaccount.google.com/security-checkup' },
+        { type: 'ok', text: 'u overal een groen vinkje ziet.' },
+      ],
+    },
+    {
+      title: 'Vond u iets wat niet klopt?',
+      blocks: [
+        { type: 'p', text: 'Zag u een toestel, een doorstuuradres of een regel die u niet kent? Dan was er waarschijnlijk iemand in uw mail. Doe dan meteen:' },
+        { type: 'list', items: ['Verander uw wachtwoord (opdracht ‘Geef uw e-mail een eigen wachtwoord’).', 'Zet het tweede slot aan, als dat nog niet zo is.', 'Kijk in uw verzonden mails of er iets in uw naam verstuurd is, en waarschuw die mensen.'] },
+        { type: 'link', label: 'Er ging iets mis: wat nu?', href: '#/hulp' },
+        { type: 'ok', text: 'u alle toestellen, adressen en apps herkent.' },
       ],
     },
   ],
   doneTitle: 'Alleen u kunt nog in uw e-mail',
   doneText: [
     'Doe deze controle eens per jaar.',
-    'Krijgt u een melding over een nieuwe aanmelding die u niet herkent? Doe ze dan meteen opnieuw, en verander uw wachtwoord.',
+    'Krijgt u een melding van uw e-maildienst over een nieuwe aanmelding die u niet herkent? Doe ze dan meteen opnieuw, en verander uw wachtwoord.',
   ],
   checkedOn: null,
 };
@@ -345,52 +364,68 @@ export const gsmNummer: Mission = {
   title: 'Bescherm uw gsm-nummer',
   minutes: 10,
   why: [
-    'Uw gsm-nummer krijgt codes van uw bank, uw e-mail en itsme. Daarom proberen oplichters soms uw nummer over te zetten op hun eigen simkaart. Dat heet een ‘simswap’.',
-    'Een gestolen gsm met een simkaart zonder pincode kan ook meteen sms-codes ontvangen.',
+    'Uw gsm-nummer krijgt codes van uw bank, uw e-mail en WhatsApp. Daarom proberen oplichters soms uw nummer over te zetten naar hun eigen simkaart. Dat heet een ‘simswap’.',
+    'En een gestolen gsm met een simkaart zonder pincode kan in een andere gsm meteen uw sms-codes ontvangen.',
   ],
   changes: [
-    'Start uw gsm opnieuw op, dan vraagt hij de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
-    'Uw voicemail krijgt een eigen code.',
+    'Start uw gsm opnieuw op, dan vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
+    'Uw voicemail en uw klantenaccount bij uw provider krijgen een eigen code of wachtwoord.',
   ],
-  needs: ['Uw gsm', 'Het kaartje van uw simkaart, als u het nog hebt (met de pincode en de PUK-code)'],
+  needs: ['Uw gsm', 'Het plastic kaartje waar uw simkaart in zat (met de pincode en de PUK-code), als u het nog hebt', 'Uw wachtwoordboekje'],
   steps: [
     {
-      title: 'Zet een pincode op uw simkaart',
+      title: 'Heeft uw simkaart al een pincode?',
       blocks: [
-        { type: 'p', text: 'Die code wordt gevraagd als uw gsm opnieuw opstart. Zo kan een dief uw simkaart niet gebruiken in een andere gsm.' },
-        { type: 'tip', text: 'De eerste pincode staat op het kaartje waar uw simkaart in zat. Kies daarna een eigen code van 4 cijfers en schrijf ze in uw boekje.' },
-        { type: 'warn', text: 'Na drie foute pogingen is uw simkaart geblokkeerd. Dan hebt u de PUK-code nodig. Die staat ook op het kaartje, of vraag ze aan uw provider.' },
+        { type: 'p', text: 'Zet uw gsm eens uit en weer aan. Vraagt hij, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. Ga dan naar de stap over de voicemail.' },
+        { type: 'p', text: 'Vraagt hij niets? Dan zet u de pincode aan in de volgende stap. Daarvoor hebt u de huidige pincode nodig. Die staat op het plastic kaartje van uw simkaart.' },
+        { type: 'warn', text: 'Weet u de huidige pincode niet zeker? Raad niet. Na drie foute pogingen is uw simkaart geblokkeerd. Vraag de code in de winkel of bij de klantendienst van uw provider, of sla deze stap over.' },
       ],
-      ios: [{ type: 'path', items: ['Instellingen', 'Mobiel netwerk', 'SIM-pincode'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “simkaartvergrendeling” of “SIM-pincode”'] }],
+    },
+    {
+      title: 'Zet de pincode van uw simkaart aan',
+      blocks: [
+        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig SIM-pincode’.' },
+        { type: 'p', text: 'Schrijf de nieuwe pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’.' },
+      ],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Mobiel netwerk', 'SIM-pincode', 'Zet SIM-pincode aan'] },
+        { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat SIM-pincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
+      ],
+      android: [
+        { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Meer beveiligingsinstellingen (Samsung)', 'SIM-vergrendeling instellen', 'Simkaart vergrendelen'] },
+        { type: 'p', text: 'Andere merken: zoek in Instellingen naar ‘SIM-vergrendeling’ of ‘simkaartvergrendeling’.' },
+      ],
     },
     {
       title: 'Geef uw voicemail een code',
       blocks: [
-        { type: 'p', text: 'Bel uw voicemail. In het keuzemenu kunt u meestal een eigen code kiezen.' },
-        { type: 'tip', text: 'Vindt u het niet? Zoek op de website van uw provider naar ‘voicemail code’.' },
+        { type: 'p', text: 'Bel uw eigen voicemail: houd op het toetsenbord de 1 ingedrukt. In het keuzemenu kunt u bij de meeste providers een eigen code kiezen.' },
+        { type: 'tip', text: 'Vindt u het niet? Zoek op de website van uw provider naar ‘voicemail code’, of vraag het in de winkel.' },
+        { type: 'p', text: 'Waarom? Sommige diensten bellen een code in plaats van ze te sms’en. Zonder code op uw voicemail kan een oplichter die code soms beluisteren.' },
       ],
     },
     {
-      title: 'Uw account bij uw provider',
+      title: 'Uw klantenaccount bij uw provider',
       blocks: [
-        { type: 'p', text: 'Bij Proximus, Telenet, Orange of een andere provider hebt u een klantenaccount, in een app of op de website. Geef dat account een eigen wachtwoord, en een tweede slot als het kan.' },
-        { type: 'p', text: 'Wie in dat account kan, kan soms een nieuwe simkaart bestellen op uw nummer.' },
+        { type: 'p', text: 'Bij Proximus, Telenet, BASE, Orange, Mobile Vikings, Scarlet of een andere provider hebt u een klantenaccount, in een app of op de website. Wie daar binnen kan, kan soms een nieuwe simkaart op uw nummer bestellen.' },
+        { type: 'path', items: ['Open de app of website van uw provider (typ het adres zelf)', 'Meld u aan', 'Zoek ‘Mijn profiel’, ‘Instellingen’ of ‘Beveiliging’', 'Geef het een eigen wachtwoord, en zet een tweede slot aan als dat kan'] },
+        { type: 'tip', text: 'Hebt u geen klantenaccount? Dan hoeft u er nu geen te maken. Ga verder.' },
       ],
     },
     {
       title: 'Herken een simswap',
       blocks: [
-        { type: 'p', text: 'Heeft uw gsm plots geen bereik meer, terwijl anderen wel bereik hebben? Of krijgt u een sms dat uw simkaart vervangen is, terwijl u niets vroeg?' },
-        { type: 'p', text: 'Bel dan meteen uw provider met een andere telefoon. Bel daarna Fraudstop: 078 170 170.' },
-        { type: 'warn', text: 'Geef nooit een code door aan iemand die zegt dat hij van uw provider is.' },
+        { type: 'p', text: 'Heeft uw gsm plots geen bereik meer (‘Geen service’), terwijl anderen in de buurt wel bereik hebben? Of krijgt u een sms dat uw simkaart vervangen is, terwijl u niets vroeg?' },
+        { type: 'p', text: 'Bel dan meteen uw provider vanaf een andere telefoon. Bel daarna Fraudstop: 078 170 170.' },
+        { type: 'warn', text: 'Geef nooit een code door aan iemand die zegt dat hij van uw provider is. Uw provider vraagt nooit om een code uit een sms.' },
+        { type: 'ok', text: 'uw gsm na het opnieuw opstarten de SIM-pincode vraagt, en de pincode en PUK-code in uw boekje staan.' },
       ],
     },
   ],
   doneTitle: 'Uw gsm-nummer is beter beschermd',
   doneText: [
-    'Uw gsm vraagt de pincode van uw simkaart alleen als hij opnieuw opstart.',
-    'Schrijf die code in uw boekje, bij de PUK-code.',
+    'Na het opnieuw opstarten vraagt uw gsm de pincode van uw simkaart. Typ ze zorgvuldig: na drie foute pogingen hebt u de PUK-code nodig.',
+    'Geen bereik meer zonder reden? Bel uw provider met een andere telefoon.',
   ],
   checkedOn: null,
 };
@@ -399,39 +434,50 @@ export const hoofdaccount: Mission = {
   id: 'hoofdaccount',
   room: 'voordeur',
   title: 'Controleer uw Apple- of Google-account',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Uw gsm hangt aan een account: een Apple-account bij een iPhone, een Google-account bij een Android-gsm.',
     'Daarin zitten uw foto’s, contacten, back-ups en vaak ook uw wachtwoorden. Het is dus net zo belangrijk als uw e-mail.',
   ],
-  changes: ['In uw dagelijks gebruik verandert er niets. U ziet alleen wie en wat er toegang heeft, en ruimt op wat niet klopt.'],
-  needs: ['Uw gsm'],
+  changes: ['In uw dagelijks gebruik verandert er niets. U ziet wie en wat er toegang heeft, en u ruimt op wat niet klopt.'],
+  needs: ['Uw gsm', 'Het wachtwoord van uw Apple- of Google-account'],
   steps: [
     {
-      title: 'Open uw account',
-      blocks: [],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren'] }],
+      title: 'Kent u het wachtwoord van dit account?',
+      blocks: [
+        { type: 'p', text: 'Veel mensen kennen het wachtwoord van hun Apple- of Google-account niet meer: het werd ooit in de winkel ingesteld. U hebt het nodig als uw gsm kwijt is, of als u een nieuwe koopt.' },
+        { type: 'p', text: 'Weet u het niet meer? Verander het dan nu, terwijl uw gsm nog werkt. Uw gsm vraagt daarbij alleen uw schermcode.' },
+        { type: 'p', text: 'Schrijf het in uw wachtwoordboekje, op de bladzijde ‘Apple’ of ‘Google’.' },
+      ],
+      ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Wijzig wachtwoord'] }],
+      android: [{ type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Wachtwoord'] }],
     },
     {
       title: 'Kijk naar uw toestellen',
-      blocks: [{ type: 'p', text: 'Staat er een toestel dat u niet kent, of dat u niet meer hebt? Verwijder het.' }],
-      ios: [{ type: 'p', text: 'Scroll naar beneden. Daar staan al uw toestellen met hetzelfde Apple-account.' }],
-      android: [{ type: 'path', items: ['Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
+      blocks: [{ type: 'p', text: 'U ziet alle toestellen die met dit account verbonden zijn. Staat er een toestel dat u niet kent, of een oude gsm of tablet die u niet meer hebt? Tik erop en verwijder het.' }],
+      ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: uw toestellen'] }],
+      android: [{ type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
     },
     {
       title: 'Wie ziet wat van u?',
       blocks: [{ type: 'p', text: 'Kijk met wie u iets deelt: uw locatie, foto’s, agenda of wachtwoorden. Stop wat u niet meer wilt delen.' }],
       ios: [
         { type: 'path', items: ['Instellingen', 'Privacy en beveiliging', 'Veiligheidscontrole', 'Beheer delen en toegang'] },
+        { type: 'p', text: 'Uw iPhone toont stap voor stap met wie u wat deelt. U kunt per persoon of per app kiezen om te stoppen.' },
       ],
-      android: [{ type: 'link', label: 'Open de beveiligingscheck van Google', href: 'https://myaccount.google.com/security-checkup' }],
+      android: [
+        { type: 'link', label: 'Open de beveiligingscheck van Google', href: 'https://myaccount.google.com/security-checkup' },
+        { type: 'p', text: 'Google toont met een geel of rood teken wat beter kan. Volg de stappen die Google voorstelt.' },
+      ],
     },
     {
       title: 'Kloppen uw herstelgegevens?',
-      blocks: [{ type: 'p', text: 'Uw gsm-nummer en een tweede e-mailadres moeten kloppen. Zo krijgt u uw account terug als u ooit buitengesloten raakt.' }],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'Inloggen en beveiliging'] }],
-      android: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Herstelgegevens'] }],
+      blocks: [
+        { type: 'p', text: 'Uw herstelgegevens zijn uw weg terug, als u ooit uw wachtwoord vergeet. Kijk of uw gsm-nummer en eventueel een tweede e-mailadres kloppen.' },
+        { type: 'p', text: 'Een nummer dat u niet meer hebt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. U krijgt een code op het nieuwe nummer: die typt u zelf in.' },
+      ],
+      ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Vertrouwde telefoonnummers'] }],
+      android: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Hoe je inlogt bij Google', 'Herstelnummer en Herstel-e-mailadres'] }],
     },
     {
       title: 'Een herstelcontact (iPhone)',
@@ -442,11 +488,15 @@ export const hoofdaccount: Mission = {
         { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Accountherstel', 'Voeg herstelcontact toe'] },
         { type: 'p', text: 'De andere persoon moet ook een iPhone hebben. Hij of zij krijgt een bericht en moet het aanvaarden.' },
       ],
-      android: [{ type: 'p', text: 'Op een Android-gsm bestaat dit niet. Uw herstelgegevens uit de vorige stap zijn genoeg. Tik op ‘Gelukt’.' }],
+      android: [{ type: 'p', text: 'Op een Android-gsm bestaat dit niet. Uw herstelgegevens uit de vorige stap zijn genoeg.' }],
+    },
+    {
+      title: 'Klaar?',
+      blocks: [{ type: 'ok', text: 'u het wachtwoord van uw account kent (of in uw boekje hebt), alle toestellen herkent en uw herstelgegevens kloppen.' }],
     },
   ],
   doneTitle: 'Uw hoofdaccount is nagekeken',
-  doneText: ['Doe dit eens per jaar, of als u een nieuwe gsm koopt of een oude weggeeft.'],
+  doneText: ['Doe dit eens per jaar, en altijd als u een nieuwe gsm koopt of een oude weggeeft.'],
   checkedOn: null,
 };
 
@@ -454,41 +504,45 @@ export const lekken: Mission = {
   id: 'lekken',
   room: 'voordeur',
   title: 'Is uw e-mailadres gelekt?',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Websites worden soms gehackt. Dan komen e-mailadressen en wachtwoorden op straat, en proberen oplichters die overal uit.',
-    'Weet u dat uw adres in zo’n lek zat, dan kunt u op tijd uw wachtwoord veranderen.',
+    'Dat overkomt bijna iedereen: het is niet uw schuld. Wat telt, is dat een gelekt wachtwoord nergens meer werkt.',
   ],
-  changes: ['U weet of uw adres gelekt is.', 'Wachtwoorden die gelekt zijn, vervangt u door nieuwe.'],
-  needs: ['Uw gsm', 'Uw e-mailadres'],
+  changes: ['U weet of uw adres in een lek zat.', 'Wachtwoorden die gelekt zijn, vervangt u door nieuwe.'],
+  needs: ['Uw gsm', 'Uw e-mailadres', 'Uw wachtwoordboekje'],
   steps: [
     {
       title: 'Controleer uw adres',
       blocks: [
-        { type: 'p', text: 'De website ‘Have I Been Pwned’ houdt bij welke adressen in een lek zaten. Ze is gratis en wereldwijd bekend. Ze is in het Engels.' },
+        { type: 'p', text: 'De website ‘Have I Been Pwned’ houdt bij welke adressen in een lek zaten. Ze is gratis, wereldwijd bekend en betrouwbaar. Ze is wel in het Engels.' },
         { type: 'link', label: 'Open haveibeenpwned.com', href: 'https://haveibeenpwned.com' },
-        { type: 'p', text: 'Typ alleen uw e-mailadres en tik op ‘Check’. Groen (‘Good news’) betekent: niet gevonden. Rood (‘Oh no — pwned!’) betekent: uw adres zat in een lek.' },
-        { type: 'warn', text: 'Typ daar nooit een wachtwoord.' },
+        { type: 'path', items: ['Typ uw e-mailadres in het grote vak', 'Tik op ‘Check’'] },
+        { type: 'list', items: ['Groen, ‘Good news — no pwnage found’: uw adres is in geen enkel bekend lek gevonden.', 'Rood, ‘Oh no — pwned!’: uw adres zat in een lek. Schuif naar beneden: u ziet welke websites, en wat er gelekt is.'] },
+        { type: 'warn', text: 'Typ daar nooit een wachtwoord. Alleen uw e-mailadres.' },
       ],
     },
     {
       title: 'Laat uw gsm uw wachtwoorden nakijken',
-      blocks: [{ type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Dan zegt hij ook welke gelekt zijn of op meerdere plaatsen gebruikt worden.' }],
-      ios: [{ type: 'path', items: ['app Wachtwoorden', 'Beveiliging'] }],
+      blocks: [{ type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Dan zegt hij ook welke gelekt zijn, of welke u op meerdere plaatsen gebruikt. Uw gsm vraagt eerst uw code, vinger of gezicht.' }],
+      ios: [{ type: 'path', items: ['Open de app Wachtwoorden', 'Beveiliging'] }],
       android: [{ type: 'link', label: 'Open de wachtwoordcheck van Google', href: 'https://passwords.google.com/checkup' }],
     },
     {
       title: 'Verander wat gelekt is',
       blocks: [
-        { type: 'p', text: 'Begin met wat het belangrijkst is: uw e-mail, uw bank, en websites waar u betaalt. Geef elk een eigen wachtwoord.' },
+        { type: 'p', text: 'Begin met wat het belangrijkst is: uw e-mail, uw bank, en websites waar uw bankkaart in zit. Geef elk een eigen wachtwoord, zoals in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.' },
+        { type: 'p', text: 'Een website die u niet meer gebruikt? Dan is het beter om uw account daar te sluiten (opdracht ‘Ruim oude accounts op’, op de Zolder).' },
         { type: 'tip', text: 'Te veel in één keer? Doe er vandaag drie. De rest mag later.' },
       ],
     },
     {
       title: 'Laat u verwittigen bij een nieuw lek',
       blocks: [
-        { type: 'p', text: 'Op haveibeenpwned.com kunt u zich gratis inschrijven bij ‘Notify me’. U krijgt dan een mail als uw adres in een nieuw lek opduikt.' },
+        { type: 'path', items: ['Ga naar haveibeenpwned.com', 'Tik bovenaan op ‘Notify me’', 'Typ uw e-mailadres', 'Bevestig via de mail die u krijgt'] },
+        { type: 'p', text: 'U krijgt dan gratis een mail als uw adres in een nieuw lek opduikt.' },
         { type: 'warn', text: 'Twijfelt u of zo’n mail echt is? Klik niet, maar open de website zelf.' },
+        { type: 'ok', text: 'u weet of uw adres gelekt is, en de belangrijkste gelekte wachtwoorden veranderd zijn.' },
       ],
     },
   ],
@@ -497,4 +551,4 @@ export const lekken: Mission = {
   checkedOn: null,
 };
 
-export const VOORDEUR: Mission[] = [emailWachtwoord, emailSlot, emailControle, gsmNummer, hoofdaccount, lekken];
+export const VOORDEUR: Mission[] = [emailWachtwoord, emailSlot, emailControle, hoofdaccount, gsmNummer, lekken];

@@ -4,7 +4,26 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.3 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.4 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.4
+
+- All 44 missions now follow the step pattern: where you start, what may be asked and why that is fine, one tap per line, and a green "Gelukt als" note that says what success looks like (new `ok` block).
+- Every mission reviewed for content, not just style. Main changes:
+  - "Vind uw gsm terug" became "Bescherm uw gsm tegen verlies en diefstal": find-my plus theft protection (iPhone Stolen Device Protection, Android Diefstalbeveiliging), the IMEI number, and a clear order of what to do when it is gone.
+  - The emergency card now has a "Gsm kwijt of gestolen?" block: the find-my address for your phone, the itsme block page and "call your provider".
+  - "Wat uw bank nooit vraagt" now covers spoofed caller ID and how to call back safely (hang up, wait or use another phone, the number on your card).
+  - Name check: continuing after a warning usually means no refund; changed account numbers from suppliers.
+  - Payment apps: Payconiq is now Bancontact Pay, plus Wero; read amount and shop before confirming in the bank app.
+  - Computer: Windows 10 free updates until 12 Oct 2027 need a Microsoft account sign-in every 60 days; how to get out of a fake "your computer is infected" screen.
+  - Browser: turn on the browser's own phishing protection; the Safeonweb extension explained (green, orange, red).
+  - Photos: find and lock away photos of ID cards, bank cards and codes; photo backup moved to the backup mission (no duplicate).
+  - Backup: WhatsApp chat backup added.
+  - SMS and calls: iOS 26 labels ("Screen onbekende afzenders"), what to do if you already tapped a link (also in fake mails).
+  - Identity card: "Mijn dossier" shows who looked at your data in the National Register.
+  - Removed Google "Resultaten over jou" (not available in Belgium); the right-to-be-forgotten form instead.
+  - Insurance: when the bank must refund, and Ombudsfin if it refuses.
+  - Facebook: backup codes, "view as" check for oversharing, facebook.com/hacked for a taken-over account.
 
 ## What's new in 0.3
 

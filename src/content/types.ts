@@ -49,7 +49,9 @@ export type Block =
   /** The official app of the person's bank, with a direct store link. Lets them pick their bank if they haven't yet. */
   | { type: 'bank-app' }
   /** On-device check of the system version (iOS / Android). Never says "safe". */
-  | { type: 'system-check' };
+  | { type: 'system-check' }
+  /** What success looks like: shown as a green 'Gelukt als: …' note. */
+  | { type: 'ok'; text: string };
 
 export interface Step {
   title: string;

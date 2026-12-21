@@ -254,7 +254,7 @@ a.room:hover { border-color: var(--ink-2); }
 .noodkaart dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .noodkaart dt { font-size: 15px; color: var(--muted); }
 .noodkaart dd { margin: 0; font-size: 21px; font-weight: 700; }
-.noodkaart dd.small-dd { font-size: 17px; word-break: break-all; }
+.noodkaart dd.small-dd { font-size: 17px; overflow-wrap: anywhere; }
 .noodkaart .rules { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 700; }
 
 @media print {

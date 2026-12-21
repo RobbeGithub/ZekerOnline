@@ -6,9 +6,9 @@ export const oudeAccounts: Mission = {
   id: 'oude-accounts',
   room: 'zolder',
   title: 'Ruim oude accounts op',
-  minutes: 15,
+  minutes: 20,
   why: [
-    'Elk account dat u vergeten bent, is een deur die nog openstaat. Als die website ooit gehackt wordt, liggen uw gegevens op straat.',
+    'Elk account dat u vergeten bent, is een deur die nog openstaat. Als die website ooit gehackt wordt, liggen uw gegevens op straat. Soms zelfs uw bankkaart.',
     'Wat u niet meer gebruikt, kunt u beter sluiten.',
   ],
   changes: ['Accounts die u niet meer nodig hebt, verdwijnen. Wat u houdt, krijgt een eigen wachtwoord.'],
@@ -17,33 +17,49 @@ export const oudeAccounts: Mission = {
     {
       title: 'Maak een lijst',
       blocks: [
-        { type: 'p', text: 'Twee goede plaatsen om te zoeken:' },
+        { type: 'p', text: 'Drie goede plaatsen om te zoeken. Schrijf elke website die u vindt op uw blad.' },
         {
           type: 'list',
           items: [
             'De wachtwoorden die uw gsm bewaart: daar staat bij elke website een naam.',
-            'Uw e-mail: zoek naar ‘welkom’, ‘bevestig uw account’ of ‘uw bestelling’.',
+            'Uw e-mail: zoek naar ‘welkom’, ‘bevestig uw account’, ‘uw bestelling’ of ‘nieuwsbrief’.',
+            'Websites waar u inlogde met ‘Inloggen met Google’, ‘met Apple’ of ‘met Facebook’.',
           ],
         },
+      ],
+      ios: [
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Alle'] },
+        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] },
+      ],
+      android: [
+        { type: 'link', label: 'Open uw wachtwoorden bij Google', href: 'https://passwords.google.com' },
+        { type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Je verbindingen met apps en services van derden'] },
       ],
     },
     {
       title: 'Houden of weg?',
       blocks: [
-        { type: 'p', text: 'Weg mag: een webwinkel waar u één keer iets kocht, een oud sociaal netwerk, een spelletje van vroeger.' },
-        { type: 'warn', text: 'Sluit geen oud e-mailadres dat u nog gebruikt om andere accounts terug te krijgen.' },
+        { type: 'p', text: 'Zet achter elke website ‘houden’ of ‘weg’.' },
+        { type: 'list', items: ['Weg mag: een webwinkel waar u één keer iets kocht, een oud sociaal netwerk, een spelletje van vroeger, een site voor een wedstrijd.', 'Houden: wat u nog gebruikt, en alles van uw bank, uw ziekenfonds en de overheid.'] },
+        { type: 'warn', text: 'Sluit geen oud e-mailadres dat u nog gebruikt om andere accounts terug te krijgen. Kijk eerst in uw herstelgegevens (opdracht ‘Zet een tweede slot op uw e-mail’).' },
+        { type: 'tip', text: 'Begin met de accounts waar uw bankkaart in zit. Die zijn het belangrijkst om te sluiten, of om goed te beveiligen.' },
       ],
     },
     {
-      title: 'Sluit het account',
+      title: 'Sluit een account',
       blocks: [
-        { type: 'p', text: 'Log in en zoek in de instellingen naar ‘account verwijderen’ of ‘account sluiten’.' },
-        { type: 'tip', text: 'Vindt u het niet? Dan mag u het vragen met een brief. Die staat klaar bij ‘Laat uw gegevens zien of wissen’, ook op de Zolder.' },
+        { type: 'path', items: ['Ga naar de website (typ het adres zelf)', 'Meld u aan', 'Zoek bij ‘Mijn account’, ‘Profiel’ of ‘Instellingen’', 'Account verwijderen (of: Account sluiten)'] },
+        { type: 'p', text: 'De website vraagt soms uw wachtwoord, of stuurt een mail om te bevestigen. Dat is normaal: u vroeg er zelf om.' },
+        { type: 'tip', text: 'Vindt u het niet, of kent u het wachtwoord niet meer? Dan mag u het vragen met een brief. Die staat klaar bij ‘Laat uw gegevens zien of wissen’, ook op de Zolder.' },
+        { type: 'ok', text: 'u een mail kreeg dat uw account verwijderd is. Streep het door op uw blad.' },
       ],
     },
     {
       title: 'Wat u houdt',
-      blocks: [{ type: 'p', text: 'Geef elk account dat u houdt een eigen wachtwoord. Begin met de accounts waar uw bankkaart in zit.' }],
+      blocks: [
+        { type: 'p', text: 'Geef elk account dat u houdt een eigen wachtwoord, en laat uw gsm het onthouden, of schrijf het in uw boekje. Hoe u een sterk wachtwoord maakt, staat in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.' },
+        { type: 'p', text: 'Haal bij webwinkels die u zelden gebruikt uw bankkaart uit het account. Die vult u bij een volgende aankoop gewoon opnieuw in.' },
+      ],
     },
   ],
   doneTitle: 'Uw zolder is opgeruimd',
@@ -111,19 +127,25 @@ export const gdpr: Mission = {
   minutes: 10,
   why: [
     'In Europa hebt u rechten over uw gegevens. U mag vragen wat een bedrijf over u weet, u mag vragen om alles te wissen, en u mag reclame weigeren.',
-    'Een bedrijf moet binnen één maand antwoorden.',
+    'Een bedrijf moet binnen één maand antwoorden. Het is gratis.',
   ],
-  changes: ['Niets, tot u een brief verstuurt. Hier staan drie brieven klaar die u kunt kopiëren.'],
-  needs: ['Uw e-mail', 'Het e-mailadres voor privacy van het bedrijf. Dat staat in de privacyverklaring op de website, vaak privacy@ of dpo@'],
+  changes: ['Niets, tot u een brief verstuurt. Hier staan drie brieven klaar die u kunt kopiëren en in een mail plakken.'],
+  needs: ['Uw e-mail', 'Het e-mailadres voor privacy van het bedrijf'],
   steps: [
+    {
+      title: 'Zoek het juiste adres',
+      blocks: [
+        { type: 'p', text: 'Elk bedrijf heeft een privacyverklaring op zijn website. Daar staat naar welk adres u zulke vragen stuurt.' },
+        { type: 'path', items: ['Ga naar de website van het bedrijf (typ het adres zelf)', 'Schuif helemaal naar onderaan', 'Tik op ‘Privacy’, ‘Privacybeleid’ of ‘Privacyverklaring’', 'Zoek een e-mailadres, vaak privacy@ of dpo@'] },
+        { type: 'tip', text: 'Vindt u geen adres? Gebruik het gewone contactadres of contactformulier, en zet ‘AVG-verzoek’ in het onderwerp.' },
+      ],
+    },
     {
       title: 'Wat wilt u vragen?',
       blocks: [
-        {
-          type: 'list',
-          items: ['Wat weet u over mij? (inzage)', 'Wis alles over mij. (wissen)', 'Stop met reclame naar mij. (bezwaar)'],
-        },
-        { type: 'tip', text: 'Bewaar een kopie van uw mail, met de datum. Zo weet u wanneer de maand om is.' },
+        { type: 'list', items: ['Wat weet u over mij? (inzage)', 'Wis alles over mij. (wissen)', 'Stop met reclame naar mij. (bezwaar)'] },
+        { type: 'p', text: 'Kies de brief die past, in de volgende stappen. Tik op ‘Kopieer deze brief’, open een nieuwe mail, en plak de tekst. Vul uw naam en e-mailadres in, onderaan.' },
+        { type: 'tip', text: 'Bewaar uw verstuurde mail. Daarin staat de datum: zo weet u wanneer de maand om is.' },
       ],
     },
     {
@@ -132,7 +154,10 @@ export const gdpr: Mission = {
     },
     {
       title: 'Brief: wis mijn gegevens',
-      blocks: [{ type: 'letter', title: 'Wissen', text: LETTER_WISSEN }],
+      blocks: [
+        { type: 'letter', title: 'Wissen', text: LETTER_WISSEN },
+        { type: 'tip', text: 'Een bedrijf mag sommige gegevens toch bewaren als de wet dat vraagt, bijvoorbeeld facturen. Dat moet het dan wel uitleggen.' },
+      ],
     },
     {
       title: 'Brief: geen reclame meer',
@@ -141,13 +166,13 @@ export const gdpr: Mission = {
     {
       title: 'Geen antwoord na een maand?',
       blocks: [
-        { type: 'p', text: 'Stuur een herinnering. Blijft het stil, dan mag u een klacht indienen bij de Gegevensbeschermingsautoriteit (GBA). Dat is gratis.' },
+        { type: 'p', text: 'Stuur een herinnering, met uw eerste mail erbij. Blijft het stil, dan mag u een klacht indienen bij de Gegevensbeschermingsautoriteit (GBA). Dat is gratis.' },
         { type: 'link', label: 'Open de website van de GBA', href: 'https://www.gegevensbeschermingsautoriteit.be' },
       ],
     },
   ],
   doneTitle: 'U kent uw rechten',
-  doneText: ['Een bedrijf mag soms vragen om te bewijzen wie u bent. Stuur dan nooit zomaar een kopie van uw identiteitskaart: vraag eerst waarom.'],
+  doneText: ['Een bedrijf mag soms vragen om te bewijzen wie u bent. Stuur dan nooit zomaar een kopie van uw identiteitskaart: vraag eerst waarom, en zet er een vermelding op (opdracht ‘Bescherm uw identiteitskaart’).'],
   checkedOn: null,
 };
 
@@ -155,40 +180,44 @@ export const zoekUzelf: Mission = {
   id: 'zoek-uzelf',
   room: 'zolder',
   title: 'Wat vindt men over u online?',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Wat iedereen over u kan vinden, kunnen oplichters ook vinden. Ze gebruiken het om geloofwaardig te klinken: ‘Goedemiddag mevrouw Peeters, uit Mechelen…’.',
   ],
-  changes: ['U weet wat er over u te vinden is, en vraagt om te wissen wat er niet hoort.'],
+  changes: ['U weet wat er over u te vinden is, en vraagt om te wissen wat er niet hoort.', 'U krijgt minder reclame per post en telefoon.'],
   needs: ['Uw gsm of computer'],
   steps: [
     {
       title: 'Zoek uzelf op',
       blocks: [
-        { type: 'p', text: 'Zoek in Google op uw volledige naam, samen met uw gemeente. Kijk ook bij ‘Afbeeldingen’.' },
+        { type: 'p', text: 'Zoek in Google op uw volledige naam tussen aanhalingstekens, samen met uw gemeente. Bijvoorbeeld: "Maria Peeters" Mechelen. Kijk ook bij ‘Afbeeldingen’.' },
+        { type: 'p', text: 'Zoek daarna ook op uw telefoonnummer en uw e-mailadres.' },
         { type: 'tip', text: 'Ziet u uw adres, telefoonnummer of foto’s die u niet zelf deelde? Noteer de website.' },
       ],
     },
     {
       title: 'Vraag de website om te wissen',
       blocks: [
-        { type: 'p', text: 'Staat er iets over u dat er niet hoort? Vraag de website eerst zelf om het te verwijderen. U kunt de brief ‘Wis mijn gegevens’ gebruiken.' },
+        { type: 'p', text: 'Staat er iets over u dat er niet hoort? Vraag de website eerst zelf om het te verwijderen. Gebruik de brief ‘Wis mijn gegevens’.' },
         { type: 'link', label: 'Naar de brieven', href: '#/missie/gdpr' },
+        { type: 'p', text: 'Haalt de website het weg? Dan verdwijnt het na een tijd ook uit Google.' },
       ],
     },
     {
       title: 'Vraag Google om het niet meer te tonen',
       blocks: [
-        { type: 'p', text: 'In Europa mag u Google vragen om bepaalde resultaten over u niet meer te tonen. Google heeft daar ook een hulpmiddel voor: ‘Resultaten over jou’.' },
-        { type: 'path', items: ['Google-app', 'uw foto', 'Resultaten over jou'] },
+        { type: 'p', text: 'Haalt de website het niet weg? In Europa mag u Google vragen om een resultaat bij uw naam niet meer te tonen. Dat heet het ‘recht op vergetelheid’. Google bekijkt elk verzoek apart en zegt niet altijd ja.' },
+        { type: 'link', label: 'Open het formulier van Google', href: 'https://reportcontent.google.com/forms/rtbf?hl=nl' },
+        { type: 'p', text: 'U vult in welke link het is en waarom die over u gaat. Google vraagt soms een bewijs dat u het bent. Zet dan een vermelding op die kopie.' },
       ],
     },
     {
       title: 'Minder reclame per post en telefoon',
       blocks: [
-        { type: 'p', text: 'Geen geadresseerde reclame meer? Schrijf u in op de Robinsonlijst. Geen verkooptelefoontjes meer? Schrijf u in op de Bel-me-niet-meer-lijst.' },
+        { type: 'p', text: 'Geen geadresseerde reclame meer? Schrijf u in op de Robinsonlijst. Geen verkooptelefoontjes meer? Schrijf u in op de Bel-me-niet-meer-lijst. Beide zijn gratis.' },
         { type: 'link', label: 'Uitleg van de Vlaamse overheid', href: 'https://www.vlaanderen.be/ongewenst-reclamedrukwerk' },
         { type: 'link', label: 'Open bel-me-niet-meer.be', href: 'https://www.bel-me-niet-meer.be' },
+        { type: 'tip', text: 'Een sticker ‘Geen reclame’ op uw brievenbus houdt folders tegen die niet op uw naam staan.' },
       ],
     },
   ],
