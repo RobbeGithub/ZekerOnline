@@ -22,7 +22,7 @@ export const whatsapp: Mission = {
     {
       title: 'Zet verificatie in twee stappen aan',
       blocks: [
-        { type: 'p', text: 'Kies een pincode die u nergens anders gebruikt, en vul uw e-mailadres in. Met dat adres kunt u de pincode herstellen als u hem vergeet.' },
+        { type: 'p', text: 'Kies een pincode die u nergens anders gebruikt. Vraagt WhatsApp om een langer wachtwoord in plaats van een pincode? Dat is nog beter. Vul ook uw e-mailadres in: daarmee kunt u de code herstellen als u ze vergeet.' },
         { type: 'tip', text: 'Schrijf de pincode in uw wachtwoordboekje.' },
       ],
       ios: [{ type: 'path', items: ['WhatsApp', 'Instellingen (rechtsonder)', 'Account', 'Verificatie in twee stappen', 'Schakel in'] }],
