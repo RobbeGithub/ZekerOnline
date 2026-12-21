@@ -1,0 +1,41 @@
+import { useEffect, useState } from 'preact/hooks';
+
+export type Route =
+  | { name: 'home' }
+  | { name: 'mission'; id: string }
+  | { name: 'scam' }
+  | { name: 'help' }
+  | { name: 'card' }
+  | { name: 'about' };
+
+/** Hash routes keep the app a plain static site: no server rewrites needed. */
+export function parseRoute(hash: string): Route {
+  const [first, second] = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  switch (first) {
+    case 'missie':
+      return second ? { name: 'mission', id: second } : { name: 'home' };
+    case 'oplichting':
+      return { name: 'scam' };
+    case 'hulp':
+      return { name: 'help' };
+    case 'noodkaart':
+      return { name: 'card' };
+    case 'over':
+      return { name: 'about' };
+    default:
+      return { name: 'home' };
+  }
+}
+
+export function useRoute(): Route {
+  const [route, setRoute] = useState<Route>(() => parseRoute(location.hash));
+  useEffect(() => {
+    const onChange = () => {
+      setRoute(parseRoute(location.hash));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return route;
+}

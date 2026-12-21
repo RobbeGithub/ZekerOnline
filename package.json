@@ -1,0 +1,26 @@
+{
+  "name": "safehome",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SafeHome: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:preview": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.1.0",
+    "preact": "^10.24.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.0",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vite-plugin-pwa": "^1.0.0",
+    "vite-plugin-singlefile": "^2.1.0"
+  },
+  "license": "EUPL-1.2"
+}

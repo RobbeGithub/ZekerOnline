@@ -1,0 +1,39 @@
+import { defineConfig } from 'vite';
+import preact from '@preact/preset-vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import { viteSingleFile } from 'vite-plugin-singlefile';
+
+// Two builds:
+// - default (`npm run build`): the real installable web app (PWA, works offline).
+// - `--mode single` (`npm run build:preview`): one self-contained index.html for quick previews.
+export default defineConfig(({ mode }) => {
+  const single = mode === 'single';
+  return {
+    base: './',
+    plugins: [
+      preact(),
+      single
+        ? viteSingleFile()
+        : VitePWA({
+            registerType: 'autoUpdate',
+            includeAssets: ['icon.svg'],
+            manifest: {
+              name: 'SafeHome',
+              short_name: 'SafeHome',
+              description: 'Stap voor stap veilig online.',
+              lang: 'nl-BE',
+              start_url: './',
+              display: 'standalone',
+              background_color: '#FAF7F2',
+              theme_color: '#1F5AA6',
+              icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+            },
+          }),
+    ],
+    build: {
+      outDir: single ? 'dist-preview' : 'dist',
+      // In the single-file preview, inline the fonts too.
+      assetsInlineLimit: single ? 100_000_000 : 4096,
+    },
+  };
+});

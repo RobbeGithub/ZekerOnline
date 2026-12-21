@@ -1,0 +1,43 @@
+name: Uitleg klopt niet met mijn scherm
+description: Een stap in een missie ziet er op uw toestel anders uit.
+title: "[Uitleg] "
+labels: ["uitleg", "testen"]
+body:
+  - type: dropdown
+    id: missie
+    attributes:
+      label: Welke missie?
+      options:
+        - Maak uw noodkaart
+        - Leer de drie regels tegen oplichting
+        - Houd uw gsm up-to-date
+        - Zet een slot op uw gsm
+        - Iets anders
+    validations:
+      required: true
+  - type: input
+    id: stap
+    attributes:
+      label: Welke stap?
+      description: Bijvoorbeeld "Stap 2 van 4".
+    validations:
+      required: true
+  - type: input
+    id: toestel
+    attributes:
+      label: Welk toestel?
+      description: Merk en model, bijvoorbeeld "Samsung Galaxy A54" of "iPhone 13".
+    validations:
+      required: true
+  - type: input
+    id: versie
+    attributes:
+      label: Welke versie van het besturingssysteem?
+      description: iPhone - Instellingen › Algemeen › Info › iOS-versie. Android - Instellingen › Over de telefoon › Software-informatie.
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat ziet u op uw scherm?
+      description: Welke woorden staan er, en waar loopt het anders dan in de uitleg? Een schermafbeelding helpt veel (sleep ze hierin).
+    validations:
+      required: true
