@@ -7,10 +7,15 @@ import { EmergencyCard } from './screens/EmergencyCard';
 import { About } from './screens/About';
 import { RoomScreen } from './screens/RoomScreen';
 import { Watched } from './screens/Watched';
+import { Intro } from './screens/Intro';
+import { useAppState } from './storage';
 
 export function App() {
   const route = useRoute();
+  const s = useAppState();
   switch (route.name) {
+    case 'intro':
+      return <Intro />;
     case 'mission':
       return <MissionScreen key={route.id} id={route.id} />;
     case 'room':
@@ -26,6 +31,6 @@ export function App() {
     case 'about':
       return <About />;
     default:
-      return <Home />;
+      return s.seenIntro ? <Home /> : <Intro />;
   }
 }

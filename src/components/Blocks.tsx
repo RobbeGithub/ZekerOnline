@@ -1,8 +1,9 @@
 import { useState } from 'preact/hooks';
 import type { Block } from '../content/types';
-import { NUMBERS } from '../content/numbers';
-import { update, useAppState, type CardData } from '../storage';
+import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { Icon } from './Icon';
+import { BankApp, CardForm, ContactsButton } from './BankBlocks';
+import { SystemCheck } from './SystemCheck';
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -19,15 +20,16 @@ function BlockView({ block }: { block: Block }) {
     case 'p':
       return <p class="body">{block.text}</p>;
     case 'path':
+      // One tap per line: easier to follow, and long Dutch words can never run off the screen.
       return (
-        <p class="path">
+        <ol class="path" aria-label="Tik achtereenvolgens op">
           {block.items.map((item, i) => (
-            <span key={i}>
-              {i > 0 && <span class="path-sep" aria-hidden="true">{'›'}</span>}
+            <li key={i}>
+              <span class="path-mark" aria-hidden="true">{i === 0 ? '•' : '↓'}</span>
               <strong>{item}</strong>
-            </span>
+            </li>
           ))}
-        </p>
+        </ol>
       );
     case 'tip':
       return (
@@ -67,6 +69,12 @@ function BlockView({ block }: { block: Block }) {
       );
     case 'letter':
       return <Letter title={block.title} text={block.text} />;
+    case 'contacts':
+      return <ContactsButton />;
+    case 'bank-app':
+      return <BankApp />;
+    case 'system-check':
+      return <SystemCheck />;
   }
 }
 
@@ -122,7 +130,7 @@ function Example({ from, message, answer, explain }: { from: string; message: st
 }
 
 export function NumberList() {
-  const items = [NUMBERS.fraudstop, NUMBERS.emergency, NUMBERS.police, NUMBERS.docstop, NUMBERS.digibank];
+  const items = CARD_NUMBERS;
   return (
     <ul class="numbers">
       {items.map((n) => (
@@ -142,36 +150,5 @@ export function NumberList() {
         <span class="number-note">{NUMBERS.safeonweb.note}</span>
       </li>
     </ul>
-  );
-}
-
-const FIELDS: { key: keyof CardData; label: string; hint?: string; type: 'text' | 'tel' }[] = [
-  { key: 'bankName', label: 'Naam van uw bank', type: 'text' },
-  { key: 'bankPhone', label: 'Fraudenummer van uw bank', hint: 'Staat op de achterkant van uw bankkaart of op de website van uw bank.', type: 'tel' },
-  { key: 'helperName', label: 'Iemand die u vertrouwt', hint: 'Bijvoorbeeld uw dochter, zoon of buur.', type: 'text' },
-  { key: 'helperPhone', label: 'Telefoonnummer van die persoon', type: 'tel' },
-];
-
-function CardForm() {
-  const s = useAppState();
-  return (
-    <div class="form">
-      {FIELDS.map((f) => (
-        <label key={f.key} class="field">
-          <span class="field-label">{f.label}</span>
-          {f.hint && <span class="field-hint">{f.hint}</span>}
-          <input
-            type={f.type}
-            inputMode={f.type === 'tel' ? 'tel' : 'text'}
-            autocomplete="off"
-            value={s.card[f.key]}
-            onInput={(e) => {
-              const value = (e.currentTarget as HTMLInputElement).value;
-              update((st) => ({ ...st, card: { ...st.card, [f.key]: value } }));
-            }}
-          />
-        </label>
-      ))}
-    </div>
   );
 }

@@ -1,65 +1,81 @@
 import type { Mission } from '../types';
 
 /**
- * Missions, in Dutch, addressing the person as "u".
- *
- * House rules for every mission:
- * 1. Explain WHY before anything else (`why`).
- * 2. Explain WHAT CHANGES before the person changes anything (`changes`).
- * 3. Explain how daily life works AFTERWARDS (`doneText`).
- * 4. One idea per step. Settings paths as `path` blocks.
- * 5. Never ask for a password, code or bank detail.
- *
- * All guides below still need testing on real phones: `checkedOn: null`.
+ * The first missions everyone sees. Written with the full step pattern:
+ * where you start, what may be asked, one tap per line, what success looks like.
  */
 
 export const noodkaart: Mission = {
   id: 'noodkaart',
   room: 'noodkit',
   title: 'Maak uw noodkaart',
-  minutes: 5,
+  minutes: 10,
   why: [
-    'Als er iets misgaat, telt elke minuut. Dan wilt u niet zoeken naar het juiste nummer.',
-    'Met een noodkaart hebt u alle belangrijke nummers op een plek: in deze app en op papier.',
+    'Als er iets misgaat, telt elke minuut. Dan wilt u niet zoeken naar het juiste nummer, en zeker niet naar een nummer in een verdacht bericht.',
+    'Met een noodkaart hebt u de echte nummers bij de hand: van Fraudstop, van uw eigen bank en van iemand die u vertrouwt. In uw gsm, en op papier.',
   ],
-  needs: ['Uw bankkaart, voor het nummer op de achterkant', 'Het nummer van iemand die u vertrouwt'],
+  changes: [
+    'De echte nummers staan in uw contacten. Belt er ooit iemand ‘namens de bank’, dan belt u zelf terug naar het nummer dat u nu bewaart.',
+    'U hebt een kaart op papier, die ook werkt als uw gsm kwijt of stuk is.',
+  ],
+  needs: ['Uw gsm', 'Uw bankkaart, om het nummer na te kijken', 'Het telefoonnummer van iemand die u vertrouwt'],
   steps: [
     {
-      title: 'Deze nummers staan er al op',
+      title: 'Deze nummers staan al op uw kaart',
       blocks: [
-        { type: 'p', text: 'Deze nummers zijn voor iedereen in België hetzelfde. Ze staan al op uw noodkaart.' },
+        { type: 'p', text: 'Deze nummers zijn voor iedereen in België hetzelfde. U hoeft ze niet in te vullen.' },
         { type: 'numbers' },
+        { type: 'tip', text: 'U hoeft nu niemand te bellen. Tik gewoon op ‘Gelukt, volgende’.' },
       ],
     },
     {
-      title: 'Vul uw eigen gegevens in',
+      title: 'Kies uw bank',
       blocks: [
-        { type: 'p', text: 'Deze gegevens blijven op uw gsm. ZekerOnline stuurt ze nergens naartoe.' },
+        { type: 'p', text: 'Kies uw bank in de lijst. ZekerOnline vult dan het echte fraudenummer van uw bank in.' },
+        { type: 'p', text: 'Staat uw bank er niet bij? Kies ‘Een andere bank’ en typ het nummer van de achterkant van uw bankkaart over.' },
         { type: 'card-form' },
-        { type: 'tip', text: 'U hoeft niet alles in te vullen. U kunt het later altijd aanpassen.' },
+        { type: 'tip', text: 'Wat u hier invult, blijft op uw gsm. ZekerOnline stuurt het nergens naartoe. U kunt het later altijd aanpassen.' },
+      ],
+    },
+    {
+      title: 'Zet de nummers in uw contacten',
+      blocks: [
+        { type: 'p', text: 'Met één tik zet u deze nummers in de contacten van uw gsm:' },
+        { type: 'contacts' },
+        { type: 'p', text: 'Lukt dat niet? Zet ze dan met de hand in uw contacten. Geef ze een duidelijke naam, zoals: KBC fraudelijn (echt).' },
+      ],
+      ios: [{ type: 'path', items: ['Open de app Telefoon', 'Contacten (onderaan)', '+ (rechtsboven)', 'Vul naam en nummer in', 'Gereed'] }],
+      android: [{ type: 'path', items: ['Open de app Contacten', '+ (onderaan of rechtsboven)', 'Vul naam en nummer in', 'Bewaar'] }],
+    },
+    {
+      title: 'De gouden regel: ophangen en zelf bellen',
+      blocks: [
+        { type: 'p', text: 'Oplichters bellen vaak ‘namens de bank’, ‘Card Stop’ of ‘de politie’. Ze kunnen zelfs een echt nummer, of de naam uit uw contacten, op uw scherm laten verschijnen.' },
+        { type: 'p', text: 'Daarom: gaat een gesprek over geld, codes of een verdachte betaling? Hang op. Wacht een minuut. Bel dan zelf het nummer dat u net bewaard hebt.' },
+        {
+          type: 'example',
+          from: 'Oproep: KBC fraudelijn (echt)',
+          message: '“Goedemiddag, de fraudedienst hier. Er is een verdachte betaling op uw rekening. Om uw geld te beschermen, moet u het nu naar een veilige rekening overzetten.”',
+          answer: 'scam',
+          explain: 'Ook al staat er de naam van uw bank op uw scherm: een bank vraagt nooit om geld over te zetten. Hang op en bel zelf.',
+        },
+        { type: 'tip', text: 'Een echte bankmedewerker vindt het altijd goed dat u ophangt en zelf terugbelt.' },
       ],
     },
     {
       title: 'Bewaar uw kaart op papier',
       blocks: [
-        { type: 'p', text: 'Een kaart op papier werkt ook als uw gsm kwijt of stuk is.' },
-        { type: 'link', label: 'Bekijk en druk uw noodkaart af', href: '#/noodkaart' },
-        { type: 'tip', text: 'Geen printer? Schrijf de nummers over op een kaartje, of vraag het in de bibliotheek of een digibank.' },
+        { type: 'p', text: 'Open uw noodkaart. Tik daar op ‘Afdrukken’. Leg de kaart thuis op een vaste plek, bijvoorbeeld bij uw andere belangrijke papieren.' },
+        { type: 'link', label: 'Open uw noodkaart', href: '#/noodkaart' },
+        { type: 'tip', text: 'Geen printer? Schrijf de nummers over op een kaartje, of vraag het in de bibliotheek of een digibank (bel 1700).' },
+        { type: 'p', text: 'Gelukt als: u de kaart op papier hebt, en de nummers in uw contacten staan.' },
       ],
-    },
-    {
-      title: 'Bewaar Fraudstop in uw contacten',
-      blocks: [
-        { type: 'p', text: 'Zet 078 170 170 als contact in uw gsm, met als naam: Fraudstop (bank, fraude).' },
-        { type: 'warn', text: 'Fraudstop en uw bank bellen u nooit zelf op om geld te verplaatsen. Oplichters kunnen een echt nummer op uw scherm laten verschijnen. Bel daarom altijd zelf.' },
-      ],
-      ios: [{ type: 'path', items: ['Telefoon', 'Contacten', '+'] }],
-      android: [{ type: 'path', items: ['Contacten', '+'] }],
     },
   ],
   doneTitle: 'Uw noodkaart is klaar',
   doneText: [
-    'Gaat er ooit iets mis? Tik dan onderaan op “Er ging iets mis”, of neem uw kaart erbij.',
+    'Belt er iemand over uw bank? Hang op en bel zelf het nummer uit uw contacten.',
+    'Gaat er ooit iets mis? Tik onderaan op ‘Er ging iets mis’, of neem uw kaart erbij.',
   ],
   checkedOn: null,
 };
@@ -67,34 +83,54 @@ export const noodkaart: Mission = {
 export const oplichting: Mission = {
   id: 'oplichting',
   room: 'brievenbus',
-  title: 'Leer de drie regels tegen oplichting',
-  minutes: 10,
+  title: 'Leer de regels tegen oplichting',
+  minutes: 15,
   why: [
-    'De meeste mensen worden niet gehackt, maar overtuigd. Oplichters doen zich voor als uw bank, de politie, bpost of zelfs uw kind.',
-    'Drie eenvoudige regels houden het meeste bedrog tegen.',
+    'De meeste mensen worden niet ‘gehackt’, maar overtuigd. Oplichters doen zich voor als uw bank, de politie, bpost, Microsoft of zelfs uw kind.',
+    'Ze gebruiken altijd dezelfde trucs. Kent u die, dan herkent u bijna elke poging.',
   ],
-  needs: ['Ongeveer 10 minuten', 'Eventueel iemand van uw familie, voor het codewoord'],
+  changes: ['Er verandert niets aan uw gsm. U leert vijf korte regels, en u oefent met echte voorbeelden.'],
+  needs: ['Ongeveer 15 minuten', 'Eventueel iemand van uw familie, voor het codewoord'],
   steps: [
     {
       title: 'Regel 1: haast is een alarmsignaal',
       blocks: [
-        { type: 'p', text: 'Oplichters zetten u onder druk: “vandaag nog”, “uw rekening wordt geblokkeerd”, “mama, ik heb nu geld nodig”.' },
-        { type: 'p', text: 'Een echte bank of dienst geeft u altijd de tijd om in te haken en zelf terug te bellen.' },
+        { type: 'p', text: 'Oplichters zetten u onder druk, zodat u niet rustig nadenkt. Ze zeggen bijvoorbeeld:' },
+        { type: 'list', items: ['“Het moet vandaag nog, anders is uw geld weg.”', '“Uw rekening wordt binnen het uur geblokkeerd.”', '“Mama, ik zit in de problemen, ik heb nu geld nodig.”', '“Zeg dit tegen niemand, ook niet tegen uw bank.”'] },
+        { type: 'p', text: 'Een echte bank, de politie of uw familie geeft u altijd de tijd om in te haken en zelf terug te bellen.' },
       ],
     },
     {
-      title: 'Regel 2: nooit een code, nooit geld, nooit een app',
+      title: 'Regel 2: geef nooit een code door',
       blocks: [
-        { type: 'p', text: 'Geef nooit een code door. Schrijf nooit geld over naar een “veilige rekening”. Installeer nooit een app omdat iemand dat vraagt.' },
-        { type: 'p', text: 'Ook niet als die persoon zegt dat hij van de bank, de politie of Microsoft is.' },
-        { type: 'warn', text: 'Bevestig nooit iets in itsme of uw bankapp dat u niet zelf bent begonnen.' },
+        { type: 'p', text: 'Met een code bevestigt u iets: een betaling, een aanmelding, een nieuw toestel. Wie uw code krijgt, kan dat in uw naam doen.' },
+        { type: 'p', text: 'Dit zijn codes die u nooit aan iemand anders geeft, ook niet aan de telefoon en ook niet in een bericht:' },
+        { type: 'list', items: ['de code die uw kaartlezer toont', 'uw itsme-code, of een bevestiging in itsme', 'de pincode van uw bankkaart', 'een code die u per sms krijgt, bijvoorbeeld van WhatsApp, uw bank of uw e-mail'] },
+        { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code.' },
+        { type: 'tip', text: 'Zelf een code intypen op een website of in een app die u zelf geopend hebt, is wel in orde. Doorgeven aan iemand anders nooit.' },
       ],
     },
     {
-      title: 'Regel 3: stop, haak in, bel zelf terug',
+      title: 'Regel 3: zet nooit geld ‘veilig’',
       blocks: [
-        { type: 'p', text: 'Twijfelt u? Stop het gesprek. Bel daarna zelf naar een nummer dat u zelf opzoekt: op uw bankkaart, op de website of in uw contacten.' },
-        { type: 'tip', text: 'Bel niet terug naar het nummer dat u belde, of dat in het bericht staat.' },
+        { type: 'p', text: 'Een bekende truc: iemand ‘van de bank’ of ‘van de politie’ zegt dat uw geld in gevaar is. U moet het snel overzetten naar een ‘veilige rekening’.' },
+        { type: 'p', text: 'Die rekening is van de oplichter. Uw geld is weg.' },
+        { type: 'warn', text: 'Een bank laat u nooit geld overzetten om het te beschermen. Ook niet ‘tijdelijk’.' },
+      ],
+    },
+    {
+      title: 'Regel 4: installeer nooit een app voor een beller',
+      blocks: [
+        { type: 'p', text: 'Een ‘helpdesk’ vraagt u soms een app te installeren, zoals AnyDesk, TeamViewer of QuickSupport. Daarmee ziet de oplichter uw scherm en kan hij uw gsm of computer bedienen, ook uw bankapp.' },
+        { type: 'warn', text: 'Geen bank, geen politie en geen Microsoft vraagt u om zo’n app te installeren. Hang op.' },
+        { type: 'p', text: 'Bevestig ook nooit iets in itsme of in uw bankapp dat u niet zelf, op dat moment, gestart hebt.' },
+      ],
+    },
+    {
+      title: 'Regel 5: stop, haak in, bel zelf terug',
+      blocks: [
+        { type: 'p', text: 'Twijfelt u? Stop het gesprek. Wacht een minuut. Bel dan zelf naar een nummer dat u al had: uit uw contacten, van uw noodkaart of van de achterkant van uw bankkaart.' },
+        { type: 'warn', text: 'Bel nooit terug naar het nummer waarmee u gebeld werd, en nooit naar een nummer uit het bericht zelf.' },
       ],
     },
     {
@@ -113,7 +149,7 @@ export const oplichting: Mission = {
           from: 'bpost',
           message: 'Uw pakket kon niet geleverd worden. Betaal €1,99 via deze link om een nieuwe levering te plannen.',
           answer: 'scam',
-          explain: 'Een onverwachte vraag om te betalen via een link. Verwacht u een pakket? Open dan zelf de officiële app of website.',
+          explain: 'Een onverwachte vraag om te betalen via een link. Verwacht u een pakket? Open dan zelf de app of de website van bpost.',
         },
         {
           type: 'example',
@@ -127,15 +163,16 @@ export const oplichting: Mission = {
     {
       title: 'Spreek een familiecodewoord af',
       blocks: [
-        { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af.' },
-        { type: 'p', text: 'Belt of schrijft iemand “van de familie” voor geld? Vraag dan naar het codewoord.' },
-        { type: 'tip', text: 'Spreek het woord af in persoon of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden.' },
+        { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af. Belt of schrijft iemand ‘van de familie’ om geld? Vraag dan naar het codewoord.' },
+        { type: 'tip', text: 'Spreek het woord af in persoon of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden, bijvoorbeeld de naam van een oude knuffel.' },
+        { type: 'p', text: 'Gelukt als: u met minstens één familielid een codewoord hebt afgesproken. Wilt u dat later doen? Tik toch op ‘Gelukt’ en spreek het deze week af.' },
       ],
     },
   ],
-  doneTitle: 'U kent de drie regels',
+  doneTitle: 'U kent de regels',
   doneText: [
-    'Twijfelt u ooit over een bericht of telefoon? Tik onderaan op “Is dit oplichting?”.',
+    'Haast, een vraag om een code, om geld of om een app: dan stopt u en belt u zelf terug.',
+    'Twijfelt u ooit over een bericht of telefoontje? Tik onderaan op ‘Is dit oplichting?’.',
   ],
   checkedOn: null,
 };
@@ -144,65 +181,91 @@ export const updates: Mission = {
   id: 'updates',
   room: 'ramen',
   title: 'Houd uw gsm up-to-date',
-  minutes: 10,
+  minutes: 15,
   why: [
-    'Updates dichten gaten die criminelen gebruiken om in uw gsm te komen.',
-    'Een gsm zonder updates is als een huis met een kapot slot.',
+    'Elke maand worden er nieuwe gaten in gsm’s gevonden. Een update dicht die gaten, voor criminelen ze kunnen gebruiken.',
+    'Een gsm zonder updates is als een huis met een slot waarvan iedereen weet hoe het open gaat.',
   ],
   changes: [
-    'Uw gsm installeert updates voortaan zelf, meestal ’s nachts aan de lader.',
-    'Af en toe start hij daarvoor opnieuw op. Dat is normaal.',
+    'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
+    'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij soms uw code.',
   ],
-  needs: ['Uw gsm', 'Een lader en wifi', 'Ongeveer 10 minuten; een update zelf kan langer duren'],
+  needs: ['Uw gsm', 'Een lader en wifi', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
   steps: [
     {
-      title: 'Zoek naar updates',
-      blocks: [{ type: 'tip', text: 'Uw gsm kan tijdens een update een paar minuten zwart zijn. Dat is normaal.' }],
+      title: 'Kijk of er een update klaarstaat',
+      blocks: [
+        { type: 'p', text: 'Open de app Instellingen (het tandwiel) en ga naar de updates.' },
+      ],
       ios: [
         { type: 'path', items: ['Instellingen', 'Algemeen', 'Software-update'] },
-        { type: 'p', text: 'Staat er “Werk nu bij” of “Download en installeer”? Tik erop en volg de stappen. Laat uw gsm aan de lader.' },
+        { type: 'p', text: 'Staat er ‘Werk nu bij’ of ‘Download en installeer’? Tik erop. Uw gsm vraagt dan uw code. Dat is in orde: het is uw eigen gsm die vraagt.' },
+        { type: 'p', text: 'Gelukt als: er staat ‘iOS is bijgewerkt’ of ‘Uw software is bijgewerkt’.' },
       ],
       android: [
-        { type: 'p', text: 'Open Instellingen. Tik bovenaan op het vergrootglas en typ: update.' },
-        { type: 'path', items: ['Instellingen', 'zoek “update”', 'Software-update'] },
-        { type: 'p', text: 'De naam verschilt per merk: “Software-update”, “Systeemupdate” of “Systeem”. Tik daarna op “Controleren” of “Downloaden en installeren”.' },
+        { type: 'path', items: ['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
+        { type: 'p', text: 'Vindt u het niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update.' },
+        { type: 'p', text: 'Gelukt als: er staat dat uw software up-to-date is.' },
       ],
     },
     {
       title: 'Zet automatische updates aan',
-      blocks: [],
+      blocks: [{ type: 'tip', text: 'Uw gsm kan tijdens een update een paar minuten zwart zijn. Laat hem gerust liggen aan de lader.' }],
       ios: [
         { type: 'path', items: ['Instellingen', 'Algemeen', 'Software-update', 'Automatische updates'] },
         { type: 'p', text: 'Zet alle schakelaars aan. Aan is groen.' },
       ],
       android: [
-        { type: 'p', text: 'Zoek in hetzelfde scherm naar “Automatisch downloaden”, soms achter het tandwiel rechtsboven. Zet het aan, als uw gsm dat aanbiedt.' },
+        { type: 'p', text: 'Op dezelfde pagina van de updates staat vaak ‘Automatisch downloaden via wifi’, soms achter het tandwiel of de drie puntjes rechtsboven. Zet het aan.' },
+        { type: 'p', text: 'Staat die keuze er niet? Dan doet uw gsm het al vanzelf. Ga gewoon verder.' },
       ],
     },
     {
       title: 'Laat ook uw apps zelf bijwerken',
-      blocks: [],
+      blocks: [{ type: 'p', text: 'Ook apps, zoals WhatsApp en uw bankapp, krijgen beveiligingsupdates.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'App Store'] },
-        { type: 'p', text: 'Zet “App-updates” aan.' },
+        { type: 'path', items: ['Instellingen', 'Apps', 'App Store', 'App-updates'] },
+        { type: 'p', text: 'Zet ‘App-updates’ aan. Op een oudere iPhone staat App Store meteen in Instellingen, zonder ‘Apps’.' },
+        { type: 'p', text: 'Staat ‘Gebruik mobiele data’ hier ook? Zet het aan als u een grote databundel hebt. Anders wachten de updates tot u op wifi zit. Beide zijn in orde.' },
       ],
       android: [
-        { type: 'path', items: ['Play Store', 'uw foto rechtsboven', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
-        { type: 'p', text: 'Kies “Via elk netwerk” of “Alleen via wifi”.' },
+        { type: 'path', items: ['Open de Play Store', 'Tik op uw foto (rechtsboven)', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
+        { type: 'p', text: 'U krijgt twee keuzes:' },
+        { type: 'list', items: ['Via elk netwerk: apps werken zich ook bij via uw mobiele data (4G of 5G). Updates komen sneller, maar gebruiken een deel van uw databundel.', 'Alleen via wifi: apps werken zich alleen bij op wifi, bijvoorbeeld thuis. Dat kost geen mobiele data, maar updates wachten tot u op wifi zit.'] },
+        { type: 'tip', text: 'Hebt u wifi thuis? Kies ‘Alleen via wifi’. Geen wifi thuis, of een onbeperkte databundel? Kies ‘Via elk netwerk’. Allebei zijn veilig. Alleen ‘Apps niet automatisch updaten’ is een slechte keuze.' },
       ],
     },
     {
-      title: 'Krijgt uw gsm nog updates?',
+      title: 'Krijgt uw gsm nog beveiligingsupdates?',
       blocks: [
-        { type: 'p', text: 'Zegt uw gsm “uw software is up-to-date”, maar is hij ouder dan vier of vijf jaar? Dan krijgt hij misschien geen updates meer.' },
+        { type: 'p', text: '‘Up-to-date’ betekent alleen dat er niets nieuws klaarstaat. Het zegt niet of de fabrikant uw gsm nog bijwerkt. Een oude gsm kan altijd ‘up-to-date’ zijn, en toch al jaren geen beveiligingsupdates meer krijgen.' },
+        { type: 'system-check' },
+      ],
+      ios: [
+        { type: 'p', text: 'Zelf nakijken:' },
+        { type: 'path', items: ['Instellingen', 'Algemeen', 'Info', 'iOS-versie'] },
+        { type: 'p', text: 'Staat er iOS 27? Dan is uw iPhone helemaal bij. Kan uw iPhone niet naar de nieuwste versie, ook niet bij Software-update? Dan is hij aan het einde van zijn leven: begin aan een nieuwe te denken.' },
+      ],
+      android: [
+        { type: 'p', text: 'Zelf nakijken: zoek de datum van de laatste beveiligingsupdate.' },
+        { type: 'path', items: ['Instellingen', 'Telefoon info (Samsung) of Over de telefoon', 'Software-informatie of Android-versie', 'Android-beveiligingsupdate of Beveiligingspatch'] },
+        { type: 'p', text: 'U ziet een datum, bijvoorbeeld 1 november 2026. Is die datum meer dan zes maanden oud, ook nadat u naar updates hebt gezocht? Dan krijgt uw gsm geen beveiligingsupdates meer.' },
+      ],
+    },
+    {
+      title: 'Wat als uw gsm geen updates meer krijgt?',
+      blocks: [
+        { type: 'p', text: 'Dan is uw gsm niet meteen onveilig, maar het risico groeit elke maand. Tot u een nieuwe hebt:' },
+        { type: 'list', items: ['Installeer geen nieuwe apps meer.', 'Laat de apps die u hebt wel bijwerken.', 'Doe uw bankzaken liever op een ander toestel.'] },
+        { type: 'tip', text: 'Koopt u een nieuwe gsm? In de EU moeten nieuwe modellen sinds juni 2025 minstens vijf jaar updates krijgen, gerekend vanaf het moment dat het model niet meer verkocht wordt. Vraag in de winkel hoe lang uw keuze updates krijgt.' },
         { type: 'p', text: 'Twijfelt u? Vraag het gratis in een digibank (bel 1700) of in de winkel waar u hem kocht.' },
       ],
     },
   ],
   doneTitle: 'Uw gsm houdt zichzelf voortaan bij',
   doneText: [
-    'Krijgt u een melding over een update in Instellingen? Die mag u gerust installeren.',
-    'Let op: echte updates komen nooit via een sms, een e-mail of een pop-up op een website.',
+    'Krijgt u in Instellingen een melding over een update? Die mag u gerust installeren.',
+    'Echte updates komen nooit via een sms, een e-mail of een pop-up op een website. Zo’n bericht is altijd vals.',
   ],
   checkedOn: null,
 };
@@ -211,52 +274,91 @@ export const schermslot: Mission = {
   id: 'schermslot',
   room: 'ramen',
   title: 'Zet een slot op uw gsm',
-  minutes: 5,
+  minutes: 10,
   why: [
     'Op uw gsm staan uw berichten, foto’s, bankapp en e-mail. Zonder slot kan iedereen die uw gsm vindt of steelt daar zomaar bij.',
-    'Een code, vingerafdruk of uw gezicht houdt hen buiten.',
+    'Een code, uw vingerafdruk of uw gezicht houdt hen buiten.',
   ],
-  changes: ['U opent uw gsm voortaan met een code, uw vingerafdruk of uw gezicht.'],
+  changes: [
+    'U opent uw gsm voortaan met een code, of met uw vingerafdruk of gezicht. De code blijft altijd de reservesleutel.',
+    'Uw gsm gaat vanzelf op slot als u hem even laat liggen.',
+  ],
   needs: ['Uw gsm', 'Een code van 6 cijfers die u kunt onthouden'],
   steps: [
     {
       title: 'Kies een goede code',
       blocks: [
-        { type: 'p', text: 'Kies 6 cijfers die niemand kan raden.' },
-        { type: 'warn', text: 'Niet: 123456, 000000, uw geboortejaar of uw huisnummer.' },
-        { type: 'tip', text: 'Schrijf de code niet op een briefje bij uw gsm. Bewaar ze eventueel thuis, op een veilige plek.' },
+        { type: 'p', text: 'Kies 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
+        { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
+        { type: 'tip', text: 'Schrijf de code niet op een briefje bij uw gsm. Wilt u ze bewaren, schrijf ze dan in uw wachtwoordboekje thuis.' },
       ],
     },
     {
       title: 'Zet het slot aan',
-      blocks: [{ type: 'tip', text: 'Hebt u al een slot met een code? Dan is deze stap klaar.' }],
+      blocks: [{ type: 'p', text: 'Hebt u al een slot met een code van minstens 6 cijfers? Dan is deze stap klaar.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Face ID en toegangscode'] },
-        { type: 'p', text: 'Op oudere iPhones heet dit “Touch ID en toegangscode”. Tik op “Zet toegangscode aan” en typ uw code twee keer.' },
+        { type: 'path', items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'] },
+        { type: 'p', text: 'Typ uw code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
+        { type: 'p', text: 'Gelukt als: uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aan staat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'zoek “schermvergrendeling”'] },
-        { type: 'p', text: 'Kies “Pincode” en typ uw code twee keer.' },
+        { type: 'path', items: ['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Type schermvergrendeling of Schermvergrendeling', 'Pincode'] },
+        { type: 'p', text: 'Typ uw code twee keer en tik op ‘Bevestigen’ of ‘OK’.' },
+        { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘schermvergrendeling’.' },
       ],
     },
     {
-      title: 'Vingerafdruk of gezicht (mag)',
+      title: 'Ontgrendelen met uw vingerafdruk of gezicht',
       blocks: [
-        { type: 'p', text: 'Wilt u niet telkens uw code typen? Voeg uw vingerafdruk of gezicht toe. Uw code blijft de reservesleutel.' },
+        { type: 'p', text: 'Niet verplicht, wel handig: dan hoeft u niet telkens uw code te typen, en ziet niemand ze over uw schouder.' },
+        { type: 'p', text: 'Uw vingerafdruk of gezicht blijft op uw gsm zelf. Ze worden nergens naartoe gestuurd.' },
+        { type: 'p', text: 'Uw code blijft de reservesleutel. Uw gsm vraagt ze altijd na het opnieuw opstarten, en als uw vinger of gezicht een paar keer niet herkend wordt. Onthoud ze dus goed.' },
       ],
-      ios: [{ type: 'path', items: ['Instellingen', 'Face ID en toegangscode', 'Stel Face ID in'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “vingerafdruk”'] }],
+      ios: [
+        { type: 'p', text: 'iPhone met Face ID (geen ronde knop onderaan):' },
+        { type: 'path', items: ['Instellingen', 'Face ID en toegangscode', 'Stel Face ID in'] },
+        { type: 'p', text: 'iPhone met een ronde knop onderaan (Touch ID):' },
+        { type: 'path', items: ['Instellingen', 'Touch ID en toegangscode', 'Voeg een vingerafdruk toe'] },
+        { type: 'tip', text: 'Bij Touch ID: voeg uw twee duimen toe, of de vinger waarmee u uw gsm meestal vasthoudt.' },
+      ],
+      android: [
+        { type: 'p', text: 'Samsung:' },
+        { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Biometrische gegevens', 'Vingerafdrukken of Gezichtsherkenning'] },
+        { type: 'p', text: 'Andere merken:' },
+        { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Apparaatontgrendeling', 'Ontgrendelen via gezicht en vingerafdruk'] },
+        { type: 'p', text: 'Uw gsm vraagt eerst uw code. Leg daarna uw vinger een paar keer op de sensor, zoals uw gsm toont.' },
+        { type: 'tip', text: 'Kies liever uw vingerafdruk dan uw gezicht. Op veel Android-gsm’s gebruikt gezichtsherkenning alleen de gewone camera en is ze minder veilig. Voeg uw twee duimen toe.' },
+      ],
     },
     {
       title: 'Laat uw gsm snel op slot gaan',
-      blocks: [{ type: 'p', text: 'Kies 1 of 2 minuten. Dan gaat uw gsm vanzelf op slot als u hem even laat liggen.' }],
-      ios: [{ type: 'path', items: ['Instellingen', 'Scherm en helderheid', 'Automatisch slot'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'zoek “time-out”'] }],
+      blocks: [{ type: 'p', text: 'Uw gsm moet vanzelf op slot gaan als u hem even laat liggen, bijvoorbeeld op café of in de wachtzaal.' }],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Beeldscherm en helderheid', 'Automatisch slot'] },
+        { type: 'p', text: 'Kies 1 of 2 minuten. Een iPhone gaat meteen op slot zodra het scherm uitgaat.' },
+      ],
+      android: [
+        { type: 'p', text: 'Op een Android-gsm zijn er twee instellingen: wanneer het scherm donker wordt, en wanneer de gsm daarna op slot gaat.' },
+        { type: 'p', text: '1. Scherm donker na 1 of 2 minuten:' },
+        { type: 'path', items: ['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-out voor scherm'] },
+        { type: 'p', text: '2. Meteen op slot als het scherm donker wordt:' },
+        { type: 'path', items: ['Instellingen', 'Vergrendelscherm', 'Instellingen veilige vergrendeling', 'Automatisch vergrendelen wanneer scherm uitgaat: Onmiddellijk'] },
+        { type: 'p', text: 'Bij andere merken: Instellingen › Beveiliging en privacy › Apparaatontgrendeling › tandwiel naast Schermvergrendeling › vergrendelen na time-out: Onmiddellijk. Vindt u het niet? Zoek naar ‘vergrendelen’.' },
+      ],
+    },
+    {
+      title: 'Een handige gewoonte',
+      blocks: [
+        { type: 'p', text: 'Legt u uw gsm neer? Druk één keer kort op de knop aan de zijkant. Uw gsm gaat dan meteen op slot.' },
+        { type: 'p', text: 'Gelukt als: uw gsm na een druk op de zijknop uw code, vinger of gezicht vraagt.' },
+      ],
     },
   ],
-  doneTitle: 'Uw gsm heeft nu een slot',
+  doneTitle: 'Uw gsm zit op slot',
   doneText: [
-    'Vergeet u uw code? Probeer niet te gokken: na te veel pogingen gaat uw gsm langer op slot. Vraag hulp in een digibank (bel 1700) of in de winkel.',
+    'U opent uw gsm voortaan met uw code, vinger of gezicht.',
+    'Na het opnieuw opstarten vraagt uw gsm altijd uw code. Dat is normaal.',
+    'Vraagt iemand ooit naar de code van uw gsm, ‘om te helpen’? Geef ze niet. Help liever zelf, met hen erbij.',
   ],
   checkedOn: null,
 };

@@ -83,7 +83,8 @@ export function About() {
           )}
         </section>
 
-        <p class="beta-note">Versie 0.2, proefversie. De uitleg is nog niet door experts nagekeken.</p>
+        <a class="btn secondary" href="#/welkom">Bekijk de uitleg van ZekerOnline opnieuw</a>
+        <p class="beta-note">Versie 0.3, proefversie. De uitleg is nog niet door experts nagekeken.</p>
       </main>
       <BottomNav />
     </>

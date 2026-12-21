@@ -11,3 +11,6 @@ export const NUMBERS = {
   helpline1712: { label: 'Hulplijn 1712', value: '1712', tel: '1712', note: 'Gratis en anoniem. Voor vragen over geweld en misbruik, ook als iemand u controleert.' },
   safeonweb: { label: 'Verdacht bericht doorsturen', value: 'verdacht@safeonweb.be', mail: 'verdacht@safeonweb.be', note: 'Zo worden anderen gewaarschuwd.' },
 } as const;
+
+/** The general numbers on the emergency card, in this order. Used by the noodkaart mission AND the printable card. */
+export const CARD_NUMBERS = [NUMBERS.fraudstop, NUMBERS.emergency, NUMBERS.police, NUMBERS.docstop, NUMBERS.digibank] as const;

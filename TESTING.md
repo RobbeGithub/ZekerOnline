@@ -46,6 +46,10 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Bel-me-niet-meer list, Robinson list | vlaanderen.be (ongewenste telefoonoproepen, ongewenst reclamedrukwerk) |
 | FSMA warnings and search | fsma.be |
 | Payconiq replaced by Wero and Bancontact | Bancontact Payconiq Company, your bank |
+| Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin) |
+| Every app link in `src/content/banks.ts` (opens the right official app?) | Tap each link on an iPhone and an Android phone |
+| Microsoft Authenticator links (`email-slot`) | App Store and Play Store, maker Microsoft Corporation |
+| `LATEST_IOS` and `OLD_ANDROID` in `src/components/SystemCheck.tsx` | Apple (new iOS each September), Android security bulletins |
 
 Add the date you checked as a comment in `numbers.ts`. Recheck every few months.
 
@@ -67,54 +71,53 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## Mission checklist (version 0.2)
+## Mission checklist (version 0.3)
 
-Tick a box with the date when the mission works on that kind of phone. Missions that don't depend on the phone (no phone-specific steps) only need one read-through for content.
+Tick a box with the date when the mission works on that kind of phone. The first-run column is the order new users get. Missions 1 to 12 were rewritten in 0.3 with the full step pattern; test those first.
 
-| Room | Mission (`id`) | Choices | Phone-specific steps | iPhone | Samsung | Other Android |
-| --- | --- | --- | --- | --- | --- | --- |
-| Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
-| Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
-| Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
-| Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
-| Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |
-| Voordeur | Is uw e-mailadres gelekt? (`lekken`) |  | yes | | | |
-| Ramen | Houd uw gsm up-to-date (`updates`) |  | yes | | | |
-| Ramen | Zet een slot op uw gsm (`schermslot`) |  | yes | | | |
-| Ramen | Vind uw gsm terug als hij kwijt is (`toestel-kwijt`) |  | yes | | | |
-| Ramen | Ruim apps op die u niet kent (`apps-opruimen`) |  | yes | | | |
-| Ramen | Maak uw computer veilig (`computer`) | Windows, Mac |  | | | |
-| Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
-| Ramen | Uw wifi thuis (`wifi`) |  |  | | | |
-| Ramen | Slimme toestellen in huis (`slimme-toestellen`) |  |  | | | |
-| Kluis | Bewaar het echte nummer van uw bank (`bank-nummer`) |  | yes | | | |
-| Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
-| Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
-| Kluis | Wat uw bank nooit vraagt (`bank-nooit`) |  |  | | | |
-| Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
-| Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
-| Kluis | Beleggen en crypto: herken de fraude (`beleggen`) |  |  | | | |
-| Brievenbus en telefoon | Leer de drie regels tegen oplichting (`oplichting`) |  |  | | | |
-| Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
-| Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
-| Brievenbus en telefoon | Herken valse mails (`email-spam`) |  |  | | | |
-| Woonkamer | Zet Facebook goed in (`facebook`) |  |  | | | |
-| Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |
-| Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
-| Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
-| Woonkamer | Nepaccounts van vrienden herkennen (`nepvrienden`) |  |  | | | |
-| Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Meta AI, Een andere |  | | | |
-| Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
-| Bureau | Uw foto’s in de cloud (`foto-cloud`) |  | yes | | | |
-| Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
-| Gemeentehuis | Gebruik itsme veilig (`itsme`) |  |  | | | |
-| Gemeentehuis | Overheid online: echt of vals? (`overheid`) |  |  | | | |
-| Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
-| Zolder | Ruim oude accounts op (`oude-accounts`) |  |  | | | |
-| Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |
-| Zolder | Wat vindt men over u online? (`zoek-uzelf`) |  |  | | | |
-| Noodkit | Maak uw noodkaart (`noodkaart`) |  | yes | | | |
-| Noodkit | Maak een back-up van uw gsm (`back-up`) |  | yes | | | |
-| Noodkit | Bewaar uw reservesleutels (`herstel`) |  | yes | | | |
-| Noodkit | Uw digitale nalatenschap (`nalatenschap`) |  | yes | | | |
-| Noodkit | Dekt uw verzekering online fraude? (`verzekering`) |  |  | | | |
+| # first run | Room | Mission (`id`) | Choices | Phone-specific steps | iPhone | Samsung | Other Android |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6 | Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
+| 7 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
+|  | Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
+| 12 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
+|  | Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |
+|  | Voordeur | Is uw e-mailadres gelekt? (`lekken`) |  | yes | | | |
+| 4 | Ramen | Houd uw gsm up-to-date (`updates`) |  | yes | | | |
+| 5 | Ramen | Zet een slot op uw gsm (`schermslot`) |  | yes | | | |
+|  | Ramen | Vind uw gsm terug als hij kwijt is (`toestel-kwijt`) |  | yes | | | |
+|  | Ramen | Ruim apps op die u niet kent (`apps-opruimen`) |  | yes | | | |
+|  | Ramen | Maak uw computer veilig (`computer`) | Windows, Mac |  | | | |
+|  | Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
+|  | Ramen | Uw wifi thuis (`wifi`) |  |  | | | |
+|  | Ramen | Slimme toestellen in huis (`slimme-toestellen`) |  |  | | | |
+| 8 | Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
+| 9 | Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
+| 10 | Kluis | Wat uw bank nooit vraagt (`bank-nooit`) |  |  | | | |
+|  | Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
+|  | Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
+|  | Kluis | Beleggen en crypto: herken de fraude (`beleggen`) |  |  | | | |
+| 3 | Brievenbus en telefoon | Leer de regels tegen oplichting (`oplichting`) |  |  | | | |
+| 11 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
+|  | Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
+|  | Brievenbus en telefoon | Herken valse mails (`email-spam`) |  |  | | | |
+|  | Woonkamer | Zet Facebook goed in (`facebook`) |  |  | | | |
+|  | Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |
+|  | Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
+|  | Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
+|  | Woonkamer | Nepaccounts van vrienden herkennen (`nepvrienden`) |  |  | | | |
+|  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Meta AI, Een andere |  | | | |
+|  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
+|  | Bureau | Uw foto’s in de cloud (`foto-cloud`) |  | yes | | | |
+|  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
+|  | Gemeentehuis | Gebruik itsme veilig (`itsme`) |  |  | | | |
+|  | Gemeentehuis | Overheid online: echt of vals? (`overheid`) |  |  | | | |
+|  | Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
+|  | Zolder | Ruim oude accounts op (`oude-accounts`) |  |  | | | |
+|  | Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |
+|  | Zolder | Wat vindt men over u online? (`zoek-uzelf`) |  |  | | | |
+| 1 | Noodkit | Maak uw noodkaart (`noodkaart`) |  | yes | | | |
+| 2 | Noodkit | Maak een vaste plek voor uw reservesleutels (`herstel`) |  |  | | | |
+|  | Noodkit | Maak een back-up van uw gsm (`back-up`) |  | yes | | | |
+|  | Noodkit | Uw digitale nalatenschap (`nalatenschap`) |  | yes | | | |
+|  | Noodkit | Dekt uw verzekering online fraude? (`verzekering`) |  |  | | | |

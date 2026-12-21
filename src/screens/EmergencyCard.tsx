@@ -1,11 +1,17 @@
-import { NUMBERS } from '../content/numbers';
+import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
+import { bankById } from '../content/banks';
 import { useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
+import { ContactsButton } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 
 export function EmergencyCard() {
   const { card } = useAppState();
-  const hasOwn = Boolean(card.bankName || card.bankPhone || card.helperName || card.helperPhone);
+  const bank = bankById(card.bankId);
+  const bankName = bank?.name ?? card.bankName;
+  const bankPhone = bank?.fraud ?? card.bankPhone;
+  const hasOwn = Boolean(bankName || bankPhone || card.helperName || card.helperPhone);
+  const [fraudstop, ...rest] = CARD_NUMBERS;
 
   return (
     <>
@@ -19,13 +25,15 @@ export function EmergencyCard() {
           <h2 class="h2">Mijn noodkaart</h2>
           <dl>
             <div>
-              <dt>Fraude met bank of kaart (dag en nacht)</dt>
-              <dd>Fraudstop {NUMBERS.fraudstop.value}</dd>
+              <dt>{fraudstop.label}: fraude met bank of kaart (dag en nacht)</dt>
+              <dd>{fraudstop.value}</dd>
             </div>
-            {(card.bankName || card.bankPhone) && (
+            {(bankName || bankPhone) && (
               <div>
-                <dt>Mijn bank{card.bankName ? `: ${card.bankName}` : ''}</dt>
-                {card.bankPhone ? <dd>{card.bankPhone}</dd> : <dd class="small-dd">Nummer: zie achterkant van uw bankkaart</dd>}
+                <dt>Mijn bank{bankName ? `: ${bankName}` : ''} (fraudelijn)</dt>
+                {bankPhone ? <dd>{bankPhone}</dd> : <dd class="small-dd">Nummer: zie achterkant van uw bankkaart</dd>}
+                {bank?.outside && <dd class="small-dd">Buiten de kantooruren: {bank.outside}</dd>}
+                {bank?.outsideFraudstop && <dd class="small-dd">Buiten de kantooruren: Fraudstop</dd>}
               </div>
             )}
             {(card.helperName || card.helperPhone) && (
@@ -34,22 +42,18 @@ export function EmergencyCard() {
                 {card.helperPhone ? <dd>{card.helperPhone}</dd> : <dd class="small-dd">Nummer nog niet ingevuld</dd>}
               </div>
             )}
-            <div>
-              <dt>In gevaar</dt>
-              <dd>112 {'·'} politie dringend 101</dd>
-            </div>
-            <div>
-              <dt>Hulp met gsm of computer (gratis)</dt>
-              <dd>1700, vraag naar een digibank</dd>
-            </div>
+            {rest.map((n) => (
+              <div key={n.value}>
+                <dt>{n.label}</dt>
+                <dd>{n.value}</dd>
+              </div>
+            ))}
             <div>
               <dt>Verdacht bericht? Stuur door naar</dt>
               <dd class="small-dd">{NUMBERS.safeonweb.value}</dd>
             </div>
           </dl>
-          <p class="rules">
-            Nooit een code, nooit geld, nooit een app. Twijfel? Haak in en bel zelf terug.
-          </p>
+          <p class="rules">Nooit een code, nooit geld, nooit een app. Twijfel? Haak in en bel zelf terug.</p>
         </article>
 
         <div class="actions no-print">
@@ -57,6 +61,7 @@ export function EmergencyCard() {
             <Icon name="printer" size={22} />
             Afdrukken
           </button>
+          <ContactsButton />
           <a class="btn secondary" href="#/missie/noodkaart">
             {hasOwn ? 'Gegevens aanpassen' : 'Eigen gegevens toevoegen'}
           </a>

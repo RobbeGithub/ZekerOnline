@@ -4,7 +4,18 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.2 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.3 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.3
+
+- First-visit introduction (`#/welkom`): what ZekerOnline is, how it works, what it never does, and which phone you have.
+- New first-run order: emergency card and a fixed place for reserve keys first, then scam rules, the phone, email, bank, WhatsApp, SIM PIN.
+- Emergency card: choose your bank from a list (13 Belgian banks with their official fraud lines, from the police/Febelfin list), or type another; one tap puts Fraudstop, your bank, your trusted person and DOC STOP in your contacts (a vCard made on the phone); the printable card uses the same number list as the app.
+- The bank mission "Bewaar het echte nummer van uw bank" is merged into the emergency card.
+- Bank missions link straight to your bank's official app in the App Store or Play Store.
+- Settings paths are shown one tap per line; long words wrap instead of running off the screen. The automated walk-through now fails on any overflow at 390, 320 and 260 pixels wide.
+- On-device system check in the updates mission (iOS version from Safari's own version number; Android version through User-Agent Client Hints). Never says "safe".
+- The 12 first-run missions rewritten with the full step pattern: where you start, what may be asked (and why typing a code yourself is fine), one tap per line, what success looks like.
 
 ## What's in 0.2
 

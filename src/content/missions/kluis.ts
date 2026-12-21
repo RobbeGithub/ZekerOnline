@@ -2,57 +2,6 @@ import type { Mission } from '../types';
 
 /** Kluis: bank, payments, investments. Belgian context: Fraudstop 078 170 170, name check on transfers, Wero. */
 
-export const bankNummer: Mission = {
-  id: 'bank-nummer',
-  room: 'kluis',
-  title: 'Bewaar het echte nummer van uw bank',
-  minutes: 5,
-  why: [
-    'Oplichters bellen vaak ‘namens de bank’, ‘Card Stop’ of ‘de politie’. Ze kunnen zelfs een echt nummer op uw scherm laten verschijnen.',
-    'Kent u het echte nummer, en belt u altijd zelf, dan kunnen ze u niet beetnemen.',
-  ],
-  changes: ['Het echte nummer van uw bank staat in uw contacten en op uw noodkaart.'],
-  needs: ['Uw bankkaart', 'Uw gsm'],
-  steps: [
-    {
-      title: 'Zoek het echte nummer',
-      blocks: [
-        { type: 'p', text: 'Het staat op de achterkant van uw bankkaart, of op de website van uw bank. Typ het adres van de website zelf in.' },
-        { type: 'warn', text: 'Neem nooit een nummer over uit een sms, mail of advertentie.' },
-      ],
-    },
-    {
-      title: 'Zet het in uw contacten',
-      blocks: [{ type: 'p', text: 'Geef het contact een duidelijke naam, zoals: Mijn bank (echt).' }],
-      ios: [{ type: 'path', items: ['Telefoon', 'Contacten', '+'] }],
-      android: [{ type: 'path', items: ['Contacten', '+'] }],
-    },
-    {
-      title: 'Zet het op uw noodkaart',
-      blocks: [{ type: 'card-form' }],
-    },
-    {
-      title: 'De gouden regel: ophangen en zelf bellen',
-      blocks: [
-        { type: 'p', text: 'Belt iemand van ‘de bank’ en gaat het over geld, codes of een verdachte betaling? Hang op. Wacht even. Bel zelf het nummer uit uw contacten.' },
-        {
-          type: 'example',
-          from: 'Oproep: Mijn bank (echt)',
-          message: '“Goedemiddag, de fraudedienst hier. Er is een verdachte betaling op uw rekening. Om uw geld te beschermen, moet u het nu naar een veilige rekening overzetten.”',
-          answer: 'scam',
-          explain: 'Ook al staat er ‘Mijn bank’ op uw scherm: een bank vraagt nooit om geld over te zetten. Oplichters kunnen elk nummer op uw scherm laten verschijnen. Hang op en bel zelf.',
-        },
-      ],
-    },
-  ],
-  doneTitle: 'U kent het echte nummer',
-  doneText: [
-    'Twijfelt u ooit aan een oproep, mail of sms van uw bank? Hang op of sluit het bericht. Bel zelf het nummer uit uw contacten.',
-    'Een echte bankmedewerker vindt dat altijd goed.',
-  ],
-  checkedOn: null,
-};
-
 export const bankMeldingen: Mission = {
   id: 'bank-meldingen',
   room: 'kluis',
@@ -68,21 +17,26 @@ export const bankMeldingen: Mission = {
     {
       title: 'Gebruik de echte app van uw bank',
       blocks: [
-        { type: 'p', text: 'Installeer de app alleen uit de App Store of de Play Store. Kijk bij de maker: daar moet de naam van uw bank staan.' },
-        { type: 'warn', text: 'Installeer nooit een bankapp via een link in een sms, mail of WhatsApp.' },
+        { type: 'p', text: 'Oplichters maken namaak-apps met hetzelfde logo als uw bank. Daarom installeert u de app alleen via de knop hieronder, of zelf uit de App Store of de Play Store.' },
+        { type: 'bank-app' },
+        { type: 'p', text: 'Hebt u de app al? Kijk dan gewoon of het de juiste is: dezelfde naam en dezelfde maker. Installeren hoeft niet opnieuw.' },
+        { type: 'p', text: 'Nieuw? Installeer de app en open ze. Uw bank legt zelf uit hoe u ze activeert, meestal met itsme of met uw bankkaart en kaartlezer.' },
+        { type: 'warn', text: 'Installeer nooit een bankapp via een link in een sms, mail of WhatsApp. Ook niet als het bericht van uw bank lijkt te komen.' },
       ],
     },
     {
       title: 'Aanmelden met vingerafdruk of gezicht',
       blocks: [
-        { type: 'p', text: 'Zoek in de instellingen van uw bankapp naar ‘vingerafdruk’, ‘Face ID’ of ‘biometrie’ en zet het aan.' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of het tandwiel', 'Zoek ‘vingerafdruk’, ‘Face ID’ of ‘biometrie’', 'Zet het aan'] },
+        { type: 'p', text: 'Uw bankapp vraagt daarbij uw geheime code van de app. Dat is in orde: u typt ze zelf in uw eigen app.' },
         { type: 'tip', text: 'Zo hoeft u uw code niet te typen op plaatsen waar iemand kan meekijken.' },
       ],
     },
     {
       title: 'Zet meldingen aan in de bankapp',
       blocks: [
-        { type: 'p', text: 'Zoek in uw bankapp naar ‘Meldingen’ of ‘Notificaties’. Elke bank doet het anders. Kies minstens:' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of het tandwiel', 'Zoek ‘Meldingen’, ‘Berichten’ of ‘Notificaties’'] },
+        { type: 'p', text: 'Elke bank doet het een beetje anders. Zet minstens deze meldingen aan:' },
         { type: 'list', items: ['elke betaling met uw kaart', 'elke overschrijving', 'aanmelden op een nieuw toestel'] },
       ],
     },
@@ -141,10 +95,20 @@ export const bankLimieten: Mission = {
       ],
     },
     {
-      title: 'Weet hoe u uw kaart blokkeert',
+      title: 'Zoek waar u uw kaart blokkeert',
       blocks: [
-        { type: 'p', text: 'Zoek in uw bankapp naar ‘kaart blokkeren’ of ‘kaart tijdelijk vergrendelen’. Lukt dat niet: bel 078 170 170.' },
-        { type: 'warn', text: 'Vraagt iemand aan de telefoon om uw limiet te verhogen? Dat is altijd oplichting. Hang op.' },
+        { type: 'p', text: 'U blokkeert nu niets. U zoekt alleen op waar het kan, zodat u het in een noodgeval meteen vindt.' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op uw kaart (of op ‘Kaarten’)', 'Zoek ‘Blokkeren’, ‘Kaart tijdelijk vergrendelen’ of ‘Card Stop’'] },
+        { type: 'tip', text: 'Kan uw kaart ‘tijdelijk vergrendeld’ worden? Dan mag u het eens proberen en meteen weer ontgrendelen. Zo weet u hoe het werkt. ‘Definitief blokkeren’ probeert u niet: dan krijgt u een nieuwe kaart.' },
+        { type: 'p', text: 'Vindt u het niet? Vraag het aan uw bank (in het kantoor of aan de klantendienst), in een digibank (bel 1700) of aan iemand die u vertrouwt.' },
+      ],
+    },
+    {
+      title: 'In een noodgeval',
+      blocks: [
+        { type: 'p', text: 'Is uw kaart kwijt of gestolen, of ziet u een betaling die u niet deed? Dan blokkeert u ze meteen in de app.' },
+        { type: 'p', text: 'Lukt dat niet, bijvoorbeeld omdat uw gsm ook gestolen is? Bel dan Fraudstop: 078 170 170. Dag en nacht.' },
+        { type: 'warn', text: 'Fraudstop is alleen voor noodgevallen, niet voor vragen over uw app. En vraagt iemand aan de telefoon om uw limiet te verhogen? Dat is altijd oplichting. Hang op.' },
       ],
     },
   ],
@@ -370,4 +334,4 @@ export const beleggen: Mission = {
   checkedOn: null,
 };
 
-export const KLUIS: Mission[] = [bankNummer, bankMeldingen, bankLimieten, bankNooit, naamcheck, betaalapps, beleggen];
+export const KLUIS: Mission[] = [bankMeldingen, bankLimieten, bankNooit, naamcheck, betaalapps, beleggen];

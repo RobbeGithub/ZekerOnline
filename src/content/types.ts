@@ -43,7 +43,13 @@ export type Block =
   /** A short bulleted list. */
   | { type: 'list'; items: string[] }
   /** A ready-made letter the person can copy, e.g. a GDPR request. */
-  | { type: 'letter'; title: string; text: string };
+  | { type: 'letter'; title: string; text: string }
+  /** Button that adds Fraudstop, the bank's fraud line and the trusted person to the phone's contacts. */
+  | { type: 'contacts' }
+  /** The official app of the person's bank, with a direct store link. Lets them pick their bank if they haven't yet. */
+  | { type: 'bank-app' }
+  /** On-device check of the system version (iOS / Android). Never says "safe". */
+  | { type: 'system-check' };
 
 export interface Step {
   title: string;

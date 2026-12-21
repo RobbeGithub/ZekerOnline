@@ -1,0 +1,80 @@
+import type { Platform } from './types';
+
+/**
+ * Belgian banks: fraud line and official app.
+ *
+ * Fraud lines: the police list "telefoonnummers fraudelijn" (politie.be, July 2025, referring to Febelfin),
+ * https://www.politie.be/5351/sites/5351/files/media/file/2025-07/telefoonnummers%20fraudelijn.pdf
+ * Belfius (02 222 46 00) and Argenta (03 285 53 33) also confirmed on the banks' own pages (December 2026).
+ * Where the list says "Card Stop" outside opening hours, `outside` is left empty: the card then shows Fraudstop.
+ *
+ * App links: Apple App Store pages and Google Play package names checked December 2026.
+ * Where no Play package name was confirmed, the button opens a Play Store search and the app names the maker to look for.
+ *
+ * RECHECK every few months (see TESTING.md). A wrong number on an emergency card is dangerous.
+ */
+export interface Bank {
+  id: string;
+  name: string;
+  /** Fraud line during opening hours, written the Belgian way. */
+  fraud: string;
+  /** Fraud line outside opening hours, if different and not Card Stop. */
+  outside?: string;
+  /** Outside opening hours, the bank sends people to Card Stop / Fraudstop. */
+  outsideFraudstop?: boolean;
+  /** Extra line for the card, e.g. "Tijdens de kantooruren kunt u ook uw eigen kantoor bellen." */
+  note?: string;
+  app: string;
+  maker: string;
+  iosUrl?: string;
+  androidId?: string;
+}
+
+export const BANKS: Bank[] = [
+  { id: 'argenta', name: 'Argenta', fraud: '03 285 53 33', app: 'Argenta', maker: 'Argenta', iosUrl: 'https://apps.apple.com/be/app/id893585833', androidId: 'be.argenta.bankieren' },
+  { id: 'belfius', name: 'Belfius', fraud: '02 222 46 00', app: 'Belfius Mobile', maker: 'Belfius Bank', iosUrl: 'https://apps.apple.com/be/app/id572835707', androidId: 'be.belfius.directmobile.android' },
+  { id: 'beobank', name: 'Beobank', fraud: '02 622 20 00', outsideFraudstop: true, app: 'Beobank Mobile', maker: 'Beobank' },
+  { id: 'bnp', name: 'BNP Paribas Fortis', fraud: '02 762 60 00', outside: '02 433 43 80', app: 'Easy Banking App', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id516502006', androidId: 'com.bnpp.easybanking' },
+  { id: 'cbc', name: 'CBC', fraud: '016 43 20 00', app: 'CBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458081756' },
+  { id: 'crelan', name: 'Crelan', fraud: '02 555 92 00', app: 'Crelan Mobile', maker: 'Crelan', iosUrl: 'https://apps.apple.com/be/app/id893189359', androidId: 'be.crelan.channels.mobile.android.store' },
+  { id: 'fintro', name: 'Fintro', fraud: '02 433 43 80', note: 'Tijdens de kantooruren kunt u ook uw eigen Fintro-kantoor bellen.', app: 'Fintro Easy Banking', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id544288649' },
+  { id: 'hello', name: 'Hello bank!', fraud: '02 433 41 41', outside: '02 433 43 80', app: 'Hello bank! Belgium', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id642897716' },
+  { id: 'ing', name: 'ING', fraud: '02 464 60 60', outsideFraudstop: true, app: 'ING Banking', maker: 'ING Belgium', iosUrl: 'https://apps.apple.com/be/app/id1364967778' },
+  { id: 'kbc', name: 'KBC', fraud: '016 43 20 00', app: 'KBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458066754' },
+  { id: 'keytrade', name: 'Keytrade Bank', fraud: '02 679 90 00', app: 'Keytrade Bank', maker: 'Keytrade Bank' },
+  { id: 'triodos', name: 'Triodos', fraud: '02 549 57 56', app: 'Triodos Bank', maker: 'Triodos Bank' },
+  { id: 'vdk', name: 'vdk bank', fraud: '09 267 32 11', outsideFraudstop: true, app: 'vdk bank', maker: 'vdk bank' },
+];
+
+export const OTHER_BANK = 'andere';
+
+export function bankById(id: string | undefined): Bank | undefined {
+  return BANKS.find((b) => b.id === id);
+}
+
+/** "016 43 20 00" -> "+3216432000" */
+export function toTel(belgian: string): string {
+  const digits = belgian.replace(/[^0-9+]/g, '');
+  if (digits.startsWith('+')) return digits;
+  if (digits.startsWith('00')) return `+${digits.slice(2)}`;
+  if (digits.startsWith('0')) return `+32${digits.slice(1)}`;
+  return digits;
+}
+
+export interface StoreLink {
+  href: string;
+  /** true when the link opens the app's own page, false when it opens a search. */
+  direct: boolean;
+  store: string;
+}
+
+/** The official app in the right store for this phone, or null when we can't link (e.g. an iPhone without a known App Store page). */
+export function storeLink(bank: Bank, platform: Platform): StoreLink | null {
+  if (platform === 'ios') {
+    return bank.iosUrl ? { href: bank.iosUrl, direct: true, store: 'App Store' } : null;
+  }
+  if (bank.androidId) {
+    return { href: `https://play.google.com/store/apps/details?id=${bank.androidId}`, direct: true, store: 'Play Store' };
+  }
+  return { href: `https://play.google.com/store/search?q=${encodeURIComponent(bank.app)}&c=apps`, direct: false, store: 'Play Store' };
+}

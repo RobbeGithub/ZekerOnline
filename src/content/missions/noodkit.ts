@@ -50,48 +50,56 @@ export const backup: Mission = {
 export const herstel: Mission = {
   id: 'herstel',
   room: 'noodkit',
-  title: 'Bewaar uw reservesleutels',
+  title: 'Maak een vaste plek voor uw reservesleutels',
   minutes: 10,
   why: [
-    'Hoe beter uw sloten, hoe belangrijker uw reservesleutels. Zonder reservesleutel kunt u zelf buitengesloten raken.',
+    'In de volgende stappen maakt u sterke wachtwoorden, pincodes en reservecodes. Die moeten ergens veilig liggen, anders sluit u uzelf buiten.',
+    'Daarom maakt u nu eerst één vaste plek thuis: een wachtwoordboekje en een envelop. Zo weet u later altijd waar alles ligt.',
   ],
-  changes: ['Uw reservesleutels liggen op één vaste plek thuis.', 'Iemand die u vertrouwt, kan u helpen om weer binnen te raken.'],
-  needs: ['Uw wachtwoordboekje of reservecodes', 'Een envelop'],
+  changes: [
+    'U hebt thuis één envelop met uw reservesleutels. Die vult u gaandeweg aan.',
+    'Eén persoon die u vertrouwt, weet waar die envelop ligt.',
+  ],
+  needs: ['Een klein boekje of schrift', 'Een envelop', 'Een pen'],
   steps: [
     {
-      title: 'Wat zijn uw reservesleutels?',
+      title: 'Wat zijn reservesleutels?',
       blocks: [
-        {
-          type: 'list',
-          items: [
-            'De reservecodes van uw e-mail.',
-            'Uw wachtwoordboekje, als u er een hebt.',
-            'De PUK-code van uw simkaart.',
-            'De herstelsleutel van uw computer, als u er een kreeg.',
-          ],
-        },
+        { type: 'p', text: 'Reservesleutels zijn alles wat u nodig hebt als u een wachtwoord vergeet, of als uw gsm kwijt of stuk is. U krijgt ze in de volgende opdrachten:' },
+        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en PUK-code van uw simkaart (opdracht ‘Bescherm uw gsm-nummer’)', 'de herstelsleutel van uw computer, als u er een krijgt'] },
+        { type: 'p', text: 'U hoeft ze nu nog niet te hebben. U maakt alleen de plek klaar.' },
       ],
     },
     {
-      title: 'Eén vaste plek thuis',
+      title: 'Maak uw wachtwoordboekje klaar',
       blocks: [
-        { type: 'p', text: 'Steek alles in een envelop, bij uw papieren noodkaart. Schrijf erop: Noodkit.' },
-        { type: 'warn', text: 'Niet in uw portefeuille, handtas of auto.' },
-        { type: 'tip', text: 'Vertel één persoon die u vertrouwt waar de envelop ligt.' },
+        { type: 'p', text: 'Neem een klein boekje. Zet bovenaan elke bladzijde één dienst, bijvoorbeeld: Gmail, Bank, WhatsApp, Facebook.' },
+        { type: 'p', text: 'Onder elke dienst komt later: het e-mailadres of de gebruikersnaam, en het wachtwoord of de code.' },
+        { type: 'tip', text: 'Schrijf ‘wachtwoorden’ niet op de kaft. Een gewoon adresboekje of schrift valt minder op.' },
+        { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden al? Dan mag het boekje dun blijven. Zet er dan minstens de code van uw gsm en het wachtwoord van uw e-mail in.' },
       ],
     },
     {
-      title: 'Een herstelcontact',
-      blocks: [{ type: 'p', text: 'Iemand die u vertrouwt, kan u een code geven om weer in uw account te raken. Die persoon ziet niets van uw gegevens.' }],
-      ios: [{ type: 'path', items: ['Instellingen', 'uw naam bovenaan', 'Inloggen en beveiliging', 'Accountherstel', 'Voeg herstelcontact toe'] }],
-      android: [
-        { type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Herstelgegevens'] },
-        { type: 'p', text: 'Zet er een tweede e-mailadres en uw gsm-nummer bij.' },
+      title: 'Kies één vaste plek thuis',
+      blocks: [
+        { type: 'p', text: 'Steek het boekje in een envelop. Schrijf erop: Noodkit. Leg de envelop bij uw andere belangrijke papieren, en bij uw papieren noodkaart.' },
+        { type: 'warn', text: 'Niet in uw portefeuille, uw handtas of uw auto. Daar kan het samen met uw gsm gestolen worden.' },
+        { type: 'p', text: 'Gelukt als: het boekje in de envelop zit, en u weet waar de envelop ligt.' },
+      ],
+    },
+    {
+      title: 'Vertel het aan één persoon die u vertrouwt',
+      blocks: [
+        { type: 'p', text: 'Vertel één persoon die u vertrouwt waar de envelop ligt. Bijvoorbeeld de persoon op uw noodkaart.' },
+        { type: 'p', text: 'U vertelt alleen wáár ze ligt, niet wat erin staat. Zo kan iemand u helpen als u ziek bent of iets vergeten bent.' },
       ],
     },
   ],
-  doneTitle: 'Uw reservesleutels liggen klaar',
-  doneText: ['Verandert u een wachtwoord of krijgt u nieuwe reservecodes? Steek ze meteen in de envelop.'],
+  doneTitle: 'Uw reservesleutels hebben een vaste plek',
+  doneText: [
+    'Krijgt u in een volgende opdracht een code of wachtwoord om te bewaren? Dan weet u waar het naartoe moet: in het boekje, in de envelop.',
+    'Verandert u later een wachtwoord? Zet het nieuwe er meteen in, en streep het oude door.',
+  ],
   checkedOn: null,
 };
 
@@ -178,4 +186,4 @@ export const verzekering: Mission = {
   checkedOn: null,
 };
 
-export const NOODKIT: Mission[] = [noodkaart, backup, herstel, nalatenschap, verzekering];
+export const NOODKIT: Mission[] = [noodkaart, herstel, backup, nalatenschap, verzekering];

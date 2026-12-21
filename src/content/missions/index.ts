@@ -37,22 +37,28 @@ export const MISSIONS: Mission[] = [
 export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIONS.map((m) => [m.id, m]));
 
 /**
- * The fixed order of the first run, in order of risk. It starts with steps that cannot lock anyone out,
- * then the email front door, then the bank's safety nets. After that, the rest follows room by room.
+ * The fixed order of the first run, chosen so each step prepares the next:
+ * 1. Safety net first: the emergency card (with the bank's real number) and a fixed place for reserve keys,
+ *    BEFORE any mission creates passwords, PINs or backup codes that need to go somewhere.
+ * 2. The scam rules: the biggest everyday risk, and nothing can go wrong.
+ * 3. The phone itself: updates, then a lock (the phone will hold passwords, so it must be locked first).
+ * 4. The email front door: own password, then a second lock (backup codes go into the envelope from step 1).
+ * 5. The bank's safety nets, WhatsApp, and the SIM PIN.
+ * After that, the rest follows room by room.
  */
 export const FIRST_RUN: string[] = [
   'noodkaart',
+  'herstel',
   'oplichting',
   'updates',
   'schermslot',
   'email-wachtwoord',
   'email-slot',
-  'bank-nummer',
   'bank-meldingen',
   'bank-limieten',
   'bank-nooit',
   'whatsapp',
-  'herstel',
+  'gsm-nummer',
 ];
 
 export const ORDER: string[] = [...FIRST_RUN, ...MISSIONS.map((m) => m.id).filter((id) => !FIRST_RUN.includes(id))];

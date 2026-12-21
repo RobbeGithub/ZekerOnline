@@ -6,6 +6,8 @@ import type { Platform } from './content/types';
  * There is no server and no account. Nothing in this object ever leaves the device.
  */
 export interface CardData {
+  /** Chosen bank from BANKS, 'andere', or '' when not chosen yet. */
+  bankId: string;
   bankName: string;
   bankPhone: string;
   helperName: string;
@@ -25,12 +27,14 @@ export interface AppState {
   /** missionId -> date the person said "I don't use this". */
   notNeeded: Record<string, string>;
   card: CardData;
+  /** The first-visit introduction has been shown. */
+  seenIntro: boolean;
 }
 
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false };
 }
 
 function load(): AppState {
