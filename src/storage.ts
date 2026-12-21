@@ -20,13 +20,17 @@ export interface AppState {
   done: Record<string, string>;
   /** missionId -> index of the step the person was on, to resume later. */
   progress: Record<string, number>;
+  /** missionId -> chosen option (e.g. email provider). */
+  choices: Record<string, string>;
+  /** missionId -> date the person said "I don't use this". */
+  notNeeded: Record<string, string>;
   card: CardData;
 }
 
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, card: { bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
 }
 
 function load(): AppState {
@@ -61,6 +65,11 @@ export function update(fn: (s: AppState) => AppState): void {
 
 export function resetAll(): void {
   update(() => emptyState());
+}
+
+/** Done, or not needed for this person. */
+export function isSettled(s: AppState, missionId: string): boolean {
+  return Boolean(s.done[missionId] || s.notNeeded[missionId]);
 }
 
 export function today(): string {

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { FIRST_RUN, MISSIONS_BY_ID } from '../content/missions';
+import { MISSIONS_BY_ID, nextMission } from '../content/missions';
 import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
@@ -9,7 +9,12 @@ import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 
-type Phase = 'intro' | 'steps' | 'done';
+type Phase = 'intro' | 'choose' | 'steps' | 'done';
+
+/** The steps that apply to this person's choice. */
+export function stepsFor(mission: Mission, choice: string | undefined): Step[] {
+  return mission.steps.filter((st) => !st.only || (choice !== undefined && st.only.includes(choice)));
+}
 
 export function MissionScreen({ id }: { id: string }) {
   const s = useAppState();
@@ -27,6 +32,9 @@ export function MissionScreen({ id }: { id: string }) {
     );
   }
 
+  const choice = s.choices[id];
+  const steps = stepsFor(mission, choice);
+
   const goToStep = (i: number) => {
     setIndex(i);
     update((st) => ({ ...st, progress: { ...st.progress, [id]: i } }));
@@ -37,38 +45,79 @@ export function MissionScreen({ id }: { id: string }) {
     update((st) => {
       const progress = { ...st.progress };
       delete progress[id];
-      return { ...st, done: { ...st.done, [id]: today() }, progress };
+      const notNeeded = { ...st.notNeeded };
+      delete notNeeded[id];
+      return { ...st, done: { ...st.done, [id]: today() }, progress, notNeeded };
     });
     setPhase('done');
     window.scrollTo(0, 0);
   };
 
-  if (phase === 'intro') return <Intro mission={mission} onStart={() => { setPhase('steps'); goToStep(index); }} />;
+  const markNotNeeded = () => {
+    update((st) => {
+      const progress = { ...st.progress };
+      delete progress[id];
+      return { ...st, notNeeded: { ...st.notNeeded, [id]: today() }, progress };
+    });
+    location.hash = `#/kamer/${mission.room}`;
+  };
+
+  const start = () => {
+    if (mission.choose && !choice) {
+      setPhase('choose');
+      window.scrollTo(0, 0);
+    } else {
+      setPhase('steps');
+      goToStep(Math.min(index, steps.length - 1));
+    }
+  };
+
+  if (phase === 'intro') return <Intro mission={mission} onStart={start} onNotUsed={markNotNeeded} />;
+  if (phase === 'choose' && mission.choose) {
+    return (
+      <ChooseView
+        mission={mission}
+        current={choice}
+        onBack={() => setPhase('intro')}
+        onChoose={(optionId) => {
+          update((st) => ({ ...st, choices: { ...st.choices, [id]: optionId } }));
+          setPhase('steps');
+          goToStep(0);
+        }}
+      />
+    );
+  }
   if (phase === 'done') return <Done mission={mission} />;
 
-  const step = mission.steps[index];
-  const isLast = index === mission.steps.length - 1;
+  const safeIndex = Math.min(index, steps.length - 1);
+  const step = steps[safeIndex];
+  const isLast = safeIndex === steps.length - 1;
+  const chosen = mission.choose?.options.find((o) => o.id === choice);
   return (
     <StepView
-      key={index}
+      key={`${safeIndex}-${choice ?? ''}`}
       mission={mission}
+      steps={steps}
       step={step}
-      index={index}
-      onBack={() => (index === 0 ? setPhase('intro') : goToStep(index - 1))}
-      onNext={() => (isLast ? finish() : goToStep(index + 1))}
+      index={safeIndex}
+      choice={choice}
+      choiceLabel={chosen?.label}
+      onChangeChoice={() => setPhase('choose')}
+      onBack={() => (safeIndex === 0 ? setPhase(mission.choose ? 'choose' : 'intro') : goToStep(safeIndex - 1))}
+      onNext={() => (isLast ? finish() : goToStep(safeIndex + 1))}
       isLast={isLast}
     />
   );
 }
 
 function roomName(mission: Mission): string {
-  return (ROOMS.find((r) => r.id === mission.room)?.name ?? '').replace('­', '');
+  return (ROOMS.find((r) => r.id === mission.room)?.name ?? '').replace('\u00ad', '');
 }
 
-function Intro({ mission, onStart }: { mission: Mission; onStart: () => void }) {
+function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () => void; onNotUsed: () => void }) {
   return (
     <main class="screen">
-      <BackLink href="#/" label="Uw huis" />
+      <BackLink href={`#/kamer/${mission.room}`} label={roomName(mission)} />
       <span class="chip busy big">
         {roomName(mission)} {'·'} ongeveer {mission.minutes} minuten
       </span>
@@ -111,7 +160,38 @@ function Intro({ mission, onStart }: { mission: Mission; onStart: () => void }) 
           Ik begin
           <Icon name="arrowRight" size={22} strokeWidth={2.2} />
         </button>
-        <a class="btn secondary" href="#/">Liever later</a>
+        {mission.notUsed && (
+          <button type="button" class="btn secondary" onClick={onNotUsed}>
+            {mission.notUsed}
+          </button>
+        )}
+        <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Liever later</a>
+      </div>
+    </main>
+  );
+}
+
+function ChooseView(props: { mission: Mission; current?: string; onBack: () => void; onChoose: (id: string) => void }) {
+  const { mission, current, onBack, onChoose } = props;
+  if (!mission.choose) return null;
+  return (
+    <main class="screen">
+      <button type="button" class="back" onClick={onBack}>
+        <Icon name="arrowLeft" size={22} strokeWidth={2.2} />
+        Vorige
+      </button>
+      <div class="muted strong">{mission.title}</div>
+      <h1 class="h1">{mission.choose.question}</h1>
+      <div class="choice-list">
+        {mission.choose.options.map((o) => (
+          <button type="button" key={o.id} class={`choice ${current === o.id ? 'selected' : ''}`} onClick={() => onChoose(o.id)}>
+            <span>
+              {o.label}
+              {o.hint && <span class="choice-hint">{o.hint}</span>}
+            </span>
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </button>
+        ))}
       </div>
     </main>
   );
@@ -131,17 +211,22 @@ function platformBlocks(step: Step, platform: Platform): { heading?: string; blo
 
 function StepView(props: {
   mission: Mission;
+  steps: Step[];
   step: Step;
   index: number;
+  choice?: string;
+  choiceLabel?: string;
   isLast: boolean;
+  onChangeChoice: () => void;
   onBack: () => void;
   onNext: () => void;
 }) {
-  const { mission, step, index, isLast, onBack, onNext } = props;
+  const { mission, steps, step, index, choice, choiceLabel, isLast, onChangeChoice, onBack, onNext } = props;
   const platform = usePlatform();
   const [stuck, setStuck] = useState(false);
-  const total = mission.steps.length;
+  const total = steps.length;
   const hasVariants = Boolean(step.ios || step.android);
+  const choiceBlocks = choice && step.byChoice ? step.byChoice[choice] : undefined;
 
   return (
     <main class="screen">
@@ -151,7 +236,7 @@ function StepView(props: {
       </button>
 
       <div class="progress" aria-hidden="true">
-        {mission.steps.map((_, i) => (
+        {steps.map((_, i) => (
           <span key={i} class={i <= index ? 'on' : ''} />
         ))}
       </div>
@@ -161,9 +246,16 @@ function StepView(props: {
 
       <h1 class="h1">{step.title}</h1>
 
+      {choiceLabel && (
+        <div class="switch">
+          <span class="muted small">Uitleg voor: {choiceLabel}</span>
+          <button type="button" onClick={onChangeChoice}>Andere keuze</button>
+        </div>
+      )}
       {hasVariants && <PlatformSwitch platform={platform} />}
 
       <Blocks blocks={step.blocks} />
+      {choiceBlocks && <Blocks blocks={choiceBlocks} />}
       {platformBlocks(step, platform).map((part, i) => (
         <div key={i} class="variant">
           {part.heading && <h2 class="h3">{part.heading}</h2>}
@@ -180,7 +272,7 @@ function StepView(props: {
         </button>
         <div class="two-buttons">
           <button type="button" class="btn secondary" onClick={() => setStuck(true)}>Ik zit vast</button>
-          <a class="btn secondary quiet" href="#/">Later</a>
+          <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Later</a>
         </div>
       </div>
     </main>
@@ -228,7 +320,7 @@ function StuckPanel({ onSkip, onClose }: { onSkip: () => void; onClose: () => vo
         <li>
           <Icon name="arrowRight" />
           <span>
-            <strong>Ziet uw scherm er anders uit?</strong> Sla deze stap over en kom later terug.
+            <strong>Ziet uw scherm er anders uit?</strong> Zoek in de instellingen naar het vetgedrukte woord, of sla deze stap over en kom later terug.
           </span>
         </li>
       </ul>
@@ -242,7 +334,7 @@ function StuckPanel({ onSkip, onClose }: { onSkip: () => void; onClose: () => vo
 
 function Done({ mission }: { mission: Mission }) {
   const s = useAppState();
-  const next = FIRST_RUN.map((id) => MISSIONS_BY_ID[id]).find((m) => m && !s.done[m.id]);
+  const next = nextMission(s);
   return (
     <main class="screen center">
       <div class="done-mark" aria-hidden="true">
@@ -259,14 +351,18 @@ function Done({ mission }: { mission: Mission }) {
       <div class="actions">
         {next ? (
           <>
-            <p class="muted">Volgende stap: {next.title.charAt(0).toLowerCase() + next.title.slice(1)}</p>
+            <p class="muted">
+              Volgende stap: <strong>{next.title}</strong>
+            </p>
             <a class="btn primary" href={`#/missie/${next.id}`}>
               Volgende stap
               <Icon name="arrowRight" size={22} strokeWidth={2.2} />
             </a>
           </>
         ) : null}
-        <a class={`btn ${next ? 'secondary' : 'primary'}`} href="#/">Terug naar uw huis</a>
+        <a class={`btn ${next ? 'secondary' : 'primary'}`} href={`#/kamer/${mission.room}`}>
+          Terug naar {roomName(mission)}
+        </a>
       </div>
     </main>
   );

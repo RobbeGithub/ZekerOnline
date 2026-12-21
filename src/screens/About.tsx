@@ -83,7 +83,7 @@ export function About() {
           )}
         </section>
 
-        <p class="beta-note">Versie 0.1, proefversie. De uitleg is nog niet door experts nagekeken.</p>
+        <p class="beta-note">Versie 0.2, proefversie. De uitleg is nog niet door experts nagekeken.</p>
       </main>
       <BottomNav />
     </>

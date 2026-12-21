@@ -1,4 +1,4 @@
-import type { Mission } from './types';
+import type { Mission } from '../types';
 
 /**
  * Missions, in Dutch, addressing the person as "u".
@@ -13,7 +13,7 @@ import type { Mission } from './types';
  * All guides below still need testing on real phones: `checkedOn: null`.
  */
 
-const noodkaart: Mission = {
+export const noodkaart: Mission = {
   id: 'noodkaart',
   room: 'noodkit',
   title: 'Maak uw noodkaart',
@@ -64,7 +64,7 @@ const noodkaart: Mission = {
   checkedOn: null,
 };
 
-const oplichting: Mission = {
+export const oplichting: Mission = {
   id: 'oplichting',
   room: 'brievenbus',
   title: 'Leer de drie regels tegen oplichting',
@@ -140,7 +140,7 @@ const oplichting: Mission = {
   checkedOn: null,
 };
 
-const updates: Mission = {
+export const updates: Mission = {
   id: 'updates',
   room: 'ramen',
   title: 'Houd uw gsm up-to-date',
@@ -207,7 +207,7 @@ const updates: Mission = {
   checkedOn: null,
 };
 
-const schermslot: Mission = {
+export const schermslot: Mission = {
   id: 'schermslot',
   room: 'ramen',
   title: 'Zet een slot op uw gsm',
@@ -260,13 +260,3 @@ const schermslot: Mission = {
   ],
   checkedOn: null,
 };
-
-export const MISSIONS: Mission[] = [noodkaart, oplichting, updates, schermslot];
-
-export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIONS.map((m) => [m.id, m]));
-
-/**
- * The fixed order of the first run. Version 0.1 starts with missions that cannot lock anyone out.
- * The email "second lock" mission comes later, with backup codes inside that same mission.
- */
-export const FIRST_RUN: string[] = ['noodkaart', 'oplichting', 'updates', 'schermslot'];

@@ -3,6 +3,8 @@ import { useEffect, useState } from 'preact/hooks';
 export type Route =
   | { name: 'home' }
   | { name: 'mission'; id: string }
+  | { name: 'room'; id: string }
+  | { name: 'watched' }
   | { name: 'scam' }
   | { name: 'help' }
   | { name: 'card' }
@@ -14,6 +16,10 @@ export function parseRoute(hash: string): Route {
   switch (first) {
     case 'missie':
       return second ? { name: 'mission', id: second } : { name: 'home' };
+    case 'kamer':
+      return second ? { name: 'room', id: second } : { name: 'home' };
+    case 'bekeken':
+      return { name: 'watched' };
     case 'oplichting':
       return { name: 'scam' };
     case 'hulp':

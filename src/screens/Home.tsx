@@ -1,23 +1,23 @@
 import { ROOMS } from '../content/rooms';
-import { FIRST_RUN, MISSIONS, MISSIONS_BY_ID } from '../content/missions';
+import { MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
-import { useAppState, type AppState } from '../storage';
+import { isSettled, useAppState, type AppState } from '../storage';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
 type RoomStatus = 'done' | 'busy' | 'todo' | 'soon';
 
-const STATUS_LABEL: Record<RoomStatus, string> = {
+export const STATUS_LABEL: Record<RoomStatus, string> = {
   done: 'In orde',
   busy: 'Bezig',
   todo: 'Nog niet',
   soon: 'Binnenkort',
 };
 
-function roomStatus(room: Room, s: AppState): RoomStatus {
+export function roomStatus(room: Room, s: AppState): RoomStatus {
   const missions = MISSIONS.filter((m) => m.room === room.id);
   if (missions.length === 0) return 'soon';
-  const done = missions.filter((m) => s.done[m.id]).length;
+  const done = missions.filter((m) => isSettled(s, m.id)).length;
   if (done === missions.length) return 'done';
   if (done > 0 || missions.some((m) => s.progress[m.id] !== undefined)) return 'busy';
   return 'todo';
@@ -32,8 +32,8 @@ function greeting(): string {
 
 export function Home() {
   const s = useAppState();
-  const next = FIRST_RUN.map((id) => MISSIONS_BY_ID[id]).find((m) => m && !s.done[m.id]);
-  const doneCount = MISSIONS.filter((m) => s.done[m.id]).length;
+  const next = nextMission(s);
+  const doneCount = MISSIONS.filter((m) => isSettled(s, m.id)).length;
 
   return (
     <>
@@ -62,9 +62,9 @@ export function Home() {
           </section>
         ) : (
           <section class="card next-step">
-            <div class="eyebrow good">Alles van deze versie is klaar</div>
+            <div class="eyebrow good">Uw hele huis is in orde</div>
             <div class="next-title">Goed gedaan.</div>
-            <p class="body">Nieuwe stappen komen eraan. Kijk af en toe eens terug.</p>
+            <p class="body">Kom over een maand eens terug: dan kijken we samen of alles nog klopt.</p>
           </section>
         )}
 
@@ -81,8 +81,6 @@ export function Home() {
           <div class="rooms">
             {ROOMS.map((room) => {
               const status = roomStatus(room, s);
-              const missions = MISSIONS.filter((m) => m.room === room.id);
-              const target = missions.find((m) => !s.done[m.id]) ?? missions[0];
               const inner = (
                 <>
                   <Icon name={room.icon} size={26} strokeWidth={1.6} />
@@ -91,11 +89,11 @@ export function Home() {
                 </>
               );
               return status === 'soon' ? (
-                <div key={room.id} class="room soon" aria-label={`${room.name.replace('­', '')}: binnenkort`}>
+                <div key={room.id} class="room soon" aria-label={`${room.name.replace('\u00ad', '')}: binnenkort`}>
                   {inner}
                 </div>
               ) : (
-                <a key={room.id} class={`room ${status}`} href={`#/missie/${target.id}`}>
+                <a key={room.id} class={`room ${status}`} href={`#/kamer/${room.id}`}>
                   {inner}
                 </a>
               );

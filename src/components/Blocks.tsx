@@ -49,13 +49,48 @@ function BlockView({ block }: { block: Block }) {
       return <NumberList />;
     case 'card-form':
       return <CardForm />;
-    case 'link':
+    case 'link': {
+      const external = /^https?:/.test(block.href);
       return (
-        <a class="btn secondary" href={block.href}>
+        <a class="btn secondary" href={block.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           {block.label}
         </a>
       );
+    }
+    case 'list':
+      return (
+        <ul class="bullets">
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      );
+    case 'letter':
+      return <Letter title={block.title} text={block.text} />;
   }
+}
+
+function Letter({ title, text }: { title: string; text: string }) {
+  const [copied, setCopied] = useState<'yes' | 'no' | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied('yes');
+    } catch {
+      setCopied('no');
+    }
+  };
+  return (
+    <div class="letter">
+      <div class="h3">{title}</div>
+      <pre class="letter-text">{text}</pre>
+      <button type="button" class="btn secondary" onClick={copy}>
+        Kopieer deze brief
+      </button>
+      {copied === 'yes' && <p class="muted" role="status">Gekopieerd. Plak de brief in een nieuwe e-mail.</p>}
+      {copied === 'no' && <p class="muted" role="status">Kopiëren lukt hier niet. Houd uw vinger op de tekst om hem te selecteren.</p>}
+    </div>
+  );
 }
 
 function Example({ from, message, answer, explain }: { from: string; message: string; answer: 'scam' | 'real'; explain: string }) {
@@ -87,7 +122,7 @@ function Example({ from, message, answer, explain }: { from: string; message: st
 }
 
 export function NumberList() {
-  const items = [NUMBERS.fraudstop, NUMBERS.emergency, NUMBERS.police, NUMBERS.digibank];
+  const items = [NUMBERS.fraudstop, NUMBERS.emergency, NUMBERS.police, NUMBERS.docstop, NUMBERS.digibank];
   return (
     <ul class="numbers">
       {items.map((n) => (

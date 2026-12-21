@@ -263,3 +263,17 @@ a.room:hover { border-color: var(--ink-2); }
   .screen { padding: 0; min-height: 0; }
   .noodkaart { max-width: 12cm; break-inside: avoid; }
 }
+
+/* Rooms and missions (0.2) */
+.room-head { display: flex; gap: 14px; align-items: center; }
+.room-head svg { flex: none; color: var(--blue); }
+.mission-row > span { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.mission-row .chip { font-weight: 700; }
+.choice.quiet { font-weight: 600; color: var(--ink-2); }
+.choice-hint { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.bullets { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 18px; line-height: 1.45; }
+.letter { display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.letter-text { margin: 0; white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 16px; line-height: 1.5; background: var(--bg); border-radius: 10px; padding: 12px; user-select: text; -webkit-user-select: text; }
+.small-btn { min-height: 44px; font-size: 16px; padding: 6px 14px; }
+a.choice { text-decoration: none; }
+.letter .h3 { font-weight: 700; font-size: 19px; }

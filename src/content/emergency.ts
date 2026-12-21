@@ -75,4 +75,14 @@ export const SITUATIONS: Situation[] = [
       report,
     ],
   },
+  {
+    id: 'kwijt',
+    label: 'Mijn gsm, portefeuille of identiteitskaart is kwijt of gestolen',
+    actions: [
+      { text: `Bankkaart erbij? Bel Fraudstop: ${NUMBERS.fraudstop.value}`, note: 'Zij blokkeren uw kaarten. Dag en nacht.', tel: NUMBERS.fraudstop.tel },
+      { text: `Identiteitskaart erbij? Bel DOC STOP: ${NUMBERS.docstop.value}`, note: 'Gratis, dag en nacht. Lukt het niet: +32 2 518 21 23.', tel: NUMBERS.docstop.tel },
+      { text: 'Gsm kwijt? Blokkeer uw simkaart en itsme', note: 'Bel uw provider vanaf een andere telefoon. Blokkeer itsme op my.itsme.be/nl/block. Zoek uw gsm via icloud.com/find of google.com/android/find.' },
+      { text: 'Gestolen? Doe aangifte bij de politie', note: 'Vraag het nummer van uw aangifte (pv-nummer). Uw bank en verzekeraar vragen daarnaar.' },
+    ],
+  },
 ];

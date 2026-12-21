@@ -22,6 +22,8 @@ export interface Room {
   /** One line under the room name: what lives in this room. */
   about: string;
   icon: IconName;
+  /** Extra links shown at the bottom of the room screen. */
+  extras?: { label: string; href: string }[];
 }
 
 /** A piece of content inside a mission step. Keep text short: one idea per block. */
@@ -37,7 +39,11 @@ export type Block =
   | { type: 'numbers' }
   /** The form for the person's own emergency card details. */
   | { type: 'card-form' }
-  | { type: 'link'; label: string; href: string };
+  | { type: 'link'; label: string; href: string }
+  /** A short bulleted list. */
+  | { type: 'list'; items: string[] }
+  /** A ready-made letter the person can copy, e.g. a GDPR request. */
+  | { type: 'letter'; title: string; text: string };
 
 export interface Step {
   title: string;
@@ -46,6 +52,16 @@ export interface Step {
   /** Shown after `blocks`, only on that platform. On a computer, both are shown with a heading. */
   ios?: Block[];
   android?: Block[];
+  /** Only show this step for these choices (see Mission.choose). */
+  only?: string[];
+  /** Extra blocks per choice, shown after `blocks`. */
+  byChoice?: Record<string, Block[]>;
+}
+
+export interface ChoiceOption {
+  id: string;
+  label: string;
+  hint?: string;
 }
 
 export interface Mission {
@@ -58,6 +74,10 @@ export interface Mission {
   /** What will change for the person afterwards. Shown before they change anything. */
   changes?: string[];
   needs: string[];
+  /** Ask one question before the steps, e.g. which email provider. Steps can depend on the answer. */
+  choose?: { question: string; options: ChoiceOption[] };
+  /** Button label on the intro for people who don't use this, e.g. "Ik gebruik geen Facebook". */
+  notUsed?: string;
   steps: Step[];
   doneTitle: string;
   /** How daily life works afterwards. */

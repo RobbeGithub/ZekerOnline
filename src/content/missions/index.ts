@@ -1,0 +1,63 @@
+import type { Mission } from '../types';
+import { isSettled, type AppState } from '../../storage';
+import { VOORDEUR } from './voordeur';
+import { RAMEN } from './ramen';
+import { KLUIS } from './kluis';
+import { BRIEVENBUS } from './brievenbus';
+import { WOONKAMER } from './woonkamer';
+import { BUREAU } from './bureau';
+import { GEMEENTEHUIS } from './gemeentehuis';
+import { ZOLDER } from './zolder';
+import { NOODKIT } from './noodkit';
+
+/**
+ * Missions, in Dutch, addressing the person as "u". One file per room.
+ *
+ * House rules for every mission:
+ * 1. Explain WHY before anything else (`why`).
+ * 2. Explain WHAT CHANGES before the person changes anything (`changes`).
+ * 3. Explain how daily life works AFTERWARDS (`doneText`).
+ * 4. One idea per step. Settings paths as `path` blocks.
+ * 5. Never ask for a password, code or bank detail.
+ *
+ * All guides still need testing on real phones: `checkedOn: null` until they are.
+ */
+export const MISSIONS: Mission[] = [
+  ...VOORDEUR,
+  ...RAMEN,
+  ...KLUIS,
+  ...BRIEVENBUS,
+  ...WOONKAMER,
+  ...BUREAU,
+  ...GEMEENTEHUIS,
+  ...ZOLDER,
+  ...NOODKIT,
+];
+
+export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIONS.map((m) => [m.id, m]));
+
+/**
+ * The fixed order of the first run, in order of risk. It starts with steps that cannot lock anyone out,
+ * then the email front door, then the bank's safety nets. After that, the rest follows room by room.
+ */
+export const FIRST_RUN: string[] = [
+  'noodkaart',
+  'oplichting',
+  'updates',
+  'schermslot',
+  'email-wachtwoord',
+  'email-slot',
+  'bank-nummer',
+  'bank-meldingen',
+  'bank-limieten',
+  'bank-nooit',
+  'whatsapp',
+  'herstel',
+];
+
+export const ORDER: string[] = [...FIRST_RUN, ...MISSIONS.map((m) => m.id).filter((id) => !FIRST_RUN.includes(id))];
+
+/** The one "next step" shown on the home screen. */
+export function nextMission(s: AppState): Mission | undefined {
+  return ORDER.map((id) => MISSIONS_BY_ID[id]).find((m) => m && !isSettled(s, m.id));
+}
