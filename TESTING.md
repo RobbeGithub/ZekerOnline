@@ -4,7 +4,7 @@ Four kinds of testing, in this order. The first two matter most: a wrong guide c
 
 ## 1. Get the app on a phone
 
-**Online (best).** Every push to `main` builds the app and puts it on GitHub Pages: https://robbegithub.github.io/zekeronline/. Open that address on the phone, then add it to the home screen:
+**Online (best).** Every push to `main` builds the app and puts it on GitHub Pages: https://robbegithub.github.io/ZekerOnline/. Open that address on the phone, then add it to the home screen:
 
 - iPhone (Safari): share button › **Zet op beginscherm**.
 - Android (Chrome): menu ⋮ › **App installeren** or **Toevoegen aan startscherm**.

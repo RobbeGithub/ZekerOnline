@@ -2,7 +2,7 @@
 
 A free, step-by-step digital safety companion for people who are not tech-savvy. Dutch (Belgium), addressing users as "u".
 
-Live test version: https://robbegithub.github.io/zekeronline/
+Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.1 is a proof of concept: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
@@ -69,7 +69,7 @@ src/
 
 ## Hosting
 
-Every push to `main` deploys to https://robbegithub.github.io/zekeronline/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
+Every push to `main` deploys to https://robbegithub.github.io/ZekerOnline/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
 
 ## Testing
 
