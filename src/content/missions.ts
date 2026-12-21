@@ -34,7 +34,7 @@ const noodkaart: Mission = {
     {
       title: 'Vul uw eigen gegevens in',
       blocks: [
-        { type: 'p', text: 'Deze gegevens blijven op uw gsm. SafeHome stuurt ze nergens naartoe.' },
+        { type: 'p', text: 'Deze gegevens blijven op uw gsm. ZekerOnline stuurt ze nergens naartoe.' },
         { type: 'card-form' },
         { type: 'tip', text: 'U hoeft niet alles in te vullen. U kunt het later altijd aanpassen.' },
       ],

@@ -1,6 +1,8 @@
-# SafeHome
+# ZekerOnline
 
 A free, step-by-step digital safety companion for people who are not tech-savvy. Dutch (Belgium), addressing users as "u".
+
+Live test version: https://robbegithub.github.io/zekeronline/
 
 Version 0.1 is a proof of concept: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
@@ -14,7 +16,7 @@ Version 0.1 is a proof of concept: a web app that can be added to a phone's home
   4. `schermslot`: screen lock code, fingerprint or face, auto-lock.
 - **Is dit oplichting?**: five yes/no questions and a cautious verdict. Never says "safe".
 - **Er ging iets mis**: pick what happened, get numbered actions (Fraudstop 078 170 170, police, Safeonweb, 1700).
-- **Over SafeHome**: the "we will never" promise, privacy, choice of iPhone/Android, reset.
+- **Over ZekerOnline**: the "we will never" promise, privacy, choice of iPhone/Android, reset.
 
 ## Run it
 
@@ -67,7 +69,7 @@ src/
 
 ## Hosting
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
+Every push to `main` deploys to https://robbegithub.github.io/zekeronline/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
 
 ## Testing
 

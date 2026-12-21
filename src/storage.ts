@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Platform } from './content/types';
 
 /**
- * Everything SafeHome knows about the person lives here, on their own device.
+ * Everything ZekerOnline knows about the person lives here, on their own device.
  * There is no server and no account. Nothing in this object ever leaves the device.
  */
 export interface CardData {
@@ -23,7 +23,7 @@ export interface AppState {
   card: CardData;
 }
 
-const KEY = 'safehome:v1';
+const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
   return { v: 1, platform: null, done: {}, progress: {}, card: { bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };

@@ -18,8 +18,8 @@ export default defineConfig(({ mode }) => {
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg'],
             manifest: {
-              name: 'SafeHome',
-              short_name: 'SafeHome',
+              name: 'ZekerOnline',
+              short_name: 'ZekerOnline',
               description: 'Stap voor stap veilig online.',
               lang: 'nl-BE',
               start_url: './',

@@ -15,13 +15,13 @@ export function About() {
     <>
       <main class="screen with-nav">
         <BackLink href="#/" label="Uw huis" />
-        <h1 class="h1">Over SafeHome</h1>
+        <h1 class="h1">Over ZekerOnline</h1>
         <p class="body">
-          SafeHome helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame.
+          ZekerOnline helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame.
         </p>
 
         <section class="card">
-          <h2 class="h3">Wat SafeHome nooit doet</h2>
+          <h2 class="h3">Wat ZekerOnline nooit doet</h2>
           <ul class="needs">
             {[
               'U opbellen',
@@ -35,13 +35,13 @@ export function About() {
               </li>
             ))}
           </ul>
-          <p class="body strong">Vraagt iemand dit “namens SafeHome”? Dan is het oplichting.</p>
+          <p class="body strong">Vraagt iemand dit “namens ZekerOnline”? Dan is het oplichting.</p>
         </section>
 
         <section class="card">
           <h2 class="h3">Uw gegevens</h2>
           <p class="body">
-            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en SafeHome verzamelt niets.
+            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets.
           </p>
         </section>
 

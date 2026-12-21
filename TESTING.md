@@ -1,10 +1,10 @@
-# Testing SafeHome
+# Testing ZekerOnline
 
 Four kinds of testing, in this order. The first two matter most: a wrong guide can confuse or lock out the very people this app is for.
 
 ## 1. Get the app on a phone
 
-**Online (best).** Every push to `main` builds the app and puts it on GitHub Pages: `https://<owner>.github.io/<repo>/`. Open that address on the phone, then add it to the home screen:
+**Online (best).** Every push to `main` builds the app and puts it on GitHub Pages: https://robbegithub.github.io/zekeronline/. Open that address on the phone, then add it to the home screen:
 
 - iPhone (Safari): share button › **Zet op beginscherm**.
 - Android (Chrome): menu ⋮ › **App installeren** or **Toevoegen aan startscherm**.
@@ -54,5 +54,5 @@ The interview guide in the project has more questions and a note sheet you can r
 - Largest text size on the phone: nothing overlaps or gets cut off.
 - VoiceOver (iPhone) or TalkBack (Android) on the home screen and one mission: every button has a sensible name.
 - Offline: open the installed app once, switch to airplane mode, open it again.
-- **Over SafeHome › Alles wissen** really clears progress and the emergency card.
+- **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.

@@ -1,8 +1,8 @@
 {
-  "name": "safehome",
+  "name": "zekeronline",
   "private": true,
   "version": "0.1.0",
-  "description": "SafeHome: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
+  "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -40,10 +40,10 @@ export function Home() {
       <main class="screen with-nav">
         <header class="topbar">
           <div>
-            <div class="brand">SafeHome</div>
+            <div class="brand">ZekerOnline</div>
             <h1 class="h1">{greeting()}</h1>
           </div>
-          <a class="icon-btn" href="#/over" aria-label="Over SafeHome en instellingen">
+          <a class="icon-btn" href="#/over" aria-label="Over ZekerOnline en instellingen">
             <Icon name="menu" />
           </a>
         </header>
