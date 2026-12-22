@@ -84,13 +84,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## Tester feedback button (version 0.7)
+## Tester feedback (version 0.7)
 
-Under every step: "Klopt deze stap niet met uw scherm? Meld het." It builds a report with the mission, step, choice, phone type, system, browser, screen size and text size. Testers add a note and send it themselves (share menu: WhatsApp, mail or sms; or copy; or GitHub). Turn it off after the pilot with `SHOW_FEEDBACK` in `src/config.ts`; set `FEEDBACK_EMAIL` there to add a direct mail button.
+Under every step: "Klopt iets niet, of is het onduidelijk? Laat het ons weten." The tester picks what goes wrong (screen looks different, can't find a button or menu, doesn't understand, something else), may add a note and a name or email address, and taps "Verstuur". The report is emailed to the address in `src/config.ts` through FormSubmit (formsubmit.co, free form-to-email relay): one tap, no mail app needed. It contains the mission, step, choice, phone type, system, browser, screen and text size, and never anything from the emergency card. If sending fails (no internet), the tester can retry or use their mail app.
 
-- [ ] The share menu opens on your phone and the text arrives complete in WhatsApp.
-- [ ] The report never contains names or numbers from the emergency card.
-- [ ] The GitHub link opens the "Uitleg klopt niet" form with the fields filled in.
+**One-time setup:** send the first report yourself. FormSubmit then emails you an "Activate Form" button (check the junk folder). The app shows "niet verstuurd" for that first report; after activation every report arrives. FormSubmit also sends a random string: put it in `FEEDBACK_FORMSUBMIT_ID` in `src/config.ts` so your address is no longer visible in the code. Turn the button off after the pilot with `SHOW_FEEDBACK`.
+
+- [ ] A report arrives in your inbox, with the reply address of the tester if they gave one.
+- [ ] Without internet: "niet verstuurd", and "Verstuur met uw mailapp" works.
+- [ ] Large text: the form fits on the screen.
 
 ## Search (version 0.6)
 

@@ -53,7 +53,7 @@ export function Intro() {
         <ul class="bullets">
           <li>Nooit vragen naar uw wachtwoorden, codes of bankgegevens.</li>
           <li>Nooit naar u bellen of u een bericht sturen.</li>
-          <li>Niets doorsturen: wat u invult, blijft op deze gsm.</li>
+          <li>Niets doorsturen: wat u invult, blijft op deze gsm. Alleen een melding die u zelf verstuurt, gaat naar de makers.</li>
         </ul>
         <p class="body">Vraagt iemand ‘namens ZekerOnline’ toch om een code? Dan is het oplichting.</p>
       </section>

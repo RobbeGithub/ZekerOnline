@@ -42,7 +42,7 @@ export function About() {
         <section class="card">
           <h2 class="h3">Uw gegevens</h2>
           <p class="body">
-            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets.
+            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
           </p>
         </section>
 

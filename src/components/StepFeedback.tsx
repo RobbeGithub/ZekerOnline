@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { APP_VERSION, FEEDBACK_EMAIL, FEEDBACK_GITHUB, SHOW_FEEDBACK } from '../config';
+import { APP_VERSION, FEEDBACK_EMAIL, FEEDBACK_ENDPOINT, SHOW_FEEDBACK } from '../config';
 import { deviceSummary } from '../device';
 import { Icon } from './Icon';
 
@@ -11,113 +11,156 @@ interface Props {
   stepTitle: string;
   /** e.g. 'Gmail' or 'Windows', when the mission asked for a choice */
   choiceLabel?: string;
-  /** 'iPhone' or 'Android-gsm': the explanation that was shown */
+  /** 'iPhone' or 'Android-gsm': the phone type chosen in the app */
   platformLabel?: string;
 }
 
+const REASONS = ['Mijn scherm ziet er anders uit', 'Ik vind een knop of menu niet', 'Ik begrijp de uitleg niet', 'Iets anders'];
+
+type Status = 'closed' | 'open' | 'sending' | 'sent' | 'failed';
+
 /**
- * "Klopt deze stap niet met uw scherm?" A ready-made report the tester sends themselves.
- * Nothing leaves the phone unless the tester picks an app in the share menu, mails it or opens GitHub.
+ * "Klopt iets niet, of is het onduidelijk?" One tap sends a short report by email to the makers.
+ * Only what the person writes, plus which step and what kind of device. Never anything from the emergency card.
  */
 export function StepFeedback(p: Props) {
-  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<Status>('closed');
+  const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
+  const [who, setWho] = useState('');
   const [device, setDevice] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [hint, setHint] = useState('');
 
   useEffect(() => {
-    if (open && !device) deviceSummary().then(setDevice);
-  }, [open, device]);
+    if (status === 'open' && !device) deviceSummary().then(setDevice);
+  }, [status, device]);
 
   if (!SHOW_FEEDBACK) return null;
 
-  const stepLine = `Stap ${p.stepNumber} van ${p.stepTotal}: ${p.stepTitle}`;
-  const lines = [
-    'ZekerOnline: uitleg klopt niet met mijn scherm',
-    `Opdracht: ${p.missionTitle} (${p.missionId})`,
-    stepLine,
-    p.choiceLabel ? `Keuze: ${p.choiceLabel}` : '',
-    p.platformLabel ? `Uitleg voor: ${p.platformLabel}` : '',
-    `Toestel: ${device || '…'}`,
-    `Versie ZekerOnline: ${APP_VERSION}`,
-    '',
-    `Wat ik anders zie: ${note.trim() || '(nog niets ingevuld)'}`,
-  ].filter((l, i) => l !== '' || i === 7);
-  const text = lines.join('\n');
+  const fields: [string, string][] = [
+    ['Wat loopt er mis', reason || '(niet gekozen)'],
+    ['Toelichting', note.trim() || '(niets geschreven)'],
+    ['Opdracht', `${p.missionTitle} (${p.missionId})`],
+    ['Stap', `${p.stepNumber} van ${p.stepTotal}: ${p.stepTitle}`],
+    ...(p.choiceLabel ? ([['Keuze', p.choiceLabel]] as [string, string][]) : []),
+    ...(p.platformLabel ? ([['Uitleg voor', p.platformLabel]] as [string, string][]) : []),
+    ['Toestel', device || 'onbekend'],
+    ['Versie ZekerOnline', APP_VERSION],
+    ['Van', who.trim() || '(niet ingevuld)'],
+  ];
+  const plain = fields.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const subject = `ZekerOnline melding: ${p.missionTitle}, stap ${p.stepNumber}`;
 
-  const githubUrl = (() => {
-    const q = new URLSearchParams({
-      template: 'uitleg-klopt-niet.yml',
-      title: `[Uitleg] ${p.missionTitle}, stap ${p.stepNumber}`,
-      missie: 'Iets anders',
-      stap: `${stepLine} (${p.missionId})`,
-      toestel: device,
-      wat: `${note.trim()}\n\n---\n${text}`,
-    });
-    return `${FEEDBACK_GITHUB}?${q.toString()}`;
-  })();
-
-  const share = async () => {
-    const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
-    if (nav.share) {
-      try {
-        await nav.share({ title: 'ZekerOnline: uitleg klopt niet', text });
-        return;
-      } catch (e) {
-        if ((e as DOMException).name === 'AbortError') return;
-      }
+  const send = async () => {
+    if (!reason && !note.trim()) {
+      setHint('Kies eerst wat er misloopt, of schrijf iets.');
+      return;
     }
-    await copy();
-  };
-
-  const copy = async () => {
+    setHint('');
+    setStatus('sending');
+    const body: Record<string, string> = { _subject: subject, _template: 'table', _captcha: 'false', _honey: '' };
+    for (const [k, v] of fields) body[k] = v;
+    const mail = who.match(/[^\s<>(),;]+@[^\s<>(),;]+\.[a-z]{2,}/i);
+    if (mail) body._replyto = mail[0];
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
+      const res = await fetch(FEEDBACK_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+      setStatus(res.ok && String(data.success) === 'true' ? 'sent' : 'failed');
     } catch {
-      /* the text is visible on screen; people can select it */
+      setStatus('failed');
     }
   };
 
-  if (!open) {
+  if (status === 'closed') {
     return (
-      <button type="button" class="feedback-toggle" onClick={() => setOpen(true)}>
-        Klopt deze stap niet met uw scherm? Meld het.
+      <button type="button" class="feedback-toggle" onClick={() => setStatus('open')}>
+        Klopt iets niet, of is het onduidelijk? Laat het ons weten.
       </button>
     );
   }
 
+  if (status === 'sent') {
+    return (
+      <section class="card feedback" aria-live="polite">
+        <div class="note good">
+          <Icon name="check" size={22} />
+          <span>Bedankt! Uw melding is verstuurd. U kunt gewoon verder met de opdracht.</span>
+        </div>
+        <button type="button" class="feedback-toggle" onClick={() => setStatus('closed')}>
+          Sluiten
+        </button>
+      </section>
+    );
+  }
+
   return (
-    <section class="card feedback" aria-label="Meld een probleem met deze stap">
-      <h2 class="h3">Meld het aan de makers</h2>
+    <section class="card feedback" aria-label="Laat ons weten wat er misloopt">
+      <h2 class="h3">Wat loopt er mis bij deze stap?</h2>
+      <div class="choice-list" role="radiogroup" aria-label="Wat loopt er mis?">
+        {REASONS.map((r) => (
+          <button
+            type="button"
+            key={r}
+            role="radio"
+            aria-checked={reason === r}
+            class={`choice small-choice${reason === r ? ' selected' : ''}`}
+            onClick={() => { setReason(r); setHint(''); }}
+          >
+            <span>{r}</span>
+            {reason === r && <Icon name="check" size={22} strokeWidth={2.4} />}
+          </button>
+        ))}
+      </div>
+
       <label class="small-label" for="fb-note">
-        Wat ziet u anders? Bijvoorbeeld: welke woorden staan er op uw scherm? (mag leeg blijven)
+        <strong>Vertel er iets meer over</strong> (mag leeg blijven)
+        <span class="muted small block">Bijvoorbeeld: welke woorden ziet u op uw scherm?</span>
       </label>
       <textarea id="fb-note" class="feedback-note" rows={3} value={note} onInput={(e) => setNote((e.target as HTMLTextAreaElement).value)} />
-      <p class="small-label">Dit wordt verstuurd, en niets anders:</p>
-      <pre class="feedback-preview">{text}</pre>
-      <div class="note warn">
-        <Icon name="alert" size={22} />
-        <span>Zet er nooit een wachtwoord, code of bankgegeven in. Er gaat niets vanzelf weg: u kiest zelf hoe u het verstuurt.</span>
+
+      <label class="small-label" for="fb-who">
+        <strong>Uw naam of e-mailadres</strong> (mag leeg blijven)
+        <span class="muted small block">Dan kunnen we u iets terugvragen.</span>
+      </label>
+      <input id="fb-who" class="feedback-note" type="text" autocomplete="off" value={who} onInput={(e) => setWho((e.target as HTMLInputElement).value)} />
+
+      <div class="note tip">
+        <Icon name="info" size={22} />
+        <span>Schrijf hier nooit een wachtwoord, code of bankgegeven.</span>
       </div>
-      <p class="muted small">Tip: maak ook een schermafbeelding van uw scherm, en stuur die mee.</p>
-      <button type="button" class="btn primary" onClick={share}>
-        Versturen via WhatsApp, mail of sms
+
+      <details class="feedback-details">
+        <summary>Wat sturen we mee?</summary>
+        <p class="small-label">
+          Welke opdracht en stap dit is, en welk soort toestel, systeem en browser u gebruikt. Niets van uw noodkaart. Uw melding gaat per
+          e-mail naar de makers van ZekerOnline, via de gratis doorstuurdienst FormSubmit.
+        </p>
+        <pre class="feedback-preview">{plain}</pre>
+      </details>
+
+      {hint && <p class="feedback-hint" role="alert">{hint}</p>}
+
+      {status === 'failed' && (
+        <div class="note warn" role="alert">
+          <Icon name="alert" size={22} />
+          <span>Uw melding is niet verstuurd. Heeft u internet? Probeer het nog eens.</span>
+        </div>
+      )}
+
+      <button type="button" class="btn primary" onClick={send} disabled={status === 'sending'}>
+        {status === 'sending' ? 'Bezig met versturen…' : status === 'failed' ? 'Probeer opnieuw' : 'Verstuur'}
       </button>
-      {FEEDBACK_EMAIL && (
-        <a class="btn secondary" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent('ZekerOnline: uitleg klopt niet')}&body=${encodeURIComponent(text)}`}>
-          Versturen per mail
+      {status === 'failed' && (
+        <a class="btn secondary" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plain)}`}>
+          Verstuur met uw mailapp
         </a>
       )}
-      <button type="button" class="btn secondary" onClick={copy}>
-        {copied ? 'Gekopieerd' : 'Kopieer de tekst'}
-      </button>
-      <a class="btn secondary quiet" href={githubUrl} target="_blank" rel="noopener">
-        Melden op GitHub (voor wie een account heeft)
-      </a>
-      <button type="button" class="feedback-toggle" onClick={() => setOpen(false)}>
-        Sluiten
+      <button type="button" class="feedback-toggle" onClick={() => setStatus('closed')}>
+        Annuleren
       </button>
     </section>
   );

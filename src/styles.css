@@ -326,3 +326,8 @@ html { overflow-wrap: break-word; }
 .small-label { font-size: 16px; margin: 0; overflow-wrap: anywhere; }
 .feedback-note { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 10px; border: 2px solid var(--line-2); border-radius: 10px; background: var(--card); color: var(--ink); }
 .feedback-preview { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; font-size: 15px; line-height: 1.45; background: var(--bg); border-radius: 10px; padding: 10px; }
+.small-choice { min-height: 52px; font-size: 17px; }
+.block { display: block; }
+.feedback-hint { margin: 0; color: var(--red); font-weight: 700; font-size: 16px; }
+.feedback-details summary { cursor: pointer; color: var(--blue); font-size: 16px; min-height: 44px; display: flex; align-items: center; }
+.feedback-details[open] { display: flex; flex-direction: column; gap: 8px; }
