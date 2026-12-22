@@ -4,11 +4,7 @@ import { useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
-
-function shortDate(iso: string): string {
-  const [y, m, d] = iso.split('-');
-  return `${Number(d)}/${Number(m)}/${y}`;
-}
+import { shortDate } from '../format';
 
 export function RoomScreen({ id }: { id: string }) {
   const s = useAppState();

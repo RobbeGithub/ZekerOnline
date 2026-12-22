@@ -149,7 +149,7 @@ export const oplichting: Mission = {
     {
       title: 'Oefen: is dit oplichting?',
       blocks: [
-        { type: 'p', text: 'Lees elk bericht. Tik op wat u denkt.' },
+        { type: 'p', text: 'Lees elk bericht en kies: echt, of oplichting?' },
         {
           type: 'example',
           from: 'Onbekend nummer',

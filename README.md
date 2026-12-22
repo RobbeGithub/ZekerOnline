@@ -4,7 +4,14 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.10 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.11 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.11
+
+- **Print a mission** (`#/afdrukken/<id>`): "Liever op papier? Druk de stappen af" under every mission intro and step. The preview screen asks for the choice (email provider, browser…) and the device (iPhone, Android-gsm or both), without changing the app's own settings, and shows the sheet as it will be printed.
+- The printout has every step with a box to tick, the menu paths one tap per line, "Gelukt als" lines, and the end text. Interactive parts get a paper version: links become "Typ zelf in: <address>", practice messages get their answers at the back, the emergency-card form becomes lines to fill in (filled in where the person already did), contacts become a list of names and numbers. Difficult words are underlined once and explained at the back. A footer gives 1700 and Fraudstop.
+- **House overview** (`#/overzicht`, linked from the home screen and search): all rooms and missions on one A4 page, in two columns, with the date each mission was done, "niet nodig", or the step someone is on. It contains no passwords or codes.
+- Print layout in `src/styles.css` (`.paper…`); screens in `src/screens/PrintMission.tsx` and `src/screens/Overview.tsx`.
 
 ## What's new in 0.10
 

@@ -14,6 +14,8 @@ import { Receive } from './screens/Receive';
 import { useAppState } from './storage';
 import { GlossaryProvider } from './components/Glossary';
 import { Glossary } from './screens/Glossary';
+import { PrintMission } from './screens/PrintMission';
+import { Overview } from './screens/Overview';
 
 export function App() {
   return (
@@ -47,6 +49,10 @@ function Screen() {
       return <Transfer key={`${route.goId}-${route.goStep}`} goId={route.goId} goStep={route.goStep} />;
     case 'receive':
       return <Receive key={route.payload ?? ''} payload={route.payload} />;
+    case 'print':
+      return <PrintMission key={route.id} id={route.id} />;
+    case 'overview':
+      return <Overview />;
     case 'card':
       return <EmergencyCard />;
     case 'about':

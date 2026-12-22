@@ -13,6 +13,8 @@ export type Route =
   | { name: 'transfer'; goId?: string; goStep?: number }
   | { name: 'receive'; payload?: string }
   | { name: 'card' }
+  | { name: 'print'; id: string }
+  | { name: 'overview' }
   | { name: 'about' };
 
 /** Hash routes keep the app a plain static site: no server rewrites needed. */
@@ -39,6 +41,10 @@ export function parseRoute(hash: string): Route {
       return second === 'naar' && third ? { name: 'transfer', goId: third, goStep: Number(fourth) || 0 } : { name: 'transfer' };
     case 'ontvang':
       return { name: 'receive', payload: second };
+    case 'afdrukken':
+      return second ? { name: 'print', id: second } : { name: 'overview' };
+    case 'overzicht':
+      return { name: 'overview' };
     case 'noodkaart':
       return { name: 'card' };
     case 'over':

@@ -357,3 +357,85 @@ html { overflow-wrap: break-word; }
   border: 2px solid var(--blue); background: var(--card); color: var(--blue); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 .read-aloud.on { background: var(--blue); color: #fff; position: sticky; top: 8px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
 .reading { background: var(--blue-tint); box-shadow: 0 0 0 6px var(--blue-tint); border-radius: 6px; transition: background 0.2s; }
+
+/* 0.11: printing a mission and the house overview.
+   On screen the sheet is a white page preview; on paper only the sheet is printed. */
+.print-controls { display: flex; flex-direction: column; gap: 14px; }
+.paper {
+  background: #fff; color: #111; border: 1px solid var(--line-2); border-radius: 6px; padding: 18px 16px;
+  font-size: 16px; line-height: 1.45; display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.paper p, .paper ul, .paper ol, .paper dl { margin: 0; }
+.paper ul, .paper ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+.paper * { overflow-wrap: anywhere; }
+.paper-head { display: flex; flex-direction: column; gap: 4px; border-bottom: 2px solid #111; padding-bottom: 10px; }
+.paper-brand { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #444; }
+.paper-title { margin: 0; font-size: 24px; line-height: 1.2; }
+.paper-meta, .paper-small { font-size: 13px; color: #444; }
+.paper-section, .paper-step, .paper-part { display: flex; flex-direction: column; gap: 8px; }
+.paper-step { border-top: 1px solid #bbb; padding-top: 12px; }
+.paper-h2 { margin: 0; font-size: 19px; line-height: 1.25; break-after: avoid; page-break-after: avoid; }
+.paper-h3 { margin: 4px 0 0; font-size: 16px; break-after: avoid; page-break-after: avoid; }
+.paper-step-title { display: flex; gap: 10px; align-items: flex-start; }
+.paper-box {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 0.95em; height: 0.95em; border: 2px solid #111; border-radius: 3px; margin-top: 0.12em; color: #111;
+}
+.paper-path { list-style: none; padding: 8px 10px !important; border: 1.5px solid #888; border-radius: 6px; gap: 3px !important; }
+.paper-path li { display: flex; gap: 8px; align-items: baseline; }
+.paper-path .path-mark { color: #555; }
+.paper-note { border-left: 4px solid #888; padding: 2px 0 2px 10px; }
+.paper-warn { border-left-color: #111; }
+.paper-ok { border-left-style: double; border-left-width: 5px; }
+.paper-term { text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.paper-example { display: flex; flex-direction: column; gap: 6px; }
+.paper-bubble { border: 1.5px solid #888; border-radius: 10px; padding: 8px 10px; }
+.paper-numbers { list-style: none; padding-left: 0 !important; gap: 6px !important; }
+.paper-numbers li { display: flex; flex-direction: column; }
+.paper-numbers span { font-size: 14px; color: #333; }
+.paper-fill { display: flex; flex-direction: column; gap: 12px; }
+.paper-fill dt { font-size: 14px; color: #333; }
+.paper-fill dd { margin: 0; min-height: 1.6em; border-bottom: 1.5px solid #111; font-weight: 700; }
+.paper-link { padding-left: 10px; border-left: 4px solid #ccc; }
+.paper-url { font-weight: 700; }
+.paper-letter { display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #888; border-radius: 6px; padding: 10px; }
+.paper-letter pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.45; }
+.paper-terms { display: flex; flex-direction: column; gap: 8px; }
+.paper-terms dt { font-weight: 700; }
+.paper-terms dd { margin: 0; }
+.paper-foot { border-top: 2px solid #111; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.paper-done { border-top: 1px solid #bbb; padding-top: 12px; }
+/* House overview */
+.paper-rooms { display: flex; flex-direction: column; gap: 12px; }
+.paper-room { display: flex; flex-direction: column; gap: 4px; }
+.paper-room .paper-h2 { font-size: 17px; }
+.paper-room-status { font-size: 13px; font-weight: 400; color: #444; }
+.paper-missions { list-style: none; padding-left: 0 !important; gap: 3px !important; font-size: 15px; }
+.paper-missions li { display: flex; gap: 8px; align-items: flex-start; }
+.paper-status { color: #444; font-size: 0.92em; }
+
+@page { margin: 14mm 14mm 16mm; }
+@media print {
+  .print-screen { max-width: none; padding: 0; gap: 0; }
+  .term-sheet { display: none !important; }
+  .paper { border: 0; border-radius: 0; box-shadow: none; padding: 0; font-size: 12.5pt; line-height: 1.4; gap: 9pt; color: #000; }
+  .paper-title { font-size: 20pt; }
+  .paper-h2 { font-size: 14.5pt; }
+  .paper-h3 { font-size: 12.5pt; }
+  .paper-meta, .paper-small { font-size: 10pt; }
+  .paper-numbers span, .paper-fill dt { font-size: 11pt; }
+  .paper-letter pre { font-size: 11pt; }
+  .paper-foot { font-size: 10.5pt; }
+  .paper-path, .paper-note, .paper-example, .paper-letter, .paper-link, .paper-numbers li, .paper-fill div, .paper-terms div, .paper-missions li { break-inside: avoid; page-break-inside: avoid; }
+  .paper-step { padding-top: 9pt; }
+  .paper-section, .paper-step, .paper-part { gap: 6pt; }
+  /* The overview fits on one page: two columns, smaller type */
+  .paper-overview { font-size: 11pt; gap: 7pt; }
+  .paper-overview .paper-title { font-size: 17pt; }
+  .paper-overview .paper-rooms { display: block; column-count: 2; column-gap: 9mm; }
+  .paper-overview .paper-room { break-inside: avoid; page-break-inside: avoid; margin-bottom: 7pt; gap: 2pt; }
+  .paper-overview .paper-room .paper-h2 { font-size: 12.5pt; }
+  .paper-overview .paper-missions { font-size: 10.5pt; gap: 1.5pt !important; }
+  .paper-overview .paper-foot { font-size: 9.5pt; }
+}

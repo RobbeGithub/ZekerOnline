@@ -172,6 +172,8 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
         )}
         <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Liever later</a>
       </div>
+
+      <PrintLink id={mission.id} />
     </main>
     </GlossaryScope>
   );
@@ -288,6 +290,7 @@ function StepView(props: {
         <Icon name="laptop" size={20} />
         Lees deze stap op een tablet of tweede gsm
       </a>
+      <PrintLink id={mission.id} />
 
       <StepFeedback
         key={`${mission.id}-${index}`}
@@ -301,6 +304,15 @@ function StepView(props: {
       />
     </main>
     </GlossaryScope>
+  );
+}
+
+function PrintLink({ id }: { id: string }) {
+  return (
+    <a class="handoff-link" href={`#/afdrukken/${id}`}>
+      <Icon name="printer" size={20} />
+      Liever op papier? Druk de stappen af
+    </a>
   );
 }
 

@@ -104,6 +104,10 @@ export function Home() {
               );
             })}
           </div>
+          <a class="handoff-link" href="#/overzicht">
+            <Icon name="printer" size={20} />
+            Overzicht van alle opdrachten
+          </a>
         </section>
 
         <p class="beta-note">

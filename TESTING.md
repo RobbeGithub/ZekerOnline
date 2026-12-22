@@ -84,6 +84,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Printing (version 0.11)
+
+- [ ] On a mission, "Liever op papier? Druk de stappen af" opens the preview; "Afdrukken" opens the phone's print window (Android: Chrome and Brave; iPhone: Safari and the home-screen icon).
+- [ ] Nothing happens on "Afdrukken"? Note which browser. The screen's tip (browser menu › Delen › Afdrukken) should work instead.
+- [ ] "Opslaan als pdf" gives a readable file; printed on A4, the text is large enough for the tester.
+- [ ] Switching iPhone / Android-gsm / Allebei changes the sheet, not the app's own setting.
+- [ ] Home › "Overzicht van alle opdrachten": fits on one A4 page; the ticks and dates match the app.
+- [ ] Ask a tester to follow one mission on paper only: which sentence only makes sense in the app?
+
 ## Read aloud (version 0.10)
 
 - [ ] Android, Chrome: "Lees voor" appears under the title; the voice is Dutch and sounds Belgian or at least Dutch, not English.
