@@ -47,6 +47,9 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | FSMA warnings and search | fsma.be |
 | Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin) |
+| Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com, myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
+| The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
+| Solidaris and other health insurers: add their real address | Their own website |
 | Every app link in `src/content/banks.ts` (opens the right official app?) | Tap each link on an iPhone and an Android phone |
 | Microsoft Authenticator links (`email-slot`) | App Store and Play Store, maker Microsoft Corporation |
 | `LATEST_IOS` and `OLD_ANDROID` in `src/components/SystemCheck.tsx` | Apple (new iOS each September), Android security bulletins |
@@ -83,6 +86,16 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## Is dit oplichting? (version 0.12)
+
+- [ ] Take a real false message (or one from safeonweb.be). Tap "Een bericht", choose the sender: is it clear which part of the address to compare?
+- [ ] Do the same with a real message from your bank or bpost. The advice should be careful, not alarming.
+- [ ] "Een telefoontje" › your own bank: it's first in the list if it's on the emergency card, and the button opens the phone app with the right number.
+- [ ] "Plak het bericht": copy a text message and tap "Plakken" (Chrome and Brave ask permission the first time; iPhone shows a small "Plak" button). Without permission, pasting in the box by hand works too.
+- [ ] The phone's back button goes one step back each time.
+- [ ] With someone outside IT: can they find the right sender without help? Which sender did they miss? Add it to `src/content/senders.ts`.
+- [ ] A message gets the wrong answer? Add it to `scripts/scam-check.ts` first, then fix `src/scam.ts`.
 
 ## Printing (version 0.11)
 

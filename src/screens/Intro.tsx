@@ -42,7 +42,7 @@ export function Intro() {
       <section class="card intro-section">
         <h2 class="h3">Altijd onderaan uw scherm</h2>
         <ul class="bullets">
-          <li><strong>Is dit oplichting?</strong> Twijfelt u over een bericht of een telefoontje? Vijf vragen helpen u kiezen.</li>
+          <li><strong>Is dit oplichting?</strong> Kreeg u een verdacht bericht of telefoontje? U ziet het echte adres of nummer, en wat u best doet.</li>
           <li><strong>Er ging iets mis:</strong> wat u meteen doet als u toch op iets tikte, iets betaalde of een code gaf.</li>
           <li><strong>Noodkaart:</strong> de belangrijkste nummers, om af te drukken.</li>
         </ul>

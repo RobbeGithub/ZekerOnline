@@ -89,7 +89,8 @@ export function collectUnits(root: HTMLElement): ReadUnit[] {
       const msg = (el.textContent ?? '').replace(from, '');
       text = `Bericht van ${from}: ${msg} Is dit echt, of oplichting? Tik op uw antwoord.`;
     } else {
-      text = el.textContent ?? '';
+      // data-say: what to say when the text on screen doesn't work by ear (addresses side by side, a number in a button).
+      text = el.dataset.say ?? el.textContent ?? '';
     }
     text = forSpeech(text);
     if (text) units.push({ el, text });

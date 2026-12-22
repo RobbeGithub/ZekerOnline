@@ -6,4 +6,5 @@ dist-preview
 tests/screens/missions.json
 tests/screens/pdf/
 tests/screens/*.png
+tests/screens/shots/
 __pycache__/

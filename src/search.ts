@@ -13,6 +13,7 @@ import { SITUATIONS } from './content/emergency';
 import { NUMBERS } from './content/numbers';
 import { MISSION_KEYWORDS, NUMBER_KEYWORDS, SCREENS, SITUATION_KEYWORDS, URGENT_WORDS } from './content/keywords';
 import { GLOSSARY } from './content/glossary';
+import { SENDERS } from './content/senders';
 
 const STOP = new Set(
   'de het een en of ik mijn me mij m u uw is zijn ben was van in op aan met voor naar te dat die dit wat hoe er om niet geen kan kun wil moet ook nog al bij als je jij mn we wij ons hij zij ze wordt werd heb heeft hebben gaat doe doen wie waar waarom zo maar dan door over uit tot nu iets iemand graag'.split(' '),
@@ -144,6 +145,16 @@ export function buildIndex(): SearchDoc[] {
     addWords(words, sc.label, 5);
     sc.keywords.forEach((k) => addWords(words, k, 4));
     docs.push({ kind: 'screen', id: sc.href, label: sc.label, href: sc.href, words, phrases: sc.keywords.map(normalize) });
+  }
+
+  // "belfius", "sms van bpost", "kbc belt": straight to that sender in "Is dit oplichting?".
+  for (const s of SENDERS) {
+    const words = new Map<string, number>();
+    addWords(words, s.name, 5);
+    s.words.forEach((w) => addWords(words, w, 4));
+    // Low weight: only helps when the sender is named too.
+    addWords(words, 'bericht sms mail link belt belde gebeld telefoon oproep vals echt adres', 1);
+    docs.push({ kind: 'screen', id: `sender:${s.id}`, label: `Bericht of telefoontje van ${s.name}: kijk het na`, href: `#/oplichting/bericht/${s.id}`, words, phrases: s.words.map(normalize) });
   }
 
   for (const g of GLOSSARY) {

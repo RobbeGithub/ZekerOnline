@@ -33,4 +33,4 @@ People search in their own words. Add everyday words, brand names and problem de
 
 - A new block type needs a screen version (`src/components/Blocks.tsx`) and a paper version (`PaperBlock` in `src/screens/PrintMission.tsx`).
 - No regex lookbehind (`(?<=`, `(?<!`): iOS 15 can't parse it and the whole app would fail to load. CI checks the build for it.
-- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:glossary`.
+- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:glossary`.

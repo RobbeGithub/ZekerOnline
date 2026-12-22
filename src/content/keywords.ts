@@ -81,7 +81,8 @@ export interface ScreenEntry {
 }
 
 export const SCREENS: ScreenEntry[] = [
-  { href: '#/oplichting', label: 'Is dit oplichting? Vijf vragen', keywords: ['is dit oplichting', 'echt of vals', 'verdacht', 'verdacht bericht', 'phishing', 'controleren', 'check', 'sms', 'mail', 'oproep'] },
+  { href: '#/oplichting', label: 'Is dit oplichting? Kijk een bericht of telefoontje na', keywords: ['is dit oplichting', 'echt of vals', 'verdacht', 'verdacht bericht', 'phishing', 'controleren', 'check', 'sms', 'mail', 'oproep', 'echt adres', 'valse link', 'link nakijken', 'link controleren'] },
+  { href: '#/oplichting/plakken', label: 'Plak een verdacht bericht of telefoonnummer', keywords: ['plakken', 'kopiëren', 'bericht plakken', 'link plakken', 'nummer nakijken', 'telefoonnummer nakijken', 'nummer controleren', 'wie belde mij', 'van wie is dit nummer', 'onbekend nummer', 'link controleren'] },
   { href: '#/hulp', label: 'Er ging iets mis: wat nu?', keywords: ['er ging iets mis', 'hulp', 'help', 'probleem', 'fout', 'nood', 'wat nu'] },
   { href: '#/noodkaart', label: 'Uw noodkaart', keywords: ['noodkaart', 'nummers', 'noodnummers', 'printen', 'afdrukken', 'contacten'] },
   { href: '#/bekeken', label: 'Voelt u zich bekeken door iemand?', keywords: ['bekeken', 'gevolgd', 'volgt', 'volgen', 'achtervolgd', 'bespied', 'controleert', 'gecontroleerd', 'partner', 'ex', 'stalker', 'jaloers', 'meelezen', 'tracker'] },

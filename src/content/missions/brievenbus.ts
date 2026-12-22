@@ -129,7 +129,9 @@ export const smsOproepen: Mission = {
     {
       title: 'Stuur verdachte berichten door',
       blocks: [
-        { type: 'p', text: 'Maak een schermafbeelding van het bericht en mail die naar verdacht@safeonweb.be. Safeonweb laat de valse links blokkeren. Zo beschermt u anderen. Verwijder het bericht daarna.' },
+        { type: 'p', text: 'Weet u niet of een sms echt is? Kijk eerst het echte adres van de afzender na.' },
+        { type: 'link', label: 'Kijk het na in ‘Is dit oplichting?’', href: '#/oplichting' },
+        { type: 'p', text: 'Is de sms vals? Maak een schermafbeelding van het bericht en mail die naar verdacht@safeonweb.be. Safeonweb laat de valse links blokkeren. Zo beschermt u anderen. Verwijder het bericht daarna.' },
         { type: 'link', label: 'Mail naar verdacht@safeonweb.be', href: 'mailto:verdacht@safeonweb.be' },
         { type: 'tip', text: 'U krijgt geen persoonlijk antwoord. Dat is normaal: Safeonweb krijgt elke dag duizenden berichten.' },
       ],
@@ -169,6 +171,8 @@ export const emailSpam: Mission = {
         { type: 'p', text: 'Bovenaan de mail staat een naam, zoals ‘KBC Bank’. Die naam kan iedereen kiezen. Het echte e-mailadres staat erachter.' },
         { type: 'list', items: ['Op een gsm: tik op de naam van de afzender. Dan ziet u het adres.', 'Op een computer: het adres staat meestal naast de naam, tussen < en >.'] },
         { type: 'p', text: 'Eindigt het adres niet op de echte website van de afzender, zoals @kbc.be of @bpost.be? Dan is de mail vals. ‘KBC Bank’ met het adres info@kbc-veilig-online.com is vals.' },
+        { type: 'p', text: 'Kent u het echte adres van de afzender niet? ZekerOnline toont het u, voor uw bank, bpost, de overheid en veel andere bedrijven.' },
+        { type: 'link', label: 'Kijk het echte adres na in ‘Is dit oplichting?’', href: '#/oplichting/bericht' },
         {
           type: 'example',
           from: 'bpost <levering@bpost-pakket-info.com>',

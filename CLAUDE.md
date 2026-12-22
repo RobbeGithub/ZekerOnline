@@ -20,17 +20,18 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 ## Code map
 
 - `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms, glossary, search keywords. Types in `content/types.ts`.
-- `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/noodkaart`, `#/over`…).
+- `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/noodkaart`, `#/over`…).
 - `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper. **A new block type needs both.**
 - `src/storage.ts`: state in localStorage key `zekeronline:v1`, merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
 - `src/search.ts` + `src/content/keywords.ts`: on-device search. New screens go in `SCREENS`, with a test query in `scripts/search-check.ts`.
-- `src/speech.ts` + `src/components/ReadAloud.tsx`: read aloud. `collectUnits` decides what is read; new markup may need a selector there.
+- `src/content/senders.ts` + `src/scam.ts`: "Is dit oplichting?" (screens `ScamCheck`, `ScamPaste`, `ScamQuestions`; shared parts in `components/ScamParts.tsx`). Only add an address found on the organisation's own site or an official source. New kinds of messages: first a case in `scripts/scam-check.ts`, then the rule.
+- `src/speech.ts` + `src/components/ReadAloud.tsx`: read aloud. `collectUnits` decides what is read; new markup may need a selector there, and `data-say` gives an element its own spoken text.
 - `src/config.ts`: `APP_VERSION`, feedback settings (FormSubmit random ID; Robbe's address is not in the code, but it is in two old commits).
 
 ## Release procedure
 
 1. `npm run build` (generates the third-party notices, type-checks, builds).
-2. `npm run check:search`, `npm run check:transfer`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
+2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
 3. Screen tests at 390, 320 and 260 px: see `tests/screens/README.md`. All must end with 0 problems and 0 errors.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
 5. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.

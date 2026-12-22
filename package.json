@@ -1,7 +1,7 @@
 {
   "name": "zekeronline",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs",
     "check:transfer": "esbuild scripts/transfer-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/transfer-check.cjs && node node_modules/.cache/transfer-check.cjs",
+    "check:scam": "esbuild scripts/scam-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/scam-check.cjs && node node_modules/.cache/scam-check.cjs",
     "check:glossary": "esbuild scripts/glossary-check.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/glossary-check.mjs && node node_modules/.cache/glossary-check.mjs",
     "test:missions": "esbuild tests/screens/export-missions.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-missions.mjs && node node_modules/.cache/export-missions.mjs > tests/screens/missions.json"
   },

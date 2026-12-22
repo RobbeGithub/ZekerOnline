@@ -1,6 +1,6 @@
 # Screen tests
 
-Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:glossary`) run in CI; these screen tests run by hand before each release.
+Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:scam`, `check:glossary`) run in CI; these screen tests run by hand before each release.
 
 ## Set up once
 
@@ -21,6 +21,7 @@ cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py
 python3 transferwalk.py             # QR code is decoded with OpenCV
+python3 scamwalk.py                 # "Is dit oplichting?"; add --shots for screenshots in shots/
 python3 feedbackwalk.py             # FormSubmit is mocked, nothing is sent
 python3 glosswalk.py
 python3 readwalk.py                 # speech is mocked

@@ -439,3 +439,25 @@ html { overflow-wrap: break-word; }
   .paper-overview .paper-missions { font-size: 10.5pt; gap: 1.5pt !important; }
   .paper-overview .paper-foot { font-size: 9.5pt; }
 }
+
+/* 0.12: "Is dit oplichting?": real and false addresses side by side, and what stands out in a pasted message */
+.address-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; border-radius: 12px; padding: 12px 14px; border: 2px solid; }
+.address-row.real { border-color: var(--green); background: var(--green-tint); }
+.address-row.false { border-color: var(--red); background: var(--red-tint); }
+.address-mark { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 700; min-width: 74px; line-height: 1.5; }
+.real .address-mark { color: var(--green); }
+.false .address-mark { color: var(--red); }
+.address-list { display: flex; flex-direction: column; gap: 6px; flex: 1 1 170px; min-width: 0; }
+.address { font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
+.address-rest { color: var(--ink-2); }
+.false .address { font-size: 19px; }
+.finding { border-left-width: 6px; }
+.finding.bad { border-left-color: var(--red); }
+.finding.careful { border-left-color: var(--amber); }
+.finding-word + .finding-word { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+.paste-box { min-height: 110px; }
+.btn span { min-width: 0; overflow-wrap: anywhere; }
+.btn svg { flex: none; }
+/* Very narrow, or very large text: the step number goes above the text instead of beside it */
+@media (max-width: 300px) { .actions-list li { flex-direction: column; gap: 8px; } .actions-list .action-body { width: 100%; } .actions-list .btn { padding: 10px; font-size: 18px; } }
+.btn .nowrap { white-space: nowrap; }
