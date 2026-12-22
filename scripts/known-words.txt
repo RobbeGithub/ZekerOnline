@@ -1076,6 +1076,7 @@ persoon
 persoonlijk
 persoonlijke
 persoonlijks
+pincode
 pincodes
 plaats
 plaatse
@@ -1350,6 +1351,7 @@ uitzet
 uitzetten
 updaten
 uur
+uw
 uzelf
 vaak
 vaker
@@ -1358,6 +1360,7 @@ vakman
 vals
 valse
 valt
+van
 vanaf
 vandaag
 vanzelf
