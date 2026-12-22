@@ -1,5 +1,6 @@
 import { APP_VERSION } from '../config';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { pickVoice, whenVoicesReady } from '../speech';
 import type { Platform } from '../content/types';
 import { resetAll, update, useAppState } from '../storage';
 import { PLATFORM_NAMES, detectPlatform } from '../platform';
@@ -45,6 +46,8 @@ export function About() {
             Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
           </p>
         </section>
+
+        <ReadSettings />
 
         <section class="card">
           <h2 class="h3">Moeilijke woorden</h2>
@@ -97,9 +100,53 @@ export function About() {
         </section>
 
         <a class="btn secondary" href="#/welkom">Bekijk de uitleg van ZekerOnline opnieuw</a>
+        <section class="card">
+          <h2 class="h3">Licenties</h2>
+          <p class="body">© 2026 Robbe Sterckx. De code valt onder de EUPL-1.2, de teksten onder CC BY-SA 4.0: u mag ze hergebruiken als u ZekerOnline vermeldt en uw aanpassingen op dezelfde manier deelt.</p>
+          <p class="body">Namen en logo’s van banken, apps en diensten zijn van hun eigenaars. ZekerOnline is niet met hen verbonden.</p>
+          <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">Open-sourceonderdelen en hun licenties</a>
+        </section>
+
         <p class="beta-note">Versie {APP_VERSION}, proefversie. De uitleg is nog niet door experts nagekeken.</p>
       </main>
       <BottomNav />
     </>
+  );
+}
+
+function ReadSettings() {
+  const { readRate } = useAppState();
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null | undefined>(undefined);
+  useEffect(() => whenVoicesReady(() => setVoice(pickVoice())), []);
+  const set = (r: 'normal' | 'slow') => update((st) => ({ ...st, readRate: r }));
+  return (
+    <section class="card">
+      <h2 class="h3">Voorlezen</h2>
+      {voice === undefined ? (
+        <p class="body">Even kijken of uw toestel kan voorlezen…</p>
+      ) : voice ? (
+        <>
+          <p class="body">In elke opdracht staat een knop ‘Lees voor’. Uw toestel leest dan de uitleg voor, met zijn eigen stem: {voice.name}.</p>
+          <div class="switch" role="group" aria-label="Snelheid van voorlezen">
+            <span class="muted small">Snelheid:</span>
+            <button type="button" class={readRate === 'normal' ? 'on' : ''} aria-pressed={readRate === 'normal'} onClick={() => set('normal')}>Gewoon</button>
+            <button type="button" class={readRate === 'slow' ? 'on' : ''} aria-pressed={readRate === 'slow'} onClick={() => set('slow')}>Trager</button>
+          </div>
+          <p class="muted small">
+            Op sommige computers gebruikt de browser een stem op internet, van Google of Microsoft. Dan gaat de uitleg die u laat voorlezen naar
+            hen. Uw noodkaart wordt nooit voorgelezen.
+          </p>
+        </>
+      ) : (
+        <>
+          <p class="body">Op dit toestel is er geen Nederlandse stem om voor te lezen. Daarom ziet u de knop ‘Lees voor’ niet.</p>
+          <ul class="bullets">
+            <li>Android: Instellingen › zoek ‘Tekst-naar-spraak’ › kies Nederlands, en download de stem.</li>
+            <li>iPhone: Instellingen › Toegankelijkheid › Gesproken materiaal › Stemmen › Nederlands.</li>
+            <li>Brave blokkeert soms de stemmen. Probeer dan Chrome of Safari.</li>
+          </ul>
+        </>
+      )}
+    </section>
   );
 }

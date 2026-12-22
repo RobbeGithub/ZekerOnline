@@ -351,3 +351,9 @@ html { overflow-wrap: break-word; }
 .glossary-item { display: flex; flex-direction: column; gap: 6px; }
 .glossary-item dd { margin: 0; overflow-wrap: anywhere; }
 .glossary-item.focus { outline: 3px solid var(--blue); }
+
+/* 0.10: read aloud */
+.read-aloud { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border-radius: 24px;
+  border: 2px solid var(--blue); background: var(--card); color: var(--blue); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+.read-aloud.on { background: var(--blue); color: #fff; position: sticky; top: 8px; z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.reading { background: var(--blue-tint); box-shadow: 0 0 0 6px var(--blue-tint); border-radius: 6px; transition: background 0.2s; }

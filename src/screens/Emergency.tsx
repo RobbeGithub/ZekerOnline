@@ -3,6 +3,7 @@ import { SITUATIONS } from '../content/emergency';
 import { NUMBERS } from '../content/numbers';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
+import { ReadAloud } from '../components/ReadAloud';
 
 export function Emergency({ initial }: { initial?: string } = {}) {
   const [chosen, setChosen] = useState<string | null>(initial ?? null);
@@ -44,6 +45,7 @@ export function Emergency({ initial }: { initial?: string } = {}) {
         ) : (
           <>
             <h1 class="h1">{situation.label}</h1>
+            <ReadAloud />
             <p class="body">Doe dit, in deze volgorde:</p>
             <ol class="actions-list">
               {situation.actions.map((a, i) => (

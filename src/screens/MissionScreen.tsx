@@ -10,6 +10,7 @@ import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { StepFeedback } from '../components/StepFeedback';
 import { GlossaryScope, GText } from '../components/Glossary';
+import { ReadAloud } from '../components/ReadAloud';
 
 type Phase = 'intro' | 'choose' | 'steps' | 'done';
 
@@ -125,6 +126,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
         {roomName(mission)} {'·'} ongeveer {mission.minutes} minuten
       </span>
       <h1 class="h1 large">{mission.title}</h1>
+      <ReadAloud />
 
       <section class="card">
         <h2 class="h3">Waarom?</h2>
@@ -245,11 +247,12 @@ function StepView(props: {
           <span key={i} class={i <= index ? 'on' : ''} />
         ))}
       </div>
-      <div class="muted strong">
+      <div class="muted strong" data-read>
         Stap {index + 1} van {total} {'·'} {mission.title}
       </div>
 
       <h1 class="h1">{step.title}</h1>
+      <ReadAloud />
 
       {choiceLabel && (step.only || (choice && step.byChoice?.[choice]?.length)) && (
         <div class="switch">
@@ -366,6 +369,7 @@ function Done({ mission }: { mission: Mission }) {
       <div class="eyebrow good">Goed gedaan!</div>
       <p class="done-mission">Opdracht klaar: {mission.title}</p>
       <h1 class="h1 large">{mission.doneTitle}</h1>
+      <ReadAloud />
       <section class="card left">
         <h2 class="h3">Hoe gaat het voortaan?</h2>
         {mission.doneText.map((t) => (

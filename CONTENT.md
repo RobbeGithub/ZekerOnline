@@ -1,5 +1,7 @@
 # Writing a mission
 
+Texts in `src/content/` are © Robbe Sterckx under CC BY-SA 4.0 (see NOTICE). Don't copy texts from other websites into a mission: write your own, and link to the source.
+
 Rules for every new or changed mission in `src/content/missions/`. The checks in CI (`npm run check:*`) enforce part of this; the rest is for the writer.
 
 ## Every step that changes something

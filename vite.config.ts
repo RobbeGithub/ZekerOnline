@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
         ? viteSingleFile()
         : VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['icon.svg'],
+            includeAssets: ['icon.svg', 'THIRD-PARTY-NOTICES.txt'],
             manifest: {
               name: 'ZekerOnline',
               short_name: 'ZekerOnline',

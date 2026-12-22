@@ -29,12 +29,14 @@ export interface AppState {
   card: CardData;
   /** The first-visit introduction has been shown. */
   seenIntro: boolean;
+  /** Read-aloud speed. */
+  readRate: 'normal' | 'slow';
 }
 
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal' };
 }
 
 function load(): AppState {

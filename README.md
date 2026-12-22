@@ -4,7 +4,14 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.9 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.10 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.10
+
+- **Read aloud**: a "Lees voor" button under the title of every mission screen (intro, each step, done) and every emergency situation. It reads the screen in order and marks the part being read; "Stop met voorlezen" stays at the top of the screen while it reads. It uses the phone's own Dutch voice (Web Speech API, `src/speech.ts`, `src/components/ReadAloud.tsx`), preferring a Belgian voice that runs on the device. Nothing is sent anywhere by ZekerOnline itself.
+- Spoken text is tidied up for the ear: phone numbers digit by digit, menu paths as "Tik achtereenvolgens op: A, dan B", `*#06#` as "sterretje, hekje, nul, zes, hekje", example messages as "Bericht van …". Buttons, the feedback form and card data are not read.
+- **Over ZekerOnline › Voorlezen**: which voice is used, and a speed switch (Gewoon / Trager). Without a Dutch voice the button is hidden, and this section says how to add one on Android, iPhone and in Brave.
+- **Copyright and licences**: © 2026 Robbe Sterckx. Code under EUPL-1.2, texts under CC BY-SA 4.0 (see `NOTICE`). The build generates `THIRD-PARTY-NOTICES.txt` for Preact, uqr, Workbox and Atkinson Hyperlegible; it is linked from Over ZekerOnline › Licenties.
 
 ## What's new in 0.9
 
@@ -166,4 +173,8 @@ See [TESTING.md](TESTING.md). Guides that don't match a real screen can be repor
 
 ## Licence
 
-[EUPL-1.2](LICENSE), the European Union Public Licence. Anyone may use, study, change and share the code. Anyone who offers a changed version to others, including as an online service, must share their changes under the same licence. The EUPL has official versions in all EU languages, including Dutch, and is compatible with the GPL and AGPL.
+© 2026 Robbe Sterckx. See [NOTICE](NOTICE).
+
+- **Texts** (missions, explanations, emergency situations in `src/content/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Anyone may reuse them, for example a digibank or Safeonweb, if they name "ZekerOnline, Robbe Sterckx" and share changes under the same licence.
+- **Third-party components** (Preact, uqr, Workbox: MIT; Atkinson Hyperlegible: SIL OFL 1.1): their notices are generated into `public/THIRD-PARTY-NOTICES.txt` on every build and served with the app.
+- **Code**: [EUPL-1.2](LICENSE), the European Union Public Licence. Anyone may use, study, change and share the code. Anyone who offers a changed version to others, including as an online service, must share their changes under the same licence. The EUPL has official versions in all EU languages, including Dutch, and is compatible with the GPL and AGPL.

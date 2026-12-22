@@ -84,6 +84,17 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Read aloud (version 0.10)
+
+- [ ] Android, Chrome: "Lees voor" appears under the title; the voice is Dutch and sounds Belgian or at least Dutch, not English.
+- [ ] Brave: does the button appear? Brave can hide the phone's voices; if it is missing, Over ZekerOnline › Voorlezen should explain what to do.
+- [ ] iPhone, Safari: the button works; the voice is Dutch.
+- [ ] The part being read is marked, and the page scrolls along.
+- [ ] "Stop met voorlezen" stops it right away, also halfway through. Going to the next step stops it too.
+- [ ] Phone numbers are read digit by digit; a menu path sounds like "Tik achtereenvolgens op …, dan …".
+- [ ] Over ZekerOnline › Voorlezen › Trager: noticeably slower, still natural.
+- [ ] Note any word the voice pronounces so badly that a tester doesn't understand it.
+
 ## Plain-word explanations (version 0.9)
 
 - [ ] Underlined words are easy to spot, but the text doesn't look cluttered.
