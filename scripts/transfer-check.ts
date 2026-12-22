@@ -1,0 +1,45 @@
+/** Run: npm run check:transfer. Round trip, expiry, and hostile links. */
+import { pack, unpack, merge } from '../src/transfer';
+import { MISSIONS } from '../src/content/missions';
+import type { AppState } from '../src/storage';
+
+let fail = 0;
+const check = (name: string, ok: boolean, extra = '') => {
+  if (!ok) fail++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${extra ? '  ' + extra : ''}`);
+};
+const b64 = (o: unknown) => 'j' + Buffer.from(JSON.stringify(o)).toString('base64url');
+
+const full: AppState = {
+  v: 1, platform: 'android', seenIntro: true,
+  done: Object.fromEntries(MISSIONS.map((m) => [m.id, '2026-12-20'])),
+  progress: {}, choices: { 'email-wachtwoord': 'outlook', itsme: 'beide', computer: 'windows' }, notNeeded: {},
+  card: { bankId: 'kbc', bankName: '', bankPhone: '', helperName: 'Jan Peeters', helperPhone: '0470 12 34 56' },
+};
+
+(async () => {
+  const p = await pack(full, { id: 'whatsapp', step: 2 });
+  check('payload of a full house stays small', p.length < 900, `${p.length} chars`);
+  const r = await unpack(p);
+  check('round trip works', r.ok && Object.keys(r.data.done).length === MISSIONS.length && r.data.card?.helperName === 'Jan Peeters' && r.data.go?.id === 'whatsapp');
+
+  const old = await pack(full, undefined, Date.now() - 31 * 60000);
+  const ro = await unpack(old);
+  check('older than 30 minutes is refused', !ro.ok && ro.reason === 'expired');
+
+  const t = Math.floor(Date.now() / 60000);
+  const evil = await unpack(b64({ v: 1, t, k: { b: 'kbc', bp: '0900 11 22 33', hn: 'Oplichter<script>', hp: 'bel-mij-nu' }, d: { 'bestaat-niet': '2026-01-01', whatsapp: 'gisteren' }, p: { whatsapp: 999 }, c: { computer: 'linux' }, g: ['bestaat-niet', 1] }));
+  check('hostile link is cleaned', evil.ok && evil.data.card?.bankPhone === '' && !evil.data.card?.helperName.includes('<') && evil.data.card?.helperPhone === '' && Object.keys(evil.data.done).length === 0 && Object.keys(evil.data.progress).length === 0 && Object.keys(evil.data.choices).length === 0 && !evil.data.go,
+    JSON.stringify(evil.ok && evil.data.card));
+  check('garbage is refused', !(await unpack('zzzz')).ok && !(await unpack('x123')).ok && !(await unpack('j' + 'a'.repeat(5000))).ok);
+
+  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  const m = merge(target, r.ok ? r.data : (null as never));
+  check('merge keeps own phone type', m.platform === 'ios');
+  check('merge opens the step from the other device', m.progress.whatsapp === 2 && !m.done.whatsapp);
+  check('merge keeps the earliest date', m.done.lekken === '2026-12-20');
+  check('merge takes the card', m.card.bankId === 'kbc' && m.card.helperPhone === '0470 12 34 56');
+
+  console.log(fail ? `${fail} failed` : 'all passed');
+  if (fail) process.exit(1);
+})();

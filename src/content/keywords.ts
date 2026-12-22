@@ -85,6 +85,7 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/hulp', label: 'Er ging iets mis: wat nu?', keywords: ['er ging iets mis', 'hulp', 'help', 'probleem', 'fout', 'nood', 'wat nu'] },
   { href: '#/noodkaart', label: 'Uw noodkaart', keywords: ['noodkaart', 'nummers', 'noodnummers', 'printen', 'afdrukken', 'contacten'] },
   { href: '#/bekeken', label: 'Voelt u zich bekeken door iemand?', keywords: ['bekeken', 'gevolgd', 'volgt', 'volgen', 'achtervolgd', 'bespied', 'controleert', 'gecontroleerd', 'partner', 'ex', 'stalker', 'jaloers', 'meelezen', 'tracker'] },
+  { href: '#/overzetten', label: 'Naar een ander toestel: voortgang en noodkaart overzetten', keywords: ['overzetten', 'ander toestel', 'tablet', 'nieuwe gsm', 'nieuwe telefoon', 'computer', 'kopie', 'meenemen', 'twee toestellen', 'synchroniseren'] },
   { href: '#/welkom', label: 'Hoe werkt ZekerOnline?', keywords: ['uitleg', 'hoe werkt', 'help', 'zekeronline', 'begin'] },
   { href: '#/over', label: 'Over ZekerOnline: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];

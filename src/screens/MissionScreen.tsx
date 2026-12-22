@@ -277,6 +277,11 @@ function StepView(props: {
         </div>
       </div>
 
+      <a class="handoff-link" href={`#/overzetten/naar/${mission.id}/${index}`}>
+        <Icon name="laptop" size={20} />
+        Lees deze stap op een tablet of tweede gsm
+      </a>
+
       <StepFeedback
         key={`${mission.id}-${index}`}
         missionId={mission.id}

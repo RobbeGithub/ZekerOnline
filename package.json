@@ -1,7 +1,7 @@
 {
   "name": "zekeronline",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
@@ -10,11 +10,13 @@
     "build:preview": "tsc --noEmit && vite build --mode single",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs"
+    "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs",
+    "check:transfer": "esbuild scripts/transfer-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/transfer-check.cjs && node node_modules/.cache/transfer-check.cjs"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",
-    "preact": "^10.24.0"
+    "preact": "^10.24.0",
+    "uqr": "^0.1.3"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.9.0",

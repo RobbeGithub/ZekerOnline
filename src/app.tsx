@@ -9,6 +9,8 @@ import { RoomScreen } from './screens/RoomScreen';
 import { Watched } from './screens/Watched';
 import { Intro } from './screens/Intro';
 import { Search } from './screens/Search';
+import { Transfer } from './screens/Transfer';
+import { Receive } from './screens/Receive';
 import { useAppState } from './storage';
 
 export function App() {
@@ -29,6 +31,10 @@ export function App() {
       return <Emergency key={route.id ?? ''} initial={route.id} />;
     case 'search':
       return <Search />;
+    case 'transfer':
+      return <Transfer key={`${route.goId}-${route.goStep}`} goId={route.goId} goStep={route.goStep} />;
+    case 'receive':
+      return <Receive key={route.payload ?? ''} payload={route.payload} />;
     case 'card':
       return <EmergencyCard />;
     case 'about':

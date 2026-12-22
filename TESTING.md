@@ -84,6 +84,14 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Copy to another device (version 0.8)
+
+- [ ] Over ZekerOnline › Naar een ander toestel › Toon de code: the tablet's camera recognises the code and opens the link.
+- [ ] The receiving screen shows the right bank, fraud line and trusted person; after "Overzetten" the progress is there.
+- [ ] "Lees deze stap op een tablet of tweede gsm" on a step: the tablet opens that exact step.
+- [ ] After 30 minutes the code no longer works ("Deze code werkt niet meer").
+- [ ] iPad with ZekerOnline on the home screen: check what happens (expected: the icon doesn't see the data; Safari does).
+
 ## Tester feedback (version 0.7)
 
 Under every step: "Klopt iets niet, of is het onduidelijk? Laat het ons weten." The tester picks what goes wrong (screen looks different, can't find a button or menu, doesn't understand, something else), may add a note and a name or email address, and taps "Verstuur". The report is emailed to the address in `src/config.ts` through FormSubmit (formsubmit.co, free form-to-email relay): one tap, no mail app needed. It contains the mission, step, choice, phone type, system, browser, screen and text size, and never anything from the emergency card. If sending fails (no internet), the tester can retry; the text stays on screen.

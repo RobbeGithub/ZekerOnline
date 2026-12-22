@@ -9,12 +9,14 @@ export type Route =
   | { name: 'scam' }
   | { name: 'help'; id?: string }
   | { name: 'search' }
+  | { name: 'transfer'; goId?: string; goStep?: number }
+  | { name: 'receive'; payload?: string }
   | { name: 'card' }
   | { name: 'about' };
 
 /** Hash routes keep the app a plain static site: no server rewrites needed. */
 export function parseRoute(hash: string): Route {
-  const [first, second] = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const [first, second, third, fourth] = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   switch (first) {
     case 'missie':
       return second ? { name: 'mission', id: second } : { name: 'home' };
@@ -30,6 +32,10 @@ export function parseRoute(hash: string): Route {
       return { name: 'help', id: second };
     case 'zoeken':
       return { name: 'search' };
+    case 'overzetten':
+      return second === 'naar' && third ? { name: 'transfer', goId: third, goStep: Number(fourth) || 0 } : { name: 'transfer' };
+    case 'ontvang':
+      return { name: 'receive', payload: second };
     case 'noodkaart':
       return { name: 'card' };
     case 'over':

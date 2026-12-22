@@ -4,7 +4,15 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.7 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.8 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.8
+
+- **Copy to another device with a QR code** (`#/overzetten`, from "Over ZekerOnline"): progress, choices and the emergency card travel inside the link in the QR code, after the `#`, so no server ever sees them. The other device scans it with its camera, shows exactly what will change, and saves only after "Overzetten". The receiving device keeps its own phone type.
+- **Read along on another device** ("Lees deze stap op een tablet of tweede gsm" under every step, `#/overzetten/naar/<mission>/<step>`): the same QR code, which also opens that step on the tablet. This solves the "instructions and settings on the same screen" problem.
+- Safety: a code works for 30 minutes; bank numbers always come from our own list (only the bank's id travels, except for "Een andere bank"); every field is checked and limited; the receiving screen warns that ZekerOnline never sends such a code by message; the data is removed from the address bar and history entry right away.
+- Known limit: on iPhone and iPad, a home-screen icon has its own storage, separate from Safari; the receiving screen says so.
+- `npm run check:transfer` (round trip, expiry, hostile links, merging), also in CI. QR library: `uqr` (MIT).
 
 ## What's new in 0.7
 
