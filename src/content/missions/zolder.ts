@@ -63,7 +63,7 @@ export const oudeAccounts: Mission = {
     },
   ],
   doneTitle: 'Uw zolder is opgeruimd',
-  doneText: ['Hoe minder accounts, hoe minder deuren. Kijk er eens per jaar opnieuw naar.'],
+  doneText: ['Hoe minder accounts, hoe minder deuren. Maak één keer per jaar opnieuw zo’n lijst.'],
   checkedOn: null,
 };
 

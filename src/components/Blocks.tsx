@@ -60,7 +60,13 @@ function BlockView({ block }: { block: Block }) {
       );
     }
     case 'list':
-      return (
+      return block.ordered ? (
+        <ol class="bullets numbered">
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      ) : (
         <ul class="bullets">
           {block.items.map((item) => (
             <li key={item}>{item}</li>

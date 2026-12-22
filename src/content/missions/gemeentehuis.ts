@@ -139,7 +139,7 @@ export const overheid: Mission = {
           from: 'Mail van My eBox',
           message: 'U hebt een nieuw document in uw eBox. Meld u aan op myebox.be om het te lezen.',
           answer: 'real',
-          explain: 'Zo’n mail vraagt niets van u. Twijfelt u toch? Typ zelf myebox.be in plaats van op een link te tikken.',
+          explain: 'Zo’n mail vraagt niets van u. Wilt u het document lezen? Typ zelf myebox.be in plaats van op een link te tikken.',
         },
         {
           type: 'example',
@@ -152,7 +152,7 @@ export const overheid: Mission = {
     },
   ],
   doneTitle: 'U kent de echte weg',
-  doneText: ['Twijfelt u aan een brief of bericht van de overheid? Log zelf in op My eBox, of bel de dienst op het nummer van hun echte website.'],
+  doneText: ['Vraagt een brief of bericht ‘van de overheid’ om te betalen, gegevens in te vullen of op een link te tikken? Log zelf in op My eBox, of bel de dienst op het nummer van hun echte website.'],
   checkedOn: null,
 };
 

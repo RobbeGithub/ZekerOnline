@@ -41,7 +41,7 @@ export type Block =
   | { type: 'card-form' }
   | { type: 'link'; label: string; href: string }
   /** A short bulleted list. */
-  | { type: 'list'; items: string[] }
+  | { type: 'list'; items: string[]; ordered?: boolean }
   /** A ready-made letter the person can copy, e.g. a GDPR request. */
   | { type: 'letter'; title: string; text: string }
   /** Button that adds Fraudstop, the bank's fraud line and the trusted person to the phone's contacts. */

@@ -148,7 +148,7 @@ export const smsOproepen: Mission = {
   doneTitle: 'Minder oplichters komen tot bij u',
   doneText: [
     'Een sms met een link over een pakje, een boete of een premie? Tik er niet op. Kijk zelf in de app of op de website van de afzender.',
-    'Twijfelt u aan een oproep? Haak in en bel zelf terug, met een nummer dat u al had.',
+    'Vraagt een beller geld, een code of een app, of heeft hij haast? Haak in en bel zelf terug, naar het nummer van wie hij zegt te zijn, dat u zelf opzoekt.',
   ],
   checkedOn: null,
 };
@@ -217,7 +217,7 @@ export const emailSpam: Mission = {
     },
   ],
   doneTitle: 'U kijkt verder dan het logo',
-  doneText: ['Twijfelt u aan een mail? Open de echte app of website zelf, door het adres te typen. Nooit via de link in de mail.'],
+  doneText: ['Vraagt een mail u om te betalen, iets te bevestigen of in te loggen? Open de echte app of website zelf, door het adres te typen. Nooit via de link in de mail.'],
   checkedOn: null,
 };
 

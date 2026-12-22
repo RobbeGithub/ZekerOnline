@@ -296,3 +296,8 @@ html { overflow-wrap: break-word; }
 .number { flex-wrap: wrap; }
 .rooms { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); }
 .room-name { overflow-wrap: anywhere; }
+
+/* 0.5: numbered steps and the mission name on the done screen */
+.bullets.numbered { padding-left: 28px; }
+.bullets.numbered li::marker { font-weight: 700; }
+.done-mission { margin: 0; font-size: 17px; color: var(--muted, #4a5568); overflow-wrap: anywhere; }

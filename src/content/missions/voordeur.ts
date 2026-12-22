@@ -32,7 +32,8 @@ export const emailWachtwoord: Mission = {
       blocks: [
         { type: 'p', text: 'Een sterk wachtwoord onthoudt niemand uit het hoofd. Dat hoeft ook niet. Er zijn twee goede manieren om het te bewaren:' },
         { type: 'list', items: ['Uw gsm onthoudt het. Dat zit al in uw gsm, het is gratis, en alleen u kunt erbij: uw gsm vraagt eerst uw code, vinger of gezicht.', 'Uw wachtwoordboekje op papier, thuis op een vaste plek. Nooit in uw portefeuille of handtas.'] },
-        { type: 'tip', text: 'Een boekje thuis is veel veiliger dan overal hetzelfde wachtwoord. U mag ook allebei doen.' },
+        { type: 'tip', text: 'U mag ook allebei gebruiken: uw gsm onthoudt het wachtwoord, en uw boekje is de reserve als uw gsm kwijt of stuk is.' },
+        { type: 'warn', text: 'Gebruik nooit overal hetzelfde wachtwoord. Lekt het bij één website, dan proberen oplichters het meteen bij uw e-mail en andere websites. Een eigen wachtwoord per website is veel veiliger.' },
         { type: 'warn', text: 'Zet wachtwoorden nooit in een gewone notitie, een sms, een e-mail aan uzelf of een foto.' },
       ],
       ios: [
@@ -113,9 +114,9 @@ export const emailWachtwoord: Mission = {
   ],
   doneTitle: 'Uw e-mail heeft een eigen wachtwoord',
   doneText: [
-    'Gebruik dit wachtwoord nergens anders.',
+    'Gebruik het wachtwoord van uw e-mail nergens anders.',
     'Vergeten? Tik op ‘Wachtwoord vergeten’ in de echte app of op de echte website. Nooit via een link in een mail.',
-    'Kreeg u een bericht dat uw wachtwoord gewijzigd is, terwijl u zelf niets deed? Verander het dan meteen opnieuw, en vraag hulp.',
+    'Kreeg u een bericht dat uw wachtwoord gewijzigd is, terwijl u zelf niets deed? Verander uw wachtwoord dan meteen, in de echte app of op de echte website, en vraag hulp aan iemand die u vertrouwt.',
   ],
   checkedOn: null,
 };
@@ -254,7 +255,7 @@ export const emailSlot: Mission = {
   doneText: [
     'Op uw eigen gsm verandert er niets.',
     'Op een nieuw toestel typt u uw wachtwoord. Daarna vraagt uw gsm of u het bent. U tikt op ‘Ja’ alleen als u zelf aan het inloggen bent.',
-    'Kreeg u die vraag terwijl u zelf niets deed? Tik op ‘Nee’ en verander uw wachtwoord. Iemand kent het.',
+    'Kreeg u die vraag terwijl u zelf niets deed? Tik op ‘Nee’ en verander uw wachtwoord. Iemand anders kent het.',
     'Gsm kwijt? Gebruik een reservecode uit uw envelop.',
   ],
   checkedOn: null,
@@ -352,8 +353,11 @@ export const emailControle: Mission = {
   ],
   doneTitle: 'Alleen u kunt nog in uw e-mail',
   doneText: [
-    'Doe deze controle eens per jaar.',
-    'Krijgt u een melding van uw e-maildienst over een nieuwe aanmelding die u niet herkent? Doe ze dan meteen opnieuw, en verander uw wachtwoord.',
+    'Kijk één keer per jaar opnieuw wie er in uw e-mail kan. U vindt deze opdracht terug in de Voordeur.',
+    'Krijgt u een melding van uw e-maildienst over een aanmelding die u niet herkent? Doe dan dit:',
+    '1. Tik niet op de link in die melding: ook zo’n melding kan vals zijn. Open zelf de app of website van uw e-mail.',
+    '2. Verander daar meteen uw wachtwoord.',
+    '3. Doe daarna deze opdracht opnieuw: kijk naar toestellen, doorsturen en apps.',
   ],
   checkedOn: null,
 };
@@ -496,7 +500,7 @@ export const hoofdaccount: Mission = {
     },
   ],
   doneTitle: 'Uw hoofdaccount is nagekeken',
-  doneText: ['Doe dit eens per jaar, en altijd als u een nieuwe gsm koopt of een oude weggeeft.'],
+  doneText: ['Kijk uw Apple- of Google-account één keer per jaar opnieuw na, en altijd als u een nieuwe gsm koopt of een oude weggeeft. U vindt deze opdracht terug in de Voordeur.'],
   checkedOn: null,
 };
 
@@ -529,11 +533,18 @@ export const lekken: Mission = {
       android: [{ type: 'link', label: 'Open de wachtwoordcheck van Google', href: 'https://passwords.google.com/checkup' }],
     },
     {
-      title: 'Verander wat gelekt is',
+      title: 'Geef gelekte wachtwoorden een nieuw wachtwoord',
       blocks: [
-        { type: 'p', text: 'Begin met wat het belangrijkst is: uw e-mail, uw bank, en websites waar uw bankkaart in zit. Geef elk een eigen wachtwoord, zoals in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.' },
+        { type: 'p', text: 'Zag u in de vorige stappen een website waar uw wachtwoord gelekt is? Of een wachtwoord dat u op meerdere plaatsen gebruikt? Dan geeft u die website een nieuw wachtwoord. Uw account blijft bestaan, alleen het wachtwoord verandert.' },
+        { type: 'p', text: 'In deze volgorde:' },
+        { type: 'list', ordered: true, items: ['Uw e-mail, zoals in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.', 'Webwinkels en websites waar uw bankkaart bewaard is.', 'De rest.'] },
+        { type: 'path', items: ['Ga naar de website (typ het adres zelf)', 'Meld u aan', '‘Mijn account’ of ‘Profiel’', 'Wachtwoord wijzigen'] },
+        { type: 'p', text: 'Uw gsm kan ook helpen: in de wachtwoordcheck uit de vorige stap staat bij een gelekt wachtwoord vaak een knop om het te wijzigen.' },
+        { type: 'tip', text: 'Uw bank: daar meldt u zich meestal aan met itsme, uw bankapp of een kaartlezer, niet met een wachtwoord. Daar hoeft u niets te veranderen.' },
         { type: 'p', text: 'Een website die u niet meer gebruikt? Dan is het beter om uw account daar te sluiten (opdracht ‘Ruim oude accounts op’, op de Zolder).' },
-        { type: 'tip', text: 'Te veel in één keer? Doe er vandaag drie. De rest mag later.' },
+        { type: 'tip', text: 'Niets gevonden in de vorige stappen? Dan hoeft u niets te veranderen. Ga verder.' },
+        { type: 'tip', text: 'Te veel in één keer? Doe vandaag uw e-mail en de webwinkels. De rest mag later.' },
+        { type: 'ok', text: 'de websites uit de vorige stappen een nieuw wachtwoord hebben, en dat nieuwe wachtwoord in uw gsm of uw boekje staat.' },
       ],
     },
     {
@@ -541,7 +552,7 @@ export const lekken: Mission = {
       blocks: [
         { type: 'path', items: ['Ga naar haveibeenpwned.com', 'Tik bovenaan op ‘Notify me’', 'Typ uw e-mailadres', 'Bevestig via de mail die u krijgt'] },
         { type: 'p', text: 'U krijgt dan gratis een mail als uw adres in een nieuw lek opduikt.' },
-        { type: 'warn', text: 'Twijfelt u of zo’n mail echt is? Klik niet, maar open de website zelf.' },
+        { type: 'warn', text: 'Ook zo’n mail kan vals zijn. Klik dus niet op de link in de mail, maar open zelf haveibeenpwned.com om te kijken.' },
         { type: 'ok', text: 'u weet of uw adres gelekt is, en de belangrijkste gelekte wachtwoorden veranderd zijn.' },
       ],
     },

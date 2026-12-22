@@ -176,7 +176,7 @@ export const nalatenschap: Mission = {
     },
   ],
   doneTitle: 'Uw digitale nalatenschap is geregeld',
-  doneText: ['Vertel de persoon die u koos dat u dit gedaan hebt, en waar het briefje ligt.'],
+  doneText: ['Vertel de persoon die u koos dat u hem of haar aangeduid hebt, en waar het briefje voor uw familie ligt.'],
   checkedOn: null,
 };
 

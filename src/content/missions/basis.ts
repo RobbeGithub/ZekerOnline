@@ -74,7 +74,7 @@ export const noodkaart: Mission = {
   ],
   doneTitle: 'Uw noodkaart is klaar',
   doneText: [
-    'Belt er iemand over uw bank? Hang op en bel zelf het nummer uit uw contacten.',
+    'Belt er iemand over uw bank? Haak in en bel zelf uw bank, op het nummer dat nu in uw contacten staat.',
     'Gaat er ooit iets mis? Tik onderaan op ‘Er ging iets mis’, of neem uw kaart erbij.',
   ],
   checkedOn: null,
@@ -129,7 +129,20 @@ export const oplichting: Mission = {
     {
       title: 'Regel 5: stop, haak in, bel zelf terug',
       blocks: [
-        { type: 'p', text: 'Twijfelt u? Stop het gesprek. Wacht een minuut. Bel dan zelf naar een nummer dat u al had: uit uw contacten, van uw noodkaart of van de achterkant van uw bankkaart.' },
+        { type: 'p', text: 'Wanneer? Iemand belt, sms’t, mailt of stuurt een WhatsApp, en:' },
+        { type: 'list', items: ['vraagt geld, een code, uw gegevens of een app, of', 'zegt dat het dringend is, of dat u niemand iets mag vertellen.'] },
+        { type: 'p', text: 'Ook als het nummer of de naam echt lijkt.' },
+        { type: 'p', text: 'Wat doet u? Haak in, of antwoord niet. Wacht een minuut, of gebruik een ander toestel: bij sommige vaste telefoons blijft de lijn even open.' },
+        { type: 'p', text: 'Wie belt u? Zelf degene die de beller zegt te zijn, op een nummer dat u zelf opzoekt:' },
+        {
+          type: 'list',
+          items: [
+            'uw bank: het nummer op de achterkant van uw bankkaart, of op uw noodkaart;',
+            'een familielid: het nummer dat al in uw contacten staat, niet het ‘nieuwe nummer’;',
+            'een bedrijf of de overheid: het nummer op hun echte website, die u zelf opent;',
+            'de politie: 101.',
+          ],
+        },
         { type: 'warn', text: 'Bel nooit terug naar het nummer waarmee u gebeld werd, en nooit naar een nummer uit het bericht zelf.' },
       ],
     },
@@ -172,7 +185,7 @@ export const oplichting: Mission = {
   doneTitle: 'U kent de regels',
   doneText: [
     'Haast, een vraag om een code, om geld of om een app: dan stopt u en belt u zelf terug.',
-    'Twijfelt u ooit over een bericht of telefoontje? Tik onderaan op ‘Is dit oplichting?’.',
+    'Weet u niet zeker of een bericht of telefoontje echt is? Tik onderaan op ‘Is dit oplichting?’.',
   ],
   checkedOn: null,
 };
@@ -258,7 +271,7 @@ export const updates: Mission = {
         { type: 'p', text: 'Dan is uw gsm niet meteen onveilig, maar het risico groeit elke maand. Tot u een nieuwe hebt:' },
         { type: 'list', items: ['Installeer geen nieuwe apps meer.', 'Laat de apps die u hebt wel bijwerken.', 'Doe uw bankzaken liever op een ander toestel.'] },
         { type: 'tip', text: 'Koopt u een nieuwe gsm? In de EU moeten nieuwe modellen sinds juni 2025 minstens vijf jaar updates krijgen, gerekend vanaf het moment dat het model niet meer verkocht wordt. Vraag in de winkel hoe lang uw keuze updates krijgt.' },
-        { type: 'p', text: 'Twijfelt u? Vraag het gratis in een digibank (bel 1700) of in de winkel waar u hem kocht.' },
+        { type: 'p', text: 'Weet u niet of uw gsm nog updates krijgt? Vraag het gratis in een digibank (bel 1700) of in de winkel waar u hem kocht.' },
       ],
     },
   ],

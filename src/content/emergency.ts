@@ -76,6 +76,17 @@ export const SITUATIONS: Situation[] = [
     ],
   },
   {
+    id: 'besmet',
+    label: 'Een scherm zegt dat mijn computer besmet of geblokkeerd is',
+    actions: [
+      { text: 'Bel het nummer op het scherm niet', note: 'Het is een website die u bang wil maken. Uw computer is niet besmet. Een echte waarschuwing toont nooit een telefoonnummer, sirenes of een stem.' },
+      { text: 'Houd de toets Esc 3 seconden ingedrukt, en klik dan op het kruisje van de browser', note: 'Lukt dat niet? Windows: druk tegelijk op Alt en F4. Mac: druk tegelijk op Cmd en Q.' },
+      { text: 'Lukt dat ook niet? Sluit de browser met Taakbeheer', note: 'Windows: druk tegelijk op Ctrl, Shift en Esc, klik op de browser en dan op ‘Taak beëindigen’. Mac: druk tegelijk op Cmd, Option en Esc, kies de browser en klik op ‘Forceer stop’.' },
+      { text: 'Werkt niets meer? Houd de aan-uitknop 10 seconden ingedrukt', note: 'Zet de computer daarna weer aan. Vraagt de browser om de vorige pagina’s te herstellen? Klik niet op ‘Herstellen’.' },
+      { text: 'Hebt u gebeld en iemand toegang gegeven, of bankgegevens genoemd?', note: `Zet de computer uit en bel meteen Fraudstop: ${NUMBERS.fraudstop.value}.`, tel: NUMBERS.fraudstop.tel },
+    ],
+  },
+  {
     id: 'kwijt',
     label: 'Mijn gsm, portefeuille of identiteitskaart is kwijt of gestolen',
     actions: [

@@ -262,12 +262,44 @@ export const computer: Mission = {
       },
     },
     {
-      title: 'Een melding ‘Uw computer is besmet’?',
+      title: 'Een scherm zegt ‘Uw computer is besmet’?',
       blocks: [
-        { type: 'p', text: 'Soms opent een website een schermvullende waarschuwing met een telefoonnummer, sirenes of een stem: ‘Bel Microsoft, uw computer is geblokkeerd’. Dat is altijd oplichting. Uw computer is niet besmet.' },
-        { type: 'list', items: ['Bel het nummer niet.', 'Druk op de toets Esc, of houd Esc even ingedrukt.', 'Lukt dat niet? Druk tegelijk op Ctrl, Alt en Delete en kies ‘Afmelden’. Of houd de aan-uitknop ingedrukt tot de computer uitgaat.', 'Start opnieuw op. Opent de browser de pagina opnieuw? Kies dan ‘Niet herstellen’.'] },
-        { type: 'p', text: 'Op een Mac: druk tegelijk op Cmd en Q om de browser te sluiten.' },
+        { type: 'p', text: 'Herken het. Een echte waarschuwing van uw computer verschijnt klein, in een hoekje, en toont nooit een telefoonnummer, sirenes of een stem. Een scherm dat alles bedekt en zegt ‘Bel Microsoft’ of ‘Bel Apple’ is een gewone website die u bang wil maken. Uw computer is niet besmet en niet geblokkeerd.' },
+        { type: 'warn', text: 'Bel het nummer niet. Draai het geluid zacht als het lawaai u stoort.' },
+        { type: 'p', text: 'Zo krijgt u het scherm weg. Doe de stappen in volgorde, en stop zodra het scherm weg is:' },
+      ],
+      byChoice: {
+        windows: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Houd de toets Esc (linksboven op het toetsenbord) 3 seconden ingedrukt. Zo verlaat u het volledige scherm. Ziet u nu bovenaan de browser, met het kruisje rechtsboven? Klik op het kruisje. Klaar.',
+              'Lukt dat niet? Druk tegelijk op Alt en F4. Dat sluit de browser.',
+              'Lukt dat ook niet? Druk tegelijk op Ctrl, Shift en Esc. Taakbeheer opent. Klik op uw browser (Chrome of Edge), dan op ‘Taak beëindigen’.',
+              'Werkt niets meer? Houd de aan-uitknop 10 seconden ingedrukt tot de computer uitgaat. Wacht even en zet hem weer aan.',
+            ],
+          },
+        ],
+        mac: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Houd de toets Esc (linksboven op het toetsenbord) 3 seconden ingedrukt. Druk daarna tegelijk op Cmd en Q. Dat sluit de browser.',
+              'Lukt dat niet? Druk tegelijk op Cmd, Option en Esc. Kies uw browser (Safari of Chrome) en klik op ‘Forceer stop’.',
+              'Werkt niets meer? Houd de aan-uitknop 10 seconden ingedrukt tot de Mac uitgaat. Wacht even en zet hem weer aan.',
+            ],
+          },
+        ],
+      },
+    },
+    {
+      title: 'Na het scherm',
+      blocks: [
+        { type: 'p', text: 'Opent u de browser opnieuw en vraagt hij of hij de vorige pagina’s moet herstellen? Klik niet op ‘Herstellen’, maar sluit die vraag met het kruisje. Anders komt de valse pagina terug.' },
         { type: 'warn', text: 'Hebt u toch gebeld en iemand toegang gegeven, of uw bankgegevens genoemd? Zet de computer uit en bel uw bank of Fraudstop: 078 170 170.' },
+        { type: 'tip', text: 'Dit staat ook onder ‘Er ging iets mis’, onderaan in de app. Daar vindt u het snel terug als het ooit gebeurt.' },
       ],
     },
   ],
@@ -490,7 +522,7 @@ export const slimmeToestellen: Mission = {
     },
   ],
   doneTitle: 'Uw slimme toestellen zijn nagekeken',
-  doneText: ['Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Een nieuw slimme toestel? Doe deze stappen meteen bij de installatie.'],
+  doneText: ['Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Koopt u een nieuw slim toestel? Zet bij de installatie meteen de updates aan en geef het account een eigen wachtwoord.'],
   checkedOn: null,
 };
 

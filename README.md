@@ -4,7 +4,19 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.4 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.5 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.5
+
+Fixes from the first test round of 0.4 (6 findings):
+
+- Scam rule 5 now says when it applies (money, a code, data, an app, haste or secrecy) and whom to call back on which number (bank, family, company or government, police). The same vague "Twijfelt u?" lines elsewhere were made concrete.
+- Password storage tip no longer reads as if one password everywhere is allowed; it is now a tip (phone and booklet) plus a separate warning.
+- Every end screen shows "Opdracht klaar: <mission title>", and end texts no longer say "dit" or "deze" without saying what.
+- Breach check: "Verander wat gelekt is" became "Geef gelekte wachtwoorden een nieuw wachtwoord", with an order, a path, and a note that Belgian banks don't use passwords.
+- Fake "your computer is infected" screen: separate numbered steps for Windows and Mac (Esc, Alt+F4 or Cmd+Q, Task Manager or Force Quit, power button), and what to do with "restore pages". Also added as a seventh situation under "Er ging iets mis".
+- AI apps: Claude (Anthropic) and Mistral (Le Chat/Vibe) added.
+- New: numbered lists (`list` block with `ordered: true`).
 
 ## What's new in 0.4
 

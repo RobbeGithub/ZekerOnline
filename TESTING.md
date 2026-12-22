@@ -58,6 +58,8 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | 'Mijn dossier' (Rijksregister) shows who consulted your data | ibz.rrn.fgov.be |
 | Google right-to-be-forgotten form; 'Resultaten over jou' is not available in Belgium | Google support |
 | Ombudsfin for bank disputes | ombudsfin.be |
+| Claude: Instellingen › Privacy › 'Help improve our AI models' (5 years retention if on, 30 days if off); memory under Settings › Your Claude | privacy.claude.com/en/articles/12109829, support.claude.com/en/articles/11817273 |
+| Mistral (Le Chat, renamed Vibe in 2026): 'Data & Account Controls' › 'Enable data sharing'; training on by default for Free and Pro | help.mistral.ai |
 | Menu paths in apps (Facebook, Instagram, TikTok, LinkedIn, ChatGPT, Gemini, Copilot, PayPal, My eBox, itsme) | Check on a real phone; these change often |
 
 Add the date you checked as a comment in `numbers.ts`. Recheck every few months.
@@ -80,7 +82,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## Mission checklist (version 0.4)
+## Mission checklist (version 0.5)
 
 Tick a box with the date when the mission works on that kind of phone. The first-run column is the order new users get. Since 0.4 every mission follows the full step pattern. Start with missions 1 to 12 (the first-run order).
 
@@ -115,7 +117,7 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
 |  | Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
 |  | Woonkamer | Nepaccounts van vrienden herkennen (`nepvrienden`) |  |  | | | |
-|  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Meta AI, Een andere |  | | | |
+|  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Claude, Mistral, Meta AI, Een andere |  | | | |
 |  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
 |  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |
 |  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |

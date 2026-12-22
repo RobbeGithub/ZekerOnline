@@ -341,6 +341,7 @@ function Done({ mission }: { mission: Mission }) {
         <Icon name="check" size={44} strokeWidth={3} />
       </div>
       <div class="eyebrow good">Goed gedaan!</div>
+      <p class="done-mission">Opdracht klaar: {mission.title}</p>
       <h1 class="h1 large">{mission.doneTitle}</h1>
       <section class="card left">
         <h2 class="h3">Hoe gaat het voortaan?</h2>

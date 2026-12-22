@@ -204,7 +204,7 @@ export const tweedehands: Mission = {
     },
   ],
   doneTitle: 'U koopt en verkoopt veilig',
-  doneText: ['Twijfelt u? Stop het gesprek. Een echte koper of verkoper vindt altijd een veilige manier.'],
+  doneText: ['Stuurt een koper of verkoper een link, vraagt hij uw kaartgegevens, of wil hij verder praten via WhatsApp? Stop het gesprek. Een echte koper of verkoper vindt altijd een veilige manier.'],
   checkedOn: null,
 };
 
@@ -256,7 +256,7 @@ export const delen: Mission = {
     },
   ],
   doneTitle: 'U deelt bewuster',
-  doneText: ['Twijfelt u of iets online mag? Vraag u af: vind ik het goed dat een vreemde dit ziet?'],
+  doneText: ['Weet u niet of u iets online mag zetten? Vraag u af: vind ik het goed dat een vreemde dit ziet?'],
   checkedOn: null,
 };
 
@@ -313,7 +313,7 @@ export const nepvrienden: Mission = {
     },
   ],
   doneTitle: 'U herkent een nepvriend',
-  doneText: ['Geld of een code via een bericht? Altijd eerst bellen, op een nummer dat u al had.'],
+  doneText: ['Vraagt een vriend via een bericht om geld of een code? Bel die vriend eerst op, op het nummer dat al in uw contacten staat.'],
   checkedOn: null,
 };
 

@@ -197,7 +197,7 @@ export const bankNooit: Mission = {
           from: 'Melding van uw eigen bankapp',
           message: 'Betaling van € 23,40 met uw kaart bij de supermarkt.',
           answer: 'real',
-          explain: 'Een melding over een betaling die u zelf deed, zonder link en zonder vraag. Twijfelt u? Open zelf de app.',
+          explain: 'Een melding over een betaling die u zelf deed, zonder link en zonder vraag. Kent u de betaling niet? Open zelf uw bankapp en kijk daar.',
         },
       ],
     },
@@ -211,7 +211,7 @@ export const bankNooit: Mission = {
     },
   ],
   doneTitle: 'U kent de trucs',
-  doneText: ['Twijfelt u? Haak in en bel zelf uw bank, met het nummer op uw kaart. Wie haast maakt, is verdacht.'],
+  doneText: ['Belt iemand ‘van de bank’ en vraagt hij geld, een code of een app? Haak in en bel zelf uw bank, met het nummer op de achterkant van uw kaart. Wie haast maakt, is verdacht.'],
   checkedOn: null,
 };
 
@@ -244,7 +244,7 @@ export const naamcheck: Mission = {
     {
       title: 'De regel: klopt het niet, dan stopt u',
       blocks: [
-        { type: 'p', text: 'Bel de ontvanger zelf op, op een nummer dat u al had. Vraag of het rekeningnummer klopt.' },
+        { type: 'p', text: 'Bel de ontvanger zelf op, op een nummer dat al in uw contacten staat, of dat u zelf opzoekt op hun echte website. Vraag of het rekeningnummer klopt.' },
         { type: 'warn', text: 'Gaat u toch verder na een waarschuwing, en blijkt het oplichting? Dan krijgt u uw geld meestal niet terug. U werd immers gewaarschuwd.' },
         { type: 'warn', text: 'Zegt iemand vooraf: ‘U zult een waarschuwing zien, dat is normaal’? Dat is een leugen. Stop.' },
       ],
@@ -252,7 +252,7 @@ export const naamcheck: Mission = {
     {
       title: 'Een nieuw rekeningnummer?',
       blocks: [
-        { type: 'p', text: 'Krijgt u een mail of brief van een firma, uw verhuurder of een vakman: ‘Ons rekeningnummer is veranderd’? Bel hen dan eerst op, op het nummer dat u al had. Niet op het nummer in die mail.' },
+        { type: 'p', text: 'Krijgt u een mail of brief van een firma, uw verhuurder of een vakman: ‘Ons rekeningnummer is veranderd’? Bel hen dan eerst op, op het nummer dat al in uw contacten of op een oude factuur staat. Niet op het nummer in die mail.' },
         {
           type: 'example',
           from: 'WhatsApp, nieuw nummer',
@@ -264,7 +264,7 @@ export const naamcheck: Mission = {
     },
   ],
   doneTitle: 'U let op de naam',
-  doneText: ['Klopt de naam niet? Dan betaalt u niet, tot u zelf hebt nagebeld.'],
+  doneText: ['Klopt de naam niet? Dan betaalt u niet, tot u de ontvanger zelf hebt gebeld en het rekeningnummer klopt.'],
   checkedOn: null,
 };
 
@@ -383,7 +383,7 @@ export const beleggen: Mission = {
   doneTitle: 'U herkent beleggingsfraude',
   doneText: [
     'Een goed beleggingsadvies komt nooit via een advertentie, een WhatsApp-groep of een onbekende beller.',
-    'Twijfelt u? Vraag raad aan uw eigen bank, in het kantoor.',
+    'Wilt u beleggen, of krijgt u een aanbod? Vraag eerst raad aan uw eigen bank, in het kantoor.',
   ],
   checkedOn: null,
 };
