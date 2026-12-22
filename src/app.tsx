@@ -12,8 +12,18 @@ import { Search } from './screens/Search';
 import { Transfer } from './screens/Transfer';
 import { Receive } from './screens/Receive';
 import { useAppState } from './storage';
+import { GlossaryProvider } from './components/Glossary';
+import { Glossary } from './screens/Glossary';
 
 export function App() {
+  return (
+    <GlossaryProvider>
+      <Screen />
+    </GlossaryProvider>
+  );
+}
+
+function Screen() {
   const route = useRoute();
   const s = useAppState();
   switch (route.name) {
@@ -31,6 +41,8 @@ export function App() {
       return <Emergency key={route.id ?? ''} initial={route.id} />;
     case 'search':
       return <Search />;
+    case 'words':
+      return <Glossary key={route.id ?? ''} focus={route.id} />;
     case 'transfer':
       return <Transfer key={`${route.goId}-${route.goStep}`} goId={route.goId} goStep={route.goStep} />;
     case 'receive':

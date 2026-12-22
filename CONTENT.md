@@ -1,0 +1,29 @@
+# Writing a mission
+
+Rules for every new or changed mission in `src/content/missions/`. The checks in CI (`npm run check:*`) enforce part of this; the rest is for the writer.
+
+## Every step that changes something
+
+1. **Where you start**: the app or screen, and how to open it.
+2. **What may be asked first, and why that's fine**: a code, a password, a confirmation. Typing a code yourself, on a page you opened yourself, is fine. Passing a code on to someone is never fine.
+3. **The path, one tap per line** (`path` block). Use the exact button names; menus that differ per brand get "zoek in Instellingen naar …".
+4. **What success looks like** (`ok` block, shown as "Gelukt als: …").
+
+## Words
+
+- Every "dit", "deze", "het" or "ze" has its subject on the same screen. End screens show the mission title, but don't lean on it.
+- Never "Twijfelt u?" on its own: say what the doubt is about ("Vraagt een beller geld, een code of een app?").
+- Every "bel terug" says which number and where to find it (back of the bank card, contacts, the real website, 101).
+- Difficult words get a plain explanation in `src/content/glossary.ts`. They are then underlined automatically, the first time per screen, in every mission. `npm run check:glossary` fails when a mission uses:
+  - an abbreviation, brand-like word or word with digits that has no explanation (or isn't in its `ALLOW` list of names everyone knows);
+  - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.
+- Explanations: at most three short sentences, "u", and no new difficult words inside the explanation.
+
+## Search
+
+People search in their own words. Add everyday words, brand names and problem descriptions to `MISSION_KEYWORDS` in `src/content/keywords.ts`, and a real query to `scripts/search-check.ts`.
+
+## Code
+
+- No regex lookbehind (`(?<=`, `(?<!`): iOS 15 can't parse it and the whole app would fail to load. CI checks the build for it.
+- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:glossary`.

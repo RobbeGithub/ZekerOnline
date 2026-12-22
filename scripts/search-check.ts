@@ -46,6 +46,9 @@ const CASES: [string, string][] = [
   ['iemand volgt mij', 'screen:#/bekeken'],
   ['ebox', 'mission:overheid'],
   ['mygov', 'mission:itsme'],
+  ['wat is phishing', 'word:phishing'],
+  ['wat betekent tweestapsverificatie', 'word:tweede-slot'],
+  ['puk code', 'word:puk'],
   ['voortgang overzetten naar tablet', 'screen:#/overzetten'],
   ['digitale sleutel', 'mission:itsme'],
   ['qr code scannen', 'mission:itsme'],
@@ -56,7 +59,7 @@ let fail = 0;
 for (const [q, want] of CASES) {
   const r = search(q);
   const [kind, id] = want.split(/:(.*)/);
-  const group = kind === 'situation' ? r.situations : kind === 'mission' ? r.missions : kind === 'number' ? r.numbers : r.screens;
+  const group = kind === 'situation' ? r.situations : kind === 'mission' ? r.missions : kind === 'number' ? r.numbers : kind === 'word' ? r.words : r.screens;
   const pos = group.findIndex((h) => h.doc.id === id);
   const ok = pos >= 0 && pos < 3;
   if (!ok) fail++;

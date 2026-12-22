@@ -9,6 +9,7 @@ export type Route =
   | { name: 'scam' }
   | { name: 'help'; id?: string }
   | { name: 'search' }
+  | { name: 'words'; id?: string }
   | { name: 'transfer'; goId?: string; goStep?: number }
   | { name: 'receive'; payload?: string }
   | { name: 'card' }
@@ -32,6 +33,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'help', id: second };
     case 'zoeken':
       return { name: 'search' };
+    case 'woorden':
+      return { name: 'words', id: second };
     case 'overzetten':
       return second === 'naar' && third ? { name: 'transfer', goId: third, goStep: Number(fourth) || 0 } : { name: 'transfer' };
     case 'ontvang':

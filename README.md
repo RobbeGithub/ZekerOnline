@@ -4,7 +4,15 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.8 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.9 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.9
+
+- **Plain-word explanations**: 104 difficult words (tweestapsverificatie, phishing, PUK-code, QR-code, itsme, AVG…) with a two- or three-sentence explanation in `src/content/glossary.ts`. In every mission text, the first time such a word appears on a screen, it is underlined; tapping it opens a short explanation at the bottom of the screen, with a link to the mission that covers it.
+- **Woordenlijst** (`#/woorden`, from "Over ZekerOnline"): all explanations in one place.
+- **Search** finds explanations too ("wat is phishing" shows "Wat betekent het?" first).
+- **Future missions get this automatically**: `npm run check:glossary` (also in CI) fails when a mission uses an unexplained abbreviation or a word nobody has reviewed yet. See `CONTENT.md` for all writing rules.
+- CI also fails if the build contains regex lookbehind, which would stop the app loading on iOS 15.
 
 ## What's new in 0.8.1
 

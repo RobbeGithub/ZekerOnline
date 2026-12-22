@@ -338,3 +338,16 @@ html { overflow-wrap: break-word; }
 .qr-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .qr { width: 100%; max-width: 360px; background: #fff; padding: 8px; border-radius: 12px; box-sizing: border-box; }
 .qr svg { display: block; width: 100%; height: auto; }
+
+/* 0.9: plain-word explanations */
+.term { display: inline; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.term:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+.term-sheet { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; border-radius: 18px 18px 0 0; background: var(--card); color: var(--ink); }
+.term-sheet::backdrop { background: rgba(20, 24, 31, 0.45); }
+.term-sheet-inner { display: flex; flex-direction: column; gap: 12px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); }
+.term-sheet .h2, .term-sheet .body { overflow-wrap: anywhere; }
+.glossary { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.glossary-item { display: flex; flex-direction: column; gap: 6px; }
+.glossary-item dd { margin: 0; overflow-wrap: anywhere; }
+.glossary-item.focus { outline: 3px solid var(--blue); }

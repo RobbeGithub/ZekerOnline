@@ -47,6 +47,12 @@ export function About() {
         </section>
 
         <section class="card">
+          <h2 class="h3">Moeilijke woorden</h2>
+          <p class="body">Alle moeilijke woorden uit ZekerOnline, gewoon uitgelegd.</p>
+          <a class="btn secondary" href="#/woorden">Bekijk de woordenlijst</a>
+        </section>
+
+        <section class="card">
           <h2 class="h3">Naar een ander toestel</h2>
           <p class="body">Een tablet of nieuwe gsm? Zet uw voortgang en uw noodkaart over met een code die u scant. Er gaat niets via internet.</p>
           <a class="btn secondary" href="#/overzetten">Zet uw gegevens over</a>

@@ -4,6 +4,7 @@ import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { Icon } from './Icon';
 import { BankApp, CardForm, ContactsButton } from './BankBlocks';
 import { SystemCheck } from './SystemCheck';
+import { GText } from './Glossary';
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -18,7 +19,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case 'p':
-      return <p class="body">{block.text}</p>;
+      return <p class="body"><GText text={block.text} /></p>;
     case 'path':
       // One tap per line: easier to follow, and long Dutch words can never run off the screen.
       return (
@@ -35,14 +36,14 @@ function BlockView({ block }: { block: Block }) {
       return (
         <div class="note tip">
           <Icon name="info" size={22} />
-          <span>{block.text}</span>
+          <span><GText text={block.text} /></span>
         </div>
       );
     case 'warn':
       return (
         <div class="note warn">
           <Icon name="alert" size={22} />
-          <span>{block.text}</span>
+          <span><GText text={block.text} /></span>
         </div>
       );
     case 'example':
@@ -63,13 +64,13 @@ function BlockView({ block }: { block: Block }) {
       return block.ordered ? (
         <ol class="bullets numbered">
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}><GText text={item} /></li>
           ))}
         </ol>
       ) : (
         <ul class="bullets">
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}><GText text={item} /></li>
           ))}
         </ul>
       );
@@ -86,7 +87,7 @@ function BlockView({ block }: { block: Block }) {
         <div class="note good">
           <Icon name="check" size={22} />
           <span>
-            <strong>Gelukt als:</strong> {block.text}
+            <strong>Gelukt als:</strong> <GText text={block.text} />
           </span>
         </div>
       );
@@ -136,7 +137,7 @@ function Example({ from, message, answer, explain }: { from: string; message: st
           <span>
             <strong>{right ? 'Goed gezien. ' : 'Bijna. '}</strong>
             {answer === 'scam' ? 'Dit is oplichting. ' : 'Dit is waarschijnlijk echt. '}
-            {explain}
+            <GText text={explain} />
           </span>
         </div>
       )}

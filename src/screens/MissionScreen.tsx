@@ -9,6 +9,7 @@ import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { StepFeedback } from '../components/StepFeedback';
+import { GlossaryScope, GText } from '../components/Glossary';
 
 type Phase = 'intro' | 'choose' | 'steps' | 'done';
 
@@ -117,6 +118,7 @@ function roomName(mission: Mission): string {
 
 function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () => void; onNotUsed: () => void }) {
   return (
+    <GlossaryScope>
     <main class="screen">
       <BackLink href={`#/kamer/${mission.room}`} label={roomName(mission)} />
       <span class="chip busy big">
@@ -127,7 +129,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
       <section class="card">
         <h2 class="h3">Waarom?</h2>
         {mission.why.map((t) => (
-          <p class="body" key={t}>{t}</p>
+          <p class="body" key={t}><GText text={t} /></p>
         ))}
       </section>
 
@@ -135,7 +137,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
         <section class="card">
           <h2 class="h3">Wat verandert er voor u?</h2>
           {mission.changes.map((t) => (
-            <p class="body" key={t}>{t}</p>
+            <p class="body" key={t}><GText text={t} /></p>
           ))}
         </section>
       )}
@@ -146,7 +148,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
           {mission.needs.map((n) => (
             <li key={n}>
               <Icon name="check" size={22} strokeWidth={2.2} />
-              {n}
+              <span><GText text={n} /></span>
             </li>
           ))}
         </ul>
@@ -169,6 +171,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
         <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Liever later</a>
       </div>
     </main>
+    </GlossaryScope>
   );
 }
 
@@ -230,6 +233,7 @@ function StepView(props: {
   const choiceBlocks = choice && step.byChoice ? step.byChoice[choice] : undefined;
 
   return (
+    <GlossaryScope>
     <main class="screen">
       <button type="button" class="back" onClick={onBack}>
         <Icon name="arrowLeft" size={22} strokeWidth={2.2} />
@@ -293,6 +297,7 @@ function StepView(props: {
         platformLabel={platform ? PLATFORM_NAMES[platform] : undefined}
       />
     </main>
+    </GlossaryScope>
   );
 }
 
@@ -353,6 +358,7 @@ function Done({ mission }: { mission: Mission }) {
   const s = useAppState();
   const next = nextMission(s);
   return (
+    <GlossaryScope>
     <main class="screen center">
       <div class="done-mark" aria-hidden="true">
         <Icon name="check" size={44} strokeWidth={3} />
@@ -363,7 +369,7 @@ function Done({ mission }: { mission: Mission }) {
       <section class="card left">
         <h2 class="h3">Hoe gaat het voortaan?</h2>
         {mission.doneText.map((t) => (
-          <p class="body" key={t}>{t}</p>
+          <p class="body" key={t}><GText text={t} /></p>
         ))}
       </section>
       <div class="actions">
@@ -383,5 +389,6 @@ function Done({ mission }: { mission: Mission }) {
         </a>
       </div>
     </main>
+    </GlossaryScope>
   );
 }

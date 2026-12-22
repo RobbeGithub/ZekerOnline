@@ -84,6 +84,13 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Plain-word explanations (version 0.9)
+
+- [ ] Underlined words are easy to spot, but the text doesn't look cluttered.
+- [ ] Tapping a word opens the explanation at the bottom; "Begrepen" closes it; so does tapping beside it.
+- [ ] With large text, the explanation still fits.
+- [ ] Note any word that confused a tester but isn't underlined: it goes into `src/content/glossary.ts`.
+
 ## Copy to another device (version 0.8)
 
 - [ ] Over ZekerOnline › Naar een ander toestel › Toon de code: the tablet's camera recognises the code and opens the link.

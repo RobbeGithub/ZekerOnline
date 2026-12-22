@@ -12,6 +12,7 @@ import { ROOMS } from './content/rooms';
 import { SITUATIONS } from './content/emergency';
 import { NUMBERS } from './content/numbers';
 import { MISSION_KEYWORDS, NUMBER_KEYWORDS, SCREENS, SITUATION_KEYWORDS, URGENT_WORDS } from './content/keywords';
+import { GLOSSARY } from './content/glossary';
 
 const STOP = new Set(
   'de het een en of ik mijn me mij m u uw is zijn ben was van in op aan met voor naar te dat die dit wat hoe er om niet geen kan kun wil moet ook nog al bij als je jij mn we wij ons hij zij ze wordt werd heb heeft hebben gaat doe doen wie waar waarom zo maar dan door over uit tot nu iets iemand graag'.split(' '),
@@ -71,7 +72,7 @@ export function wordMatch(q: string, w: string): number {
   return 0;
 }
 
-export type ResultKind = 'situation' | 'mission' | 'number' | 'screen';
+export type ResultKind = 'situation' | 'mission' | 'number' | 'screen' | 'word';
 
 export interface SearchDoc {
   kind: ResultKind;
@@ -145,6 +146,16 @@ export function buildIndex(): SearchDoc[] {
     docs.push({ kind: 'screen', id: sc.href, label: sc.label, href: sc.href, words, phrases: sc.keywords.map(normalize) });
   }
 
+  for (const g of GLOSSARY) {
+    const words = new Map<string, number>();
+    addWords(words, g.term, 5);
+    g.match.forEach((m) => addWords(words, m, 5));
+    addWords(words, g.text, 1);
+    // No lookbehind in regexes: older iPhones (iOS 15) can't parse it, and the whole app would fail to load.
+    const first = (g.text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? g.text).trim();
+    docs.push({ kind: 'word', id: g.id, label: g.term, detail: first, href: `#/woorden/${g.id}`, words, phrases: g.match.map(normalize) });
+  }
+
   cache = docs;
   return docs;
 }
@@ -158,20 +169,24 @@ export interface Hit {
 export interface SearchResult {
   query: string;
   urgent: boolean;
+  /** "wat is …", "wat betekent …": the person asks what a word means. */
+  asksMeaning: boolean;
   situations: Hit[];
+  words: Hit[];
   missions: Hit[];
   numbers: Hit[];
   screens: Hit[];
   total: number;
 }
 
-const LIMITS: Record<ResultKind, number> = { situation: 3, mission: 8, number: 3, screen: 2 };
+const LIMITS: Record<ResultKind, number> = { situation: 3, mission: 8, number: 3, screen: 2, word: 3 };
 
 export function search(query: string): SearchResult {
   const q = tokens(query);
   const raw = normalize(query).split(' ');
   const urgent = raw.some((w) => URGENT_WORDS.includes(w));
-  const empty: SearchResult = { query, urgent, situations: [], missions: [], numbers: [], screens: [], total: 0 };
+  const asksMeaning = /^(wat is|wat zijn|wat betekent|wat wil zeggen|betekenis)\b/.test(normalize(query));
+  const empty: SearchResult = { query, urgent, asksMeaning, situations: [], words: [], missions: [], numbers: [], screens: [], total: 0 };
   if (q.length === 0) return empty;
 
   const whole = normalize(query);
@@ -210,6 +225,8 @@ export function search(query: string): SearchResult {
   const result: SearchResult = {
     query,
     urgent,
+    asksMeaning,
+    words: pick('word'),
     // Emergency situations are shown when the query sounds urgent, or when they match every word.
     situations: pick('situation').filter((h) => urgent || h.matched === q.length),
     missions: pick('mission'),
@@ -217,6 +234,6 @@ export function search(query: string): SearchResult {
     screens: pick('screen'),
     total: 0,
   };
-  result.total = result.situations.length + result.missions.length + result.numbers.length + result.screens.length;
+  result.total = result.situations.length + result.words.length + result.missions.length + result.numbers.length + result.screens.length;
   return result;
 }

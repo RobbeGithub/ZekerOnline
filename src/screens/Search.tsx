@@ -47,6 +47,21 @@ export function Search() {
     </section>
   );
 
+  const words = result.words.length > 0 && (
+    <section class="result-group" aria-label="Wat betekent het?">
+      <h2 class="h3">Wat betekent het?</h2>
+      {result.words.map((h) => (
+        <a key={h.doc.id} class="choice quiet" href={h.doc.href}>
+          <span>
+            {h.doc.label}
+            <span class="result-sub">{h.doc.detail}</span>
+          </span>
+          <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+        </a>
+      ))}
+    </section>
+  );
+
   return (
     <>
       <main class="screen with-nav">
@@ -128,6 +143,7 @@ export function Search() {
         {typed && result.total > 0 && (
           <>
             {result.urgent && situations}
+            {result.asksMeaning && words}
 
             {result.missions.length > 0 && (
               <section class="result-group" aria-label="Opdrachten">
@@ -166,6 +182,7 @@ export function Search() {
             )}
 
             {!result.urgent && situations}
+            {!result.asksMeaning && words}
 
             {result.screens.length > 0 && (
               <section class="result-group" aria-label="Elders in de app">
