@@ -4,8 +4,8 @@ import { NUMBERS } from '../content/numbers';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 
-export function Emergency() {
-  const [chosen, setChosen] = useState<string | null>(null);
+export function Emergency({ initial }: { initial?: string } = {}) {
+  const [chosen, setChosen] = useState<string | null>(initial ?? null);
   const situation = SITUATIONS.find((s) => s.id === chosen);
 
   return (

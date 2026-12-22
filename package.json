@@ -1,7 +1,7 @@
 {
   "name": "zekeronline",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "build:preview": "tsc --noEmit && vite build --mode single",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",

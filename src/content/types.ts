@@ -14,7 +14,7 @@ export type RoomId =
 export type IconName =
   | 'door' | 'window' | 'safe' | 'mailbox' | 'sofa' | 'laptop' | 'townhall' | 'attic' | 'kit'
   | 'shield' | 'alert' | 'card' | 'check' | 'arrowRight' | 'arrowLeft' | 'phone' | 'menu'
-  | 'lock' | 'info' | 'mail' | 'clock' | 'person' | 'printer';
+  | 'lock' | 'info' | 'mail' | 'clock' | 'person' | 'printer' | 'search';
 
 export interface Room {
   id: RoomId;

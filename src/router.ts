@@ -7,7 +7,8 @@ export type Route =
   | { name: 'watched' }
   | { name: 'intro' }
   | { name: 'scam' }
-  | { name: 'help' }
+  | { name: 'help'; id?: string }
+  | { name: 'search' }
   | { name: 'card' }
   | { name: 'about' };
 
@@ -26,7 +27,9 @@ export function parseRoute(hash: string): Route {
     case 'oplichting':
       return { name: 'scam' };
     case 'hulp':
-      return { name: 'help' };
+      return { name: 'help', id: second };
+    case 'zoeken':
+      return { name: 'search' };
     case 'noodkaart':
       return { name: 'card' };
     case 'over':

@@ -4,7 +4,17 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.5 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.6 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.6
+
+- **Search** (`#/zoeken`): a big "Waar zoekt u hulp bij?" field at the top of the home screen.
+  - Finds missions, emergency situations, phone numbers and other screens, in people's own words: everyday keywords per item live in `src/content/keywords.ts`.
+  - Forgiving: accents and capitals don't matter, plurals are folded, word starts and compound parts match, and small typos still match ("wachtwoort", "whatsap").
+  - Urgent words ("gestolen", "gehackt", "geld overgeschreven", "virus") put the matching "Er ging iets mis" situation first; those situations link straight to their steps (`#/hulp/<id>`).
+  - Runs on the phone only. Nothing typed is sent or stored; the last query is kept in memory so "back" returns to it.
+  - No results: suggestions, the scam check and 1700.
+  - `npm run check:search` runs 44 real queries; CI runs it on every pull request. Add a case there when a tester's search finds nothing useful.
 
 ## What's new in 0.5
 

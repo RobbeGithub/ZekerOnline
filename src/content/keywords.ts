@@ -1,0 +1,93 @@
+/**
+ * Everyday words people type when they look for help, per mission, emergency situation,
+ * number and screen. The search also reads titles and step titles, so these lists add
+ * what is NOT already in the text: plain words, brand names, Flemish words, and how
+ * people describe a problem ("mijn bank belt"). Keep them lowercase; accents don't matter.
+ */
+export const MISSION_KEYWORDS: Record<string, string[]> = {
+  'email-wachtwoord': ['wachtwoord', 'paswoord', 'wachtwoord vergeten', 'wachtwoord veranderen', 'gmail', 'outlook', 'hotmail', 'mail', 'email', 'inloggen', 'sterk wachtwoord', 'wachtwoordboekje'],
+  'email-slot': ['tweestapsverificatie', 'twee stappen', '2fa', 'verificatie', 'authenticator', 'microsoft authenticator', 'reservecodes', 'backupcodes', 'code bij inloggen', 'gmail', 'outlook', 'hotmail', 'herstelgegevens'],
+  'email-controle': ['gehackt', 'mail gehackt', 'iemand in mijn mail', 'meelezen', 'doorsturen', 'doorgestuurd', 'regels', 'filters', 'apparaten', 'aanmelding', 'vreemde aanmelding', 'gmail', 'outlook'],
+  hoofdaccount: ['apple id', 'apple account', 'google account', 'icloud', 'nieuwe gsm', 'nieuwe telefoon', 'gsm weggeven', 'gsm verkopen', 'herstelcontact', 'wachtwoord apple', 'wachtwoord google'],
+  'gsm-nummer': ['simkaart', 'sim', 'pincode sim', 'puk', 'pukcode', 'simswap', 'voicemail', 'provider', 'proximus', 'telenet', 'orange', 'base', 'geen bereik', 'nummer gekaapt'],
+  lekken: ['gelekt', 'datalek', 'lek', 'hack', 'have i been pwned', 'gestolen wachtwoord', 'wachtwoord gelekt', 'pwned'],
+  updates: ['update', 'updates', 'bijwerken', 'software', 'oude gsm', 'beveiligingsupdate', 'patch', 'android versie', 'ios versie', 'nieuwe versie'],
+  schermslot: ['schermcode', 'code gsm', 'vingerafdruk', 'gezicht', 'face id', 'touch id', 'ontgrendelen', 'vergrendelen', 'slot gsm', 'pincode gsm'],
+  'toestel-kwijt': ['gsm kwijt', 'gsm gestolen', 'telefoon kwijt', 'telefoon gestolen', 'zoek mijn', 'find my', 'vind mijn apparaat', 'vind plek', 'diefstal', 'imei', 'verloren', 'tablet kwijt', 'smartphone kwijt'],
+  'apps-opruimen': ['apps', 'app verwijderen', 'anydesk', 'teamviewer', 'quicksupport', 'meekijken', 'overnemen', 'op afstand', 'vreemde app', 'virus gsm', 'play protect'],
+  computer: ['pc', 'laptop', 'windows', 'windows 10', 'windows 11', 'mac', 'macbook', 'virus', 'antivirus', 'besmet', 'geblokkeerd', 'microsoft belt', 'norton', 'mcafee', 'firewall', 'bitlocker'],
+  browser: ['chrome', 'edge', 'safari', 'firefox', 'internet', 'meldingen', 'pop-up', 'popup', 'reclame op scherm', 'extensie', 'safeonweb', 'valse website'],
+  wifi: ['wifi', 'wi-fi', 'modem', 'router', 'internet thuis', 'wifi wachtwoord', 'gastnetwerk', 'proximus', 'telenet', 'openbare wifi', 'hotel wifi'],
+  'slimme-toestellen': ['camera', 'deurbel', 'babyfoon', 'slimme tv', 'tv', 'speaker', 'alexa', 'google home', 'thermostaat', 'zonnepanelen', 'ring', 'smart home'],
+  'bank-meldingen': ['bankapp', 'bank app', 'meldingen bank', 'melding betaling', 'kbc', 'belfius', 'ing', 'bnp', 'fortis', 'argenta', 'crelan', 'vingerafdruk bank'],
+  'bank-limieten': ['limiet', 'limieten', 'kaart blokkeren', 'kaartlimiet', 'betaallimiet', 'buitenland', 'bankkaart', 'kaart vergrendelen'],
+  'bank-nooit': ['bank belt', 'bank belde', 'gebeld door bank', 'bellen bank', 'fraudedienst', 'card stop belt', 'veilige rekening', 'koerier kaart', 'spoofing', 'nummer bank op scherm', 'terugbellen'],
+  naamcheck: ['overschrijving', 'overschrijven', 'naam klopt niet', 'naamcontrole', 'iban', 'rekeningnummer', 'rekeningnummer veranderd', 'factuur', 'verification of payee'],
+  betaalapps: ['payconiq', 'bancontact', 'bancontact pay', 'wero', 'paypal', 'online winkelen', 'webshop', 'webwinkel', 'qr code', 'qr', 'parkeren', 'betalen gsm'],
+  beleggen: ['beleggen', 'crypto', 'bitcoin', 'trading', 'fsma', 'investeren', 'snelle winst', 'advertentie bekende belg', 'herstelzin', 'beurs'],
+  oplichting: ['oplichter', 'oplichters', 'fraude', 'opgelicht', 'bedrogen', 'scam', 'codewoord', 'familiecodewoord', 'kleinkind', 'nieuw nummer', 'hallo mama', 'haast', 'regels'],
+  whatsapp: ['whatsapp', 'whats app', 'app berichten', 'tweestapsverificatie whatsapp', 'pincode whatsapp', 'groepen', 'gekoppelde apparaten', 'onbekende bellers', 'whatsapp gehackt'],
+  'sms-oproepen': ['sms', 'pakje', 'pakket', 'bpost', 'postnl', 'dhl', 'boete', 'spam', 'bel me niet meer', 'telefoon verkoop', 'onbekend nummer', 'filter', 'phishing'],
+  'email-spam': ['valse mail', 'spam', 'phishing', 'mail van bank', 'bpost mail', 'afzender', 'uitschrijven', 'nieuwsbrief', 'link in mail'],
+  facebook: ['facebook', 'fb', 'messenger', 'privacy facebook', 'facebook gehackt', 'meta', 'meta ai', 'privacycontrole'],
+  'sociale-media': ['instagram', 'insta', 'tiktok', 'linkedin', 'sociale media', 'privé account'],
+  tweedehands: ['2dehands', 'tweedehands', 'vinted', 'marketplace', 'facebook marketplace', 'verkopen', 'kopen', 'koper', 'verkoper', 'zoekertjes'],
+  delen: ['delen', 'vakantie', 'reis', 'quiz', 'geboortedatum', 'foto online', 'privacy'],
+  nepvrienden: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd'],
+  'ai-apps': ['ai', 'chatgpt', 'chat gpt', 'gemini', 'copilot', 'claude', 'mistral', 'le chat', 'vibe', 'chatbot', 'kunstmatige intelligentie', 'training'],
+  'ai-nooit': ['ai', 'chatbot', 'deepfake', 'nepfilmpje', 'stem nagemaakt', 'stemkloon', 'nep app', 'chatgpt'],
+  'foto-cloud': ['fotos', 'foto', 'google foto', 'icloud foto', 'album', 'gedeeld album', 'foto identiteitskaart', 'foto bankkaart', 'verborgen', 'vergrendelde map'],
+  locatie: ['locatie', 'gevolgd', 'volgt', 'volgen', 'airtag', 'tracker', 'gps', 'waar ben ik', 'locatie delen', 'toestemming', 'camera', 'microfoon'],
+  itsme: ['itsme', 'its me', 'itsme code', 'itsme blokkeren', 'bevestigen', 'aanmelden overheid'],
+  overheid: ['ebox', 'my ebox', 'mygov', 'myminfin', 'belastingen', 'terugbetaling', 'tax on web', 'burgerprofiel', 'overheid', 'boete', 'fod financien', 'premie'],
+  eid: ['identiteitskaart', 'eid', 'id kaart', 'paspoort', 'kopie identiteitskaart', 'doc stop', 'rijksregister', 'pincode eid', 'kaartlezer'],
+  'oude-accounts': ['oude accounts', 'account verwijderen', 'account sluiten', 'opruimen', 'abonnement', 'webwinkel account'],
+  gdpr: ['gdpr', 'avg', 'privacy', 'gegevens wissen', 'gegevens opvragen', 'recht', 'brief', 'reclame stoppen', 'gegevensbeschermingsautoriteit', 'gba'],
+  'zoek-uzelf': ['google mezelf', 'mijn naam', 'zoeken naam', 'robinson', 'reclame', 'folders', 'recht op vergetelheid', 'bel me niet meer'],
+  noodkaart: ['noodnummers', 'nummers', 'fraudstop', 'card stop', 'bank nummer', 'contacten', 'printen', 'afdrukken'],
+  herstel: ['wachtwoordboekje', 'boekje', 'envelop', 'reservesleutels', 'reservecodes', 'bewaren', 'wachtwoorden opschrijven'],
+  'back-up': ['backup', 'back up', 'reservekopie', 'icloud', 'google one', 'fotos bewaren', 'whatsapp back-up', 'nieuwe gsm', 'opslag vol'],
+  nalatenschap: ['overlijden', 'dood', 'sterven', 'erfenis', 'testament', 'nabestaanden', 'digitaal erfgoed', 'inactief account'],
+  verzekering: ['verzekering', 'familiale', 'cyberverzekering', 'terugbetaling', 'ombudsman', 'ombudsfin', 'schade', 'rechtsbijstand'],
+};
+
+export const SITUATION_KEYWORDS: Record<string, string[]> = {
+  geld: ['geld overgeschreven', 'geld weg', 'geld kwijt', 'betaald', 'opgelicht', 'bankgegevens gegeven', 'fraude', 'bedrogen', 'veilige rekening'],
+  code: ['code gegeven', 'code doorgegeven', 'ja getikt', 'bevestigd', 'itsme bevestigd', 'kaartlezer code'],
+  overname: ['anydesk', 'teamviewer', 'meekijken', 'toegang gegeven', 'overgenomen', 'op afstand', 'app geinstalleerd'],
+  account: ['gehackt', 'account gehackt', 'facebook gehackt', 'mail gehackt', 'kan niet inloggen', 'buitengesloten', 'wachtwoord veranderd', 'overgenomen'],
+  link: ['link geklikt', 'op link getikt', 'link geopend', 'verkeerde link', 'sms link'],
+  besmet: ['virus', 'besmet', 'computer geblokkeerd', 'scherm geblokkeerd', 'microsoft bellen', 'apple bellen', 'sirene', 'pop-up', 'waarschuwing scherm'],
+  kwijt: ['gestolen', 'kwijt', 'verloren', 'gsm gestolen', 'portefeuille', 'identiteitskaart kwijt', 'bankkaart kwijt', 'diefstal', 'zakkenroller'],
+};
+
+/** Words that mean "something is going wrong right now": emergency situations go first. */
+export const URGENT_WORDS = ['gestolen', 'kwijt', 'verloren', 'gehackt', 'overgeschreven', 'opgelicht', 'bedrogen', 'besmet', 'geblokkeerd', 'overgenomen', 'diefstal', 'fraude', 'weg', 'gegeven', 'geklikt', 'getikt', 'virus', 'buitengesloten'];
+
+export const NUMBER_KEYWORDS: Record<string, string[]> = {
+  fraudstop: ['fraudstop', 'card stop', 'cardstop', 'kaart blokkeren', 'bankkaart blokkeren', 'fraude', 'bank', 'bankkaart kwijt'],
+  emergency: ['112', 'noodnummer', 'nood', 'gevaar', 'ambulance', 'brandweer'],
+  police: ['101', 'politie', 'aangifte'],
+  docstop: ['doc stop', 'docstop', 'identiteitskaart kwijt', 'identiteitskaart gestolen', 'paspoort kwijt', 'eid kwijt'],
+  digibank: ['1700', 'digibank', 'hulp gsm', 'hulp computer', 'cursus', 'uitleg', 'vlaamse infolijn'],
+  helpline1712: ['1712', 'geweld', 'misbruik', 'controle', 'partner', 'bedreigd'],
+  safeonweb: ['safeonweb', 'verdacht bericht', 'doorsturen', 'melden', 'phishing melden', 'verdacht'],
+};
+
+export interface ScreenEntry {
+  href: string;
+  label: string;
+  keywords: string[];
+}
+
+export const SCREENS: ScreenEntry[] = [
+  { href: '#/oplichting', label: 'Is dit oplichting? Vijf vragen', keywords: ['is dit oplichting', 'echt of vals', 'verdacht', 'verdacht bericht', 'phishing', 'controleren', 'check', 'sms', 'mail', 'oproep'] },
+  { href: '#/hulp', label: 'Er ging iets mis: wat nu?', keywords: ['er ging iets mis', 'hulp', 'help', 'probleem', 'fout', 'nood', 'wat nu'] },
+  { href: '#/noodkaart', label: 'Uw noodkaart', keywords: ['noodkaart', 'nummers', 'noodnummers', 'printen', 'afdrukken', 'contacten'] },
+  { href: '#/bekeken', label: 'Voelt u zich bekeken door iemand?', keywords: ['bekeken', 'gevolgd', 'volgt', 'volgen', 'achtervolgd', 'bespied', 'controleert', 'gecontroleerd', 'partner', 'ex', 'stalker', 'jaloers', 'meelezen', 'tracker'] },
+  { href: '#/welkom', label: 'Hoe werkt ZekerOnline?', keywords: ['uitleg', 'hoe werkt', 'help', 'zekeronline', 'begin'] },
+  { href: '#/over', label: 'Over ZekerOnline: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
+];
+
+/** Shown before the person types, and when nothing is found. */
+export const SUGGESTIONS = ['Mijn bank belt', 'Gsm gestolen', 'Sms over een pakje', 'Wachtwoord vergeten', 'Facebook gehackt', 'Nieuwe gsm', 'Virus op mijn computer', 'Itsme'];

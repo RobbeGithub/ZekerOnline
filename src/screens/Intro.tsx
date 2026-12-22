@@ -33,6 +33,7 @@ export function Intro() {
           <li>Uw digitale leven is een huis met negen kamers. De voordeur is uw e-mail, de kluis is uw bank, de noodkit helpt als er iets misgaat.</li>
           <li>In elke kamer staan korte opdrachten van 5 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
           <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
+          <li>Zoekt u iets? Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
           <li>U mag altijd stoppen. ZekerOnline onthoudt waar u was.</li>
           <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan krijgt u hulp, of slaat u die stap over.</li>
         </ul>

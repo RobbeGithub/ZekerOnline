@@ -82,6 +82,17 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Search (version 0.6)
+
+Type what a real person would type, not mission titles. Note any search that finds nothing useful, with the exact words: those words go into `src/content/keywords.ts` and a test case into `scripts/search-check.ts`.
+
+- [ ] The search field opens the keyboard straight away.
+- [ ] Speaking with the keyboard microphone works.
+- [ ] "gsm gestolen", "facebook gehackt", "geld overgeschreven": the red "Nu hulp nodig?" block comes first and opens the right steps.
+- [ ] A typo still finds the mission.
+- [ ] Back from a result returns to the same search.
+- [ ] Large text: nothing runs off the screen.
+
 ## Mission checklist (version 0.5)
 
 Tick a box with the date when the mission works on that kind of phone. The first-run column is the order new users get. Since 0.4 every mission follows the full step pattern. Start with missions 1 to 12 (the first-run order).

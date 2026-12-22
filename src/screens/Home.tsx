@@ -48,6 +48,11 @@ export function Home() {
           </a>
         </header>
 
+        <a class="search-entry" href="#/zoeken">
+          <Icon name="search" size={24} strokeWidth={2.2} />
+          <span>Waar zoekt u hulp bij?</span>
+        </a>
+
         {next ? (
           <section class="card next-step">
             <div class="eyebrow">Uw volgende stap</div>
@@ -102,7 +107,7 @@ export function Home() {
         </section>
 
         <p class="beta-note">
-          Proefversie. De uitleg is nog niet op elk toestel getest. Twijfelt u? Vraag het aan iemand die u vertrouwt.
+          Proefversie. De uitleg is nog niet op elk toestel getest. Klopt een stap niet met wat u op uw scherm ziet? Vraag het aan iemand die u vertrouwt.
         </p>
       </main>
       <BottomNav />

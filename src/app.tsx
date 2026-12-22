@@ -8,6 +8,7 @@ import { About } from './screens/About';
 import { RoomScreen } from './screens/RoomScreen';
 import { Watched } from './screens/Watched';
 import { Intro } from './screens/Intro';
+import { Search } from './screens/Search';
 import { useAppState } from './storage';
 
 export function App() {
@@ -25,7 +26,9 @@ export function App() {
     case 'scam':
       return <ScamCheck />;
     case 'help':
-      return <Emergency />;
+      return <Emergency key={route.id ?? ''} initial={route.id} />;
+    case 'search':
+      return <Search />;
     case 'card':
       return <EmergencyCard />;
     case 'about':

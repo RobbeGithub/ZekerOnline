@@ -1,0 +1,66 @@
+/** Run: npm run check:search. Each query must find the expected item in the top 3 of its group. */
+import { search } from '../src/search';
+
+const CASES: [string, string][] = [
+  ['mijn bank belt', 'mission:bank-nooit'],
+  ['de bank belde mij', 'mission:bank-nooit'],
+  ['gsm gestolen', 'situation:kwijt'],
+  ['gsm gestolen', 'mission:toestel-kwijt'],
+  ['sms over een pakje', 'mission:sms-oproepen'],
+  ['bpost', 'mission:sms-oproepen'],
+  ['wachtwoord vergeten', 'mission:email-wachtwoord'],
+  ['wachtwoort', 'mission:email-wachtwoord'],
+  ['whatsap', 'mission:whatsapp'],
+  ['facebook gehackt', 'mission:nepvrienden'],
+  ['facebook gehackt', 'situation:account'],
+  ['nieuwe gsm', 'mission:hoofdaccount'],
+  ['nieuwe gsm', 'mission:back-up'],
+  ['card stop', 'number:fraudstop'],
+  ['identiteitskaart kwijt', 'number:docstop'],
+  ['identiteitskaart kwijt', 'situation:kwijt'],
+  ['virus op mijn computer', 'situation:besmet'],
+  ['virus op mijn computer', 'mission:computer'],
+  ['chatgpt', 'mission:ai-apps'],
+  ['claude', 'mission:ai-apps'],
+  ['itsme', 'mission:itsme'],
+  ['2dehands', 'mission:tweedehands'],
+  ['vinted', 'mission:tweedehands'],
+  ['foto van mijn identiteitskaart', 'mission:foto-cloud'],
+  ['bitcoin', 'mission:beleggen'],
+  ['testament', 'mission:nalatenschap'],
+  ['updates', 'mission:updates'],
+  ['wifi wachtwoord', 'mission:wifi'],
+  ['naam klopt niet bij overschrijving', 'mission:naamcheck'],
+  ['geld overgeschreven', 'situation:geld'],
+  ['kleinkind nieuw nummer', 'mission:oplichting'],
+  ['phishing', 'mission:email-spam'],
+  ['anydesk', 'mission:apps-opruimen'],
+  ['anydesk', 'situation:overname'],
+  ['simkaart', 'mission:gsm-nummer'],
+  ['gegevens wissen', 'mission:gdpr'],
+  ['airtag', 'mission:locatie'],
+  ['1700', 'number:digibank'],
+  ['vingerafdruk', 'mission:schermslot'],
+  ['payconiq', 'mission:betaalapps'],
+  ['is dit oplichting', 'screen:#/oplichting'],
+  ['iemand volgt mij', 'screen:#/bekeken'],
+  ['ebox', 'mission:overheid'],
+  ['Wachtwoord Vergéten', 'mission:email-wachtwoord'],
+];
+
+let fail = 0;
+for (const [q, want] of CASES) {
+  const r = search(q);
+  const [kind, id] = want.split(/:(.*)/);
+  const group = kind === 'situation' ? r.situations : kind === 'mission' ? r.missions : kind === 'number' ? r.numbers : r.screens;
+  const pos = group.findIndex((h) => h.doc.id === id);
+  const ok = pos >= 0 && pos < 3;
+  if (!ok) fail++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${q.padEnd(36)} ${want.padEnd(28)} got: ${group.slice(0, 3).map((h) => h.doc.id).join(', ') || '(none)'}${r.urgent ? '  [urgent]' : ''}`);
+}
+for (const q of ['xyzzy', 'de het een', 'gegevens wissen']) {
+  const r = search(q);
+  console.log(`info ${q.padEnd(36)} total ${r.total} urgent ${r.urgent}`);
+}
+console.log(`${CASES.length - fail}/${CASES.length} passed`);
+if (fail) process.exit(1);
