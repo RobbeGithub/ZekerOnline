@@ -32,6 +32,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # A failing check stops the deploy: the live app stays on the last good version.
+      - run: npm run check:search
+      - run: npm run check:transfer
+      - run: npm run check:glossary
+      - name: No regex lookbehind (older iPhones can't load the app)
+        run: "! grep -lE '\\(\\?<[=!]' dist/assets/*.js"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
