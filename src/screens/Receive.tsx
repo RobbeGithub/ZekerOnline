@@ -30,6 +30,13 @@ export function Receive({ payload }: { payload?: string }) {
             <Icon name="check" size={22} />
             <span>Klaar. Uw voortgang en noodkaart staan nu ook op dit toestel.</span>
           </div>
+          <div class="note tip">
+            <Icon name="info" size={22} />
+            <span>
+              Gebruikt u ZekerOnline op dit toestel meestal in een andere browser, bijvoorbeeld Brave of Samsung Internet? Daar staan de gegevens
+              nog niet. Gebruik ZekerOnline dan voortaan in deze browser, of scan de code opnieuw en open de link in die andere browser.
+            </span>
+          </div>
           {ios && (
             <div class="note tip">
               <Icon name="info" size={22} />

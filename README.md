@@ -6,6 +6,11 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.8 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.8.1
+
+- A new version now installs right away and the page reloads itself once (`virtual:pwa-register` with auto-update in `src/main.tsx`). Before, a phone that had ZekerOnline saved kept showing the old version until it was opened a second time; an old version doesn't know new links, so a transfer code opened the normal home screen. The app also checks for a new version each time it comes back to the screen.
+- After a transfer, a note says the data is only in this browser (for people who use ZekerOnline in another browser, such as Brave).
+
 ## What's new in 0.8
 
 - **Copy to another device with a QR code** (`#/overzetten`, from "Over ZekerOnline"): progress, choices and the emergency card travel inside the link in the QR code, after the `#`, so no server ever sees them. The other device scans it with its camera, shows exactly what will change, and saves only after "Overzetten". The receiving device keeps its own phone type.
