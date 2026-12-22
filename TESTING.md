@@ -60,6 +60,8 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Ombudsfin for bank disputes | ombudsfin.be |
 | Claude: Instellingen › Privacy › 'Help improve our AI models' (5 years retention if on, 30 days if off); memory under Settings › Your Claude | privacy.claude.com/en/articles/12109829, support.claude.com/en/articles/11817273 |
 | Mistral (Le Chat, renamed Vibe in 2026): 'Data & Account Controls' › 'Enable data sharing'; training on by default for Free and Pro | help.mistral.ai |
+| MyGov.be: digital key for some government sites since 14 Oct 2025; Android 10+ / iOS 16+; activate with eID + card reader or itsme; manage activated apps on mygov.be; maker in the store (check: federal government, FOD BOSA) | vlaanderen.be (Aanmelden via MyGov.be), mygov.be, socialsecurity.be |
+| itsme: QR-code sign-in replacing phone-number entry since March 2026; extra warning during a call | Test Aankoop (April 2026), itsme |
 | Menu paths in apps (Facebook, Instagram, TikTok, LinkedIn, ChatGPT, Gemini, Copilot, PayPal, My eBox, itsme) | Check on a real phone; these change often |
 
 Add the date you checked as a comment in `numbers.ts`. Recheck every few months.
@@ -81,6 +83,14 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## Tester feedback button (version 0.7)
+
+Under every step: "Klopt deze stap niet met uw scherm? Meld het." It builds a report with the mission, step, choice, phone type, system, browser, screen size and text size. Testers add a note and send it themselves (share menu: WhatsApp, mail or sms; or copy; or GitHub). Turn it off after the pilot with `SHOW_FEEDBACK` in `src/config.ts`; set `FEEDBACK_EMAIL` there to add a direct mail button.
+
+- [ ] The share menu opens on your phone and the text arrives complete in WhatsApp.
+- [ ] The report never contains names or numbers from the emergency card.
+- [ ] The GitHub link opens the "Uitleg klopt niet" form with the fields filled in.
 
 ## Search (version 0.6)
 
@@ -132,7 +142,7 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
 |  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |
 |  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
-|  | Gemeentehuis | Gebruik itsme veilig (`itsme`) |  |  | | | |
+|  | Gemeentehuis | Uw digitale sleutel: itsme of MyGov.be (`itsme`) | itsme, MyGov.be, Allebei, Geen van beide |  | | | |
 |  | Gemeentehuis | Overheid online: echt of vals? (`overheid`) |  |  | | | |
 |  | Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
 |  | Zolder | Ruim oude accounts op (`oude-accounts`) |  | yes | | | |

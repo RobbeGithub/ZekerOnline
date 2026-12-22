@@ -38,7 +38,7 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   'ai-nooit': ['ai', 'chatbot', 'deepfake', 'nepfilmpje', 'stem nagemaakt', 'stemkloon', 'nep app', 'chatgpt'],
   'foto-cloud': ['fotos', 'foto', 'google foto', 'icloud foto', 'album', 'gedeeld album', 'foto identiteitskaart', 'foto bankkaart', 'verborgen', 'vergrendelde map'],
   locatie: ['locatie', 'gevolgd', 'volgt', 'volgen', 'airtag', 'tracker', 'gps', 'waar ben ik', 'locatie delen', 'toestemming', 'camera', 'microfoon'],
-  itsme: ['itsme', 'its me', 'itsme code', 'itsme blokkeren', 'bevestigen', 'aanmelden overheid'],
+  itsme: ['itsme', 'its me', 'itsme code', 'itsme blokkeren', 'mygov', 'my gov', 'mygov be', 'mygov app', 'digitale sleutel', 'csam', 'qr code', 'qr code scannen', 'bevestigen', 'aanmelden overheid', 'inloggen overheid', 'kaartlezer'],
   overheid: ['ebox', 'my ebox', 'mygov', 'myminfin', 'belastingen', 'terugbetaling', 'tax on web', 'burgerprofiel', 'overheid', 'boete', 'fod financien', 'premie'],
   eid: ['identiteitskaart', 'eid', 'id kaart', 'paspoort', 'kopie identiteitskaart', 'doc stop', 'rijksregister', 'pincode eid', 'kaartlezer'],
   'oude-accounts': ['oude accounts', 'account verwijderen', 'account sluiten', 'opruimen', 'abonnement', 'webwinkel account'],

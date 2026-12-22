@@ -1,3 +1,4 @@
+import { APP_VERSION } from '../config';
 import { useState } from 'preact/hooks';
 import type { Platform } from '../content/types';
 import { resetAll, update, useAppState } from '../storage';
@@ -84,7 +85,7 @@ export function About() {
         </section>
 
         <a class="btn secondary" href="#/welkom">Bekijk de uitleg van ZekerOnline opnieuw</a>
-        <p class="beta-note">Versie 0.6, proefversie. De uitleg is nog niet door experts nagekeken.</p>
+        <p class="beta-note">Versie {APP_VERSION}, proefversie. De uitleg is nog niet door experts nagekeken.</p>
       </main>
       <BottomNav />
     </>

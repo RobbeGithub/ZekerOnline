@@ -4,7 +4,13 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.6 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.7 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.7
+
+- **Tester feedback** under every step ("Klopt deze stap niet met uw scherm? Meld het."): a ready-made report (mission, step, choice, phone type, system, browser, screen and text size, the tester's note) that the tester sends via the share menu, copies, or files on GitHub with the issue form pre-filled. Nothing is sent automatically; no emergency-card data is included. Settings in `src/config.ts`.
+- **itsme and MyGov.be**: the itsme mission became "Uw digitale sleutel: itsme of MyGov.be", with a choice (itsme, MyGov.be, both, neither): the difference, checking it's the real app, your own code, signing in with a QR code (only on a site you opened yourself), confirming only what you started, lost phone, new phone, fake messages. The government and eID missions mention MyGov.be; the emergency card shows "MyGov.be uitzetten: mygov.be" for MyGov.be users.
+- Version number in one place: `src/config.ts`.
 
 ## What's new in 0.6
 

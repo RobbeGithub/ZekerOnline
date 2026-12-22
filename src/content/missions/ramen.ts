@@ -80,7 +80,7 @@ export const toestelKwijt: Mission = {
           items: [
             'Laat hem rinkelen, of kijk waar hij is.',
             'Zet hem op slot als ‘verloren’, met een bericht en een ander telefoonnummer.',
-            'Gestolen? Bel uw provider om de simkaart te blokkeren. Blokkeer ook itsme (opdracht ‘Gebruik itsme veilig’). Doe aangifte bij de politie, met het IMEI-nummer.',
+            'Gestolen? Bel uw provider om de simkaart te blokkeren. Blokkeer ook itsme, en zet MyGov.be uit als u dat gebruikt (opdracht ‘Uw digitale sleutel: itsme of MyGov.be’). Doe aangifte bij de politie, met het IMEI-nummer.',
             'Was hij niet vergrendeld, of kent de dief uw code? Bel dan ook uw bank, of Fraudstop: 078 170 170.',
             'Wis hem op afstand pas als u hem echt niet terugkrijgt. Daarna kunt u hem niet meer zoeken.',
           ],

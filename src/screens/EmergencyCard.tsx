@@ -6,7 +6,8 @@ import { ContactsButton } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 
 export function EmergencyCard() {
-  const { card, platform } = useAppState();
+  const { card, platform, choices } = useAppState();
+  const key = choices['itsme'];
   const bank = bankById(card.bankId);
   const bankName = bank?.name ?? card.bankName;
   const bankPhone = bank?.fraud ?? card.bankPhone;
@@ -52,7 +53,8 @@ export function EmergencyCard() {
               <dt>Gsm kwijt of gestolen?</dt>
               {platform !== 'android' && <dd class="small-dd">iPhone zoeken: icloud.com/find</dd>}
               {platform !== 'ios' && <dd class="small-dd">Android zoeken: google.com/android/find</dd>}
-              <dd class="small-dd">itsme blokkeren: my.itsme.be/nl/block</dd>
+              {key !== 'mygov' && key !== 'geen' && <dd class="small-dd">itsme blokkeren: my.itsme.be/nl/block</dd>}
+              {(key === 'mygov' || key === 'beide') && <dd class="small-dd">MyGov.be uitzetten: mygov.be</dd>}
               <dd class="small-dd">Simkaart blokkeren: bel uw provider</dd>
             </div>
             <div>

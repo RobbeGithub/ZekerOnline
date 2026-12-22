@@ -8,6 +8,7 @@ import { PLATFORM_NAMES, usePlatform } from '../platform';
 import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
+import { StepFeedback } from '../components/StepFeedback';
 
 type Phase = 'intro' | 'choose' | 'steps' | 'done';
 
@@ -275,6 +276,17 @@ function StepView(props: {
           <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Later</a>
         </div>
       </div>
+
+      <StepFeedback
+        key={`${mission.id}-${index}`}
+        missionId={mission.id}
+        missionTitle={mission.title}
+        stepNumber={index + 1}
+        stepTotal={total}
+        stepTitle={step.title}
+        choiceLabel={choiceLabel}
+        platformLabel={platform ? PLATFORM_NAMES[platform] : undefined}
+      />
     </main>
   );
 }
