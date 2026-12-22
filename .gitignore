@@ -3,3 +3,7 @@ dist
 dist-preview
 *.log
 .DS_Store
+tests/screens/missions.json
+tests/screens/pdf/
+tests/screens/*.png
+__pycache__/

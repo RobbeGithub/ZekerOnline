@@ -1,0 +1,13 @@
+() => {
+  const W = document.documentElement.clientWidth;
+  const bad = [];
+  if (document.documentElement.scrollWidth > W + 1) bad.push('PAGE scrolls sideways');
+  for (const el of document.querySelectorAll('main *')) {
+    if (['INPUT','SELECT','TEXTAREA','svg','path'].includes(el.tagName)) continue;
+    if (el.closest('.sr-only')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0) continue;
+    if (r.right > W + 1 || el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'auto') bad.push(el.tagName + ':' + (el.innerText||'').slice(0,30).replace(/\s+/g,' '));
+  }
+  return bad.slice(0,3);
+}

@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs",
     "check:transfer": "esbuild scripts/transfer-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/transfer-check.cjs && node node_modules/.cache/transfer-check.cjs",
-    "check:glossary": "esbuild scripts/glossary-check.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/glossary-check.mjs && node node_modules/.cache/glossary-check.mjs"
+    "check:glossary": "esbuild scripts/glossary-check.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/glossary-check.mjs && node node_modules/.cache/glossary-check.mjs",
+    "test:missions": "esbuild tests/screens/export-missions.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-missions.mjs && node node_modules/.cache/export-missions.mjs > tests/screens/missions.json"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",

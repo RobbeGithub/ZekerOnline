@@ -1,0 +1,46 @@
+# Working on ZekerOnline
+
+Notes for Claude, so a new session can pick up where the last one stopped. Read this file first, then `CONTENT.md`, then the latest entries of the project log `claude/safehome-log.md` (claude.ai Project "safeHOME").
+
+## How we work
+
+- Owner: Robbe Sterckx (GitHub RobbeGithub). He works alone, without funding; he is an IT admin and former software engineer. Claude writes the code and the content. Robbe tests on his Android phone (Brave, large text), decides what comes next, and shows the app to people.
+- Talk with Robbe in English. The app is in Dutch (Belgium), and addresses the user as "u".
+- When Robbe reports test findings, collect them and **don't fix them until he says so**.
+- He usually picks the next feature from the open list in the log. Propose an order with a short reason, then build what he chooses.
+- After a release, tell him in a few lines what changed and what to check on his phone. He reads on a phone: keep it short.
+
+## Trust rules (never break these)
+
+- ZekerOnline never asks for passwords or codes, never phones users, never offers remote access.
+- All data stays on the device (localStorage). Only a feedback report that the tester sends leaves the phone.
+- No ads, no data sales, no affiliate links.
+- The scam check never says "safe".
+
+## Code map
+
+- `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms, glossary, search keywords. Types in `content/types.ts`.
+- `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/noodkaart`, `#/over`…).
+- `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper. **A new block type needs both.**
+- `src/storage.ts`: state in localStorage key `zekeronline:v1`, merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
+- `src/search.ts` + `src/content/keywords.ts`: on-device search. New screens go in `SCREENS`, with a test query in `scripts/search-check.ts`.
+- `src/speech.ts` + `src/components/ReadAloud.tsx`: read aloud. `collectUnits` decides what is read; new markup may need a selector there.
+- `src/config.ts`: `APP_VERSION`, feedback settings (FormSubmit random ID; Robbe's address is not in the code, but it is in two old commits).
+
+## Release procedure
+
+1. `npm run build` (generates the third-party notices, type-checks, builds).
+2. `npm run check:search`, `npm run check:transfer`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
+3. Screen tests at 390, 320 and 260 px: see `tests/screens/README.md`. All must end with 0 problems and 0 errors.
+4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
+5. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
+6. Commit as "<version>: <what>" and push to `main`. The deploy workflow runs all checks and then publishes to https://robbegithub.github.io/ZekerOnline/. Check it with `gh run list -R RobbeGithub/ZekerOnline --limit 1`. The shell can't reach github.io; use WebFetch to look at the live site.
+7. Add a dated entry to the project log `claude/safehome-log.md`: what was built, the checks, and what Robbe should check on his phone. Update the version line under "Current status" and the open feature list.
+
+## Things that bite
+
+- The repository uses Git's SHA-256 object format. `git clone` works with git 2.43 or newer. `actions/checkout` doesn't, so the workflows check out with plain git commands.
+- No regex lookbehind anywhere (iOS 15 can't load the app). CI greps the build for it.
+- The service worker updates itself and reloads the page once (`src/main.tsx`). Tests wait for `navigator.serviceWorker.controller` first.
+- Missions are also printed. Write instructions that work on paper too: "kies: echt, of oplichting?" rather than "tik op wat u denkt".
+- Facts change (bank numbers, menu paths, app names, dates). `TESTING.md` lists what still needs checking on real phones.

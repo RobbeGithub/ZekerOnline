@@ -21,11 +21,16 @@ Rules for every new or changed mission in `src/content/missions/`. The checks in
   - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.
 - Explanations: at most three short sentences, "u", and no new difficult words inside the explanation.
 
+## Paper
+
+Every mission can be printed (`src/screens/PrintMission.tsx`). Write instructions that work on paper too: "Lees elk bericht en kies: echt, of oplichting?" rather than "Tik op wat u denkt". Steps about the person's own phone ("tik op Instellingen") are fine: they follow those on the phone.
+
 ## Search
 
 People search in their own words. Add everyday words, brand names and problem descriptions to `MISSION_KEYWORDS` in `src/content/keywords.ts`, and a real query to `scripts/search-check.ts`.
 
 ## Code
 
+- A new block type needs a screen version (`src/components/Blocks.tsx`) and a paper version (`PaperBlock` in `src/screens/PrintMission.tsx`).
 - No regex lookbehind (`(?<=`, `(?<!`): iOS 15 can't parse it and the whole app would fail to load. CI checks the build for it.
 - Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:glossary`.
