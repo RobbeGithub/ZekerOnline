@@ -8,7 +8,7 @@ Version 0.7 covers all nine rooms of the digital home: a web app that can be add
 
 ## What's new in 0.7
 
-- **Tester feedback** under every step ("Klopt iets niet, of is het onduidelijk? Laat het ons weten."): the tester picks what goes wrong, may add a note and a name, and taps "Verstuur". The report (mission, step, choice, phone type, system, browser, screen and text size) is emailed to the address in `src/config.ts` through FormSubmit, with a mail-app fallback if sending fails. No emergency-card data is ever included. The About screen and intro say so. See TESTING.md for the one-time FormSubmit activation.
+- **Tester feedback** under every step ("Klopt iets niet, of is het onduidelijk? Laat het ons weten."): the tester picks what goes wrong, may add a note and a name, and taps "Verstuur". The report (mission, step, choice, phone type, system, browser, screen and text size) is emailed to the maker through FormSubmit (`src/config.ts` holds FormSubmit's random string, not the address); if sending fails, the tester can retry. No emergency-card data is ever included. The About screen and intro say so. See TESTING.md for the one-time FormSubmit activation.
 - **itsme and MyGov.be**: the itsme mission became "Uw digitale sleutel: itsme of MyGov.be", with a choice (itsme, MyGov.be, both, neither): the difference, checking it's the real app, your own code, signing in with a QR code (only on a site you opened yourself), confirming only what you started, lost phone, new phone, fake messages. The government and eID missions mention MyGov.be; the emergency card shows "MyGov.be uitzetten: mygov.be" for MyGov.be users.
 - Version number in one place: `src/config.ts`.
 

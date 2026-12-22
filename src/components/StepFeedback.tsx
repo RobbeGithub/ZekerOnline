@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { APP_VERSION, FEEDBACK_EMAIL, FEEDBACK_ENDPOINT, SHOW_FEEDBACK } from '../config';
+import { APP_VERSION, FEEDBACK_ENDPOINT, SHOW_FEEDBACK } from '../config';
 import { deviceSummary } from '../device';
 import { Icon } from './Icon';
 
@@ -147,18 +147,13 @@ export function StepFeedback(p: Props) {
       {status === 'failed' && (
         <div class="note warn" role="alert">
           <Icon name="alert" size={22} />
-          <span>Uw melding is niet verstuurd. Heeft u internet? Probeer het nog eens.</span>
+          <span>Uw melding is niet verstuurd. Heeft u internet? Probeer het nog eens. Lukt het niet? Probeer later opnieuw: uw tekst blijft staan zolang deze stap open is.</span>
         </div>
       )}
 
       <button type="button" class="btn primary" onClick={send} disabled={status === 'sending'}>
         {status === 'sending' ? 'Bezig met versturen…' : status === 'failed' ? 'Probeer opnieuw' : 'Verstuur'}
       </button>
-      {status === 'failed' && (
-        <a class="btn secondary" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plain)}`}>
-          Verstuur met uw mailapp
-        </a>
-      )}
       <button type="button" class="feedback-toggle" onClick={() => setStatus('closed')}>
         Annuleren
       </button>

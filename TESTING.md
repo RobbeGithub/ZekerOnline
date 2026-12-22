@@ -86,12 +86,12 @@ The interview guide in the project has more questions and a note sheet you can r
 
 ## Tester feedback (version 0.7)
 
-Under every step: "Klopt iets niet, of is het onduidelijk? Laat het ons weten." The tester picks what goes wrong (screen looks different, can't find a button or menu, doesn't understand, something else), may add a note and a name or email address, and taps "Verstuur". The report is emailed to the address in `src/config.ts` through FormSubmit (formsubmit.co, free form-to-email relay): one tap, no mail app needed. It contains the mission, step, choice, phone type, system, browser, screen and text size, and never anything from the emergency card. If sending fails (no internet), the tester can retry or use their mail app.
+Under every step: "Klopt iets niet, of is het onduidelijk? Laat het ons weten." The tester picks what goes wrong (screen looks different, can't find a button or menu, doesn't understand, something else), may add a note and a name or email address, and taps "Verstuur". The report is emailed to the address in `src/config.ts` through FormSubmit (formsubmit.co, free form-to-email relay): one tap, no mail app needed. It contains the mission, step, choice, phone type, system, browser, screen and text size, and never anything from the emergency card. If sending fails (no internet), the tester can retry; the text stays on screen.
 
-**One-time setup:** send the first report yourself. FormSubmit then emails you an "Activate Form" button (check the junk folder). The app shows "niet verstuurd" for that first report; after activation every report arrives. FormSubmit also sends a random string: put it in `FEEDBACK_FORMSUBMIT_ID` in `src/config.ts` so your address is no longer visible in the code. Turn the button off after the pilot with `SHOW_FEEDBACK`.
+**Setup:** done. FormSubmit is activated and `FEEDBACK_FORMSUBMIT_ID` in `src/config.ts` holds FormSubmit's random string, so the email address is not in the code. Turn the button off after the pilot with `SHOW_FEEDBACK`.
 
 - [ ] A report arrives in your inbox, with the reply address of the tester if they gave one.
-- [ ] Without internet: "niet verstuurd", and "Verstuur met uw mailapp" works.
+- [ ] Without internet: "niet verstuurd", the text stays, and "Probeer opnieuw" works once you're back online.
 - [ ] Large text: the form fits on the screen.
 
 ## Search (version 0.6)
