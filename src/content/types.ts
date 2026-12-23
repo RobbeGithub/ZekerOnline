@@ -14,7 +14,7 @@ export type RoomId =
 export type IconName =
   | 'door' | 'window' | 'safe' | 'mailbox' | 'sofa' | 'laptop' | 'townhall' | 'attic' | 'kit'
   | 'shield' | 'alert' | 'card' | 'check' | 'arrowRight' | 'arrowLeft' | 'phone' | 'menu'
-  | 'lock' | 'info' | 'mail' | 'clock' | 'person' | 'printer' | 'search' | 'speaker' | 'stop' | 'calendar' | 'arrowDown' | 'practice';
+  | 'lock' | 'info' | 'mail' | 'clock' | 'person' | 'printer' | 'search' | 'speaker' | 'stop' | 'calendar' | 'arrowDown' | 'practice' | 'mobile' | 'gear';
 
 export interface Room {
   id: RoomId;
@@ -30,7 +30,12 @@ export interface Room {
 export type Block =
   | { type: 'p'; text: string }
   /** A settings path, shown as "Instellingen › Algemeen › Software-update". */
-  | { type: 'path'; items: string[] }
+  | {
+      type: 'path';
+      items: string[];
+      /** Trial: also offer the path as drawn phone screens (see menus.ts). */
+      drawn?: boolean;
+    }
   | { type: 'tip'; text: string }
   | { type: 'warn'; text: string }
   /** A practice message: the person guesses "real" or "scam", then sees why. */

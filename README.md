@@ -6,6 +6,12 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.16
+
+- **Drawn menus, as a trial in one mission** ("Zet een slot op uw gsm"): under each menu path, "Toon het menu" shows the path as small drawn phone screens, with the line to tap in blue. Where Samsung and other brands differ, the person sees only their own brand. The brand comes from the browser; if that doesn't say, the app asks.
+- The drawings come from the text of the path (`src/menus.ts`, `src/components/MenuPath.tsx`), so correcting the text corrects the picture. They grow with the text size and work offline. No real screenshots: those differ per brand and version, go out of date, and can show someone's own details.
+- A path is drawn when its block has `drawn: true`. `npm run check:menus` (also in CI) checks that every drawing says what the text says, and tells how many other paths could be drawn as they are.
+
 ## What's new in 0.15
 
 - **Practice corner** (`#/oefenen`, under the rooms on the home screen): 20 questions about messages, phone calls, web addresses and situations, in four levels of five. After every answer, right or wrong, the screen says why. Questions answered wrong come back after the 20, until they are right; then the corner gets its green tick, which stays.

@@ -56,3 +56,18 @@ export async function deviceSummary(): Promise<string> {
   const textPx = body ? Math.round(parseFloat(getComputedStyle(body).fontSize)) : null;
   return `${system} · ${browserName(ua)} · scherm ${window.innerWidth}×${window.innerHeight}${textPx ? ` · tekst ${textPx}px` : ''}`;
 }
+
+/** Samsung or another brand of Android phone, or null when the browser doesn't say. Used for the drawn menus. */
+export async function phoneBrand(): Promise<'samsung' | 'other' | null> {
+  if (/SamsungBrowser|SM-[A-Z]\d/.test(navigator.userAgent)) return 'samsung';
+  const data = (navigator as Navigator & { userAgentData?: UAData }).userAgentData;
+  if (data?.platform !== 'Android') return null;
+  try {
+    const { model } = await data.getHighEntropyValues(['model']);
+    // "K" is what Chrome puts in its user agent for every phone; an empty model means the browser hides it.
+    if (!model || model === 'K') return null;
+    return /^(SM-|Galaxy|Samsung)/i.test(model) ? 'samsung' : 'other';
+  } catch {
+    return null;
+  }
+}

@@ -39,6 +39,7 @@ jobs:
       - run: npm run check:checkup
       - run: npm run check:helper
       - run: npm run check:practice
+      - run: npm run check:menus
       - run: npm run check:glossary
       - name: No regex lookbehind (older iPhones can't load the app)
         run: "! grep -lE '\\(\\?<[=!]' dist/assets/*.js"

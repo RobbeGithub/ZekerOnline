@@ -87,6 +87,16 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Drawn menus, trial (version 0.16)
+
+Only in "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
+
+- [ ] Tap "Toon het menu". Does it show the menus of your own brand, or ask for the brand?
+- [ ] Compare every drawn screen with your real phone: the same words, the same order, no screen missing?
+- [ ] Go back and forth between ZekerOnline and Instellingen: is the drawing still open when you come back?
+- [ ] Watch someone outside IT, with the words only and with the drawing. Does the drawing help, or is it just more to read? Do they understand the grey bars?
+- [ ] Do they find the "Toon het menu" button by themselves?
+
 ## Practice corner (version 0.15)
 
 - [ ] Do a whole round. Is every question clear without help? Is there one where you disagree with the answer? Write down the question.

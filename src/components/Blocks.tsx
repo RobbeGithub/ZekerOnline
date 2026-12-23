@@ -5,32 +5,37 @@ import { Icon } from './Icon';
 import { BankApp, CardForm, ContactsButton } from './BankBlocks';
 import { SystemCheck } from './SystemCheck';
 import { GText } from './Glossary';
+import { MenuPath } from './MenuPath';
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+/** `ownPhone` is false when a helper looks at someone else's step on their own phone. */
+export function Blocks({ blocks, ownPhone = true }: { blocks: Block[]; ownPhone?: boolean }) {
   return (
     <>
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} />
+        <BlockView key={i} block={b} ownPhone={ownPhone} />
       ))}
     </>
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, ownPhone }: { block: Block; ownPhone: boolean }) {
   switch (block.type) {
     case 'p':
       return <p class="body"><GText text={block.text} /></p>;
     case 'path':
       // One tap per line: easier to follow, and long Dutch words can never run off the screen.
       return (
-        <ol class="path" aria-label="Tik achtereenvolgens op">
-          {block.items.map((item, i) => (
-            <li key={i}>
-              <span class="path-mark" aria-hidden="true">{i === 0 ? '•' : '↓'}</span>
-              <strong>{item}</strong>
-            </li>
-          ))}
-        </ol>
+        <>
+          <ol class="path" aria-label="Tik achtereenvolgens op">
+            {block.items.map((item, i) => (
+              <li key={i}>
+                <span class="path-mark" aria-hidden="true">{i === 0 ? '•' : '↓'}</span>
+                <strong>{item}</strong>
+              </li>
+            ))}
+          </ol>
+          {block.drawn && <MenuPath items={block.items} ownPhone={ownPhone} />}
+        </>
       );
     case 'tip':
       return (
