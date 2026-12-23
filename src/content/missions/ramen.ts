@@ -145,7 +145,7 @@ export const appsOpruimen: Mission = {
       ],
       android: [
         { type: 'p', text: 'Kijk eerst of Play Protect aanstaat. Dat controleert uw apps op gevaar:' },
-        { type: 'path', items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tandwiel rechtsboven', 'Apps scannen met Play Protect: aan'] },
+        { type: 'path', drawn: true, items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tik rechtsboven op het tandwiel', 'Apps scannen met Play Protect: aan'] },
         { type: 'p', text: 'Kijk daarna of er apps zijn die zelf andere apps mogen installeren. Zoek de instelling zo:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: onbekende apps', 'Tik op ‘Onbekende apps installeren’'] },
         { type: 'p', text: 'Vindt uw gsm niets? Op een OnePlus, en soms op een Oppo of realme, heet het anders. Zoek dan zo:' },

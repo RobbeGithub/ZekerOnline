@@ -22,8 +22,8 @@
  * - "Open WhatsApp" or "Open de Gmail-app", as the first item: that app on the home screen.
  * - "Instellingen van WhatsApp", as the first item: the person already has that screen open.
  * - "Tik rechtsboven op uw foto of letter" and "Tik rechtsboven op de drie puntjes ⋮": a button at the top right.
- * - "Staat er rechtsboven een tandwiel? Tik erop": the same, for a button that not everyone has.
- * - "Tik rechtsonder op ‘A’": the last button of the row at the bottom.
+ * - "Tik rechtsboven op het tandwiel", and "Staat er rechtsboven een tandwiel? Tik erop" for a gear that not everyone has.
+ * - "Tik rechtsonder op ‘A’": the last button of the row at the bottom. "Tik onderaan op ‘A’": a button somewhere in that row.
  * And two things about the Google account, which has tabs at the top and headings that can't be tapped (TABS, HEADINGS).
  */
 export type Brand = 'samsung' | 'other';
@@ -44,14 +44,14 @@ export interface MenuLine {
   app?: boolean;
   /** A button without a word, at the top right. */
   icon?: 'photo' | 'dots' | 'gear';
-  /** The last button in the row at the bottom of an app. */
-  bottom?: boolean;
+  /** A button in the row at the bottom of an app: the last one, or somewhere in that row. */
+  bottom?: 'right' | 'row';
 }
 
 export interface MenuScreen {
   /**
    * 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. 'search': the search field.
-   * 'corner': a button at the top right. 'bottom': a button at the bottom right.
+   * 'corner': a button at the top right. 'bottom': a button in the row at the bottom.
    */
   kind: 'home' | 'list' | 'tabs' | 'code' | 'search' | 'corner' | 'bottom';
   /** What stands above this screen. */
@@ -82,9 +82,10 @@ const OPEN = /^Open (?:de )?(.+?)(?:-app)?$/;
 const CORNER: [RegExp, MenuLine][] = [
   [/^Tik rechtsboven op uw foto of letter$/, { label: 'Uw foto of letter', icon: 'photo' }],
   [/^Tik rechtsboven op de drie puntjes ⋮$/, { label: 'De drie puntjes', icon: 'dots' }],
+  [/^Tik rechtsboven op het tandwiel$/, { label: 'Het tandwiel', icon: 'gear' }],
   [/^Staat er rechtsboven een tandwiel\? Tik erop$/, { label: 'Een tandwiel', icon: 'gear', note: 'Staat er geen tandwiel? Dan bent u er al.' }],
 ];
-const BOTTOM = /^Tik rechtsonder op ‘(.+)’$/;
+const BOTTOM = /^Tik (rechtsonder|onderaan) op ‘(.+)’$/;
 const capital = (t: string) => (t.startsWith('iPhone') ? t : t[0].toUpperCase() + t.slice(1));
 const TWO = /^(.+?),? of (.+)$/;
 /** Screens where these lines are tabs at the top. */
@@ -105,7 +106,7 @@ function line(text: string): MenuLine {
   const toggle = text.match(/^(.+): (aan|uit)$/);
   if (toggle) return { label: toggle[1], toggle: toggle[2] as 'aan' | 'uit' };
   if (text === 'Tik bovenaan op uw naam') return { label: 'Uw naam', profile: true };
-  const own = text.match(/^Tik op (uw .+)$/);
+  const own = text.match(/^Tik op ((?:uw|een) .+)$/);
   return { label: own ? capital(own[1]) : (text.match(/^(?:Schuif naar|Tik op) ‘(.+)’$/)?.[1] ?? text) };
 }
 
@@ -123,7 +124,7 @@ function taps(item: string): MenuLine[][] {
   const corner = CORNER.find(([form]) => form.test(item));
   if (corner) return [[corner[1]]];
   const bottom = item.match(BOTTOM);
-  if (bottom) return [[{ label: bottom[1], bottom: true }]];
+  if (bottom) return [[{ label: bottom[2], bottom: bottom[1] === 'rechtsonder' ? 'right' : 'row' }]];
   const open = item.match(OPEN);
   if (open) return [[{ label: open[1], app: true }]];
   return item
@@ -156,7 +157,8 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
     if (tap[0].icon) {
       out.push({ kind: 'corner', title, tap });
       // What opens: the panel with the person's own name, a short menu, or the settings.
-      title = { photo: 'Google', dots: `Het menu van ${opened}`, gear: `Instellingen van ${opened}` }[tap[0].icon];
+      const gear = tap[0].note ? `Instellingen van ${opened}` : `Instellingen voor ${title}`;
+      title = { photo: 'Google', dots: `Het menu van ${opened}`, gear }[tap[0].icon];
       return;
     }
     if (tap[0].bottom) {

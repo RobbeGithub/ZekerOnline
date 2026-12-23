@@ -6,6 +6,13 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.20
+
+- **Drawn menus for Google Foto's, Google Maps and the Play Store**, and for the bank app's notifications on Android: 78 of 165 paths. New in the drawings: a button in the row at the bottom, and a gear at the top right.
+- **Google Foto's corrected** after checking Google's own Dutch pages. Shared albums are under "Collecties" › "Albums". The "Vergrendelde map" has to be set up first, and moving a photo there also removes its copy from the back-up. The back-up switch is under "Instellingen voor Foto's". The setting the app named for hiding a photo's location isn't in Google's help pages; the step now says when the location goes along and what to do then.
+- **New in "Uw foto's: wie ziet wat?"**: check whether all your photos are shared with a "partner".
+- **OnePlus words** from screenshots: "Meldingen en Snelle instellingen", and "Systeem en updates" › "Software bijwerken".
+
 ## What's new in 0.19
 
 - **Drawn menus for WhatsApp and Gmail**, and two more Android paths (the back-up, and unknown apps): 68 of 163 paths in all. New in the drawings: opening an app, a button at the top right (your photo, three dots, a gear), a button at the bottom right, and paths that start in the settings of WhatsApp.

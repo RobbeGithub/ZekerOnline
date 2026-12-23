@@ -160,7 +160,7 @@ export const fotoCloud: Mission = {
     'Op uw gsm staan vaak foto’s die niemand mag zien: van uw identiteitskaart, uw bankkaart, een brief met codes. Wie uw gsm of account in handen krijgt, vindt ze meteen.',
     'En oude gedeelde albums en links blijven soms jaren open.',
   ],
-  changes: ['Gevoelige foto’s staan achter een extra slot, of zijn weg.', 'Alleen mensen die u kiest, zien uw gedeelde foto’s.', 'Foto’s die u deelt, tonen niet meer waar ze genomen zijn.'],
+  changes: ['Gevoelige foto’s staan achter een extra slot, of zijn weg.', 'Alleen mensen die u kiest, zien uw gedeelde foto’s.', 'U weet wanneer een foto die u deelt, toont waar hij genomen is.'],
   needs: ['Uw gsm'],
   steps: [
     {
@@ -171,7 +171,7 @@ export const fotoCloud: Mission = {
         { type: 'p', text: 'Vindt u een foto die niemand mag zien? Verwijder hem, of zet hem achter een extra slot (volgende stap).' },
       ],
       ios: [{ type: 'path', items: ['Foto’s', 'Tik op het vergrootglas', 'Typ het woord'] }],
-      android: [{ type: 'path', items: ['Google Foto’s', 'Zoeken (onderaan)', 'Typ het woord'] }],
+      android: [{ type: 'path', items: ['Open Google Foto’s', 'Tik onderaan op ‘Zoeken’', 'Typ het woord'] }],
     },
     {
       title: 'Een extra slot voor wat u wilt bewaren',
@@ -182,9 +182,11 @@ export const fotoCloud: Mission = {
         { type: 'p', text: 'U vindt hem terug in Foto’s › Collecties › Verborgen.' },
       ],
       android: [
-        { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger, en komt niet mee in de cloud.' },
-        { type: 'path', items: ['Open de foto', '⋮ rechtsboven', 'Verplaatsen naar Vergrendelde map'] },
-        { type: 'warn', text: 'De Vergrendelde map zit alleen op deze gsm. Gaat uw gsm stuk, dan zijn die foto’s weg. Bewaar dus alleen wat u ook kwijt mag, of maak er een papieren kopie van.' },
+        { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger. De eerste keer stelt u hem in:' },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'] },
+        { type: 'p', text: 'Zet daarna uw foto’s erin. Ga terug naar uw foto’s:' },
+        { type: 'path', items: ['Houd uw vinger op een foto, tot er een vinkje bij staat', 'Tik onderaan op ‘Toevoegen aan’', 'Verplaatsen naar vergrendelde map', 'Verplaatsen'] },
+        { type: 'warn', text: 'De foto’s in de Vergrendelde map staan meestal alleen op deze gsm. Ook de kopie in uw back-up verdwijnt. Gaat uw gsm stuk, dan zijn die foto’s weg. Bewaar hier dus alleen wat u ook kwijt mag, of maak er een papieren kopie van.' },
       ],
     },
     {
@@ -192,8 +194,10 @@ export const fotoCloud: Mission = {
       blocks: [{ type: 'p', text: 'Stop met delen wat niet meer nodig is, of verwijder mensen die er niet meer bij horen. Uw eigen foto’s blijven op uw gsm.' }],
       ios: [{ type: 'path', items: ['Foto’s', 'Schuif naar ‘Gedeelde albums’', 'Tik op een album', 'Tik op de mensen bovenaan om iemand te verwijderen'] }],
       android: [
-        { type: 'path', items: ['Google Foto’s', 'Delen (onderaan of in het menu)'] },
-        { type: 'p', text: 'U ziet albums en links die u ooit deelde. Tik erop, dan ⋮ › ‘Link delen’ uit, of ‘Album verwijderen’.' },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Albums'] },
+        { type: 'p', text: 'Open een album dat u deelt. Tik op de drie puntjes ⋮, en dan op ‘Delen’. Zet ‘Link delen’ uit. Wilt u iemand uit het album halen? Tik naast die naam op ⋮ › ‘Persoon verwijderen’.' },
+        { type: 'p', text: 'U kunt ook al uw foto’s met één persoon delen, een ‘partner’. Kijk of dat aanstaat, en of u dat nog wilt:' },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Delen', 'Delen met partner'] },
       ],
     },
     {
@@ -203,7 +207,9 @@ export const fotoCloud: Mission = {
         { type: 'p', text: 'Tik bij het delen van een foto bovenaan op ‘Opties’ en zet ‘Locatie’ uit. Dat moet elke keer.' },
       ],
       android: [
-        { type: 'path', items: ['Google Foto’s', 'Tik op uw foto rechtsboven', 'Instellingen voor Foto’s', 'Privacy (of: Delen)', 'Geschatte locatie verwijderen / Locatie niet delen: aan'] },
+        { type: 'p', text: 'Deelt u een album met Google Foto’s? Dan gaat de locatie normaal niet mee. Kijk het na bij de albums die u al deelt: open het album, tik op ‘Delen’ › ‘Opties’, en kijk of ‘Fotolocaties delen’ uitstaat.' },
+        { type: 'p', text: 'Deelt u al uw foto’s met een partner? Dan gaat de locatie wel altijd mee.' },
+        { type: 'tip', text: 'Stuurt u een foto met een andere app, bijvoorbeeld uw mail? Dan kan de locatie meegaan. Maak een schermafbeelding van de foto, en stuur die: daar zit geen locatie in.' },
       ],
     },
   ],
@@ -231,7 +237,7 @@ export const locatie: Mission = {
         { type: 'p', text: 'Kijk ook in WhatsApp: gesprekken waarin u ‘Live locatie’ deelt, staan in Instellingen › Privacy › Live locatie.' },
       ],
       android: [
-        { type: 'path', items: ['Open Google Maps', 'Tik op uw foto rechtsboven', 'Locatie delen', 'Tik op een naam', 'Stoppen'] },
+        { type: 'path', drawn: true, items: ['Open Google Maps', 'Tik rechtsboven op uw foto of letter', 'Locatie delen', 'Tik op een naam', 'Stoppen'] },
         { type: 'p', text: 'Kijk ook in WhatsApp: gesprekken waarin u ‘Live locatie’ deelt, staan in Instellingen › Privacy › Live locatie.' },
       ],
     },

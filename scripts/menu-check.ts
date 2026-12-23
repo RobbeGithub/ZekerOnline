@@ -66,6 +66,10 @@ same(['Instellingen', 'Toegankelijkheid (soms eerst: ‘Toegankelijkheid en gema
   'other|Instellingen > Toegankelijkheid{Soms eerst: ‘Toegankelijkheid en gemak’} > Gedownloade apps',
 ]);
 same(['Instellingen', 'Telefoon info (Samsung) of Over de telefoon (soms: ‘Over apparaat’)', 'Android-versie'], ['samsung|Instellingen > Telefoon info > Android-versie', 'other|Instellingen > Over de telefoon{Soms: ‘Over apparaat’} > Android-versie']);
+app(['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tik rechtsboven op het tandwiel', 'Apps scannen met Play Protect: aan'], '|Play Store > corner:Uw foto of letter > Play Protect > corner:Het tandwiel > Apps scannen met Play Protect[aan]', 'Uw startscherm > Play Store > Google > Play Protect > Instellingen voor Play Protect');
+app(['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'], '|Google Foto’s > bottom:Collecties > Vergrendeld > Vergrendelde map instellen', 'Uw startscherm > Google Foto’s > Collecties > Vergrendeld');
+check(drawMenu(['Open A', 'Tik onderaan op ‘B’'])[0].screens[1].tap[0].bottom === 'row' && drawMenu(['Open A', 'Tik rechtsonder op ‘B’'])[0].screens[1].tap[0].bottom === 'right', 'onderaan and rechtsonder are two places');
+app(['Open Google Maps', 'Tik rechtsboven op uw foto of letter', 'Locatie delen', 'Tik op een naam', 'Stoppen'], '|Google Maps > corner:Uw foto of letter > Locatie delen > Een naam > Stoppen', 'Uw startscherm > Google Maps > Google > Locatie delen > Een naam');
 
 /* 2. Every path that is drawn in the app */
 type Path = Extract<Block, { type: 'path' }>;
@@ -98,7 +102,7 @@ for (const { where, path } of drawn) {
     }
   }
 }
-check(drawn.length >= 70, `drawn paths: ${drawn.length}`);
+check(drawn.length >= 78, `drawn paths: ${drawn.length}`);
 // In these missions "Instellingen" is a screen of another app. Drawing the phone's own Instellingen there would be wrong.
 for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check((p.path.drawn !== true && Boolean(p.path.drawn.app)) || /^(Open|Instellingen van) /.test(p.path.items[0]), `${p.where}: says which app`);
 

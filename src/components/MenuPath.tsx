@@ -132,17 +132,19 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
     );
   }
   if (kind === 'bottom') {
+    const right = tap[0].bottom === 'right';
     return (
-      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik helemaal onderaan, rechts, op ${names}.`}>
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik helemaal onderaan${right ? ', rechts,' : ''} op ${names}.`}>
         <div class="menu-title">{title}</div>
         <span class="menu-bar" style={{ width: '58%' }} />
         <span class="menu-bar" style={{ width: '72%' }} />
         <div class="menu-bottom">
-          <i /> <i /> <i />
+          <i /> {right && <i />} {right && <i />}
           <span class="menu-tab menu-tap">{tap[0].label}</span>
+          {!right && <i />} {!right && <i />}
         </div>
         <Note text={tap[0].note} />
-        <div class="menu-small">Deze knop staat helemaal onderaan, rechts.</div>
+        <div class="menu-small">{right ? 'Deze knop staat helemaal onderaan, rechts.' : 'Deze knop staat in de rij helemaal onderaan.'}</div>
       </div>
     );
   }

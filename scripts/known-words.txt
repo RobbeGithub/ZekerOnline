@@ -447,6 +447,7 @@ forceer
 formulier
 foto
 foto-app
+fotolocaties
 fotos
 found
 fout
@@ -794,6 +795,7 @@ lekken
 lekt
 lening
 let
+letter
 leugen
 leven
 lezen
@@ -845,6 +847,7 @@ mechelen
 medewerker
 media
 mee
+meegaan
 meegeven
 meekijken
 meeluisteren
@@ -1379,6 +1382,7 @@ veilig
 veilige
 veiliger
 veiligheidsvragen
+ver
 verander
 veranderd
 veranderen

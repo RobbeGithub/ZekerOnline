@@ -217,7 +217,7 @@ export const updates: Mission = {
       ],
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
-        { type: 'p', text: 'Vindt u het niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update.' },
+        { type: 'p', text: 'Vindt u het niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update. Op een OnePlus staat het onder ‘Systeem en updates’ › ‘Software bijwerken’.' },
         { type: 'ok', text: 'er staat dat uw software up-to-date is.' },
       ],
     },
@@ -242,8 +242,8 @@ export const updates: Mission = {
         { type: 'p', text: 'Staat ‘Gebruik mobiele data’ hier ook? Zet het aan als u een grote databundel hebt. Anders wachten de updates tot u op wifi zit. Beide zijn in orde.' },
       ],
       android: [
-        { type: 'path', items: ['Open de Play Store', 'Tik op uw foto (rechtsboven)', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
-        { type: 'p', text: 'U krijgt twee keuzes:' },
+        { type: 'path', drawn: true, items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
+        { type: 'p', text: 'U krijgt een paar keuzes. Dit zijn de belangrijkste (de woorden verschillen soms een beetje):' },
         { type: 'list', items: ['Via elk netwerk: apps werken zich ook bij via uw mobiele data (4G of 5G). Updates komen sneller, maar gebruiken een deel van uw databundel.', 'Alleen via wifi: apps werken zich alleen bij op wifi, bijvoorbeeld thuis. Dat kost geen mobiele data, maar updates wachten tot u op wifi zit.'] },
         { type: 'tip', text: 'Hebt u wifi thuis? Kies ‘Alleen via wifi’. Geen wifi thuis, of een onbeperkte databundel? Kies ‘Via elk netwerk’. Allebei zijn veilig. Alleen ‘Apps niet automatisch updaten’ is een slechte keuze.' },
       ],

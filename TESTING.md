@@ -87,6 +87,19 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Google Foto's, Maps and the Play Store (version 0.20)
+
+Android:
+
+- [ ] Google Foto's: is the row at the bottom "Foto's", "Collecties", "Maken", "Zoeken"? Is it "Zoeken", or "Vragen"? (not drawn: only one source)
+- [ ] Google Foto's: Collecties › "Vergrendeld" › "Vergrendelde map instellen"
+- [ ] Google Foto's: Collecties › "Albums"; in a shared album: ⋮ › "Delen" › "Link delen", and "Delen" › "Opties" › "Fotolocaties delen"
+- [ ] Google Foto's: your photo › "Instellingen voor Foto's" › "Back-up", and › "Delen" › "Delen met partner"
+- [ ] Google Maps: your photo › "Locatie delen" › a name › "Stoppen"
+- [ ] Play Store: your photo › "Instellingen" › "Netwerkvoorkeuren" › "Apps automatisch updaten". Which choices are there, word for word?
+- [x] Play Store › Play Protect › gear › "Apps scannen met Play Protect" (OnePlus, 23 December 2026)
+- [ ] Samsung: Instellingen › Meldingen › App-meldingen: is there a switch next to every app, and is the list first only the latest apps?
+
 ## WhatsApp, Gmail and the Google page (version 0.19)
 
 Android:
@@ -105,17 +118,16 @@ iPhone:
 - [ ] WhatsApp: is "Oproepen" really called "Gesprekken" there, with "Houd onbekende bellers stil"?
 - [ ] WhatsApp back-up: "Reservekopie chats", "Back-up chats" or "Chatback-up"? (not drawn: the sources don't agree)
 
-Not drawn, because the last word isn't confirmed: Play Store › photo › Play Protect › gear › "Apps scannen met Play Protect".
-
 ## Drawn menus for the phone's settings (version 0.18)
 
 These paths aren't drawn, because no source confirms every word. Write down the exact words on the screen, line by line:
 
 - [x] Android: turning on the back-up (drawn since 0.19)
-- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe"). On Robbe's phone (a OnePlus) the list is right on the page "Notifications & Quick Settings". Needed: the Dutch words.
+- [x] Android: Instellingen › Meldingen › App-meldingen (Samsung's and Google's own pages; drawn since 0.20). OnePlus: "Meldingen en Snelle instellingen", with the list on the same page.
 - [x] Android: Onbekende apps installeren (through the search field since 0.19)
 - [x] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps" (its manuals). OnePlus: Toegankelijkheid en gemak › Toegankelijkheid › Gedownloade apps (drawn since 0.19.1)
-- [ ] OnePlus: what is behind "Systeem en updates" (the way to the update) and "Over apparaat" (the date of the security update)? The drawings say Systeem › Systeemupdate, and Over de telefoon › Android-versie › Beveiligingspatch.
+- [x] OnePlus: "Systeem en updates" › "Software bijwerken" (0.20)
+- [ ] OnePlus: where under "Over apparaat" is the date of the security update? The drawing says Over de telefoon › Android-versie › Beveiligingspatch.
 - [ ] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen")
 - [ ] Samsung: the pincode of the simkaart (see 0.17)
 - [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)

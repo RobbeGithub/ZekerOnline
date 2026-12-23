@@ -39,8 +39,9 @@ export const backup: Mission = {
         { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
       android: [
-        { type: 'path', items: ['Open Google Foto’s', 'Tik op uw foto rechtsboven', 'Back-up aanzetten (of: Back-up is aan)'] },
-        { type: 'ok', text: 'er ‘Back-up voltooid’ of een groen vinkje staat.' },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Back-up', 'Back-up: aan'] },
+        { type: 'p', text: 'Ga daarna terug, en tik nog eens op uw foto of letter. Daar ziet u hoe ver de back-up is. De eerste keer kan dat een nacht duren, op wifi.' },
+        { type: 'ok', text: 'er ‘Back-up voltooid’ staat.' },
       ],
     },
     {
