@@ -73,7 +73,7 @@ export function MenuPath({ items, options = {}, ownPhone = true }: { items: stri
 }
 
 function DrawnScreen({ screen }: { screen: MenuScreen }) {
-  const { kind, title, heading, tap } = screen;
+  const { kind, title, heading, swipe, tap } = screen;
   const names = tap.map((t) => (t.gear ? `het tandwiel naast ‘${t.label}’` : `‘${t.label}’`)).join(' of ');
 
   if (kind === 'home') {
@@ -82,9 +82,8 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
         <div class="menu-title">{title}</div>
         <div class="menu-apps">
           <span class="menu-app" />
-          <span class="menu-app menu-tap">
-            <Icon name="gear" size={26} />
-          </span>
+          {/* The first letter, not the maker's logo. */}
+          <span class="menu-app menu-tap">{tap[0].app ? <b>{tap[0].label[0]}</b> : <Icon name="gear" size={26} />}</span>
           <span class="menu-app" />
           <span class="menu-app" />
         </div>
@@ -113,21 +112,51 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
           <Icon name="search" size={22} />
           <span>{tap[0].label}</span>
         </div>
-        <div class="menu-small">Zoek bovenaan het zoekvak of een vergrootglas. Typ daar dit woord.</div>
+        <div class="menu-small">Zoek bovenaan het zoekvak of een vergrootglas. Typ daar {tap[0].label.includes(' ') ? 'deze woorden' : 'dit woord'}.</div>
+      </div>
+    );
+  }
+  if (kind === 'corner') {
+    const label = tap[0].label[0].toLowerCase() + tap[0].label.slice(1);
+    return (
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik rechtsboven op ${label}. ${tap[0].note ?? ''}`}>
+        <div class="menu-top">
+          <div class="menu-title">{title}</div>
+          <span class="menu-tap menu-corner">{tap[0].icon === 'dots' ? <b>⋮</b> : <Icon name={tap[0].icon === 'gear' ? 'gear' : 'person'} size={26} />}</span>
+        </div>
+        <div class="menu-small">Rechtsboven: {label}.</div>
+        <Note text={tap[0].note} />
+        <span class="menu-bar" style={{ width: '72%' }} />
+        <span class="menu-bar" style={{ width: '58%' }} />
+      </div>
+    );
+  }
+  if (kind === 'bottom') {
+    return (
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik helemaal onderaan, rechts, op ${names}.`}>
+        <div class="menu-title">{title}</div>
+        <span class="menu-bar" style={{ width: '58%' }} />
+        <span class="menu-bar" style={{ width: '72%' }} />
+        <div class="menu-bottom">
+          <i /> <i /> <i />
+          <span class="menu-tab menu-tap">{tap[0].label}</span>
+        </div>
+        <Note text={tap[0].note} />
+        <div class="menu-small">Deze knop staat helemaal onderaan, rechts.</div>
       </div>
     );
   }
   if (kind === 'tabs') {
     return (
-      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op ${names}. Ziet u dat niet? Veeg die rij opzij.`}>
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op ${names}. ${swipe ? 'Ziet u dat niet? Veeg die rij opzij.' : ''}`}>
         <div class="menu-title">{title}</div>
         <div class="menu-tabs">
           <span class="menu-tab-bar" />
           <span class="menu-tab menu-tap">{tap[0].label}</span>
-          <span class="menu-tab-bar" />
+          {swipe && <span class="menu-tab-bar" />}
         </div>
         <Note text={tap[0].note} />
-        <div class="menu-small">Deze rij staat bovenaan. Ziet u dit niet? Veeg de rij opzij.</div>
+        <div class="menu-small">{swipe ? 'Deze rij staat bovenaan. Ziet u dit niet? Veeg de rij opzij.' : 'Deze knop staat bij de bovenste regels.'}</div>
         <span class="menu-bar" style={{ width: '64%' }} />
       </div>
     );

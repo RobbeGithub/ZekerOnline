@@ -23,13 +23,13 @@ export const whatsapp: Mission = {
     {
       title: 'Open de instellingen van WhatsApp',
       blocks: [{ type: 'p', text: 'Alle stappen gebeuren in de instellingen van WhatsApp zelf, niet in de instellingen van uw gsm.' }],
-      ios: [{ type: 'path', items: ['Open WhatsApp', 'Tik rechtsonder op ‘Instellingen’ (het tandwiel)'] }],
-      android: [{ type: 'path', items: ['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Instellingen'] }],
+      ios: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Staat er rechtsboven een tandwiel? Tik erop'] }],
+      android: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Instellingen'] }],
     },
     {
       title: 'Zet verificatie in twee stappen aan',
       blocks: [
-        { type: 'path', items: ['Account', 'Verificatie in twee stappen', 'Inschakelen'] },
+        { type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Account', 'Verificatie in twee stappen', 'Inschakelen (iPhone: ‘Schakel in’)'] },
         { type: 'p', text: 'WhatsApp vraagt u een pincode van 6 cijfers te kiezen. Vraagt WhatsApp om een langer wachtwoord in plaats van een pincode? Dat is nog beter. Kies iets dat u nergens anders gebruikt, en typ het twee keer.' },
         { type: 'p', text: 'Daarna vraagt WhatsApp uw e-mailadres. Vul het in: daarmee kunt u de pincode herstellen als u ze vergeet. WhatsApp stuurt een mail om het adres te bevestigen. Tik in die mail op de knop: dat is in orde, want u bent zelf bezig.' },
         { type: 'tip', text: 'Schrijf de pincode in uw wachtwoordboekje, op de bladzijde WhatsApp.' },
@@ -40,16 +40,16 @@ export const whatsapp: Mission = {
       title: 'Demp onbekende bellers',
       blocks: [
         { type: 'p', text: 'Oplichters bellen vaak via WhatsApp met een buitenlands nummer. Met deze instelling gaat zo’n oproep niet meer over.' },
-        { type: 'p', text: 'Ga terug naar de instellingen van WhatsApp:' },
-        { type: 'path', items: ['Privacy', 'Bellen', 'Onbekende bellers dempen: aan'] },
         { type: 'p', text: 'Let op: ook een nieuwe dokter, een loodgieter of een bezorger die u via WhatsApp belt zonder in uw contacten te staan, gaat niet over. U ziet de oproep wel in uw lijst en kunt terugbellen. Bewaar nummers die u vertrouwt in uw contacten.' },
-        { type: 'tip', text: 'Vindt u ‘Bellen’ niet? Zoek in de instellingen van WhatsApp naar ‘bellers’ (het vergrootglas bovenaan).' },
+        { type: 'p', text: 'Ga terug naar de instellingen van WhatsApp. Vindt u de regel hieronder niet? Tik daar op het vergrootglas, en typ ‘bellers’.' },
       ],
+      ios: [{ type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Gesprekken', 'Houd onbekende bellers stil: aan'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Oproepen', 'Onbekende bellers stilhouden: aan'] }],
     },
     {
       title: 'Wie mag u in een groep zetten?',
       blocks: [
-        { type: 'path', items: ['Privacy', 'Groepen', 'Mijn contacten'] },
+        { type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Groepen', 'Mijn contacten'] },
         { type: 'p', text: 'Dan kunnen vreemden u niet meer in een groep zetten, zoals de valse ‘beleggingsclubs’.' },
       ],
     },
@@ -57,10 +57,10 @@ export const whatsapp: Mission = {
       title: 'Kijk welke toestellen meelezen',
       blocks: [
         { type: 'p', text: 'WhatsApp kan ook open staan op een computer of tablet. Wie daar zit, leest al uw berichten mee.' },
-        { type: 'p', text: 'Ziet u een toestel dat u niet kent, of dat niet meer van u is? Tik erop en kies ‘Uitloggen’. Staat er niets? Dan is het goed.' },
+        { type: 'p', text: 'Ziet u een toestel dat u niet kent, of dat niet meer van u is? Tik erop en kies ‘Uitloggen’ (iPhone: ‘Meld af’). Staat er niets? Dan is het goed.' },
       ],
-      ios: [{ type: 'path', items: ['Instellingen van WhatsApp', 'Gekoppelde apparaten'] }],
-      android: [{ type: 'path', items: ['Open WhatsApp', 'Drie puntjes ⋮ rechtsboven', 'Gekoppelde apparaten'] }],
+      ios: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Gekoppelde apparaten'] }],
+      android: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Gekoppelde apparaten'] }],
     },
   ],
   doneTitle: 'Uw WhatsApp is beter beschermd',

@@ -571,6 +571,12 @@ button.is-other { color: var(--muted); }
 .menu-tabs { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 8px; min-width: 0; }
 .menu-tab { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; padding: 8px 10px; font-size: calc(16px * var(--ts)); font-weight: 700; line-height: 1.2; }
 .menu-tab-bar { flex: 1 1 12px; min-width: 12px; height: 10px; border-radius: 5px; background: var(--line); }
+.menu-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.menu-top .menu-title { min-width: 0; }
+.menu-corner { flex: none; width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; }
+.menu-corner b, .menu-app b { font-size: 24px; line-height: 1; }
+.menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 2px solid var(--line); padding-top: 10px; min-width: 0; }
+.menu-bottom i { flex: none; width: 22px; height: 22px; border-radius: 11px; background: var(--line); }
 .menu-row.look { background: var(--card); border-style: dashed; flex-wrap: wrap; }
 .menu-look, .menu-toggle-word { flex: none; font-size: calc(15px * var(--ts)); display: flex; align-items: center; gap: 6px; }
 .menu-look { background: var(--blue); color: #fff; border-radius: 8px; padding: 3px 8px; }

@@ -46,7 +46,7 @@ export const toestelKwijt: Mission = {
       ],
       android: [
         { type: 'p', text: 'Op een Android-gsm heet dit ‘Diefstalbeveiliging’. Het werkt vanaf Android 10.' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Alle services', 'Diefstalbeveiliging'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Alle services', 'Diefstalbeveiliging'] },
         { type: 'p', text: 'Zet er twee aan:' },
         { type: 'list', items: ['‘Vergrendeling bij diefstaldetectie’: grist iemand uw gsm uit uw hand en loopt hij weg, dan gaat het scherm meteen op slot.', '‘Offline apparaatvergrendeling’: zet iemand uw gsm van het internet af, dan gaat hij op slot.'] },
         { type: 'tip', text: 'Vindt u het niet? Typ ‘Diefstalbeveiliging’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Beveiliging en privacy › Beveiliging van verloren apparaat.' },
@@ -144,8 +144,10 @@ export const appsOpruimen: Mission = {
         { type: 'ok', text: 'er bij ‘VPN en apparaatbeheer’ niets onbekends staat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Apps', 'Speciale app-toegang (Samsung: ⋮ › Speciale toegang)', 'Onbekende apps installeren'] },
+        { type: 'p', text: 'Deze instelling zit diep in het menu, en bij elk merk op een andere plek. Zoeken gaat vlugger:' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: onbekende apps', 'Tik op ‘Onbekende apps installeren’'] },
         { type: 'p', text: 'U ziet een lijst met apps. Bij elke app moet ‘Niet toegestaan’ staan.' },
+        { type: 'tip', text: 'Vindt uw gsm niets? Kijk dan onder Apps › Speciale app-toegang (Samsung: Apps › ⋮ › Speciale toegang).' },
         { type: 'p', text: 'Kijk daarna of Play Protect aanstaat. Dat controleert uw apps op gevaar:' },
         { type: 'path', items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tandwiel rechtsboven', 'Apps scannen met Play Protect: aan'] },
         { type: 'ok', text: 'overal ‘Niet toegestaan’ staat, en Play Protect aanstaat.' },
@@ -157,7 +159,8 @@ export const appsOpruimen: Mission = {
       ios: [{ type: 'p', text: 'Op een iPhone kan een gewone app uw scherm niet overnemen. U mag deze stap overslaan.' }],
       android: [
         { type: 'p', text: 'Op Android kan een app met ‘toegankelijkheid’ alles op uw scherm lezen en bedienen. Dat is nuttig voor mensen die slecht zien. Oplichters misbruiken het.' },
-        { type: 'path', items: ['Instellingen', 'Toegankelijkheid', 'Geïnstalleerde apps (Samsung: ‘Geïnstalleerde apps’ onderaan)'] },
+        { type: 'path', items: ['Instellingen', 'Toegankelijkheid', 'Geïnstalleerde apps (Samsung) of Gedownloade apps (andere merken)'] },
+        { type: 'tip', text: 'Vindt u het niet? Typ ‘toegankelijkheid’ in het zoekvak van Instellingen. Op sommige gsm’s tikt u twee keer op ‘Toegankelijkheid’.' },
         { type: 'p', text: 'Staat hier een app aan die u niet kent, of die u niet zelf aanzette? Zet ze uit, en verwijder ze daarna.' },
         { type: 'ok', text: 'hier alleen apps aanstaan die u kent, of niets.' },
       ],

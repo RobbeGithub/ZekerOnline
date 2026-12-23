@@ -24,9 +24,10 @@ export const backup: Mission = {
         { type: 'ok', text: 'er onder de knop ‘Laatste reservekopie: vandaag’ staat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Google', 'Alle services', 'Back-up', 'Back-up door Google One (of: Back-up door Google): aan'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Back-up beheren (soms: ‘Back-up’)'] },
+        { type: 'p', text: 'Staat de back-up uit? Zet hem hier aan. De schakelaar heet meestal ‘Back-up met Google One’ of ‘Back-up door Google One’.' },
         { type: 'p', text: 'Tik daarna op ‘Nu back-up maken’. Laat uw gsm aan de lader en op wifi.' },
-        { type: 'tip', text: 'Vindt u het niet? Typ ‘back-up’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Accounts en back-up › Back-up maken (Google-account).' },
+        { type: 'tip', text: 'Vindt u het niet? Tik eerst op ‘Alle services’, of typ ‘back-up’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Accounts en back-up › Back-up maken (Google-account).' },
         { type: 'ok', text: 'er bij de back-up een datum van vandaag staat.' },
       ],
     },
@@ -46,8 +47,8 @@ export const backup: Mission = {
       title: 'Uw WhatsApp-gesprekken',
       blocks: [
         { type: 'p', text: 'WhatsApp maakt een aparte kopie van uw gesprekken. Die zit niet altijd in de gewone back-up.' },
-        { type: 'path', items: ['Open WhatsApp', 'Instellingen (iPhone: rechtsonder; Android: ⋮ rechtsboven)', 'Chats', 'Chatback-up', 'Automatische back-up: dagelijks of wekelijks'] },
-        { type: 'p', text: 'Tik daarna op ‘Nu back-up maken’.' },
+        { type: 'path', items: ['Open WhatsApp', 'Instellingen (iPhone: ‘Jij’ rechtsonder, en dan soms het tandwiel rechtsboven; Android: ⋮ rechtsboven)', 'Chats', 'Chatback-up (iPhone: ‘Reservekopie chats’ of ‘Back-up chats’)', 'Automatische back-up: dagelijks of wekelijks'] },
+        { type: 'p', text: 'Tik daarna op de knop om nu een back-up of reservekopie te maken.' },
         { type: 'tip', text: 'Gebruikt u geen WhatsApp? Sla deze stap over.' },
         { type: 'ok', text: 'er bij ‘Laatste back-up’ een datum van vandaag staat.' },
       ],

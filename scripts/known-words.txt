@@ -84,6 +84,7 @@ antwoorden
 apart
 aparte
 apotheek
+app-toegang
 apparaatbeheer
 apparaatontgrendeling
 apparaatvergrendeling
@@ -336,6 +337,7 @@ diefstaldetectie
 dien
 dienst
 diensten
+diep
 dieven
 dingen
 dit
@@ -1022,6 +1024,7 @@ opstarten
 optie
 opties
 opzeggen
+opzij
 opzoekt
 oranje
 orde
@@ -1186,6 +1189,7 @@ seconden
 selfie
 sensor
 service
+services
 sessies
 sharing
 sinds
@@ -1222,6 +1226,7 @@ soorten
 sowieso
 spamoproepen
 speaker
+speciale
 spelletje
 sprak
 spreek
@@ -1471,6 +1476,7 @@ vingerafdruk
 vinkje
 vlaamse
 vlaanderen.be
+vlugger
 voeg
 voegt
 voelt

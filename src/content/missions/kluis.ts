@@ -46,7 +46,7 @@ export const bankMeldingen: Mission = {
       title: 'Laat uw gsm de meldingen toe',
       blocks: [{ type: 'p', text: 'Uw gsm moet de bankapp ook toestaan om meldingen te tonen.' }],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'App-meldingen', 'Zet de schakelaar bij uw bankapp aan'] }],
+      android: [{ type: 'path', items: ['Instellingen', 'Meldingen', 'App-meldingen', 'Zet de schakelaar bij uw bankapp aan'] }, { type: 'tip', text: 'Ziet u bij ‘Meldingen’ meteen een lijst met uw apps? Tik dan op uw bankapp, en zet de meldingen daar aan.' }],
     },
     {
       title: 'Wat doet u bij een vreemde melding?',

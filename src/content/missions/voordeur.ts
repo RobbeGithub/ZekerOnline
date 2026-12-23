@@ -58,7 +58,8 @@ export const emailWachtwoord: Mission = {
       byChoice: {
         gmail: [
           { type: 'p', text: 'U begint in de Gmail-app op uw gsm.' },
-          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (bovenaan, schuif naar rechts; soms staat er ‘Beveiliging’)', 'Wachtwoord'] },
+          { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] },
+          { type: 'p', text: '‘Beveiliging en inloggen’ staat in een rij bovenaan. Ziet u het niet? Veeg die rij opzij.' },
           { type: 'p', text: 'Google vraagt eerst uw huidige wachtwoord. Dat is in orde: u bent zelf op de echte pagina van Google, via uw eigen app.' },
           { type: 'p', text: 'Typ daarna twee keer uw nieuwe wachtwoord en tik op ‘Wachtwoord wijzigen’.' },
         ],
@@ -144,7 +145,7 @@ export const emailSlot: Mission = {
       blocks: [],
       byChoice: {
         gmail: [
-          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Verificatie in 2 stappen'] },
+          { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Verificatie in 2 stappen'] },
           { type: 'p', text: 'Google vraagt soms eerst uw wachtwoord. Dat is in orde: u bent op de echte pagina, via uw eigen app.' },
         ],
         outlook: [
@@ -285,7 +286,7 @@ export const emailControle: Mission = {
         { type: 'tip', text: 'De plaats klopt niet altijd precies. Brussel in plaats van uw eigen gemeente is normaal: dat is waar uw internetprovider zit.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
+        gmail: [{ type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
         outlook: [
           { type: 'link', label: 'Open de lijst met toestellen bij Microsoft', href: 'https://account.microsoft.com/devices' },
           { type: 'p', text: 'Meld u aan als Microsoft dat vraagt. Krijgt u een code om te bevestigen dat u het bent? Typ die zelf in: u hebt de pagina zelf geopend.' },
@@ -454,13 +455,13 @@ export const hoofdaccount: Mission = {
         { type: 'p', text: 'Schrijf het in uw wachtwoordboekje, op de bladzijde ‘Apple’ of ‘Google’.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Wijzig wachtwoord'] }],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] }],
     },
     {
       title: 'Kijk naar uw toestellen',
       blocks: [{ type: 'p', text: 'U ziet alle toestellen die met dit account verbonden zijn. Staat er een toestel dat u niet kent, of een oude gsm of tablet die u niet meer hebt? Tik erop en verwijder het.' }],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: uw toestellen'] }],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
     },
     {
       title: 'Wie ziet wat van u?',
@@ -481,7 +482,7 @@ export const hoofdaccount: Mission = {
         { type: 'p', text: 'Een nummer dat u niet meer hebt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. U krijgt een code op het nieuwe nummer: die typt u zelf in.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] }, { type: 'p', text: 'Onder de lijst met uw toestellen ziet u uw vertrouwde telefoonnummers. Kloppen ze nog?' }],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] }],
     },
     {
       title: 'Een herstelcontact (iPhone)',

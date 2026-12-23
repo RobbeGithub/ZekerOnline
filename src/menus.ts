@@ -11,13 +11,19 @@
  * - "A (of B)" or "A of B" without a brand: both lines are marked, with "of" in between.
  * - "A › B" and "A: B": two screens.
  * - "A: aan" or "A: uit": line A with a switch.
- * - "A (soms: ‘B’)" or "A (oudere iOS: ‘B’)": line A, with the other name in small print below it.
+ * - "A (soms: ‘B’)", "A (oudere iOS: ‘B’)" or "A (iPhone: ‘B’)": line A, with the other name in small print below it.
  * - "Schuif naar ‘A’" or "Tik op ‘A’": line A.
- * - "Tik bovenaan op uw naam": the person's own name, first line of the iPhone settings.
+ * - "Tik bovenaan op uw naam": the person's own name, first line of the iPhone settings and of Google's settings.
  * - "Schuif naar beneden: a": something to look at, further down the screen.
  * - "Tik op het vergrootglas…" and then "Typ: A": the search field, with A in it.
  * - "Typ uw schermcode": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
+ * In an app:
+ * - "Open WhatsApp" or "Open de Gmail-app", as the first item: that app on the home screen.
+ * - "Instellingen van WhatsApp", as the first item: the person already has that screen open.
+ * - "Tik rechtsboven op uw foto of letter" and "Tik rechtsboven op de drie puntjes ⋮": a button at the top right.
+ * - "Staat er rechtsboven een tandwiel? Tik erop": the same, for a button that not everyone has.
+ * - "Tik rechtsonder op ‘A’": the last button of the row at the bottom.
  * And two things about the Google account, which has tabs at the top and headings that can't be tapped (TABS, HEADINGS).
  */
 export type Brand = 'samsung' | 'other';
@@ -32,17 +38,28 @@ export interface MenuLine {
   note?: string;
   /** Something to look at, not to tap. */
   look?: boolean;
-  /** The person's own name with a photo, at the top of the iPhone settings. */
+  /** The person's own name with a photo, at the top of the screen. */
   profile?: boolean;
+  /** An app on the home screen, other than Instellingen. */
+  app?: boolean;
+  /** A button without a word, at the top right. */
+  icon?: 'photo' | 'dots' | 'gear';
+  /** The last button in the row at the bottom of an app. */
+  bottom?: boolean;
 }
 
 export interface MenuScreen {
-  /** 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. 'search': the search field. */
-  kind: 'home' | 'list' | 'tabs' | 'code' | 'search';
+  /**
+   * 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. 'search': the search field.
+   * 'corner': a button at the top right. 'bottom': a button at the bottom right.
+   */
+  kind: 'home' | 'list' | 'tabs' | 'code' | 'search' | 'corner' | 'bottom';
   /** What stands above this screen. */
   title: string;
   /** A heading above the line, which can't be tapped itself. */
   heading?: string;
+  /** The row of tabs is longer than the screen: it can be swiped. */
+  swipe?: boolean;
   /** The line to tap. More than one: either will do. */
   tap: MenuLine[];
 }
@@ -61,10 +78,19 @@ export interface MenuOptions {
 const BRANDED = /^(.+?) \(Samsung\) of (.+)$/;
 const SEARCH = /^Typ: (.+)$/;
 const BELOW = /^Schuif naar beneden: (.+)$/;
-const capital = (t: string) => t[0].toUpperCase() + t.slice(1);
+const OPEN = /^Open (?:de )?(.+?)(?:-app)?$/;
+const CORNER: [RegExp, MenuLine][] = [
+  [/^Tik rechtsboven op uw foto of letter$/, { label: 'Uw foto of letter', icon: 'photo' }],
+  [/^Tik rechtsboven op de drie puntjes ⋮$/, { label: 'De drie puntjes', icon: 'dots' }],
+  [/^Staat er rechtsboven een tandwiel\? Tik erop$/, { label: 'Een tandwiel', icon: 'gear', note: 'Staat er geen tandwiel? Dan bent u er al.' }],
+];
+const BOTTOM = /^Tik rechtsonder op ‘(.+)’$/;
+const capital = (t: string) => (t.startsWith('iPhone') ? t : t[0].toUpperCase() + t.slice(1));
 const TWO = /^(.+?),? of (.+)$/;
 /** Screens where these lines are tabs at the top. */
-const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveiliging en inloggen'] };
+const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveiliging en inloggen'], Google: ['Alle services'] };
+/** Of those screens: the ones with more tabs than fit. */
+const SWIPE = ['Je Google-account beheren'];
 /** Headings on a screen: the next line of the path is below it, on the same screen. */
 const HEADINGS = ['Inloggen bij Google', 'Je apparaten', 'Je koppelingen met apps en services van derden'];
 
@@ -89,11 +115,17 @@ function taps(item: string): MenuLine[][] {
   if (SEARCH.test(item)) return [[{ label: item }]];
   const below = item.match(BELOW);
   if (below) return [[{ label: capital(below[1]), look: true }]];
-  const other = item.match(/^(.+?) \(((?:soms|oudere)[^()]*: ‘[^()]+’)\)$/);
+  const other = item.match(/^(.+?) \(((?:soms|oudere|iPhone)[^()]*: ‘[^()]+’)\)$/);
   if (other) {
     const [first, ...rest] = taps(other[1]);
     return [first.map((l) => ({ ...l, note: capital(other[2]) })), ...rest];
   }
+  const corner = CORNER.find(([form]) => form.test(item));
+  if (corner) return [[corner[1]]];
+  const bottom = item.match(BOTTOM);
+  if (bottom) return [[{ label: bottom[1], bottom: true }]];
+  const open = item.match(OPEN);
+  if (open) return [[{ label: open[1], app: true }]];
   return item
     .split(' › ')
     .flatMap((i) => (/: (aan|uit)$/.test(i) ? [i] : i.split(': ')))
@@ -107,16 +139,29 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
   const out: MenuScreen[] = [];
   let title = '';
   let heading: string | undefined;
+  let opened = ''; // The app this path is in, when it isn't the phone's own Instellingen.
   items.flatMap(taps).forEach((tap, n) => {
     const names = tap.map((t) => t.label).join(' of ');
     if (n === 0) {
       // In an app, the person already has its settings open.
       if (app) title = `${names} van ${app}`;
-      else if (inside) title = names;
+      else if (inside || /^Instellingen van /.test(names)) title = names;
       else {
         out.push({ kind: 'home', title: 'Uw startscherm', tap });
         title = names;
+        if (tap[0].app) opened = names;
       }
+      return;
+    }
+    if (tap[0].icon) {
+      out.push({ kind: 'corner', title, tap });
+      // What opens: the panel with the person's own name, a short menu, or the settings.
+      title = { photo: 'Google', dots: `Het menu van ${opened}`, gear: `Instellingen van ${opened}` }[tap[0].icon];
+      return;
+    }
+    if (tap[0].bottom) {
+      out.push({ kind: 'bottom', title, tap });
+      title = names;
       return;
     }
     if (/^Typ uw /.test(names)) {
@@ -133,8 +178,10 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
       heading = names;
       return;
     }
-    out.push({ kind: TABS[title]?.includes(names) ? 'tabs' : 'list', title, ...(heading && { heading }), tap });
-    title = names;
+    const tab = TABS[title]?.includes(names);
+    out.push({ kind: tab ? 'tabs' : 'list', title, ...(tab && SWIPE.includes(title) && { swipe: true }), ...(heading && { heading }), tap });
+    // Tapping your own name in Google's settings opens a panel that is also called Google.
+    if (!(tap[0].profile && title === 'Google')) title = names;
     heading = undefined;
   });
   if (look) out[out.length - 1].tap = out[out.length - 1].tap.map((t) => ({ ...t, look: true }));

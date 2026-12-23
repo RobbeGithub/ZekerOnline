@@ -87,14 +87,32 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## WhatsApp, Gmail and the Google page (version 0.19)
+
+Android:
+
+- [ ] Search in Instellingen for "onbekende apps" (English phone: "unknown apps"). Does "Onbekende apps installeren" come up?
+- [ ] WhatsApp: ⋮ › Instellingen › Privacy › "Oproepen" › "Onbekende bellers stilhouden". Same words? Or is there now a choice with three options, such as "screenen"?
+- [ ] WhatsApp: ⋮ › "Gekoppelde apparaten"
+- [ ] Gmail: your photo › "Je Google-account beheren" or "Google-account"?
+- [ ] Google page: is the back-up button "Back-up beheren", also when the back-up is still off?
+
+iPhone:
+
+- [ ] WhatsApp: is there "Jij" at the bottom right, and a gear at the top right after that?
+- [ ] WhatsApp: is "Oproepen" really called "Gesprekken" there, with "Houd onbekende bellers stil"?
+- [ ] WhatsApp back-up: "Reservekopie chats", "Back-up chats" or "Chatback-up"? (not drawn: the sources don't agree)
+
+Not drawn, because the last word isn't confirmed: Play Store › photo › Play Protect › gear › "Apps scannen met Play Protect".
+
 ## Drawn menus for the phone's settings (version 0.18)
 
 These paths aren't drawn, because no source confirms every word. Write down the exact words on the screen, line by line:
 
-- [ ] Android: turning on the back-up. Instellingen › Google › … ("Zet de back-up aan")
-- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe")
-- [ ] Android: Instellingen › Apps › … › Onbekende apps installeren ("Apps alleen uit de winkel")
-- [ ] Android: Instellingen › Toegankelijkheid › … the list of installed apps ("Wat mag een app overnemen?")
+- [x] Android: turning on the back-up (drawn since 0.19)
+- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe"). On Robbe's phone (not a Samsung, in English) the list is right on the page "Notifications & Quick Settings". Needed: the Dutch words.
+- [x] Android: Onbekende apps installeren (through the search field since 0.19)
+- [ ] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps", confirmed by its manuals. Robbe's phone, in English: Accessibility & convenience › Accessibility › Downloaded apps. Needed: the Dutch words.
 - [ ] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen")
 - [ ] Samsung: the pincode of the simkaart (see 0.17)
 - [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)
@@ -109,7 +127,7 @@ Compare the new drawings with a real phone:
 
 Compare each drawing with a real phone, word for word. These are the least certain:
 
-- [ ] Google account (Android): Instellingen › Google › Je Google-account beheren. Is "Beveiliging en inloggen" a tab in a row at the top, as drawn, or a line in a list?
+- [ ] Google account (Android): Instellingen › Google › your own name › Google-account (corrected in 0.19). Is "Beveiliging en inloggen" a tab in a row at the top, as drawn, or a line in a list?
 - [ ] Samsung: is it "Telefoon info" › "Software-informatie", or another word? ("Krijgt uw gsm nog beveiligingsupdates?")
 - [ ] Samsung: the path to the pincode of the simkaart. It isn't drawn, because the sources don't agree: "SIM-vergrendeling instellen", "Vergrendeling SIM-kaart instellen" or "Beveiliging SIM-kaart"?
 - [ ] Not Samsung: "Rechtenbeheer" under Beveiliging en privacy › Privacy?

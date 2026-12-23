@@ -23,7 +23,7 @@ Rules for every new or changed mission in `src/content/missions/`. The checks in
 
 ## Drawn menus
 
-A path can also be shown as drawn phone screens: set `drawn: true` on the block, `drawn: { app: 'Facebook' }` when "Instellingen" is a screen of that app, `drawn: { inside: true }` when the first line is the screen where the person already is, or `drawn: { look: true }` when the last line is something to look at. Write the path in one of the forms at the top of `src/menus.ts`. Check every word first against the maker's own Dutch help page or a real phone.
+A path can also be shown as drawn phone screens: set `drawn: true` on the block, `drawn: { app: 'Facebook' }` when "Instellingen" is a screen of that app, `drawn: { inside: true }` when the first line is the screen where the person already is, or `drawn: { look: true }` when the last line is something to look at. A path in an app starts with "Open WhatsApp", or with "Instellingen van WhatsApp" when the person already has that screen open; then `drawn: true` is enough. Write the path in one of the forms at the top of `src/menus.ts`. Check every word first against the maker's own Dutch help page or a real phone.
 
 ## Practice corner
 

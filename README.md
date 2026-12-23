@@ -4,7 +4,14 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.19
+
+- **Drawn menus for WhatsApp and Gmail**, and two more Android paths (the back-up, and unknown apps): 68 of 163 paths in all. New in the drawings: opening an app, a button at the top right (your photo, three dots, a gear), a button at the bottom right, and paths that start in the settings of WhatsApp.
+- **Corrected after screenshots from a real Android phone**: under Instellingen › Google you first tap your own name, and only then the Google account. "Alle services" is a button at the top, not a line in the list. The back-up is on that first Google page ("Back-up beheren").
+- **WhatsApp's words corrected**: on an iPhone the settings are under "Jij" now, in the newest version behind a gear at the top right. Silencing unknown callers is "Privacy › Oproepen › Onbekende bellers stilhouden" on Android and "Privacy › Gesprekken › Houd onbekende bellers stil" on an iPhone; the app said "Bellen › Onbekende bellers dempen".
+- **"Onbekende apps installeren" goes through the search field**, because it's in a different place on every brand.
 
 ## What's new in 0.18
 

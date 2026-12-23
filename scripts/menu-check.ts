@@ -41,8 +41,8 @@ same(['Instellingen', 'Privacycontrole'], ['|Privacycontrole'], { app: 'Facebook
 check(drawMenu(['Instellingen', 'Privacycontrole'], { app: 'Facebook' })[0].screens[0].title === 'Instellingen van Facebook', 'an app: starts in its own settings');
 const code = drawMenu(['Instellingen', 'Face ID en toegangscode', 'Typ uw schermcode', 'Schuif naar ‘Bescherming’'])[0];
 check(short(code) === '|Instellingen > Face ID en toegangscode > code:Typ uw schermcode > Bescherming' && code.screens[3].title === 'Face ID en toegangscode', 'after the code, the same screen goes on');
-const google = drawMenu(['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'])[0];
-check(short(google) === '|Instellingen > Google > Je Google-account beheren > tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Je apparaten# Alle apparaten beheren' && google.screens[4].title === 'Beveiliging en inloggen', `Google account: a tab and a heading (${short(google)})`);
+const google = drawMenu(['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'])[0];
+check(short(google) === '|Instellingen > Google{Soms: ‘Google services’} > Uw naam > Je Google-account beheren{Soms: ‘Google-account’} > tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Je apparaten# Alle apparaten beheren' && google.screens.map((s) => s.title).join() === 'Uw startscherm,Instellingen,Google,Google,Je Google-account beheren,Beveiliging en inloggen', `Google account: a tab and a heading (${short(google)})`);
 
 same(['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging (oudere iOS: ‘Wachtwoord en beveiliging’)', 'Wijzig wachtwoord'], ['|Instellingen > Uw naam > Inloggen en beveiliging{Oudere iOS: ‘Wachtwoord en beveiliging’} > Wijzig wachtwoord']);
 check(drawMenu(['Instellingen', 'Tik bovenaan op uw naam', 'iCloud'])[0].screens[1].tap[0].profile === true, 'the own name is drawn at the top');
@@ -50,6 +50,17 @@ same(['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: uw toeste
 same(['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: Vind-plek', 'Tik op ‘Vind-plek’'], ['|Instellingen > search:Vind-plek > Vind-plek']);
 same(['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'], ['|Instellingen > Meldingen > Uw bankapp > Sta meldingen toe[aan]']);
 same(['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'], ['|tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Inloggen bij Google# Hersteltelefoonnummer / Herstelmailadres'], { inside: true });
+const services = drawMenu(['Instellingen', 'Google (soms: ‘Google services’)', 'Alle services', 'Diefstalbeveiliging'])[0];
+check(services.screens[2].kind === 'tabs' && !services.screens[2].swipe && google.screens[4].swipe === true, 'Alle services is a button at the top; only the account has a row to swipe');
+const titles = (d: DrawnMenu) => d.screens.map((s) => s.title).join(' > ');
+const app = (items: string[], want: string, names: string) => {
+  same(items, [want]);
+  check(titles(drawMenu(items)[0]) === names, `${items.join(' > ')}: screens ${titles(drawMenu(items)[0])}`);
+};
+app(['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Instellingen'], '|WhatsApp > corner:De drie puntjes > Instellingen', 'Uw startscherm > WhatsApp > Het menu van WhatsApp');
+app(['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Staat er rechtsboven een tandwiel? Tik erop', 'Privacy'], '|WhatsApp > bottom:Jij{Oudere versie: ‘Instellingen’} > corner:Een tandwiel{Staat er geen tandwiel? Dan bent u er al.} > Privacy', 'Uw startscherm > WhatsApp > Jij > Instellingen van WhatsApp');
+app(['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen', 'Wachtwoord'], '|Gmail > corner:Uw foto of letter > Je Google-account beheren{Soms: ‘Google-account’} > tabs:Beveiliging en inloggen > Wachtwoord', 'Uw startscherm > Gmail > Google > Je Google-account beheren > Beveiliging en inloggen');
+app(['Instellingen van WhatsApp', 'Account', 'Verificatie in twee stappen', 'Inschakelen (iPhone: ‘Schakel in’)'], '|Account > Verificatie in twee stappen > Inschakelen{iPhone: ‘Schakel in’}', 'Instellingen van WhatsApp > Account > Verificatie in twee stappen');
 
 /* 2. Every path that is drawn in the app */
 type Path = Extract<Block, { type: 'path' }>;
@@ -64,23 +75,27 @@ for (const { where, path } of drawn) {
   for (const d of drawMenu(path.items, options)) {
     const who = `${where} ${d.brand ?? ''}`;
     const first = d.screens[0];
-    check(path.items[0] === 'Instellingen' || Boolean(options.inside), `${who}: the text starts at Instellingen`);
+    const already = /^Instellingen van /.test(path.items[0]); // The app's settings are already open.
+    const opens = /^Open /.test(path.items[0]);
+    check(path.items[0] === 'Instellingen' || Boolean(options.inside) || already || opens, `${who}: the text starts at a screen people can find`);
     if (options.inside) check(path.items[0] === 'Je Google-account beheren' && first.kind === 'tabs' && first.title === path.items[0], `${who}: starts in the Google account`);
     if (options.app) check(first.kind !== 'home' && first.title === `Instellingen van ${options.app}`, `${who}: starts in the app ${options.app}`);
+    else if (already) check(first.kind === 'list' && first.title === path.items[0], `${who}: starts in the settings of the app`);
+    else if (opens) check(first.kind === 'home' && first.tap[0].app === true && path.items[0].includes(first.tap[0].label) && d.screens.length >= 2, `${who}: starts at that app on the phone`);
     else if (!options.inside) check(first.kind === 'home' && first.tap[0].label === 'Instellingen' && d.screens.length >= 2, `${who}: starts at the app Instellingen on the phone`);
-    check(d.screens.filter((s) => s.kind === 'home').length === (options.app || options.inside ? 0 : 1), `${who}: one home screen at most`);
+    check(d.screens.filter((s) => s.kind === 'home').length === (options.app || options.inside || already ? 0 : 1), `${who}: one home screen at most`);
     for (const s of d.screens) {
       check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
         check(text.toLowerCase().includes(t.label.toLowerCase()), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan', `${who}: "${t.label}" is one plain menu line`);
+        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan' || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
       }
     }
   }
 }
-check(drawn.length >= 55, `drawn paths: ${drawn.length}`);
+check(drawn.length >= 68, `drawn paths: ${drawn.length}`);
 // In these missions "Instellingen" is a screen of another app. Drawing the phone's own Instellingen there would be wrong.
-for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check(p.path.drawn !== true && Boolean(p.path.drawn.app), `${p.where}: says which app`);
+for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check((p.path.drawn !== true && Boolean(p.path.drawn.app)) || /^(Open|Instellingen van) /.test(p.path.items[0]), `${p.where}: says which app`);
 
 console.log(`info: ${all.length} menu paths, ${drawn.length} drawn`);
 console.log(`${count - fail}/${count} passed`);
