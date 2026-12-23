@@ -590,5 +590,6 @@ button.is-other { color: var(--muted); }
 .menu-row.menu-search, .menu-row.menu-profile { justify-content: flex-start; }
 .menu-search { background: var(--card); border-radius: 22px; }
 .menu-search svg { flex: none; }
+.menu-search > span, .menu-profile > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .menu-photo { flex: none; width: 40px; height: 40px; border-radius: 20px; background: var(--card); display: flex; align-items: center; justify-content: center; }
 @media (max-width: 300px) { .menu-steps li { gap: 6px; } .menu-screen { padding: 10px 8px; } .menu-row { padding: 8px 6px; font-size: calc(16px * var(--ts)); flex-wrap: wrap; } }

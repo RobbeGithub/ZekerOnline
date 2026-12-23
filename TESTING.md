@@ -91,8 +91,10 @@ The interview guide in the project has more questions and a note sheet you can r
 
 Android:
 
-- [ ] Search in Instellingen for "onbekende apps" (English phone: "unknown apps"). Does "Onbekende apps installeren" come up?
-- [ ] WhatsApp: ⋮ › Instellingen › Privacy › "Oproepen" › "Onbekende bellers stilhouden". Same words? Or is there now a choice with three options, such as "screenen"?
+- [ ] Samsung, Pixel and others: search in Instellingen for "onbekende apps". Does "Onbekende apps installeren" come up?
+- [x] OnePlus: nothing found for "onbekende apps"; it's called "Installatiebronnen" (0.19.1)
+- [ ] Oppo, realme: "Onbekende apps installeren" or "Installatiebronnen"?
+- [x] WhatsApp: ⋮ › Instellingen › Privacy › "Oproepen" › "Onbekende bellers stilhouden", "Groepen" and "Live locatie": same words (OnePlus, 23 December 2026)
 - [ ] WhatsApp: ⋮ › "Gekoppelde apparaten"
 - [ ] Gmail: your photo › "Je Google-account beheren" or "Google-account"?
 - [ ] Google page: is the back-up button "Back-up beheren", also when the back-up is still off?
@@ -110,9 +112,10 @@ Not drawn, because the last word isn't confirmed: Play Store › photo › Play 
 These paths aren't drawn, because no source confirms every word. Write down the exact words on the screen, line by line:
 
 - [x] Android: turning on the back-up (drawn since 0.19)
-- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe"). On Robbe's phone (not a Samsung, in English) the list is right on the page "Notifications & Quick Settings". Needed: the Dutch words.
+- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe"). On Robbe's phone (a OnePlus) the list is right on the page "Notifications & Quick Settings". Needed: the Dutch words.
 - [x] Android: Onbekende apps installeren (through the search field since 0.19)
-- [ ] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps", confirmed by its manuals. Robbe's phone, in English: Accessibility & convenience › Accessibility › Downloaded apps. Needed: the Dutch words.
+- [x] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps" (its manuals). OnePlus: Toegankelijkheid en gemak › Toegankelijkheid › Gedownloade apps (drawn since 0.19.1)
+- [ ] OnePlus: what is behind "Systeem en updates" (the way to the update) and "Over apparaat" (the date of the security update)? The drawings say Systeem › Systeemupdate, and Over de telefoon › Android-versie › Beveiligingspatch.
 - [ ] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen")
 - [ ] Samsung: the pincode of the simkaart (see 0.17)
 - [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)

@@ -671,6 +671,7 @@ inspreken
 installateur
 installatie
 installeer
+installeerde
 installeert
 instelling
 instellingen
@@ -1490,6 +1491,7 @@ volledige
 voltooid
 volume
 volwassenen
+vond
 vooraf
 vooral
 voorbeelden

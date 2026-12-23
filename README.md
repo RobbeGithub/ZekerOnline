@@ -12,6 +12,7 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 - **Corrected after screenshots from a real Android phone**: under Instellingen › Google you first tap your own name, and only then the Google account. "Alle services" is a button at the top, not a line in the list. The back-up is on that first Google page ("Back-up beheren").
 - **WhatsApp's words corrected**: on an iPhone the settings are under "Jij" now, in the newest version behind a gear at the top right. Silencing unknown callers is "Privacy › Oproepen › Onbekende bellers stilhouden" on Android and "Privacy › Gesprekken › Houd onbekende bellers stil" on an iPhone; the app said "Bellen › Onbekende bellers dempen".
 - **"Onbekende apps installeren" goes through the search field**, because it's in a different place on every brand.
+- **0.19.1, after a test on a OnePlus set to Dutch:** there the setting is called "Installatiebronnen", so the step has a second search. The Play Protect check comes first now, and people who find neither can go on. The list of apps under Toegankelijkheid is drawn too ("Geïnstalleerde apps" on a Samsung, "Gedownloade apps" on other brands): 70 of 164 paths.
 
 ## What's new in 0.18
 

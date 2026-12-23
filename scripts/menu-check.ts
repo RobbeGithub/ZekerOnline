@@ -61,6 +61,11 @@ app(['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Instellingen'],
 app(['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Staat er rechtsboven een tandwiel? Tik erop', 'Privacy'], '|WhatsApp > bottom:Jij{Oudere versie: ‘Instellingen’} > corner:Een tandwiel{Staat er geen tandwiel? Dan bent u er al.} > Privacy', 'Uw startscherm > WhatsApp > Jij > Instellingen van WhatsApp');
 app(['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen', 'Wachtwoord'], '|Gmail > corner:Uw foto of letter > Je Google-account beheren{Soms: ‘Google-account’} > tabs:Beveiliging en inloggen > Wachtwoord', 'Uw startscherm > Gmail > Google > Je Google-account beheren > Beveiliging en inloggen');
 app(['Instellingen van WhatsApp', 'Account', 'Verificatie in twee stappen', 'Inschakelen (iPhone: ‘Schakel in’)'], '|Account > Verificatie in twee stappen > Inschakelen{iPhone: ‘Schakel in’}', 'Instellingen van WhatsApp > Account > Verificatie in twee stappen');
+same(['Instellingen', 'Toegankelijkheid (soms eerst: ‘Toegankelijkheid en gemak’)', 'Geïnstalleerde apps (Samsung) of Gedownloade apps (andere merken)'], [
+  'samsung|Instellingen > Toegankelijkheid{Soms eerst: ‘Toegankelijkheid en gemak’} > Geïnstalleerde apps',
+  'other|Instellingen > Toegankelijkheid{Soms eerst: ‘Toegankelijkheid en gemak’} > Gedownloade apps',
+]);
+same(['Instellingen', 'Telefoon info (Samsung) of Over de telefoon (soms: ‘Over apparaat’)', 'Android-versie'], ['samsung|Instellingen > Telefoon info > Android-versie', 'other|Instellingen > Over de telefoon{Soms: ‘Over apparaat’} > Android-versie']);
 
 /* 2. Every path that is drawn in the app */
 type Path = Extract<Block, { type: 'path' }>;
@@ -93,7 +98,7 @@ for (const { where, path } of drawn) {
     }
   }
 }
-check(drawn.length >= 68, `drawn paths: ${drawn.length}`);
+check(drawn.length >= 70, `drawn paths: ${drawn.length}`);
 // In these missions "Instellingen" is a screen of another app. Drawing the phone's own Instellingen there would be wrong.
 for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check((p.path.drawn !== true && Boolean(p.path.drawn.app)) || /^(Open|Instellingen van) /.test(p.path.items[0]), `${p.where}: says which app`);
 

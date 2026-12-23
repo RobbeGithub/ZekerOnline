@@ -16,7 +16,7 @@ import type { Block } from '../src/content/types';
 
 /** Names and keys everyone knows, or that are menu labels to tap exactly as written. */
 const ALLOW = new Set(
-  `iphone ipad whatsapp google apple microsoft facebook instagram tiktok linkedin samsung kbc belfius ing argenta crelan
+  `iphone ipad whatsapp google apple microsoft facebook instagram tiktok linkedin samsung oneplus oppo realme kbc belfius ing argenta crelan
   chatgpt claude mistral gemini copilot meta openai anthropic paypal vinted 2dehands netflix proximus telenet orange base digi
   scarlet mobile vikings myproximus chrome edge safari firefox brave outlook gmail hotmail messenger norton mcafee europol
   europa eu belgie zekeronline id face touch beller-id ok f4 esc ctrl alt shift cmd option fod bosa mac macos windows

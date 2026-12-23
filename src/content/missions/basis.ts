@@ -261,7 +261,7 @@ export const updates: Mission = {
       ],
       android: [
         { type: 'p', text: 'Zelf nakijken: zoek de datum van de laatste beveiligingsupdate.' },
-        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Telefoon info (Samsung) of Over de telefoon', 'Software-informatie of Android-versie', 'Android-beveiligingsupdate of Beveiligingspatch'] },
+        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Telefoon info (Samsung) of Over de telefoon (soms: ‘Over apparaat’)', 'Software-informatie of Android-versie', 'Android-beveiligingsupdate of Beveiligingspatch'] },
         { type: 'p', text: 'U ziet een datum, bijvoorbeeld 1 november 2026. Is die datum meer dan zes maanden oud, ook nadat u naar updates hebt gezocht? Dan krijgt uw gsm geen beveiligingsupdates meer.' },
       ],
     },
