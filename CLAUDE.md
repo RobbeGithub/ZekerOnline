@@ -30,13 +30,22 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 
 ## Release procedure
 
-1. `npm run build` (generates the third-party notices, type-checks, builds).
+1. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`, then `npm run build` (generates the third-party notices, type-checks, builds).
 2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
-3. Screen tests at 390, 320 and 260 px: see `tests/screens/README.md`. All must end with 0 problems and 0 errors.
+3. The full round of screen tests at 390, 320 and 260 px, once: `bash tests/screens/all.sh` (see "Testing without long waits"). Every line must say `ok`.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
-5. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
+5. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
 6. Commit as "<version>: <what>" and push to `main`. The deploy workflow runs all checks and then publishes to https://robbegithub.github.io/ZekerOnline/. Check it with `gh run list -R RobbeGithub/ZekerOnline --limit 1`. The shell can't reach github.io; use WebFetch to look at the live site.
 7. Add a dated entry to the project log `claude/safehome-log.md`: what was built, the checks, and what Robbe should check on his phone. Update the version line under "Current status" and the open feature list.
+
+## Testing without long waits
+
+Robbe agreed to this on 23 December 2026, after 0.12 took too long.
+
+- **While building:** test only the screens you changed, at one width. For example `python3 scamwalk.py 260 --quick`. 260 px shows most overflow; look at a screenshot at 390 px.
+- **Finish everything first:** texts, styles, read aloud, version number. Then build once and run the full round once, in the background. Write README, TESTING and the log entry in the meantime.
+- **Never build while a test runs.** The tests read `dist/` as they go, so the results don't count (0.12 lost a run to this).
+- **One script fails?** Rerun only that script. Restart the full round only if you changed something that every screen uses.
 
 ## Things that bite
 

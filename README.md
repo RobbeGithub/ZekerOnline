@@ -4,7 +4,7 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.12 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.12.1 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
 ## What's new in 0.12
 
@@ -13,7 +13,7 @@ Version 0.12 covers all nine rooms of the digital home: a web app that can be ad
 - **A message** (`#/oplichting/bericht/<sender>`): who does it seem to come from? The screen shows the sender's real address next to an invented false one, and asks whether the real address is in the message. Whatever the person answers, the advice is the same: don't tap the link, open the app or website yourself.
 - **A phone call** (`#/oplichting/telefoon/<sender>`): hang up, wait a minute, call yourself. For banks with the real fraud line from `src/content/banks.ts`. The person's own bank (from the emergency card) comes first in the list.
 - **Paste a message, link or number** (`#/oplichting/plakken`), lower on the screen: says what stands out (an address that imitates a known sender, a shortened link, a known bank number, haste, money, codes, a "new number"…).
-- **Five questions** (`#/oplichting/vragen`) stay, for senders we don't know.
+- **Five questions** about the typical signs of a scam are at the bottom of the start screen (back since 0.12.1), and on their own screen (`#/oplichting/vragen`) for senders we don't know.
 - 46 senders with their real addresses in `src/content/senders.ts`; the logic is in `src/scam.ts`. All on the device: nothing is stored, sent or put in the address bar, and links in a pasted message can't be tapped.
 - It never says "safe". Unknown means unknown, and an official address or number still comes with a warning. `npm run check:scam` (also in CI) guards this with real and false messages, and with the practice messages from the missions.
 - Search finds senders: "belfius" or "sms van bpost" opens that sender's screen.

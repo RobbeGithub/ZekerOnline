@@ -10,7 +10,7 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':w,'height':800})
         pg.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
         pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload()
+        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload(); pg.wait_for_function('navigator.serviceWorker.controller !== null'); pg.wait_for_timeout(600)
         pg.goto('http://localhost:4173/#/zoeken'); pg.wait_for_timeout(300)
         for q in QUERIES:
             print(w, repr(q), pg.url[-20:], flush=True); pg.fill('#zoek', q); pg.wait_for_timeout(120)

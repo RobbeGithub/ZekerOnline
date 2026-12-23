@@ -7,4 +7,5 @@ tests/screens/missions.json
 tests/screens/pdf/
 tests/screens/*.png
 tests/screens/shots/
+tests/screens/results/
 __pycache__/

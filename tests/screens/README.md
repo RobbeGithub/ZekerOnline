@@ -9,7 +9,17 @@ pip install playwright pypdf opencv-python-headless --break-system-packages
 python3 -m playwright install chromium
 ```
 
-## Run
+## Run everything, once, before a release
+
+```
+npm run build && bash tests/screens/all.sh
+```
+
+This starts and stops the preview server itself, runs two scripts at a time and ends with `ok` or `LOOK` for each. Details are in `results/`. Don't build while it runs.
+
+## Run one script
+
+While building, run only the script for the screens you changed, at one width.
 
 From the repository root:
 
@@ -21,7 +31,7 @@ cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py
 python3 transferwalk.py             # QR code is decoded with OpenCV
-python3 scamwalk.py                 # "Is dit oplichting?"; add --shots for screenshots in shots/
+python3 scamwalk.py                 # "Is dit oplichting?"; --shots saves screenshots in shots/, --quick skips most senders
 python3 feedbackwalk.py             # FormSubmit is mocked, nothing is sent
 python3 glosswalk.py
 python3 readwalk.py                 # speech is mocked
@@ -40,5 +50,5 @@ Stop the preview server afterwards: `pkill -f "vite preview --port 4173"`.
 
 ## Good to know
 
-- The service worker reloads the page once when a new version is installed. A test that fails once on the first page and passes on a rerun is usually that.
+- The service worker reloads the page once when a new version is installed. Every script must wait for `navigator.serviceWorker.controller` before it goes on; without that, it now and then fails on its first page.
 - `overflow_js.txt` is the overflow detector shared by all scripts. It skips `.sr-only` elements.

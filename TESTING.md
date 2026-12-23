@@ -93,6 +93,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] Do the same with a real message from your bank or bpost. The advice should be careful, not alarming.
 - [ ] "Een telefoontje" › your own bank: it's first in the list if it's on the emergency card, and the button opens the phone app with the right number.
 - [ ] "Plak het bericht": copy a text message and tap "Plakken" (Chrome and Brave ask permission the first time; iPhone shows a small "Plak" button). Without permission, pasting in the box by hand works too.
+- [ ] The five questions at the bottom of the start screen: does the result appear after the fifth answer, and do people scroll far enough to find the questions?
 - [ ] The phone's back button goes one step back each time.
 - [ ] With someone outside IT: can they find the right sender without help? Which sender did they miss? Add it to `src/content/senders.ts`.
 - [ ] A message gets the wrong answer? Add it to `scripts/scam-check.ts` first, then fix `src/scam.ts`.

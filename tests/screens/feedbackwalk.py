@@ -12,7 +12,7 @@ with sync_playwright() as p:
         ctx=b.new_context(viewport={'width':w,'height':800})
         pg=ctx.new_page()
         pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload()
+        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload(); pg.wait_for_function('navigator.serviceWorker.controller !== null'); pg.wait_for_timeout(600)
         pg.goto('http://localhost:4173/#/missie/email-wachtwoord'); pg.reload(); pg.wait_for_timeout(300)
         pg.click('button.btn.primary'); pg.wait_for_timeout(150); pg.click('button.btn.primary'); pg.wait_for_timeout(150)
         pg.click('button.feedback-toggle'); pg.wait_for_timeout(300)

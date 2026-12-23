@@ -17,8 +17,11 @@ const QUESTIONS: Question[] = [
 
 type Answer = 'ja' | 'nee' | undefined;
 
-/** Five questions, for a sender that isn't in our list. */
-export function ScamQuestions() {
+/**
+ * The typical signs of a scam, as five yes-or-no questions with a result.
+ * At the bottom of the start screen, and on a screen of its own for a sender that isn't in our list.
+ */
+export function QuestionList() {
   const [answers, setAnswers] = useState<Answer[]>(QUESTIONS.map(() => undefined));
   const allAnswered = answers.every((a) => a !== undefined);
   const strong = QUESTIONS.some((q, i) => q.strong && answers[i] === 'ja');
@@ -27,10 +30,7 @@ export function ScamQuestions() {
   const set = (i: number, a: Answer) => setAnswers((prev) => prev.map((x, j) => (j === i ? a : x)));
 
   return (
-    <Page back="#/oplichting" backLabel="Terug">
-      <h1 class="h1">Vijf vragen over een bericht of telefoontje</h1>
-      <p class="body">Antwoord met ja of nee. Daarna leest u hoe verdacht het is.</p>
-
+    <>
       <ol class="questions">
         {QUESTIONS.map((q, i) => (
           <li key={i} class="card">
@@ -58,6 +58,16 @@ export function ScamQuestions() {
           {(strong || weak) && <CheckYourself />}
         </>
       )}
+    </>
+  );
+}
+
+export function ScamQuestions() {
+  return (
+    <Page back="#/oplichting" backLabel="Terug">
+      <h1 class="h1">Vijf vragen over een bericht of telefoontje</h1>
+      <p class="body">Antwoord met ja of nee. Daarna leest u hoe verdacht het is.</p>
+      <QuestionList />
       <AlreadyDone />
     </Page>
   );

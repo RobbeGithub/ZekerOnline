@@ -9,7 +9,7 @@ with sync_playwright() as p:
     for w in (390,320,260):
         A=b.new_context(viewport={'width':w,'height':850}, device_scale_factor=2).new_page()
         A.on('pageerror', lambda e: errors.append(str(e)))
-        A.goto('http://localhost:4173/'); A.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); A.reload()
+        A.goto('http://localhost:4173/'); A.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); A.reload(); A.wait_for_function('navigator.serviceWorker.controller !== null'); A.wait_for_timeout(600)
         A.goto('http://localhost:4173/#/missie/whatsapp'); A.reload(); A.wait_for_timeout(300)
         step_title=A.inner_text('h1')
         A.click('a.handoff-link'); A.wait_for_timeout(300)

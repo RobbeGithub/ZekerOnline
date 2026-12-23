@@ -6,6 +6,7 @@ JS = open('overflow_js.txt').read()
 BASE = 'http://localhost:4173/'
 WIDTHS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '390,320,260').split(',')]
 SHOTS = '--shots' in sys.argv
+QUICK = '--quick' in sys.argv  # while building: skip most of the 96 sender screens
 st = {"v": 1, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {},
       "card": {"bankId": "kbc", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}, "seenIntro": True}
 MOCK = open('readwalk.py').read().split('MOCK = """')[1].split('"""')[0] % 'true'
@@ -43,7 +44,7 @@ with sync_playwright() as p:
         for how in ('bericht', 'telefoon'):
             go(f'#/oplichting/{how}'); scan(pg, w, f'{how} groups'); shot(f'{how}-groups')
             groups = pg.eval_on_selector_all('main a.choice', 'a => a.map(x => x.getAttribute("href"))')
-            for g in groups:
+            for g in groups[:1] if QUICK else groups:
                 go(g); scan(pg, w, g)
                 kids = [k for k in pg.eval_on_selector_all('main a.choice', 'a => a.map(x => x.getAttribute("href"))') if k.startswith(f'#/oplichting/{how}/') and not k.endswith('/anders')]
                 if g.endswith('/banken'):
@@ -62,7 +63,7 @@ with sync_playwright() as p:
                                 shot(f'bericht-{k.split("/")[-1]}-{i}')
                     elif k.endswith(('/kbc', '/bnp', '/bpost', '/familie')):
                         shot(f'telefoon-{k.split("/")[-1]}')
-        if seen < 90:
+        if seen < 90 and not QUICK:
             problems.append(f'{w} only {seen} sender screens seen')
 
         # The phone's back button goes one step back
@@ -126,12 +127,16 @@ with sync_playwright() as p:
 
         # Five questions
         for answer, title in (('Ja', 'sterk op oplichting'), ('Nee', 'Geen bekende alarmsignalen')):
-            go('#/oplichting'); go('#/oplichting/vragen')
-            for i in range(5):
-                pg.locator('ol.questions > li').nth(i).locator('button', has_text=answer).click()
-            pg.wait_for_timeout(40); scan(pg, w, f'questions {answer}'); shot(f'vragen-{answer}')
-            if title not in pg.inner_text('.result'):
-                problems.append(f'{w} questions {answer}: wrong result')
+            # On the start screen and on their own screen; the emergency card first, so each screen starts fresh
+            for h, name in (('#/oplichting', 'start'), ('#/oplichting/vragen', 'vragen')):
+                go('#/noodkaart'); go(h)
+                if pg.locator('.result').count():
+                    problems.append(f'{w} {name}: result before answering')
+                for i in range(5):
+                    pg.locator('ol.questions > li').nth(i).locator('button', has_text=answer).click()
+                pg.wait_for_timeout(40); scan(pg, w, f'{name} questions {answer}'); shot(f'{name}-{answer}')
+                if title not in pg.inner_text('.result'):
+                    problems.append(f'{w} {name} questions {answer}: wrong result')
         print(w, 'sender screens', seen, flush=True)
         ctx.close()
     b.close()

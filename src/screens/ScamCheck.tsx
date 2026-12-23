@@ -7,18 +7,18 @@ import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
 import { Address, AlreadyDone, CheckYourself, Choice, Page } from '../components/ScamParts';
 import { ScamPaste } from './ScamPaste';
-import { ScamQuestions } from './ScamQuestions';
+import { QuestionList, ScamQuestions } from './ScamQuestions';
 
 /**
  * "Is dit oplichting?" Tapping comes first: many people can't copy a message, and a long press can open the link.
  *
- *   #/oplichting                     what did you get: a message or a call? (or: paste it)
+ *   #/oplichting                     what did you get: a message or a call? (or: paste it). Below that: the five questions
  *   #/oplichting/bericht             who does it seem to come from?
  *   #/oplichting/bericht/banken      which one?
  *   #/oplichting/bericht/kbc         the real address, compare, what to do
  *   #/oplichting/telefoon/...        the same for a call: hang up, and the number to call yourself
  *   #/oplichting/plakken             paste a message, link or number
- *   #/oplichting/vragen              five questions, for everything else
+ *   #/oplichting/vragen              the same five questions on their own, for everything else
  *
  * Rule: whatever the person answers, the advice stays harmless: don't tap the link, open it yourself. Never "safe".
  */
@@ -54,6 +54,9 @@ function Start() {
         <Choice href="#/oplichting/plakken" label="Plak het bericht of het telefoonnummer" hint="ZekerOnline zegt wat eraan opvalt" quiet />
       </div>
       <AlreadyDone />
+      <h2 class="h2">Kijk naar de typische signalen</h2>
+      <p class="body">Beantwoord vijf vragen over het bericht of het telefoontje. Daarna leest u hoe verdacht het is.</p>
+      <QuestionList />
     </Page>
   );
 }

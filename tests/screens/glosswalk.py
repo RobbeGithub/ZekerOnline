@@ -8,7 +8,7 @@ with sync_playwright() as p:
     for w in (390,320,260):
         pg=b.new_page(viewport={'width':w,'height':800}, device_scale_factor=2)
         pg.on('pageerror', lambda e: errors.append(str(e)))
-        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload()
+        pg.goto('http://localhost:4173/'); pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st)); pg.reload(); pg.wait_for_function('navigator.serviceWorker.controller !== null'); pg.wait_for_timeout(600)
         # mission gsm-nummer intro + step 1
         pg.goto('http://localhost:4173/#/missie/gsm-nummer'); pg.wait_for_timeout(300)
         terms=pg.locator('button.term').all_inner_texts()
