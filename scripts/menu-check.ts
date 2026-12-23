@@ -44,6 +44,13 @@ check(short(code) === '|Instellingen > Face ID en toegangscode > code:Typ uw sch
 const google = drawMenu(['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'])[0];
 check(short(google) === '|Instellingen > Google > Je Google-account beheren > tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Je apparaten# Alle apparaten beheren' && google.screens[4].title === 'Beveiliging en inloggen', `Google account: a tab and a heading (${short(google)})`);
 
+same(['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging (oudere iOS: ‘Wachtwoord en beveiliging’)', 'Wijzig wachtwoord'], ['|Instellingen > Uw naam > Inloggen en beveiliging{Oudere iOS: ‘Wachtwoord en beveiliging’} > Wijzig wachtwoord']);
+check(drawMenu(['Instellingen', 'Tik bovenaan op uw naam', 'iCloud'])[0].screens[1].tap[0].profile === true, 'the own name is drawn at the top');
+same(['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: uw toestellen'], ['|Instellingen > Uw naam > Uw toestellen[kijk]']);
+same(['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: Vind-plek', 'Tik op ‘Vind-plek’'], ['|Instellingen > search:Vind-plek > Vind-plek']);
+same(['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'], ['|Instellingen > Meldingen > Uw bankapp > Sta meldingen toe[aan]']);
+same(['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'], ['|tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Inloggen bij Google# Hersteltelefoonnummer / Herstelmailadres'], { inside: true });
+
 /* 2. Every path that is drawn in the app */
 type Path = Extract<Block, { type: 'path' }>;
 const all: { where: string; path: Path }[] = [];
@@ -57,20 +64,21 @@ for (const { where, path } of drawn) {
   for (const d of drawMenu(path.items, options)) {
     const who = `${where} ${d.brand ?? ''}`;
     const first = d.screens[0];
-    check(path.items[0] === 'Instellingen', `${who}: the text starts at Instellingen`);
+    check(path.items[0] === 'Instellingen' || Boolean(options.inside), `${who}: the text starts at Instellingen`);
+    if (options.inside) check(path.items[0] === 'Je Google-account beheren' && first.kind === 'tabs' && first.title === path.items[0], `${who}: starts in the Google account`);
     if (options.app) check(first.kind !== 'home' && first.title === `Instellingen van ${options.app}`, `${who}: starts in the app ${options.app}`);
-    else check(first.kind === 'home' && first.tap[0].label === 'Instellingen' && d.screens.length >= 3, `${who}: starts at the app Instellingen on the phone`);
-    check(d.screens.filter((s) => s.kind === 'home').length === (options.app ? 0 : 1), `${who}: one home screen at most`);
+    else if (!options.inside) check(first.kind === 'home' && first.tap[0].label === 'Instellingen' && d.screens.length >= 2, `${who}: starts at the app Instellingen on the phone`);
+    check(d.screens.filter((s) => s.kind === 'home').length === (options.app || options.inside ? 0 : 1), `${who}: one home screen at most`);
     for (const s of d.screens) {
       check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
-        check(text.includes(t.label), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:,‘’]| of |Samsung|^(Tik|Schuif|Open|Zet|Zoek|Vul)\b|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan', `${who}: "${t.label}" is one plain menu line`);
+        check(text.toLowerCase().includes(t.label.toLowerCase()), `${who}: "${t.label}" is in the text`);
+        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan', `${who}: "${t.label}" is one plain menu line`);
       }
     }
   }
 }
-check(drawn.length >= 33, `drawn paths: ${drawn.length}`);
+check(drawn.length >= 55, `drawn paths: ${drawn.length}`);
 // In these missions "Instellingen" is a screen of another app. Drawing the phone's own Instellingen there would be wrong.
 for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check(p.path.drawn !== true && Boolean(p.path.drawn.app), `${p.where}: says which app`);
 

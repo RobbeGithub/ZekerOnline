@@ -19,7 +19,7 @@ export const backup: Mission = {
       title: 'Zet de back-up aan',
       blocks: [],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'iCloud-reservekopie', 'Maak reservekopie van deze iPhone: aan'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'iCloud-reservekopie', 'Maak reservekopie van deze iPhone: aan'] },
         { type: 'p', text: 'Tik daarna op ‘Maak nu reservekopie’. De eerste keer kan dat een uur duren. Laat uw gsm aan de lader en op wifi.' },
         { type: 'ok', text: 'er onder de knop ‘Laatste reservekopie: vandaag’ staat.' },
       ],
@@ -34,7 +34,7 @@ export const backup: Mission = {
       title: 'Zijn uw foto’s mee?',
       blocks: [{ type: 'p', text: 'Foto’s krijgen een aparte kopie. Kijk of dat aanstaat.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'Foto’s', 'Synchroniseer deze iPhone: aan'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'Foto’s', 'Synchroniseer deze iPhone: aan'] },
         { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
       android: [
@@ -146,10 +146,10 @@ export const nalatenschap: Mission = {
       title: 'Apple of Google',
       blocks: [],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Digitaal erfgoed (of: Contact voor digitaal erfgoed)', 'Voeg contact voor digitaal erfgoed toe'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Erfeniscontact', 'Voeg erfeniscontact toe'] },
         { type: 'p', text: 'Kies iemand uit uw contacten. Uw iPhone maakt een ‘toegangssleutel’: een lange code. Die stuurt u naar die persoon via Berichten, of u drukt ze af.' },
         { type: 'p', text: 'Drukt u ze af? Leg het blad bij uw belangrijke papieren, of geef het aan die persoon.' },
-        { type: 'ok', text: 'de naam van die persoon bij ‘Digitaal erfgoed’ staat.' },
+        { type: 'ok', text: 'de naam van die persoon bij ‘Erfeniscontact’ staat.' },
       ],
       android: [
         { type: 'link', label: 'Open Beheer inactief account bij Google', href: 'https://myaccount.google.com/inactive' },

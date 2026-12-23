@@ -6,6 +6,12 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.18
+
+- **Drawn menus for the phone's own settings**: 22 more paths, 55 of 162 in all, in 19 missions. New in the drawings: the person's own name at the top of the iPhone settings, the search field, and starting inside the Google account.
+- **More menu words corrected**, checked against the makers' pages and Dutch guides. iPhone: "Erfeniscontact" (was "Digitaal erfgoed"), "Herstelcontacten" (was "Accountherstel"), "Volgmeldingen" (was "Trackingmeldingen"), "Meld frauduleuze websites", and the trusted phone numbers are under "Twee-factor-authenticatie". Google: "Inloggen bij Google" with "Hersteltelefoonnummer" and "Herstelmailadres". Android: "Waarschuwingen voor onbekende trackers".
+- Eight paths of this group stay words until someone checks them on a real phone; the list is in `TESTING.md`.
+
 ## What's new in 0.17
 
 - **Drawn menus in more missions**: 23 more menu paths, 33 of 162 in all, in 12 missions. The drawings now also know a switch, "Kijk hier" (something to look at), a tab at the top, a heading, the screen that asks for a code, another name on older phones, and paths that start in the settings of an app such as Facebook.

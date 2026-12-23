@@ -87,6 +87,24 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Drawn menus for the phone's settings (version 0.18)
+
+These paths aren't drawn, because no source confirms every word. Write down the exact words on the screen, line by line:
+
+- [ ] Android: turning on the back-up. Instellingen › Google › … ("Zet de back-up aan")
+- [ ] Android: Instellingen › Meldingen › … to the list of apps that may show notifications ("Laat uw gsm de meldingen toe")
+- [ ] Android: Instellingen › Apps › … › Onbekende apps installeren ("Apps alleen uit de winkel")
+- [ ] Android: Instellingen › Toegankelijkheid › … the list of installed apps ("Wat mag een app overnemen?")
+- [ ] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen")
+- [ ] Samsung: the pincode of the simkaart (see 0.17)
+- [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)
+
+Compare the new drawings with a real phone:
+
+- [ ] Android: Instellingen › Veiligheid en noodgevallen › "Waarschuwingen voor onbekende trackers"
+- [ ] Android: the search field with "Vind-plek": is that clear?
+- [ ] iPhone: everything under your own name (password, recovery contact, Erfeniscontact, iCloud)
+
 ## Drawn menus in more missions (version 0.17)
 
 Compare each drawing with a real phone, word for word. These are the least certain:

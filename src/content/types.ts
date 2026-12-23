@@ -36,9 +36,10 @@ export type Block =
       /**
        * Also offer the path as drawn phone screens (see menus.ts).
        * app: "Instellingen" here is the settings screen of this app, not of the phone; the person is already there.
+       * inside: the first line is the screen where the person already is, such as their Google account.
        * look: the last line is something to look at, not to tap.
        */
-      drawn?: true | { app?: string; look?: true };
+      drawn?: true | { app?: string; inside?: true; look?: true };
     }
   | { type: 'tip'; text: string }
   | { type: 'warn'; text: string }

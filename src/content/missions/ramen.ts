@@ -23,12 +23,12 @@ export const toestelKwijt: Mission = {
       title: 'Zet de zoekfunctie aan',
       blocks: [{ type: 'p', text: 'Uw gsm vraagt misschien uw schermcode. Dat is normaal: u verandert een instelling op uw eigen gsm.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Zoek mijn', 'Zoek mijn iPhone'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Zoek mijn', 'Zoek mijn iPhone'] },
         { type: 'p', text: 'Zet alle drie de schakelaars aan: ‘Zoek mijn iPhone’, ‘Zoek mijn-netwerk’ en ‘Stuur laatste locatie’.' },
         { type: 'ok', text: 'er bij ‘Zoek mijn iPhone’ ‘Aan’ staat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: Vind-plek', 'Tik op ‘Vind-plek’'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: Vind-plek', 'Tik op ‘Vind-plek’'] },
         { type: 'p', text: 'Zet ‘Vind-plek gebruiken’ aan. Vroeger heette dit ‘Vind mijn apparaat’. Het menu verschilt per merk, daarom zoekt u het op.' },
         { type: 'tip', text: 'Vindt u niets met ‘Vind-plek’? Zoek dan op ‘Vind mijn apparaat’. Op een Samsung bestaat daarnaast ‘SmartThings Find’: zet dat ook aan als u het ziet.' },
         { type: 'ok', text: 'de schakelaar bij Vind-plek aanstaat.' },
@@ -364,7 +364,8 @@ export const browser: Mission = {
         edge: [{ type: 'path', items: ['···', 'Instellingen', 'Privacy, zoeken en services (of: Cookies en sitemachtigingen)', 'Meldingen'] }],
         safari: [
           { type: 'p', text: 'Op een iPhone:' },
-          { type: 'path', items: ['Instellingen', 'Meldingen', 'Kijk of er websites in de lijst met apps staan'] },
+          { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen'] },
+          { type: 'p', text: 'Kijk of er websites in de lijst met apps staan.' },
           { type: 'p', text: 'Op een Mac:' },
           { type: 'path', items: ['Safari', 'Instellingen', 'Websites', 'Meldingen'] },
         ],
@@ -399,7 +400,8 @@ export const browser: Mission = {
           { type: 'ok', text: 'de schakelaar bij SmartScreen aanstaat.' },
         ],
         safari: [
-          { type: 'path', items: ['iPhone: Instellingen', 'Apps', 'Safari', 'Waarschuwing frauduleuze website: aan'] },
+          { type: 'p', text: 'Op een iPhone:' },
+          { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Safari', 'Meld frauduleuze websites: aan'] },
           { type: 'p', text: 'Op een Mac: Safari › Instellingen › Beveiliging › Waarschuw bij bezoek aan frauduleuze website.' },
           { type: 'ok', text: 'de schakelaar aanstaat.' },
         ],

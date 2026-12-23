@@ -252,9 +252,9 @@ export const locatie: Mission = {
       blocks: [{ type: 'p', text: 'Een klein volgtoestel, zoals een AirTag of een andere tracker, kan in uw tas of auto verstopt worden. Uw gsm kan u waarschuwen als er zo’n onbekend toestel met u meereist.' }],
       ios: [
         { type: 'p', text: 'Een iPhone waarschuwt vanzelf, als Bluetooth aanstaat en de meldingen mogen:' },
-        { type: 'path', items: ['Instellingen', 'Meldingen', 'Trackingmeldingen: aan'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Volgmeldingen', 'Sta meldingen toe: aan'] },
       ],
-      android: [{ type: 'path', items: ['Instellingen', 'Veiligheid en noodgevallen', 'Meldingen over onbekende trackers: aan'] }, { type: 'tip', text: 'Vindt u het niet? Typ ‘tracker’ in het zoekvak van Instellingen.' }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Veiligheid en noodgevallen', 'Waarschuwingen voor onbekende trackers'] }, { type: 'p', text: 'Zet de schakelaar aan.' }, { type: 'tip', text: 'Vindt u het niet? Typ ‘tracker’ in het zoekvak van Instellingen.' }],
     },
     {
       title: 'Een melding gekregen?',

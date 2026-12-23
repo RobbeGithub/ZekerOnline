@@ -105,6 +105,18 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
       </div>
     );
   }
+  if (kind === 'search') {
+    return (
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op het zoekvak of het vergrootglas, en typ ${names}.`}>
+        <div class="menu-title">{title}</div>
+        <div class="menu-row menu-tap menu-search">
+          <Icon name="search" size={22} />
+          <span>{tap[0].label}</span>
+        </div>
+        <div class="menu-small">Zoek bovenaan het zoekvak of een vergrootglas. Typ daar dit woord.</div>
+      </div>
+    );
+  }
   if (kind === 'tabs') {
     return (
       <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op ${names}. Ziet u dat niet? Veeg die rij opzij.`}>
@@ -117,6 +129,21 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
         <Note text={tap[0].note} />
         <div class="menu-small">Deze rij staat bovenaan. Ziet u dit niet? Veeg de rij opzij.</div>
         <span class="menu-bar" style={{ width: '64%' }} />
+      </div>
+    );
+  }
+  if (tap[0].profile) {
+    return (
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op uw naam.`}>
+        <div class="menu-title">{title}</div>
+        <div class="menu-row menu-tap menu-profile">
+          <span class="menu-photo">
+            <Icon name="person" size={24} />
+          </span>
+          <span>{tap[0].label}</span>
+        </div>
+        <span class="menu-bar" style={{ width: '58%' }} />
+        <span class="menu-bar" style={{ width: '72%' }} />
       </div>
     );
   }

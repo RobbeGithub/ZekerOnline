@@ -12,7 +12,10 @@
  * - "A › B" and "A: B": two screens.
  * - "A: aan" or "A: uit": line A with a switch.
  * - "A (soms: ‘B’)" or "A (oudere iOS: ‘B’)": line A, with the other name in small print below it.
- * - "Schuif naar ‘A’": line A.
+ * - "Schuif naar ‘A’" or "Tik op ‘A’": line A.
+ * - "Tik bovenaan op uw naam": the person's own name, first line of the iPhone settings.
+ * - "Schuif naar beneden: a": something to look at, further down the screen.
+ * - "Tik op het vergrootglas…" and then "Typ: A": the search field, with A in it.
  * - "Typ uw schermcode": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
  * And two things about the Google account, which has tabs at the top and headings that can't be tapped (TABS, HEADINGS).
@@ -29,11 +32,13 @@ export interface MenuLine {
   note?: string;
   /** Something to look at, not to tap. */
   look?: boolean;
+  /** The person's own name with a photo, at the top of the iPhone settings. */
+  profile?: boolean;
 }
 
 export interface MenuScreen {
-  /** 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. */
-  kind: 'home' | 'list' | 'tabs' | 'code';
+  /** 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. 'search': the search field. */
+  kind: 'home' | 'list' | 'tabs' | 'code' | 'search';
   /** What stands above this screen. */
   title: string;
   /** A heading above the line, which can't be tapped itself. */
@@ -49,15 +54,19 @@ export interface DrawnMenu {
 
 export interface MenuOptions {
   app?: string;
+  inside?: true;
   look?: true;
 }
 
 const BRANDED = /^(.+?) \(Samsung\) of (.+)$/;
+const SEARCH = /^Typ: (.+)$/;
+const BELOW = /^Schuif naar beneden: (.+)$/;
+const capital = (t: string) => t[0].toUpperCase() + t.slice(1);
 const TWO = /^(.+?),? of (.+)$/;
 /** Screens where these lines are tabs at the top. */
 const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveiliging en inloggen'] };
 /** Headings on a screen: the next line of the path is below it, on the same screen. */
-const HEADINGS = ['Je apparaten', 'Je koppelingen met apps en services van derden'];
+const HEADINGS = ['Inloggen bij Google', 'Je apparaten', 'Je koppelingen met apps en services van derden'];
 
 function forBrand(item: string, brand: Brand): string {
   const m = item.match(BRANDED) ?? item.match(TWO);
@@ -69,15 +78,21 @@ function line(text: string): MenuLine {
   if (gear) return { label: gear[1], gear: true };
   const toggle = text.match(/^(.+): (aan|uit)$/);
   if (toggle) return { label: toggle[1], toggle: toggle[2] as 'aan' | 'uit' };
-  return { label: text.match(/^Schuif naar ‘(.+)’$/)?.[1] ?? text };
+  if (text === 'Tik bovenaan op uw naam') return { label: 'Uw naam', profile: true };
+  const own = text.match(/^Tik op (uw .+)$/);
+  return { label: own ? capital(own[1]) : (text.match(/^(?:Schuif naar|Tik op) ‘(.+)’$/)?.[1] ?? text) };
 }
 
 /** One item of the path: one or more taps. */
 function taps(item: string): MenuLine[][] {
+  if (/^Tik op het vergrootglas/.test(item)) return []; // The search field itself comes with "Typ: …"
+  if (SEARCH.test(item)) return [[{ label: item }]];
+  const below = item.match(BELOW);
+  if (below) return [[{ label: capital(below[1]), look: true }]];
   const other = item.match(/^(.+?) \(((?:soms|oudere)[^()]*: ‘[^()]+’)\)$/);
   if (other) {
     const [first, ...rest] = taps(other[1]);
-    return [first.map((l) => ({ ...l, note: other[2][0].toUpperCase() + other[2].slice(1) })), ...rest];
+    return [first.map((l) => ({ ...l, note: capital(other[2]) })), ...rest];
   }
   return item
     .split(' › ')
@@ -88,7 +103,7 @@ function taps(item: string): MenuLine[][] {
     });
 }
 
-function screens(items: string[], { app, look }: MenuOptions): MenuScreen[] {
+function screens(items: string[], { app, inside, look }: MenuOptions): MenuScreen[] {
   const out: MenuScreen[] = [];
   let title = '';
   let heading: string | undefined;
@@ -97,6 +112,7 @@ function screens(items: string[], { app, look }: MenuOptions): MenuScreen[] {
     if (n === 0) {
       // In an app, the person already has its settings open.
       if (app) title = `${names} van ${app}`;
+      else if (inside) title = names;
       else {
         out.push({ kind: 'home', title: 'Uw startscherm', tap });
         title = names;
@@ -106,6 +122,12 @@ function screens(items: string[], { app, look }: MenuOptions): MenuScreen[] {
     if (/^Typ uw /.test(names)) {
       out.push({ kind: 'code', title: names, tap });
       return; // The next screen still belongs to the line before the code.
+    }
+    const typed = names.match(SEARCH);
+    if (typed) {
+      out.push({ kind: 'search', title, tap: [{ label: typed[1] }] });
+      title = 'Wat uw gsm vindt';
+      return;
     }
     if (HEADINGS.includes(names)) {
       heading = names;
