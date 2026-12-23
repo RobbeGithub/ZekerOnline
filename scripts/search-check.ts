@@ -66,6 +66,12 @@ const CASES: [string, string][] = [
   ['voortgang overzetten naar tablet', 'screen:#/overzetten'],
   ['digitale sleutel', 'mission:itsme'],
   ['qr code scannen', 'mission:itsme'],
+  ['oefenen', 'screen:#/oefenen'],
+  ['quiz', 'screen:#/oefenen'],
+  ['hulp vragen', 'screen:#/vraaghulp'],
+  ['ik zit vast', 'screen:#/vraaghulp'],
+  ['mijn moeder helpen', 'screen:#/helpen'],
+  ['hulp', 'screen:#/hulp'],
   ['Wachtwoord Vergéten', 'mission:email-wachtwoord'],
 ];
 

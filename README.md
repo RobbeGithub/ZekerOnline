@@ -6,6 +6,22 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.15
+
+- **Practice corner** (`#/oefenen`, under the rooms on the home screen): 20 questions about messages, phone calls, web addresses and situations, in four levels of five. After every answer, right or wrong, the screen says why. Questions answered wrong come back after the 20, until they are right; then the corner gets its green tick, which stays.
+- 80 questions in `src/content/practice.ts`, 20 per level. Questions the person hasn't had yet come first, so four rounds go by without a repeat. Every five have at least one real and one false message, so "Oplichting" is never always the answer.
+- People can stop at any moment; the round is kept on the device (`practice` in the state). Only the green tick travels to another device. At the end, the screen links to the missions about the questions that went wrong.
+- The logic is in `src/practice.ts`. `npm run check:practice` (also in CI) guards the questions (only known addresses and numbers, never "safe") and the rounds.
+
+## What's new in 0.14
+
+Released together with 0.15.
+
+- **Ask someone you trust for help** (`#/vraaghulp`, `#/vraaghulp/<mission>/<step>`): from "Ik zit vast", the home screen or the overview. The person sends a ready-made message with their own sms app, WhatsApp or another app. It says which mission and step they're on, or how many missions are done, and has a link. ZekerOnline sends nothing itself, and nothing from the emergency card is in it.
+- **What the helper sees** (`#/helpen/<mission>/<step>/<phone>/<choice>`): the same step, for the same kind of phone, with advice for helping safely: call first, let the person tap, never ask for a password or code, no remote control. Nothing is stored on the helper's phone. Buttons that would open the helper's own accounts are shown as a description (`src/components/HelperBlocks.tsx`).
+- The logic is in `src/helper.ts`; `npm run check:helper` (also in CI) opens the link of every step, choice and kind of phone.
+- **Clearer buttons on the home screen**: three growing letters with "Tekst", and three lines with "Menu", instead of only a symbol.
+
 ## What's new in 0.13
 
 - **Yearly check-up** (`#/controle`): eight questions about things that go wrong by themselves in a year (`src/content/checkup.ts`). One question per screen; answers are kept, so people can stop and go on later. "Nee" and "Ik weet het niet" put the right mission on a list at the end, opened at the step that matters. The home screen shows the check-up a year after the first mission or the last check-up. The logic is in `src/checkup.ts`.

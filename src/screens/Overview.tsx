@@ -7,7 +7,7 @@ import { NUMBERS } from '../content/numbers';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
-import { stepsFor } from './MissionScreen';
+import { stepsFor } from '../helper';
 import { PrintHelp } from './PrintMission';
 
 /** All rooms and missions on one sheet: what is done, what is busy, what is still to do. */
@@ -33,6 +33,10 @@ export function Overview() {
         <p class="muted">
           Wilt u de stappen van één opdracht op papier? Open die opdracht en tik op ‘Liever op papier? Druk de stappen af’.
         </p>
+        <a class="handoff-link" href="#/vraaghulp">
+          <Icon name="person" size={20} />
+          Woont die persoon niet bij u? Vraag hulp met een bericht
+        </a>
         <h2 class="h3">Zo ziet het blad eruit</h2>
       </div>
 
@@ -44,7 +48,13 @@ export function Overview() {
             Stand op {todayShort()} · {doneCount} van {MISSIONS.length} opdrachten in orde
           </div>
           <div class="paper-meta">Een leeg vakje: nog te doen. Een vinkje: in orde (met de datum), of niet nodig voor u.</div>
-          {s.checkup.last && <div class="paper-meta">Laatste jaarlijkse controle: {longDate(s.checkup.last)}</div>}
+          {(s.checkup.last || s.practice.done) && (
+            <div class="paper-meta">
+              {[s.checkup.last && `Laatste jaarlijkse controle: ${longDate(s.checkup.last)}`, s.practice.done && `Oefenhoek in orde: ${shortDate(s.practice.done)}`]
+                .filter(Boolean)
+                .join(' · ')}
+            </div>
+          )}
           {next && (
             <div class="paper-meta">
               Volgende stap: <strong>{next.title}</strong>

@@ -90,6 +90,9 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/overzicht', label: 'Overzicht van uw huis: alle opdrachten, ook om af te drukken', keywords: ['overzicht', 'alle opdrachten', 'afdrukken', 'printen', 'papier', 'op papier', 'lijst', 'wat is klaar', 'al klaar', 'gedaan', 'voortgang', 'stand van zaken'] },
   { href: '#/controle', label: 'Jaarlijkse controle: klopt alles nog?', keywords: ['jaarlijkse controle', 'controle', 'jaarlijks', 'elk jaar', 'nakijken', 'klopt alles nog', 'herinnering', 'agenda', 'kalender', 'onderhoud', 'checkup', 'check-up'] },
   { href: '#/tekst', label: 'Tekst groter of kleiner maken', keywords: ['tekst groter', 'grote letters', 'letters groter', 'lettergrootte', 'tekstgrootte', 'te klein', 'kleine letters', 'slecht zien', 'slechtziend', 'bril', 'ogen', 'lezen lukt niet'] },
+  { href: '#/oefenen', label: 'Oefenhoek: herkent u oplichting?', keywords: ['oefenen', 'oefening', 'oefenhoek', 'quiz', 'test', 'mezelf testen', 'vragen beantwoorden', 'leren herkennen', 'voorbeelden', 'spel', 'spelletje'] },
+  { href: '#/vraaghulp', label: 'Vraag hulp aan iemand die u vertrouwt', keywords: ['hulp vragen', 'iemand vragen', 'ik zit vast', 'vast', 'lukt niet', 'het lukt niet', 'vertrouwenspersoon', 'familie', 'dochter helpt', 'zoon helpt', 'samen doen', 'bericht sturen om hulp'] },
+  { href: '#/helpen', label: 'Iemand anders helpen met ZekerOnline', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
   { href: '#/welkom', label: 'Hoe werkt ZekerOnline?', keywords: ['uitleg', 'hoe werkt', 'help', 'zekeronline', 'begin'] },
   { href: '#/over', label: 'Over ZekerOnline: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];

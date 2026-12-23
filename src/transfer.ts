@@ -24,6 +24,8 @@ export interface TransferData {
   card: CardData | null;
   /** the last yearly check-up, and the missions still on its list */
   checkup: { last: string; todo: string[] } | null;
+  /** date the practice corner was finished, or ''. A round that isn't finished stays on the old device. */
+  practice: string;
   /** open this mission at this step after the transfer */
   go?: { id: string; step: number };
 }
@@ -38,6 +40,7 @@ interface Packed {
   k?: { b?: string; bn?: string; bp?: string; hn?: string; hp?: string };
   g?: [string, number];
   u?: { l: string; t?: string[] };
+  o?: string;
 }
 
 function nonEmpty<T extends object>(o: T): T | undefined {
@@ -82,6 +85,7 @@ export async function pack(s: AppState, go?: { id: string; step: number }, now =
     k: nonEmpty(k),
     g: go ? [go.id, go.step] : undefined,
     u: s.checkup.last ? { l: s.checkup.last, t: s.checkup.todo.length ? s.checkup.todo : undefined } : undefined,
+    o: s.practice.done || undefined,
   };
   const json = new TextEncoder().encode(JSON.stringify(packed));
   if (typeof CompressionStream !== 'undefined') {
@@ -158,7 +162,7 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
       checkup = { last: p.u.l, todo: [...new Set(CHECK_QUESTIONS.map((q) => q.mission))].filter((m) => list.includes(m)) };
     }
 
-    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, go } };
+    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', go } };
   } catch {
     return { ok: false, reason: 'broken' };
   }
@@ -187,6 +191,7 @@ export function merge(s: AppState, d: TransferData): AppState {
     card: d.card ?? s.card,
     // The most recent check-up wins.
     checkup: d.checkup && d.checkup.last > s.checkup.last ? { answers: {}, ...d.checkup } : s.checkup,
+    practice: { ...s.practice, done: s.practice.done || d.practice },
     seenIntro: true,
   };
 }

@@ -27,6 +27,25 @@ export interface CheckupData {
   todo: string[];
 }
 
+/** The practice corner (see practice.ts). */
+export interface PracticeRound {
+  /** The 20 questions of this round, easy to hard. */
+  ids: string[];
+  /** questionId -> right at the first try. Also tells how far the person is. */
+  first: Record<string, boolean>;
+  /** Questions to ask again, until they are right. */
+  missed: string[];
+}
+export interface PracticeData {
+  /** Date all 20 were right for the first time (YYYY-MM-DD), or ''. */
+  done: string;
+  /** Rounds started so far. */
+  rounds: number;
+  /** questionId -> the last round it was asked in, so that new questions come first. */
+  seen: Record<string, number>;
+  round: PracticeRound | null;
+}
+
 export interface AppState {
   v: 1;
   /** null = detect from the browser. */
@@ -47,12 +66,13 @@ export interface AppState {
   /** Text size in the app, on top of the phone's own setting. Stays on this device. */
   textSize: TextSize;
   checkup: CheckupData;
+  practice: PracticeData;
 }
 
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null } };
 }
 
 function load(): AppState {
@@ -62,7 +82,7 @@ function load(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed.v !== 1) return emptyState();
     const base = emptyState();
-    return { ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) } };
+    return { ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } };
   } catch {
     return emptyState();
   }

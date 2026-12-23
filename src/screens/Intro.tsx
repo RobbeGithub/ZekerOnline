@@ -23,7 +23,7 @@ export function Intro() {
       <section class="card intro-section">
         <h2 class="h3">Hoe groot wilt u de tekst?</h2>
         <TextSizeChoice />
-        <p class="muted small">Later veranderen? Tik op het startscherm op A+.</p>
+        <p class="muted small">Later veranderen? Tik bovenaan het startscherm op ‘Tekst’.</p>
       </section>
 
       <section class="card intro-section">
@@ -42,8 +42,9 @@ export function Intro() {
           <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
           <li>Zoekt u iets? Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
           <li>U mag altijd stoppen. ZekerOnline onthoudt waar u was.</li>
+          <li>In de oefenhoek leert u oplichting herkennen, met voorbeelden en uitleg.</li>
           <li>Eén keer per jaar kijkt u met acht korte vragen na of alles nog klopt.</li>
-          <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan krijgt u hulp, of slaat u die stap over.</li>
+          <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
         </ul>
       </section>
 
@@ -61,7 +62,7 @@ export function Intro() {
         <ul class="bullets">
           <li>Nooit vragen naar uw wachtwoorden, codes of bankgegevens.</li>
           <li>Nooit naar u bellen of u een bericht sturen.</li>
-          <li>Niets doorsturen: wat u invult, blijft op deze gsm. Alleen een melding die u zelf verstuurt, gaat naar de makers.</li>
+          <li>Niets doorsturen: wat u invult, blijft op deze gsm. Alleen wat u zelf verstuurt, vertrekt: een melding aan de makers, of een vraag om hulp aan iemand die u kiest.</li>
         </ul>
         <p class="body">Vraagt iemand ‘namens ZekerOnline’ toch om een code? Dan is het oplichting.</p>
       </section>

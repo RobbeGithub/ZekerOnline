@@ -1,6 +1,6 @@
 # Screen tests
 
-Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:scam`, `check:checkup`, `check:glossary`) run in CI; these screen tests run by hand before each release.
+Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:scam`, `check:checkup`, `check:helper`, `check:practice`, `check:glossary`) run in CI; these screen tests run by hand before each release.
 
 ## Set up once
 
@@ -26,13 +26,15 @@ From the repository root:
 ```
 npm run build
 npx vite preview --port 4173 &      # the tests expect the app at http://localhost:4173/
-npm run test:missions               # writes tests/screens/missions.json for printwalk.py
+npm run test:missions               # writes missions.json and practice.json for the scripts below
 cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py
 python3 transferwalk.py             # QR code is decoded with OpenCV
 python3 scamwalk.py                 # "Is dit oplichting?"; --shots saves screenshots in shots/, --quick skips most senders
 python3 checkupwalk.py 390           # yearly check-up, reminder, and every kind of screen in A+ and A++
+python3 helperwalk.py 390            # asking for help, and every step as the helper sees it; --quick, --shots
+python3 practicewalk.py 390          # whole rounds in the practice corner; --quick, --shots
 python3 feedbackwalk.py             # FormSubmit is mocked, nothing is sent
 python3 glosswalk.py
 python3 readwalk.py                 # speech is mocked

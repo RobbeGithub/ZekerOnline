@@ -13,19 +13,21 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 ## Trust rules (never break these)
 
 - ZekerOnline never asks for passwords or codes, never phones users, never offers remote access.
-- All data stays on the device (localStorage). Only a feedback report that the tester sends leaves the phone.
+- All data stays on the device (localStorage). Only what the person sends themselves leaves the phone: a feedback report, or a message that asks someone they trust for help. That message never has anything from the emergency card in it.
 - No ads, no data sales, no affiliate links.
 - The scam check never says "safe".
 
 ## Code map
 
 - `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms, glossary, search keywords. Types in `content/types.ts`.
-- `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/controle/<1-8|klaar>`, `#/tekst`, `#/noodkaart`, `#/over`…).
-- `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper. **A new block type needs both.**
+- `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/controle/<1-8|klaar>`, `#/tekst`, `#/oefenen/vraag`, `#/vraaghulp/<id>/<step>`, `#/helpen/<id>/<step>/<phone>/<choice>`, `#/noodkaart`, `#/over`…).
+- `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper; `src/components/HelperBlocks.tsx` shows them on a helper's phone, without buttons that act on that phone. **A new block type needs all three.**
 - `src/storage.ts`: state in localStorage key `zekeronline:v1`, merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
 - `src/search.ts` + `src/content/keywords.ts`: on-device search. New screens go in `SCREENS`, with a test query in `scripts/search-check.ts`.
 - `src/content/senders.ts` + `src/scam.ts`: "Is dit oplichting?" (screens `ScamCheck`, `ScamPaste`, `ScamQuestions`; shared parts in `components/ScamParts.tsx`). Only add an address found on the organisation's own site or an official source. New kinds of messages: first a case in `scripts/scam-check.ts`, then the rule.
 - `src/checkup.ts` + `src/content/checkup.ts`: the yearly check-up. "Ja" must always mean "still in order". `scripts/reminders.mjs` makes the calendar files at build time (`public/herinnering/`, not in git).
+- `src/helper.ts`: asking for help (screens `AskHelp`, `Helping`). The helper's screen may never write to the state: it runs on someone else's phone.
+- `src/practice.ts` + `src/content/practice.ts`: the practice corner. The rules for a new question are at the top of the content file. Keep the number per level a multiple of five.
 - Text size: `src/textsize.ts` sets `data-text` on `<html>`. In `styles.css`, write text sizes as `calc(18px * var(--ts))` (headings: `var(--th)`), never as plain `px`, or they don't grow along. The paper styles are the exception.
 - `src/speech.ts` + `src/components/ReadAloud.tsx`: read aloud. `collectUnits` decides what is read; new markup may need a selector there, and `data-say` gives an element its own spoken text.
 - `src/config.ts`: `APP_VERSION`, feedback settings (FormSubmit random ID; Robbe's address is not in the code, but it is in two old commits).
@@ -33,7 +35,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 ## Release procedure
 
 1. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`, then `npm run build` (generates the third-party notices, type-checks, builds).
-2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
+2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
 3. The full round of screen tests at 390, 320 and 260 px, once: `bash tests/screens/all.sh` (see "Testing without long waits"). Every line must say `ok`.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
 5. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
@@ -54,5 +56,6 @@ Robbe agreed to this on 23 December 2026, after 0.12 took too long.
 - The repository uses Git's SHA-256 object format. `git clone` works with git 2.43 or newer. `actions/checkout` doesn't, so the workflows check out with plain git commands.
 - No regex lookbehind anywhere (iOS 15 can't load the app). CI greps the build for it.
 - The service worker updates itself and reloads the page once (`src/main.tsx`). Tests wait for `navigator.serviceWorker.controller` first.
+- A button never has only a symbol: always add a word ("A+" didn't tell Robbe it was about text size).
 - Missions are also printed. Write instructions that work on paper too: "kies: echt, of oplichting?" rather than "tik op wat u denkt".
 - Facts change (bank numbers, menu paths, app names, dates). `TESTING.md` lists what still needs checking on real phones.

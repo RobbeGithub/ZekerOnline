@@ -184,11 +184,11 @@ a.room:hover { border-color: var(--ink-2); }
 .note.danger svg { color: var(--red); }
 .note.danger a { color: #5a120c; }
 .switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.switch button {
+.switch button, .switch-link {
   min-height: 44px; padding: 6px 14px; border-radius: 22px; border: 1.5px solid var(--line-2);
   background: var(--card); font-size: calc(16px * var(--ts)); font-weight: 700; color: var(--ink); cursor: pointer;
 }
-.switch button.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue-dark); }
+.switch button.on, .switch-link.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue-dark); }
 .stuck { border-color: var(--line-2); }
 .stuck-list { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .stuck-list li { display: flex; gap: 10px; font-size: calc(17px * var(--ts)); line-height: 1.45; }
@@ -476,8 +476,14 @@ html[data-text='larger'] { --ts: 1.4; --th: 1.2; }
 }
 .topbar { flex-wrap: wrap; }
 .topbar-buttons { display: flex; gap: 8px; }
-.topbar .icon-btn { text-decoration: none; }
-.icon-text { font-size: 19px; font-weight: 700; line-height: 1; }
+.topbar .icon-btn {
+  text-decoration: none; width: auto; min-width: 58px; height: auto; min-height: 58px; border-radius: 16px; padding: 6px 8px;
+  flex-direction: column; justify-content: flex-end; gap: 3px; font-size: calc(14px * var(--ts)); font-weight: 700; line-height: 1.15;
+}
+.growing-a { display: flex; align-items: baseline; gap: 1px; line-height: 1; }
+.growing-a span:nth-child(1) { font-size: 13px; }
+.growing-a span:nth-child(2) { font-size: 18px; }
+.growing-a span:nth-child(3) { font-size: 24px; }
 /* These show the sizes themselves, so they don't grow along */
 .size-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .size-choice button {
@@ -509,3 +515,26 @@ html[data-text='larger'] { --ts: 1.4; --th: 1.2; }
 /* 0.13: yearly check-up, and jumping to the questions in "Is dit oplichting?" */
 .jump-target { scroll-margin-top: 16px; }
 .jump-target:focus { outline: none; }
+
+/* 0.14: helper support */
+.switch-link { display: inline-flex; align-items: center; text-decoration: none; }
+.stuck-list .btn { display: flex; margin-top: 10px; }
+.helper-frame { scroll-margin-top: 12px; }
+.message-preview { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: calc(16px * var(--ts)); line-height: 1.45; }
+.message-preview .link-text { color: var(--blue); }
+.helper-frame { border: 2px solid var(--blue); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 14px; background: var(--card); min-width: 0; }
+.on-their-phone { border: 2px dashed var(--line-2); border-radius: var(--radius); padding: 10px 14px; font-size: calc(17px * var(--ts)); line-height: 1.4; overflow-wrap: anywhere; }
+
+/* 0.15: practice corner */
+.progress .part { overflow: hidden; }
+.progress .fill { display: block; height: 100%; border-radius: 4px; background: var(--blue); }
+.room.wide { flex-direction: row; justify-content: flex-start; gap: 12px; text-align: left; padding: 12px 14px; min-height: 64px; margin-top: 2px; flex-wrap: wrap; }
+.room.wide > svg { flex: none; }
+.wide-text { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.real-or-scam { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(140px * var(--ts))), 1fr)); gap: 8px; }
+.practice-result { scroll-margin: 90px 0; }
+.practice-result:focus { outline: none; }
+button.is-right, button.is-wrong, button.is-other { cursor: default; }
+button.is-right, button.btn.is-right { border-color: var(--green) !important; background: var(--green-tint); color: var(--green); opacity: 1; }
+button.is-wrong, button.btn.is-wrong { border-color: var(--amber) !important; background: var(--amber-tint); color: var(--amber-ink); }
+button.is-other { color: var(--muted); }

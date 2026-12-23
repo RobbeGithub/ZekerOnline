@@ -87,6 +87,24 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Practice corner (version 0.15)
+
+- [ ] Do a whole round. Is every question clear without help? Is there one where you disagree with the answer? Write down the question.
+- [ ] Get two questions wrong on purpose: do you understand why, and do they come back at the end?
+- [ ] Stop halfway, close the app, open it again: does it go on at the same question?
+- [ ] After a full round: a green "In orde" at Oefenhoek on the home screen.
+- [ ] Do a second round: only new questions?
+- [ ] Watch someone outside IT: is level 1 easy enough, and level 4 not discouraging? Do they read the explanation when the answer was right?
+
+## Asking someone for help (version 0.14)
+
+- [ ] In a mission step: "Ik zit vast" › "Vraag hulp". Try the sms button: does the message app open with the right person and the whole text?
+- [ ] The WhatsApp button: does the chat with that person open, with the text ready? Without a number on the emergency card: does WhatsApp ask who it's for?
+- [ ] "Met een andere app": does the phone's share menu open?
+- [ ] Open the link on another phone, best of someone who doesn't know ZekerOnline: is it clear what they have to do? Do they see the right step?
+- [ ] An iPhone: does the sms button fill in the text?
+- [ ] The two buttons at the top of the home screen, "Tekst" and "Menu": clear, also with the phone's own large text?
+
 ## Yearly check-up, reminder and text size (version 0.13)
 
 - [ ] "Jaarlijkse controle" at the bottom of the home screen: are all eight questions clear without help? Which one makes people hesitate?
@@ -95,7 +113,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] Samsung, "Samsung of een andere": does the file open in the calendar?
 - [ ] iPhone, Safari: does "Zet in mijn agenda" show the event? From the home-screen icon there is only an explanation.
 - [ ] A+ and A++ together with large text in the phone's own settings: does everything still fit and read well?
-- [ ] Does someone who needs large text find the A+ button by themselves?
+- [ ] Does someone who needs large text find the "Tekst" button by themselves?
 
 ## Is dit oplichting? (version 0.12)
 

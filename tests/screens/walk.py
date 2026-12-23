@@ -26,7 +26,7 @@ with sync_playwright() as p:
     page.goto(BASE + '#/')
     page.evaluate(f"localStorage.setItem('zekeronline:v1', {json.dumps(state('android'))})")
     page.reload(); page.wait_for_selector('h1')
-    rooms = page.evaluate("""() => [...document.querySelectorAll('a.room')].map(a => a.getAttribute('href'))""")
+    rooms = page.evaluate("""() => [...document.querySelectorAll('a.room:not(.wide)')].map(a => a.getAttribute('href'))""")
     all_ids = []
     for r in rooms:
         page.goto(BASE + r); page.wait_for_selector('h1')

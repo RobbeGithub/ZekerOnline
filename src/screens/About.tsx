@@ -46,6 +46,9 @@ export function About() {
           <p class="body">
             Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
           </p>
+          <p class="body">
+            Vraagt u iemand om hulp? Dan verstuurt u zelf een bericht, met uw eigen sms-app, WhatsApp of mail. U ziet vooraf wat erin staat: bij welke opdracht en stap u bent, of hoeveel opdrachten klaar zijn. Meer niet.
+          </p>
         </section>
 
         <section class="card">

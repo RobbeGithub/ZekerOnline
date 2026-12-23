@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
 import { Reminder } from '../components/Reminder';
 import { GlossaryScope, GText } from '../components/Glossary';
-import { stepsFor } from './MissionScreen';
+import { stepsFor } from '../helper';
 
 /**
  * The yearly check-up: #/controle (start), #/controle/1 to /8 (one question per screen), #/controle/klaar (the list and the reminder).

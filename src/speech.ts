@@ -84,7 +84,7 @@ export function collectUnits(root: HTMLElement): ReadUnit[] {
     if (el.matches('ol.path')) {
       const items = Array.from(el.querySelectorAll('li strong')).map((s) => s.textContent ?? '');
       text = `Tik achtereenvolgens op: ${items.join(', dan ')}.`;
-    } else if (el.matches('.bubble')) {
+    } else if (el.matches('.bubble') && !el.dataset.say) {
       const from = el.querySelector('.bubble-from')?.textContent ?? '';
       const msg = (el.textContent ?? '').replace(from, '');
       text = `Bericht van ${from}: ${msg} Is dit echt, of oplichting? Tik op uw antwoord.`;

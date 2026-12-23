@@ -17,11 +17,14 @@ export type Route =
   | { name: 'overview' }
   | { name: 'checkup'; step?: string }
   | { name: 'textsize' }
+  | { name: 'practice'; step?: string }
+  | { name: 'askhelp'; id?: string; step?: string }
+  | { name: 'helping'; id?: string; step?: string; platform?: string; choice?: string }
   | { name: 'about' };
 
 /** Hash routes keep the app a plain static site: no server rewrites needed. */
 export function parseRoute(hash: string): Route {
-  const [first, second, third, fourth] = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const [first, second, third, fourth, fifth] = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   switch (first) {
     case 'missie':
       return second ? { name: 'mission', id: second } : { name: 'home' };
@@ -54,6 +57,15 @@ export function parseRoute(hash: string): Route {
       return { name: 'checkup', step: second };
     case 'tekst':
       return { name: 'textsize' };
+    case 'oefenen':
+      // #/oefenen, #/oefenen/vraag
+      return { name: 'practice', step: second };
+    case 'vraaghulp':
+      // #/vraaghulp, #/vraaghulp/email-slot/3
+      return { name: 'askhelp', id: second, step: third };
+    case 'helpen':
+      // What the helper opens: #/helpen/email-slot/3/android/gmail (see helper.ts)
+      return { name: 'helping', id: second, step: third, platform: fourth, choice: fifth };
     case 'over':
       return { name: 'about' };
     default:

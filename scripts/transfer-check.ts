@@ -16,6 +16,7 @@ const full: AppState = {
   progress: {}, choices: { 'email-wachtwoord': 'outlook', itsme: 'beide', computer: 'windows' }, notNeeded: {},
   card: { bankId: 'kbc', bankName: '', bankPhone: '', helperName: 'Jan Peeters', helperPhone: '0470 12 34 56' },
   readRate: 'normal', textSize: 'larger', checkup: { answers: { kaart: 'ja' }, last: '2026-12-21', todo: ['updates', 'back-up'] },
+  practice: { done: '2026-12-22', rounds: 2, seen: { kapper: 1 }, round: null },
 };
 
 (async () => {
@@ -35,8 +36,11 @@ const full: AppState = {
   check('hostile check-up list is cleaned', evil.ok && JSON.stringify(evil.data.checkup) === '{"last":"2026-12-01","todo":["updates"]}', JSON.stringify(evil.ok && evil.data.checkup));
   check('garbage is refused', !(await unpack('zzzz')).ok && !(await unpack('x123')).ok && !(await unpack('j' + 'a'.repeat(5000))).ok);
 
-  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null }, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
   const m = merge(target, r.ok ? r.data : (null as never));
+  check('the green tick of the practice corner travels', m.practice.done === '2026-12-22' && m.practice.rounds === 0);
+  const evilTick = await unpack(b64({ v: 1, t, o: '<b>ja</b>' }));
+  check('hostile practice date is cleaned', evilTick.ok && evilTick.data.practice === '');
   check('merge keeps own phone type', m.platform === 'ios');
   check('merge opens the step from the other device', m.progress.whatsapp === 2 && !m.done.whatsapp);
   check('merge keeps the earliest date', m.done.lekken === '2026-12-20');

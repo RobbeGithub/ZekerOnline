@@ -5,6 +5,7 @@ import type { Block, Mission, Platform, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
 import { today, update, useAppState } from '../storage';
 import { withoutTodo } from '../checkup';
+import { stepsFor } from '../helper';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
 import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
@@ -14,11 +15,6 @@ import { GlossaryScope, GText } from '../components/Glossary';
 import { ReadAloud } from '../components/ReadAloud';
 
 type Phase = 'intro' | 'choose' | 'steps' | 'done';
-
-/** The steps that apply to this person's choice. */
-export function stepsFor(mission: Mission, choice: string | undefined): Step[] {
-  return mission.steps.filter((st) => !st.only || (choice !== undefined && st.only.includes(choice)));
-}
 
 export function MissionScreen({ id }: { id: string }) {
   const s = useAppState();
@@ -208,7 +204,7 @@ function ChooseView(props: { mission: Mission; current?: string; onBack: () => v
   );
 }
 
-function platformBlocks(step: Step, platform: Platform): { heading?: string; blocks: Block[] }[] {
+export function platformBlocks(step: Step, platform: Platform): { heading?: string; blocks: Block[] }[] {
   const parts: { heading?: string; blocks: Block[] }[] = [];
   if (platform === 'other') {
     if (step.ios) parts.push({ heading: 'Op een iPhone', blocks: step.ios });
@@ -276,7 +272,7 @@ function StepView(props: {
         </div>
       ))}
 
-      {stuck && <StuckPanel onSkip={onNext} onClose={() => setStuck(false)} />}
+      {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} onSkip={onNext} onClose={() => setStuck(false)} />}
 
       <div class="actions">
         <button type="button" class="btn primary" onClick={onNext}>
@@ -339,7 +335,8 @@ function PlatformSwitch({ platform }: { platform: Platform }) {
   );
 }
 
-function StuckPanel({ onSkip, onClose }: { onSkip: () => void; onClose: () => void }) {
+function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () => void; onClose: () => void }) {
+  const helper = useAppState().card.helperName.trim();
   return (
     <section class="card stuck" role="region" aria-label="Hulp">
       <h2 class="h3">Geen probleem. Hoe wilt u verder?</h2>
@@ -347,7 +344,11 @@ function StuckPanel({ onSkip, onClose }: { onSkip: () => void; onClose: () => vo
         <li>
           <Icon name="person" />
           <span>
-            <strong>Vraag het aan iemand die u vertrouwt.</strong> Toon hen dit scherm.
+            <strong>Vraag het aan iemand die u vertrouwt.</strong> Zit die persoon naast u? Toon dan dit scherm. Zit die persoon ergens anders? Stuur
+            een bericht. Dan ziet hij of zij dezelfde uitleg als u.
+            <a class="btn secondary" href={askHref}>
+              {helper ? `Vraag hulp aan ${helper}` : 'Vraag hulp met een bericht'}
+            </a>
           </span>
         </li>
         <li>

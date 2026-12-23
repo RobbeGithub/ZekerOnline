@@ -12,7 +12,7 @@ import { usePlatform } from '../platform';
 import { appAddress, displayUrl, todayShort } from '../format';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
-import { stepsFor } from './MissionScreen';
+import { stepsFor } from '../helper';
 
 type Device = 'ios' | 'android' | 'both';
 const DEVICE_LABEL: Record<Device, string> = { ios: 'iPhone', android: 'Android-gsm', both: 'iPhone en Android-gsm' };

@@ -31,7 +31,7 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
   }, []);
 
   const mission = entry?.mission ? MISSIONS_BY_ID[entry.mission] : undefined;
-  const onThisMission = mission && location.hash.startsWith(`#/missie/${mission.id}`);
+  const onThisMission = mission && (location.hash.startsWith(`#/missie/${mission.id}`) || location.hash.startsWith('#/helpen/'));
 
   return (
     <OpenTerm.Provider value={setOpenId}>

@@ -18,6 +18,9 @@ import { PrintMission } from './screens/PrintMission';
 import { Overview } from './screens/Overview';
 import { Checkup } from './screens/Checkup';
 import { TextSizeScreen } from './screens/TextSize';
+import { Practice } from './screens/Practice';
+import { AskHelp } from './screens/AskHelp';
+import { Helping } from './screens/Helping';
 
 export function App() {
   return (
@@ -61,6 +64,12 @@ function Screen() {
       return <Checkup key={route.step ?? ''} step={route.step} />;
     case 'textsize':
       return <TextSizeScreen />;
+    case 'practice':
+      return <Practice key={route.step ?? ''} step={route.step} />;
+    case 'askhelp':
+      return <AskHelp key={`${route.id}-${route.step}`} id={route.id} step={route.step} />;
+    case 'helping':
+      return <Helping key={`${route.id}-${route.step}-${route.platform}-${route.choice}`} id={route.id} step={route.step} platform={route.platform} choice={route.choice} />;
     case 'about':
       return <About />;
     default:

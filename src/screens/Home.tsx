@@ -4,6 +4,7 @@ import type { Room } from '../content/types';
 import { isSettled, today, useAppState, type AppState } from '../storage';
 import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
+import { practiceStatus } from '../practice';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
@@ -49,10 +50,16 @@ export function Home() {
           </div>
           <div class="topbar-buttons">
             <a class="icon-btn" href="#/tekst" aria-label="Tekst groter of kleiner maken">
-              <span class="icon-text" aria-hidden="true">A+</span>
+              <span class="growing-a" aria-hidden="true">
+                <span>A</span>
+                <span>A</span>
+                <span>A</span>
+              </span>
+              Tekst
             </a>
-            <a class="icon-btn" href="#/over" aria-label="Over ZekerOnline en instellingen">
+            <a class="icon-btn" href="#/over" aria-label="Menu: over ZekerOnline en instellingen">
               <Icon name="menu" />
+              Menu
             </a>
           </div>
         </header>
@@ -136,6 +143,14 @@ export function Home() {
               );
             })}
           </div>
+          <a class={`room wide ${practiceStatus(s)}`} href="#/oefenen">
+            <Icon name="practice" size={26} strokeWidth={1.6} />
+            <span class="wide-text">
+              <span class="room-name">Oefenhoek</span>
+              <span class="muted small">Herkent u oplichting? Test uzelf</span>
+            </span>
+            <span class={`chip ${practiceStatus(s)}`}>{STATUS_LABEL[practiceStatus(s)]}</span>
+          </a>
           <a class="handoff-link" href="#/overzicht">
             <Icon name="printer" size={20} />
             Overzicht van alle opdrachten
@@ -143,6 +158,10 @@ export function Home() {
           <a class="handoff-link" href="#/controle">
             <Icon name="clock" size={20} />
             Jaarlijkse controle: klopt alles nog?
+          </a>
+          <a class="handoff-link" href="#/vraaghulp">
+            <Icon name="person" size={20} />
+            Vraag hulp aan iemand die u vertrouwt
           </a>
         </section>
 

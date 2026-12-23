@@ -21,6 +21,10 @@ Rules for every new or changed mission in `src/content/missions/`. The checks in
   - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.
 - Explanations: at most three short sentences, "u", and no new difficult words inside the explanation.
 
+## Practice corner
+
+Questions are in `src/content/practice.ts`; the rules are at the top of that file. In short: only facts that are already in the app with a source, never a newly invented web address, always explain why, and keep enough real messages in every level.
+
 ## Paper
 
 Every mission can be printed (`src/screens/PrintMission.tsx`). Write instructions that work on paper too: "Lees elk bericht en kies: echt, of oplichting?" rather than "Tik op wat u denkt". Steps about the person's own phone ("tik op Instellingen") are fine: they follow those on the phone.
@@ -31,6 +35,6 @@ People search in their own words. Add everyday words, brand names and problem de
 
 ## Code
 
-- A new block type needs a screen version (`src/components/Blocks.tsx`) and a paper version (`PaperBlock` in `src/screens/PrintMission.tsx`).
+- A new block type needs a screen version (`src/components/Blocks.tsx`), a paper version (`PaperBlock` in `src/screens/PrintMission.tsx`) and a version for a helper's phone (`src/components/HelperBlocks.tsx`).
 - No regex lookbehind (`(?<=`, `(?<!`): iOS 15 can't parse it and the whole app would fail to load. CI checks the build for it.
-- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:glossary`.
+- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:glossary`.

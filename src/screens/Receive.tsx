@@ -71,8 +71,8 @@ export function Receive({ payload }: { payload?: string }) {
           <h1 class="h1">Deze code werkt niet {result.reason === 'expired' ? 'meer' : ''}</h1>
           <p class="body">
             {result.reason === 'expired'
-              ? 'Een code werkt maar een half uur. Maak op uw andere toestel een nieuwe code: Over ZekerOnline › Naar een ander toestel.'
-              : 'De code is niet volledig of niet van ZekerOnline. Maak op uw andere toestel een nieuwe code: Over ZekerOnline › Naar een ander toestel.'}
+              ? 'Een code werkt maar een half uur. Maak op uw andere toestel een nieuwe code: tik op het startscherm op ‘Menu’ en ga naar ‘Naar een ander toestel’.'
+              : 'De code is niet volledig of niet van ZekerOnline. Maak op uw andere toestel een nieuwe code: tik op het startscherm op ‘Menu’ en ga naar ‘Naar een ander toestel’.'}
           </p>
         </main>
         <BottomNav />
@@ -114,6 +114,7 @@ export function Receive({ payload }: { payload?: string }) {
           <h2 class="h3">Dit komt op dit toestel</h2>
           <ul class="bullets">
             <li>{doneCount} van {MISSIONS.length} opdrachten klaar of niet nodig.</li>
+            {d.practice && <li>Uw groene vinkje van de oefenhoek.</li>}
             {go && <li>De opdracht ‘{go.title}’ gaat open bij stap {d.go!.step + 1}.</li>}
             {d.card ? (
               <>
