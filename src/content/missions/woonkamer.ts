@@ -28,7 +28,7 @@ export const facebook: Mission = {
     {
       title: 'Doe de privacycontrole',
       blocks: [
-        { type: 'path', items: ['Instellingen', 'Privacycontrole'] },
+        { type: 'path', drawn: { app: 'Facebook' }, items: ['Instellingen', 'Privacycontrole'] },
         { type: 'p', text: 'Facebook loopt alles stap voor stap met u door, in een paar blokken. Kies:' },
         {
           type: 'list',
@@ -144,7 +144,7 @@ export const socialeMedia: Mission = {
         instagram: [{ type: 'p', text: 'Instagram is van Meta, net als Facebook. U maakt bezwaar via het Privacycentrum: ☰ › Privacycentrum › zoek ‘AI bij Meta’ › Bezwaar maken. Zit uw account in hetzelfde Accountcentrum als Facebook? Dan geldt één bezwaar voor beide.' }],
         tiktok: [{ type: 'p', text: 'TikTok heeft hier geen aparte schakelaar voor. Uw account privé zetten, zoals in de eerste stap, helpt het meest.' }],
         linkedin: [
-          { type: 'path', items: ['Instellingen', 'Gegevensprivacy', 'Gegevens voor verbetering van generatieve AI', 'Uit'] },
+          { type: 'path', drawn: { app: 'LinkedIn' }, items: ['Instellingen', 'Gegevensprivacy', 'Gegevens voor verbetering van generatieve AI: uit'] },
           { type: 'ok', text: 'de schakelaar uitstaat.' },
         ],
       },

@@ -21,6 +21,10 @@ Rules for every new or changed mission in `src/content/missions/`. The checks in
   - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.
 - Explanations: at most three short sentences, "u", and no new difficult words inside the explanation.
 
+## Drawn menus
+
+A path can also be shown as drawn phone screens: set `drawn: true` on the block, `drawn: { app: 'Facebook' }` when "Instellingen" is a screen of that app, or `drawn: { look: true }` when the last line is something to look at. Write the path in one of the forms at the top of `src/menus.ts`. Check every word first against the maker's own Dutch help page or a real phone.
+
 ## Practice corner
 
 Questions are in `src/content/practice.ts`; the rules are at the top of that file. In short: only facts that are already in the app with a source, never a newly invented web address, always explain why, and keep enough real messages in every level.

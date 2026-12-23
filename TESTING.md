@@ -87,9 +87,20 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Drawn menus in more missions (version 0.17)
+
+Compare each drawing with a real phone, word for word. These are the least certain:
+
+- [ ] Google account (Android): Instellingen › Google › Je Google-account beheren. Is "Beveiliging en inloggen" a tab in a row at the top, as drawn, or a line in a list?
+- [ ] Samsung: is it "Telefoon info" › "Software-informatie", or another word? ("Krijgt uw gsm nog beveiligingsupdates?")
+- [ ] Samsung: the path to the pincode of the simkaart. It isn't drawn, because the sources don't agree: "SIM-vergrendeling instellen", "Vergrendeling SIM-kaart instellen" or "Beveiliging SIM-kaart"?
+- [ ] Not Samsung: "Rechtenbeheer" under Beveiliging en privacy › Privacy?
+- [ ] iPhone: Apps › Telefoon › "Screen onbekende bellers": which choice keeps the phone silent, and what is it called? The step doesn't say yet.
+- [ ] Facebook, LinkedIn, ChatGPT, Copilot: does the drawing start at the screen you are on after the step before?
+
 ## Drawn menus, trial (version 0.16)
 
-Only in "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
+In "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
 
 - [ ] Tap "Toon het menu". Does it show the menus of your own brand, or ask for the brand?
 - [ ] Compare every drawn screen with your real phone: the same words, the same order, no screen missing?

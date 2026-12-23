@@ -211,12 +211,12 @@ export const updates: Mission = {
         { type: 'p', text: 'Open de app Instellingen (het tandwiel) en ga naar de updates.' },
       ],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'Software-update'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update'] },
         { type: 'p', text: 'Staat er ‘Werk nu bij’ of ‘Download en installeer’? Tik erop. Uw gsm vraagt dan uw code. Dat is in orde: het is uw eigen gsm die vraagt.' },
         { type: 'ok', text: 'er staat ‘iOS is bijgewerkt’ of ‘Uw software is bijgewerkt’.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
         { type: 'p', text: 'Vindt u het niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update.' },
         { type: 'ok', text: 'er staat dat uw software up-to-date is.' },
       ],
@@ -225,7 +225,7 @@ export const updates: Mission = {
       title: 'Zet automatische updates aan',
       blocks: [{ type: 'tip', text: 'Uw gsm kan tijdens een update een paar minuten zwart zijn. Laat hem gerust liggen aan de lader.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'Software-update', 'Automatische updates'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update', 'Automatische updates'] },
         { type: 'p', text: 'Zet alle schakelaars aan. Aan is groen.' },
       ],
       android: [
@@ -237,7 +237,7 @@ export const updates: Mission = {
       title: 'Laat ook uw apps zelf bijwerken',
       blocks: [{ type: 'p', text: 'Ook apps, zoals WhatsApp en uw bankapp, krijgen beveiligingsupdates.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Apps', 'App Store', 'App-updates'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'App Store', 'App-updates: aan'] },
         { type: 'p', text: 'Zet ‘App-updates’ aan. Op een oudere iPhone staat App Store meteen in Instellingen, zonder ‘Apps’.' },
         { type: 'p', text: 'Staat ‘Gebruik mobiele data’ hier ook? Zet het aan als u een grote databundel hebt. Anders wachten de updates tot u op wifi zit. Beide zijn in orde.' },
       ],
@@ -256,12 +256,12 @@ export const updates: Mission = {
       ],
       ios: [
         { type: 'p', text: 'Zelf nakijken:' },
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'Info', 'iOS-versie'] },
+        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Algemeen', 'Info', 'iOS-versie'] },
         { type: 'p', text: 'Staat er iOS 27? Dan is uw iPhone helemaal bij. Kan uw iPhone niet naar de nieuwste versie, ook niet bij Software-update? Dan is hij aan het einde van zijn leven: begin aan een nieuwe te denken.' },
       ],
       android: [
         { type: 'p', text: 'Zelf nakijken: zoek de datum van de laatste beveiligingsupdate.' },
-        { type: 'path', items: ['Instellingen', 'Telefoon info (Samsung) of Over de telefoon', 'Software-informatie of Android-versie', 'Android-beveiligingsupdate of Beveiligingspatch'] },
+        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Telefoon info (Samsung) of Over de telefoon', 'Software-informatie of Android-versie', 'Android-beveiligingsupdate of Beveiligingspatch'] },
         { type: 'p', text: 'U ziet een datum, bijvoorbeeld 1 november 2026. Is die datum meer dan zes maanden oud, ook nadat u naar updates hebt gezocht? Dan krijgt uw gsm geen beveiligingsupdates meer.' },
       ],
     },

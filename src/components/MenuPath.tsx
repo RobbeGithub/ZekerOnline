@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'preact/hooks';
 import { phoneBrand } from '../device';
-import { drawMenu, type Brand, type MenuScreen } from '../menus';
+import { drawMenu, type Brand, type MenuLine, type MenuOptions, type MenuScreen } from '../menus';
 import { Icon } from './Icon';
 
 /** The brand someone chose, for the next drawings. Not stored: it's only for this visit. */
@@ -12,11 +12,11 @@ const BRAND_NAMES: Record<Brand, string> = { samsung: 'Samsung', other: 'Ander m
  * "Toon het menu": the menu path above it, drawn as small phone screens.
  * `ownPhone` is false on a helper's phone: the brand of that phone says nothing about the other person's.
  */
-export function MenuPath({ items, ownPhone = true }: { items: string[]; ownPhone?: boolean }) {
+export function MenuPath({ items, options = {}, ownPhone = true }: { items: string[]; options?: MenuOptions; ownPhone?: boolean }) {
   const [open, setOpen] = useState(false);
   const [brand, setBrand] = useState<Brand | null>(lastBrand);
   const id = useId();
-  const menus = drawMenu(items);
+  const menus = drawMenu(items, options);
   const branded = menus.length > 1;
 
   useEffect(() => {
@@ -73,12 +73,13 @@ export function MenuPath({ items, ownPhone = true }: { items: string[]; ownPhone
 }
 
 function DrawnScreen({ screen }: { screen: MenuScreen }) {
-  const { title, tap } = screen;
+  const { kind, title, heading, tap } = screen;
   const names = tap.map((t) => (t.gear ? `het tandwiel naast ‘${t.label}’` : `‘${t.label}’`)).join(' of ');
-  if (!title) {
+
+  if (kind === 'home') {
     return (
-      <div class="menu-screen" role="img" aria-label={`Uw startscherm. Tik op de app ${names}.`}>
-        <div class="menu-title">Uw startscherm</div>
+      <div class="menu-screen" role="img" aria-label={`${title}. Tik op de app ${names}.`}>
+        <div class="menu-title">{title}</div>
         <div class="menu-apps">
           <span class="menu-app" />
           <span class="menu-app menu-tap">
@@ -91,29 +92,81 @@ function DrawnScreen({ screen }: { screen: MenuScreen }) {
       </div>
     );
   }
+  if (kind === 'code') {
+    return (
+      <div class="menu-screen" role="img" aria-label={`Uw gsm vraagt een code. ${title}.`}>
+        <div class="menu-title">Uw gsm vraagt een code</div>
+        <div class="menu-code menu-tap">
+          <span class="menu-dots">
+            <i /> <i /> <i /> <i /> <i /> <i />
+          </span>
+          <span>{title}</span>
+        </div>
+      </div>
+    );
+  }
+  if (kind === 'tabs') {
+    return (
+      <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik bovenaan op ${names}. Ziet u dat niet? Veeg die rij opzij.`}>
+        <div class="menu-title">{title}</div>
+        <div class="menu-tabs">
+          <span class="menu-tab-bar" />
+          <span class="menu-tab menu-tap">{tap[0].label}</span>
+          <span class="menu-tab-bar" />
+        </div>
+        <Note text={tap[0].note} />
+        <div class="menu-small">Deze rij staat bovenaan. Ziet u dit niet? Veeg de rij opzij.</div>
+        <span class="menu-bar" style={{ width: '64%' }} />
+      </div>
+    );
+  }
+  const toggle = tap[0].toggle;
+  const what = tap[0].look ? `Kijk bij ${names}.` : toggle ? `Zet ${names} ${toggle}.` : `Tik op ${names}.`;
   return (
-    <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. Tik op ${names}.`}>
+    <div class="menu-screen" role="img" aria-label={`Het scherm ‘${title}’. ${heading ? `Zoek het kopje ‘${heading}’. ` : ''}${what}`}>
       <div class="menu-title">{title}</div>
       <span class="menu-bar" style={{ width: '58%' }} />
       <span class="menu-bar" style={{ width: '72%' }} />
+      {heading && <div class="menu-heading">{heading}</div>}
       {tap.map((t, i) => (
         <div key={t.label}>
           {i > 0 && <div class="menu-or">of</div>}
-          {t.gear ? (
-            <div class="menu-row">
-              <span>{t.label}</span>
-              <span class="menu-tap menu-gear">
-                <Icon name="gear" size={24} />
-              </span>
-            </div>
-          ) : (
-            <div class="menu-row menu-tap">
-              <span>{t.label}</span>
-            </div>
-          )}
+          <Row line={t} />
         </div>
       ))}
       <span class="menu-bar" style={{ width: '64%' }} />
     </div>
   );
+}
+
+function Row({ line }: { line: MenuLine }) {
+  if (line.gear) {
+    return (
+      <div class="menu-row">
+        <span>{line.label}</span>
+        <span class="menu-tap menu-gear">
+          <Icon name="gear" size={24} />
+        </span>
+      </div>
+    );
+  }
+  return (
+    <>
+      <div class={`menu-row menu-tap${line.look ? ' look' : ''}`}>
+        <span>{line.label}</span>
+        {line.look && <span class="menu-look">Kijk hier</span>}
+        {line.toggle && (
+          <span class="menu-toggle-word">
+            <span class={`menu-switch ${line.toggle}`} />
+            {line.toggle}
+          </span>
+        )}
+      </div>
+      <Note text={line.note} />
+    </>
+  );
+}
+
+function Note({ text }: { text?: string }) {
+  return text ? <div class="menu-small">{text}</div> : null;
 }

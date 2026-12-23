@@ -6,6 +6,12 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.17
+
+- **Drawn menus in more missions**: 23 more menu paths, 33 of 162 in all, in 12 missions. The drawings now also know a switch, "Kijk hier" (something to look at), a tab at the top, a heading, the screen that asks for a code, another name on older phones, and paths that start in the settings of an app such as Facebook.
+- **Menu words corrected** after checking them against the makers' own Dutch pages: Google calls the tab "Beveiliging en inloggen" now (in all 10 Google paths) and "Je koppelingen met apps en services van derden"; an iPhone says "Simpincode" and, before iOS 26, "Houd onbekende bellers stil"; Android phones other than Samsung say "Rechtenbeheer".
+- `npm run check:menus` also checks that a path in another app never starts at the phone's own Instellingen.
+
 ## What's new in 0.16
 
 - **Drawn menus, as a trial in one mission** ("Zet een slot op uw gsm"): under each menu path, "Toon het menu" shows the path as small drawn phone screens, with the line to tap in blue. Where Samsung and other brands differ, the person sees only their own brand. The brand comes from the browser; if that doesn't say, the app asks.

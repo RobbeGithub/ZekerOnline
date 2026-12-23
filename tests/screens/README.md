@@ -35,7 +35,7 @@ python3 scamwalk.py                 # "Is dit oplichting?"; --shots saves screen
 python3 checkupwalk.py 390           # yearly check-up, reminder, and every kind of screen in A+ and A++
 python3 helperwalk.py 390            # asking for help, and every step as the helper sees it; --quick, --shots
 python3 practicewalk.py 390          # whole rounds in the practice corner; --quick, --shots
-python3 menuwalk.py 390              # drawn menus (trial): brands, text sizes, the helper's screen; --shots
+python3 menuwalk.py 390              # every drawn menu in two text sizes, brands, the helper's screen; --shots
 python3 feedbackwalk.py             # FormSubmit is mocked, nothing is sent
 python3 glosswalk.py
 python3 readwalk.py                 # speech is mocked

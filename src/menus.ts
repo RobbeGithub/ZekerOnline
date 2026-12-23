@@ -3,11 +3,19 @@
  * The drawing comes from the text, so a corrected path corrects the picture too. No real screenshots: those differ per
  * brand and version, go out of date, can't grow with the text size, and can show someone's own details.
  *
- * A trial since 0.16, only for paths with `drawn: true` (mission "schermslot"). What it understands:
+ * Only for paths with `drawn` set (types.ts). Before you set it: check every word against the maker's own Dutch help
+ * page or a real phone. A wrong word does more harm in a picture than in a sentence.
+ *
+ * What it understands in the text of a path:
  * - "A (Samsung) of B": one drawing for Samsung and one for other brands. Every other "A of B" in that path is split the same way.
  * - "A (of B)" or "A of B" without a brand: both lines are marked, with "of" in between.
  * - "A › B" and "A: B": two screens.
+ * - "A: aan" or "A: uit": line A with a switch.
+ * - "A (soms: ‘B’)" or "A (oudere iOS: ‘B’)": line A, with the other name in small print below it.
+ * - "Schuif naar ‘A’": line A.
+ * - "Typ uw schermcode": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
+ * And two things about the Google account, which has tabs at the top and headings that can't be tapped (TABS, HEADINGS).
  */
 export type Brand = 'samsung' | 'other';
 
@@ -15,11 +23,21 @@ export interface MenuLine {
   label: string;
   /** Tap the gear next to this line, not the line itself. */
   gear?: boolean;
+  /** A switch behind this line, and how it should be. */
+  toggle?: 'aan' | 'uit';
+  /** What it is called on some phones: "Soms: ‘Alle apps bekijken’". */
+  note?: string;
+  /** Something to look at, not to tap. */
+  look?: boolean;
 }
 
 export interface MenuScreen {
-  /** What stands above this screen. '' for the home screen, where the app Instellingen is. */
+  /** 'home': the phone's home screen. 'code': the phone asks for a code. 'tabs': the line is a tab at the top. */
+  kind: 'home' | 'list' | 'tabs' | 'code';
+  /** What stands above this screen. */
   title: string;
+  /** A heading above the line, which can't be tapped itself. */
+  heading?: string;
   /** The line to tap. More than one: either will do. */
   tap: MenuLine[];
 }
@@ -29,31 +47,82 @@ export interface DrawnMenu {
   screens: MenuScreen[];
 }
 
+export interface MenuOptions {
+  app?: string;
+  look?: true;
+}
+
 const BRANDED = /^(.+?) \(Samsung\) of (.+)$/;
+const TWO = /^(.+?),? of (.+)$/;
+/** Screens where these lines are tabs at the top. */
+const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveiliging en inloggen'] };
+/** Headings on a screen: the next line of the path is below it, on the same screen. */
+const HEADINGS = ['Je apparaten', 'Je koppelingen met apps en services van derden'];
 
 function forBrand(item: string, brand: Brand): string {
-  const m = item.match(BRANDED) ?? item.match(/^(.+?) of (.+)$/);
-  return m ? m[brand === 'samsung' ? 1 : 2] : item;
+  const m = item.match(BRANDED) ?? item.match(TWO);
+  return m ? m[brand === 'samsung' ? 1 : 2].replace(/ \(andere merken\)$/, '') : item;
 }
 
 function line(text: string): MenuLine {
   const gear = text.match(/tandwiel naast ‘(.+)’/i);
-  return gear ? { label: gear[1], gear: true } : { label: text };
+  if (gear) return { label: gear[1], gear: true };
+  const toggle = text.match(/^(.+): (aan|uit)$/);
+  if (toggle) return { label: toggle[1], toggle: toggle[2] as 'aan' | 'uit' };
+  return { label: text.match(/^Schuif naar ‘(.+)’$/)?.[1] ?? text };
 }
 
-function screens(items: string[]): MenuScreen[] {
-  const taps = items
-    .flatMap((i) => i.split(' › '))
-    .flatMap((i) => i.split(': '))
+/** One item of the path: one or more taps. */
+function taps(item: string): MenuLine[][] {
+  const other = item.match(/^(.+?) \(((?:soms|oudere)[^()]*: ‘[^()]+’)\)$/);
+  if (other) {
+    const [first, ...rest] = taps(other[1]);
+    return [first.map((l) => ({ ...l, note: other[2][0].toUpperCase() + other[2].slice(1) })), ...rest];
+  }
+  return item
+    .split(' › ')
+    .flatMap((i) => (/: (aan|uit)$/.test(i) ? [i] : i.split(': ')))
     .map((i) => {
-      const both = i.match(/^(.+?) \(of (.+)\)$/) ?? i.match(/^(.+?) of (.+)$/);
+      const both = i.match(/^(.+?) \(of (.+)\)$/) ?? i.match(TWO);
       return both ? [line(both[1]), line(both[2])] : [line(i)];
     });
-  return taps.map((tap, n) => ({ title: n === 0 ? '' : taps[n - 1].map((t) => t.label).join(' of '), tap }));
+}
+
+function screens(items: string[], { app, look }: MenuOptions): MenuScreen[] {
+  const out: MenuScreen[] = [];
+  let title = '';
+  let heading: string | undefined;
+  items.flatMap(taps).forEach((tap, n) => {
+    const names = tap.map((t) => t.label).join(' of ');
+    if (n === 0) {
+      // In an app, the person already has its settings open.
+      if (app) title = `${names} van ${app}`;
+      else {
+        out.push({ kind: 'home', title: 'Uw startscherm', tap });
+        title = names;
+      }
+      return;
+    }
+    if (/^Typ uw /.test(names)) {
+      out.push({ kind: 'code', title: names, tap });
+      return; // The next screen still belongs to the line before the code.
+    }
+    if (HEADINGS.includes(names)) {
+      heading = names;
+      return;
+    }
+    out.push({ kind: TABS[title]?.includes(names) ? 'tabs' : 'list', title, ...(heading && { heading }), tap });
+    title = names;
+    heading = undefined;
+  });
+  if (look) out[out.length - 1].tap = out[out.length - 1].tap.map((t) => ({ ...t, look: true }));
+  return out;
 }
 
 /** One drawing, or two when Samsung and other brands have different menus. */
-export function drawMenu(items: string[]): DrawnMenu[] {
-  if (!items.some((i) => BRANDED.test(i))) return [{ screens: screens(items) }];
-  return (['samsung', 'other'] as Brand[]).map((brand) => ({ brand, screens: screens(items.map((i) => forBrand(i, brand))) }));
+export function drawMenu(items: string[], options: MenuOptions = {}): DrawnMenu[] {
+  if (!items.some((i) => BRANDED.test(i))) return [{ screens: screens(items, options) }];
+  // What to look at can have either name on any phone, so that line isn't split per brand.
+  const split = (item: string, i: number, brand: Brand) => (options.look && i === items.length - 1 ? item : forBrand(item, brand));
+  return (['samsung', 'other'] as Brand[]).map((brand) => ({ brand, screens: screens(items.map((x, i) => split(x, i, brand)), options) }));
 }

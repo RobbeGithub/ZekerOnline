@@ -1,6 +1,6 @@
 /** Run: npm run check:menus. The drawn menus: every drawing says exactly what the menu path in the text says. */
 import { MISSIONS } from '../src/content/missions';
-import { drawMenu, type DrawnMenu } from '../src/menus';
+import { drawMenu, type DrawnMenu, type MenuLine, type MenuOptions } from '../src/menus';
 import type { Block } from '../src/content/types';
 
 let fail = 0;
@@ -12,9 +12,10 @@ const check = (ok: boolean, what: string) => {
     console.log(`FAIL ${what}`);
   }
 };
-const short = (d: DrawnMenu) => `${d.brand ?? ''}|${d.screens.map((s) => s.tap.map((t) => (t.gear ? `*${t.label}` : t.label)).join(' / ')).join(' > ')}`;
-const same = (items: string[], want: string[]) => {
-  const got = drawMenu(items).map(short);
+const one = (t: MenuLine) => `${t.gear ? '*' : ''}${t.label}${t.toggle ? `[${t.toggle}]` : ''}${t.look ? '[kijk]' : ''}${t.note ? `{${t.note}}` : ''}`;
+const short = (d: DrawnMenu) => `${d.brand ?? ''}|${d.screens.map((s) => `${s.kind === 'list' || s.kind === 'home' ? '' : `${s.kind}:`}${s.heading ? `#${s.heading}# ` : ''}${s.tap.map(one).join(' / ')}`).join(' > ')}`;
+const same = (items: string[], want: string[], options?: MenuOptions) => {
+  const got = drawMenu(items, options).map(short);
   check(JSON.stringify(got) === JSON.stringify(want), `${items.join(' > ')}\n     got  ${got.join('\n          ')}\n     want ${want.join('\n          ')}`);
 };
 
@@ -28,33 +29,51 @@ same(['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-ou
 same(['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'], ['|Instellingen > Face ID en toegangscode / Touch ID en toegangscode > Zet toegangscode aan']);
 same(['Instellingen', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'], ['|Instellingen > Apparaatontgrendeling > *Schermvergrendeling > Vergrendelen na time-out > Onmiddellijk']);
 
+same(['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'], [
+  'samsung|Instellingen > Software-update > Downloaden en installeren',
+  'other|Instellingen > Systeem > Systeemupdate > Controleren op updates',
+]);
+same(['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'], ['|Instellingen > Mobiel netwerk > Simpincode > Simpincode[aan]']);
+same(['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'], ['|Instellingen > Apps > Alle apps{Soms: ‘Alle apps bekijken’}']);
+same(['Instellingen', 'Algemeen', 'Info', 'iOS-versie'], ['|Instellingen > Algemeen > Info > iOS-versie[kijk]'], { look: true });
+same(['Instellingen', 'A (Samsung) of B', 'C of D', 'E of F'], ['samsung|Instellingen > A > C > E[kijk] / F[kijk]', 'other|Instellingen > B > D > E[kijk] / F[kijk]'], { look: true });
+same(['Instellingen', 'Privacycontrole'], ['|Privacycontrole'], { app: 'Facebook' });
+check(drawMenu(['Instellingen', 'Privacycontrole'], { app: 'Facebook' })[0].screens[0].title === 'Instellingen van Facebook', 'an app: starts in its own settings');
+const code = drawMenu(['Instellingen', 'Face ID en toegangscode', 'Typ uw schermcode', 'Schuif naar ‘Bescherming’'])[0];
+check(short(code) === '|Instellingen > Face ID en toegangscode > code:Typ uw schermcode > Bescherming' && code.screens[3].title === 'Face ID en toegangscode', 'after the code, the same screen goes on');
+const google = drawMenu(['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'])[0];
+check(short(google) === '|Instellingen > Google > Je Google-account beheren > tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Je apparaten# Alle apparaten beheren' && google.screens[4].title === 'Beveiliging en inloggen', `Google account: a tab and a heading (${short(google)})`);
+
 /* 2. Every path that is drawn in the app */
-const all: { where: string; items: string[]; drawn: boolean }[] = [];
+type Path = Extract<Block, { type: 'path' }>;
+const all: { where: string; path: Path }[] = [];
 for (const m of MISSIONS)
   for (const s of m.steps)
-    for (const b of [...s.blocks, ...(s.ios ?? []), ...(s.android ?? []), ...Object.values(s.byChoice ?? {}).flat()] as Block[])
-      if (b.type === 'path') all.push({ where: `${m.id}, ${s.title}`, items: b.items, drawn: Boolean(b.drawn) });
-const drawn = all.filter((p) => p.drawn);
-for (const p of drawn) {
-  const text = p.items.join(' ');
-  for (const d of drawMenu(p.items)) {
-    const who = `${p.where} ${d.brand ?? ''}`;
-    check(d.screens.length >= p.items.length, `${who}: at least one screen per line`);
-    check(d.screens[0].title === '' && d.screens[0].tap[0].label === 'Instellingen', `${who}: starts at the app Instellingen`);
-    d.screens.forEach((s, i) => {
-      check(i === 0 || s.title === d.screens[i - 1].tap.map((t) => t.label).join(' of '), `${who}: screen ${i + 1} has the name of the line before it`);
+    for (const b of [...s.blocks, ...(s.ios ?? []), ...(s.android ?? []), ...Object.values(s.byChoice ?? {}).flat()] as Block[]) if (b.type === 'path') all.push({ where: `${m.id}, ${s.title}`, path: b });
+const drawn = all.filter((p) => p.path.drawn);
+for (const { where, path } of drawn) {
+  const text = path.items.join(' ');
+  const options = path.drawn === true ? {} : (path.drawn ?? {});
+  for (const d of drawMenu(path.items, options)) {
+    const who = `${where} ${d.brand ?? ''}`;
+    const first = d.screens[0];
+    check(path.items[0] === 'Instellingen', `${who}: the text starts at Instellingen`);
+    if (options.app) check(first.kind !== 'home' && first.title === `Instellingen van ${options.app}`, `${who}: starts in the app ${options.app}`);
+    else check(first.kind === 'home' && first.tap[0].label === 'Instellingen' && d.screens.length >= 3, `${who}: starts at the app Instellingen on the phone`);
+    check(d.screens.filter((s) => s.kind === 'home').length === (options.app ? 0 : 1), `${who}: one home screen at most`);
+    for (const s of d.screens) {
+      check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
         check(text.includes(t.label), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:]| of |Samsung|^Tik|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label), `${who}: "${t.label}" is one plain menu line`);
+        check(!/[()›:,‘’]| of |Samsung|^(Tik|Schuif|Open|Zet|Zoek|Vul)\b|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan', `${who}: "${t.label}" is one plain menu line`);
       }
-    });
+    }
   }
 }
-check(drawn.length > 0, 'some paths are drawn');
+check(drawn.length >= 33, `drawn paths: ${drawn.length}`);
+// In these missions "Instellingen" is a screen of another app. Drawing the phone's own Instellingen there would be wrong.
+for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.where) && p.path.drawn) check(p.path.drawn !== true && Boolean(p.path.drawn.app), `${p.where}: says which app`);
 
-// For later: which other paths could be drawn from their text as they are?
-const odd = /Tik|tik op|⋮|☰|bovenaan|onderaan|rechts|links|Open |Meld|Vul |Zoek|Sta |: (aan|uit)\b/;
-const ready = all.filter((p) => !p.drawn && /^Instellingen$/.test(p.items[0]) && !p.items.some((i) => odd.test(i))).length;
-console.log(`info: ${all.length} menu paths, ${drawn.length} drawn, ${ready} more could be drawn as they are, ${all.length - drawn.length - ready} need extra work first`);
+console.log(`info: ${all.length} menu paths, ${drawn.length} drawn`);
 console.log(`${count - fail}/${count} passed`);
 if (fail) process.exit(1);

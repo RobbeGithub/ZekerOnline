@@ -28,7 +28,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 - `src/checkup.ts` + `src/content/checkup.ts`: the yearly check-up. "Ja" must always mean "still in order". `scripts/reminders.mjs` makes the calendar files at build time (`public/herinnering/`, not in git).
 - `src/helper.ts`: asking for help (screens `AskHelp`, `Helping`). The helper's screen may never write to the state: it runs on someone else's phone.
 - `src/practice.ts` + `src/content/practice.ts`: the practice corner. The rules for a new question are at the top of the content file. Keep the number per level a multiple of five.
-- `src/menus.ts` + `src/components/MenuPath.tsx`: drawn menus, a trial in the mission `schermslot` (path blocks with `drawn: true`). The drawing comes from the path's text; what it understands is at the top of `menus.ts`. Don't switch it on elsewhere before Robbe decides that it helps.
+- `src/menus.ts` + `src/components/MenuPath.tsx`: drawn menus, for path blocks with `drawn` set. The drawing comes from the path's text; what it understands is at the top of `menus.ts`. First check every word against the maker's own Dutch help page or a real phone: about one in four paths had an outdated word. Can't confirm it? Leave it undrawn. "Instellingen" of an app needs `drawn: { app: '…' }`. The plan for the other paths is in the project log (23 December 2026).
 - Text size: `src/textsize.ts` sets `data-text` on `<html>`. In `styles.css`, write text sizes as `calc(18px * var(--ts))` (headings: `var(--th)`), never as plain `px`, or they don't grow along. The paper styles are the exception.
 - `src/speech.ts` + `src/components/ReadAloud.tsx`: read aloud. `collectUnits` decides what is read; new markup may need a selector there, and `data-say` gives an element its own spoken text.
 - `src/config.ts`: `APP_VERSION`, feedback settings (FormSubmit random ID; Robbe's address is not in the code, but it is in two old commits).
@@ -59,4 +59,5 @@ Robbe agreed to this on 23 December 2026, after 0.12 took too long.
 - The service worker updates itself and reloads the page once (`src/main.tsx`). Tests wait for `navigator.serviceWorker.controller` first.
 - A button never has only a symbol: always add a word ("A+" didn't tell Robbe it was about text size).
 - Missions are also printed. Write instructions that work on paper too: "kies: echt, of oplichting?" rather than "tik op wat u denkt".
+- Menu words change without notice (Google renamed the tab "Beveiliging" to "Beveiliging en inloggen"). Search for the word in all missions, not only in the one you're working on.
 - Facts change (bank numbers, menu paths, app names, dates). `TESTING.md` lists what still needs checking on real phones.

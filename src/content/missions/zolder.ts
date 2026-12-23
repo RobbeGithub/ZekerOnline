@@ -33,7 +33,7 @@ export const oudeAccounts: Mission = {
       ],
       android: [
         { type: 'link', label: 'Open uw wachtwoorden bij Google', href: 'https://passwords.google.com' },
-        { type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Je verbindingen met apps en services van derden'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] },
       ],
     },
     {

@@ -33,8 +33,12 @@ export type Block =
   | {
       type: 'path';
       items: string[];
-      /** Trial: also offer the path as drawn phone screens (see menus.ts). */
-      drawn?: boolean;
+      /**
+       * Also offer the path as drawn phone screens (see menus.ts).
+       * app: "Instellingen" here is the settings screen of this app, not of the phone; the person is already there.
+       * look: the last line is something to look at, not to tap.
+       */
+      drawn?: true | { app?: string; look?: true };
     }
   | { type: 'tip'; text: string }
   | { type: 'warn'; text: string }

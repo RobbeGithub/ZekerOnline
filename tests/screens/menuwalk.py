@@ -1,4 +1,4 @@
-"""The drawn menus (trial): the button, the right brand, every text size, read aloud, and the helper's screen."""
+"""The drawn menus: the button, the right brand, every drawing in the app in two text sizes, read aloud, and the helper's screen."""
 import json, sys
 from playwright.sync_api import sync_playwright
 JS = open('overflow_js.txt').read()
@@ -6,7 +6,7 @@ BASE = 'http://localhost:4173/'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 WIDTHS = [int(x) for x in (args[0] if args else '390,320,260').split(',')]
 SHOTS = '--shots' in sys.argv
-MISSION = next(m for m in json.load(open('missions.json')) if m['id'] == 'schermslot')
+MISSIONS = json.load(open('missions.json'))
 CARD = {"bankId": "", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}
 # What the phone says about its own model, through the browser. None: the browser hides it.
 MODEL = """m => { Object.defineProperty(Navigator.prototype, 'userAgentData', { configurable: true, get: () => m === null ? undefined : ({ platform: 'Android', getHighEntropyValues: async () => ({ model: m, platformVersion: '14.0.0' }) }) }); }"""
@@ -68,28 +68,36 @@ with sync_playwright() as p:
             if model is not None:
                 ctx.close(); continue
 
-            # Every drawing, on both phones, in every text size
+            # Every drawing in the app, on both phones, for every choice, in two text sizes
             n = 0
             for size in ('normal', 'larger'):
-                for platform in ('ios', 'android'):
-                    for i in range(len(MISSION['steps'])):
-                        step(i, platform, size)
-                        buttons = pg.locator('.menu-toggle')
-                        want = sum(1 for x in MISSION['steps'][i]['blocks'] + MISSION['steps'][i].get(platform, []) if x['type'] == 'path')
-                        if buttons.count() != want:
-                            problems.append(f'{w} {platform} step {i + 1}: {buttons.count()} buttons, expected {want}')
-                        for k in range(buttons.count()):
-                            buttons.nth(k).click(); pg.wait_for_timeout(30); n += 1
-                            q = pg.locator('.menu-drawing').nth(k).locator('.switch button', has_text='Samsung')
-                            if q.count(): q.click()
-                        if want:
-                            pg.wait_for_timeout(30)
-                            if pg.locator('.menu-screen:visible').count() < 3 * want:
-                                problems.append(f'{w} {platform} step {i + 1}: only {pg.locator(".menu-screen:visible").count()} drawn screens')
-                            scan(f'{platform} step {i + 1} {size}'); shot(f'menu-{platform}-{i + 1}-{size}')
-                        # Nothing from the drawing may be read aloud: the path itself is.
-                        if pg.evaluate("() => [...document.querySelectorAll('.menu-drawing')].some(d => !d.hasAttribute('data-noread'))"):
-                            problems.append(f'{w} the drawing would be read aloud')
+                for m in MISSIONS:
+                    for c in [o['id'] for o in m['choose']['options']] if m.get('choose') else [None]:
+                        steps = [s for s in m['steps'] if not s.get('only') or c in s['only']]
+                        for i, s in enumerate(steps):
+                            for platform in ('ios', 'android'):
+                                blocks = s['blocks'] + (s.get('byChoice') or {}).get(c, []) + s.get(platform, [])
+                                want = sum(1 for x in blocks if x['type'] == 'path' and x.get('drawn'))
+                                if not want or (platform == 'ios' and not s.get('ios')):
+                                    continue
+                                pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", state(platform=platform, progress={m['id']: i}, choices={m['id']: c} if c else {}, textSize=size))
+                                pg.goto(BASE + '#/missie/' + m['id']); pg.reload(); pg.wait_for_selector('.path')
+                                where = f"{m['id']} {i + 1} {platform} {c or ''} {size}"
+                                buttons = pg.locator('.menu-toggle')
+                                if pg.inner_text('h1') != s['title'] or buttons.count() != want:
+                                    problems.append(f"{w} {where}: {buttons.count()} buttons, expected {want} ({pg.inner_text('h1')})"); continue
+                                for k in range(want):
+                                    buttons.nth(k).click(); pg.wait_for_timeout(30); n += 1
+                                    d = pg.locator('.menu-drawing').nth(k)
+                                    brands = d.locator('.switch button').count()
+                                    for label in (['Ander merk', 'Samsung'] if brands else [None]):
+                                        if label: d.locator('.switch button', has_text=label).click(); pg.wait_for_timeout(20)
+                                        if not d.locator('.menu-screen').count(): problems.append(f'{w} {where}: nothing drawn')
+                                        scan(f'{where} {label or ""}')
+                                if size == 'normal': shot(f"menu-{m['id']}-{i + 1}-{platform}{'-' + c if c else ''}")
+                                # Nothing from the drawing may be read aloud: the path itself is.
+                                if pg.evaluate("() => [...document.querySelectorAll('.menu-drawing')].some(d => !d.hasAttribute('data-noread'))"):
+                                    problems.append(f'{w} the drawing would be read aloud')
 
             # On a helper's phone the brand is always asked, also when that phone is a Samsung
             ctx2 = b.new_context(viewport={'width': w, 'height': 800}); ctx2.add_init_script(f'({MODEL})("SM-A546B")')
@@ -105,11 +113,6 @@ with sync_playwright() as p:
                 problems.append(f'{w} helper: something was stored')
             ctx2.close()
 
-            # Not in other missions yet
-            pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", state(progress={"updates": 0}))
-            pg.goto(BASE + '#/missie/updates'); pg.reload(); pg.wait_for_selector('.path')
-            if pg.locator('.menu-toggle').count():
-                problems.append(f'{w} the trial is also in another mission')
             print(w, n, 'drawings')
             ctx.close()
 for x in problems:

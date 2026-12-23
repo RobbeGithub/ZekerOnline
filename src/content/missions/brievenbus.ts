@@ -107,7 +107,7 @@ export const smsOproepen: Mission = {
       blocks: [],
       ios: [
         { type: 'p', text: 'Een iPhone kan oproepen van onbekende nummers stil laten binnenkomen. Ze komen in uw lijst met recente oproepen, en de beller kan een bericht inspreken.' },
-        { type: 'path', items: ['Instellingen', 'Apps', 'Telefoon', 'Screen onbekende bellers (oudere iOS: ‘Leg onbekende bellers het zwijgen op’)'] },
+        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Apps', 'Telefoon', 'Screen onbekende bellers (oudere iOS: ‘Houd onbekende bellers stil’)'] },
         { type: 'warn', text: 'Let op: dan gaat ook een oproep van de dokter, het ziekenhuis of een hersteller niet over, als dat nummer niet in uw contacten staat. Verwacht u zulke oproepen? Laat het dan uit, of zet die nummers in uw contacten.' },
       ],
       android: [

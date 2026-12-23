@@ -34,7 +34,7 @@ function BlockView({ block, ownPhone }: { block: Block; ownPhone: boolean }) {
               </li>
             ))}
           </ol>
-          {block.drawn && <MenuPath items={block.items} ownPhone={ownPhone} />}
+          {block.drawn && <MenuPath items={block.items} options={block.drawn === true ? undefined : block.drawn} ownPhone={ownPhone} />}
         </>
       );
     case 'tip':

@@ -58,7 +58,7 @@ export const emailWachtwoord: Mission = {
       byChoice: {
         gmail: [
           { type: 'p', text: 'U begint in de Gmail-app op uw gsm.' },
-          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging (bovenaan, schuif naar rechts)', 'Wachtwoord'] },
+          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (bovenaan, schuif naar rechts; soms staat er ‘Beveiliging’)', 'Wachtwoord'] },
           { type: 'p', text: 'Google vraagt eerst uw huidige wachtwoord. Dat is in orde: u bent zelf op de echte pagina van Google, via uw eigen app.' },
           { type: 'p', text: 'Typ daarna twee keer uw nieuwe wachtwoord en tik op ‘Wachtwoord wijzigen’.' },
         ],
@@ -144,7 +144,7 @@ export const emailSlot: Mission = {
       blocks: [],
       byChoice: {
         gmail: [
-          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging', 'Verificatie in 2 stappen'] },
+          { type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Verificatie in 2 stappen'] },
           { type: 'p', text: 'Google vraagt soms eerst uw wachtwoord. Dat is in orde: u bent op de echte pagina, via uw eigen app.' },
         ],
         outlook: [
@@ -226,7 +226,7 @@ export const emailSlot: Mission = {
         { type: 'warn', text: 'Deze codes zijn alleen voor uzelf. Niemand mag ze ooit van u vragen.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Verificatie in 2 stappen', 'Back-upcodes', 'Codes ophalen'] }],
+        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Verificatie in 2 stappen', 'Back-upcodes', 'Codes ophalen'] }],
         outlook: [{ type: 'p', text: 'Microsoft toont bij het aanzetten soms een herstelcode. Schrijf die over. Staat ze er niet? Zoek op de beveiligingspagina naar ‘herstelcode’ en tik op ‘Een nieuwe code genereren’.' }],
         icloud: [{ type: 'p', text: 'Bij Apple zijn uw reservesleutels: een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de missie ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
         andere: [{ type: 'p', text: 'Krijgt u reservecodes of een herstelcode? Schrijf ze over.' }],
@@ -241,7 +241,7 @@ export const emailSlot: Mission = {
         { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer samen met de reservecodes op papier genoeg.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Hoe je inlogt bij Google', 'Herstelnummer en Herstel-e-mailadres'] }],
+        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Hoe je inlogt bij Google', 'Herstelnummer en Herstel-e-mailadres'] }],
         outlook: [
           { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
           { type: 'p', text: 'Zoek op de pagina naar ‘Aanmeldingsmethoden’, ‘Beveiligingsgegevens’ of ‘Beheren hoe ik me aanmeld’. Daar ziet u de lijst met nummers en adressen.' },
@@ -285,7 +285,7 @@ export const emailControle: Mission = {
         { type: 'tip', text: 'De plaats klopt niet altijd precies. Brussel in plaats van uw eigen gemeente is normaal: dat is waar uw internetprovider zit.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
+        gmail: [{ type: 'path', items: ['Open de Gmail-app', 'Tik op uw foto of letter (rechtsboven)', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
         outlook: [
           { type: 'link', label: 'Open de lijst met toestellen bij Microsoft', href: 'https://account.microsoft.com/devices' },
           { type: 'p', text: 'Meld u aan als Microsoft dat vraagt. Krijgt u een code om te bevestigen dat u het bent? Typ die zelf in: u hebt de pagina zelf geopend.' },
@@ -326,7 +326,7 @@ export const emailControle: Mission = {
         { type: 'p', text: 'Soms gaf u een app of website ooit toegang tot uw account, bijvoorbeeld ‘Inloggen met Google’. Herkent u er een niet, of gebruikt u ze niet meer? Verwijder de toegang. Dat doet niets aan uw mails.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Je verbindingen met apps en services van derden'] }],
+        gmail: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] }],
         outlook: [{ type: 'link', label: 'Open de apps met toegang', href: 'https://account.live.com/consent/Manage' }],
         icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] }],
         andere: [{ type: 'p', text: 'Niet elke e-maildienst toont dit. Vindt u het niet? Ga dan verder.' }],
@@ -388,12 +388,12 @@ export const gsmNummer: Mission = {
     {
       title: 'Zet de pincode van uw simkaart aan',
       blocks: [
-        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig SIM-pincode’.' },
+        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt.' },
         { type: 'p', text: 'Schrijf de nieuwe pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’.' },
       ],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Mobiel netwerk', 'SIM-pincode', 'Zet SIM-pincode aan'] },
-        { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat SIM-pincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'] },
+        { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
       ],
       android: [
         { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Meer beveiligingsinstellingen (Samsung)', 'SIM-vergrendeling instellen', 'Simkaart vergrendelen'] },
@@ -454,19 +454,19 @@ export const hoofdaccount: Mission = {
         { type: 'p', text: 'Schrijf het in uw wachtwoordboekje, op de bladzijde ‘Apple’ of ‘Google’.' },
       ],
       ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Wijzig wachtwoord'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Wachtwoord'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] }],
     },
     {
       title: 'Kijk naar uw toestellen',
       blocks: [{ type: 'p', text: 'U ziet alle toestellen die met dit account verbonden zijn. Staat er een toestel dat u niet kent, of een oude gsm of tablet die u niet meer hebt? Tik erop en verwijder het.' }],
       ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Schuif naar beneden: uw toestellen'] }],
-      android: [{ type: 'path', items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging', 'Je apparaten', 'Alle apparaten beheren'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren'] }],
     },
     {
       title: 'Wie ziet wat van u?',
       blocks: [{ type: 'p', text: 'Kijk met wie u iets deelt: uw locatie, foto’s, agenda of wachtwoorden. Stop wat u niet meer wilt delen.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Privacy en beveiliging', 'Veiligheidscontrole', 'Beheer delen en toegang'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Privacy en beveiliging', 'Veiligheidscontrole', 'Beheer delen en toegang'] },
         { type: 'p', text: 'Uw iPhone toont stap voor stap met wie u wat deelt. U kunt per persoon of per app kiezen om te stoppen.' },
       ],
       android: [
@@ -481,7 +481,7 @@ export const hoofdaccount: Mission = {
         { type: 'p', text: 'Een nummer dat u niet meer hebt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. U krijgt een code op het nieuwe nummer: die typt u zelf in.' },
       ],
       ios: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Vertrouwde telefoonnummers'] }],
-      android: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging', 'Hoe je inlogt bij Google', 'Herstelnummer en Herstel-e-mailadres'] }],
+      android: [{ type: 'path', items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Hoe je inlogt bij Google', 'Herstelnummer en Herstel-e-mailadres'] }],
     },
     {
       title: 'Een herstelcontact (iPhone)',

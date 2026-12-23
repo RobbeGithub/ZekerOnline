@@ -39,14 +39,14 @@ export const toestelKwijt: Mission = {
       blocks: [],
       ios: [
         { type: 'p', text: 'Op een iPhone heet dit ‘Bescherming voor gestolen apparaat’. Sinds iOS 26.4 staat het meestal vanzelf aan. Kijk het even na.' },
-        { type: 'path', items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Typ uw schermcode', 'Schuif naar ‘Bescherming voor gestolen apparaat’'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Typ uw schermcode', 'Schuif naar ‘Bescherming voor gestolen apparaat’'] },
         { type: 'p', text: 'Staat het uit? Zet het aan.' },
         { type: 'p', text: 'Wat verandert er? Buiten uw vertrouwde plaatsen, zoals thuis, vraagt uw iPhone uw gezicht of vinger voor gevoelige dingen, zoals uw wachtwoorden bekijken. Voor de belangrijkste instellingen, zoals het wachtwoord van uw Apple-account veranderen, wacht hij dan ook een uur.' },
         { type: 'ok', text: 'er bij ‘Bescherming voor gestolen apparaat’ ‘Aan’ staat.' },
       ],
       android: [
         { type: 'p', text: 'Op een Android-gsm heet dit ‘Diefstalbeveiliging’. Het werkt vanaf Android 10.' },
-        { type: 'path', items: ['Instellingen', 'Google', 'Alle services', 'Diefstalbeveiliging'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Google', 'Alle services', 'Diefstalbeveiliging'] },
         { type: 'p', text: 'Zet er twee aan:' },
         { type: 'list', items: ['‘Vergrendeling bij diefstaldetectie’: grist iemand uw gsm uit uw hand en loopt hij weg, dan gaat het scherm meteen op slot.', '‘Offline apparaatvergrendeling’: zet iemand uw gsm van het internet af, dan gaat hij op slot.'] },
         { type: 'tip', text: 'Vindt u het niet? Typ ‘Diefstalbeveiliging’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Beveiliging en privacy › Beveiliging van verloren apparaat.' },
@@ -110,10 +110,10 @@ export const appsOpruimen: Mission = {
       title: 'Bekijk uw apps',
       blocks: [{ type: 'p', text: 'U ziet een lijst met alle apps op uw gsm, ook die niet op uw beginscherm staan.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'iPhone-opslag'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'iPhone-opslag'] },
         { type: 'p', text: 'Onder elke app staat wanneer u ze laatst gebruikte. ‘Nooit gebruikt’ is een goede kandidaat om weg te doen.' },
       ],
-      android: [{ type: 'path', items: ['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'] }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'] }],
     },
     {
       title: 'Eerst: hulp-op-afstand-apps',
@@ -139,7 +139,7 @@ export const appsOpruimen: Mission = {
       blocks: [{ type: 'p', text: 'Een echte app komt uit de App Store of de Play Store. Een app via een link in een sms of mail is bijna altijd gevaarlijk.' }],
       ios: [
         { type: 'p', text: 'Een iPhone installeert alleen apps uit de App Store. Oplichters vragen daarom soms om een ‘profiel’ te installeren. Kijk of er een staat:' },
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'VPN en apparaatbeheer'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'VPN en apparaatbeheer'] },
         { type: 'p', text: 'Hier hoort niets te staan, behalve misschien iets van uw werk of school. Staat er iets dat u niet kent? Tik erop en kies ‘Verwijder profiel’.' },
         { type: 'ok', text: 'er bij ‘VPN en apparaatbeheer’ niets onbekends staat.' },
       ],

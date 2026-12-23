@@ -564,4 +564,21 @@ button.is-other { color: var(--muted); }
 .menu-app { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--line); display: flex; align-items: center; justify-content: center; }
 .menu-app.menu-tap { background: var(--blue-tint); }
 .menu-app-name { font-size: calc(16px * var(--ts)); font-weight: 700; color: var(--blue-dark); overflow-wrap: anywhere; }
-@media (max-width: 300px) { .menu-steps li { gap: 6px; } .menu-screen { padding: 10px 8px; } .menu-row { padding: 8px 6px; font-size: calc(16px * var(--ts)); } }
+/* 0.17: more kinds of screens */
+.menu-small { font-size: calc(15px * var(--ts)); line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; margin-top: 6px; }
+.menu-tabs + .menu-small, .menu-small + .menu-small { margin-top: 0; }
+.menu-heading { font-size: calc(16px * var(--ts)); font-weight: 700; color: var(--ink); padding: 4px 0 0 2px; overflow-wrap: anywhere; }
+.menu-tabs { display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 8px; min-width: 0; }
+.menu-tab { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; padding: 8px 10px; font-size: calc(16px * var(--ts)); font-weight: 700; line-height: 1.2; }
+.menu-tab-bar { flex: 1 1 12px; min-width: 12px; height: 10px; border-radius: 5px; background: var(--line); }
+.menu-row.look { background: var(--card); border-style: dashed; flex-wrap: wrap; }
+.menu-look, .menu-toggle-word { flex: none; font-size: calc(15px * var(--ts)); display: flex; align-items: center; gap: 6px; }
+.menu-look { background: var(--blue); color: #fff; border-radius: 8px; padding: 3px 8px; }
+.menu-switch { position: relative; width: 42px; height: 24px; border-radius: 12px; background: var(--muted); }
+.menu-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9px; background: #fff; }
+.menu-switch.aan { background: var(--green); }
+.menu-switch.aan::after { left: 21px; }
+.menu-code { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; font-size: calc(17px * var(--ts)); font-weight: 700; line-height: 1.25; text-align: center; }
+.menu-dots { display: flex; gap: 8px; }
+.menu-dots i { width: 12px; height: 12px; border-radius: 6px; border: 2px solid var(--blue); }
+@media (max-width: 300px) { .menu-steps li { gap: 6px; } .menu-screen { padding: 10px 8px; } .menu-row { padding: 8px 6px; font-size: calc(16px * var(--ts)); flex-wrap: wrap; } }

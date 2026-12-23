@@ -70,9 +70,9 @@ export const aiApps: Mission = {
       title: 'Wat onthoudt de app over u?',
       blocks: [{ type: 'p', text: 'Sommige apps onthouden dingen over u, zoals uw naam, uw familie of uw gezondheid. Kijk wat er staat, en wis wat u niet wilt dat de app weet.' }],
       byChoice: {
-        chatgpt: [{ type: 'path', items: ['Instellingen', 'Personalisatie', 'Geheugen', 'Beheren'] }, { type: 'p', text: 'Tik op het vuilnisbakje naast iets dat u wilt laten vergeten.' }],
+        chatgpt: [{ type: 'path', drawn: { app: 'ChatGPT' }, items: ['Instellingen', 'Personalisatie', 'Geheugen', 'Beheren'] }, { type: 'p', text: 'Tik op het vuilnisbakje naast iets dat u wilt laten vergeten.' }],
         gemini: [{ type: 'path', items: ['Tik op uw foto', 'Instellingen', 'Persoonlijke context (of: Opgeslagen informatie)'] }],
-        copilot: [{ type: 'path', items: ['Instellingen', 'Privacy', 'Geheugen of Personalisatie'] }],
+        copilot: [{ type: 'path', drawn: { app: 'Copilot' }, items: ['Instellingen', 'Privacy', 'Geheugen of Personalisatie'] }],
         claude: [
           { type: 'path', items: ['Instellingen', 'Your Claude (of: Geheugen)', 'Open naast ‘Claude’s memory’'] },
           { type: 'p', text: 'U ziet wat Claude over u onthoudt. Klopt iets niet, of wilt u het weg? Wis het daar. Wilt u helemaal geen geheugen? Zet ‘Generate memory from chats’ (geheugen uit gesprekken) uit.' },
@@ -242,10 +242,10 @@ export const locatie: Mission = {
         { type: 'tip', text: 'Een spelletje heeft uw contacten niet nodig. Een kaart-app heeft uw locatie wel nodig, maar alleen als u ze gebruikt.' },
       ],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Privacy en beveiliging', 'Locatievoorzieningen'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Privacy en beveiliging', 'Locatievoorzieningen'] },
         { type: 'p', text: 'Doe hetzelfde bij Camera, Microfoon en Contacten, op hetzelfde scherm.' },
       ],
-      android: [{ type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Privacy', 'Toestemmingsbeheer (Samsung: Toestemmingsbeheer onder Privacy)'] }, { type: 'p', text: 'Tik op ‘Locatie’, dan op ‘Camera’, ‘Microfoon’ en ‘Contacten’.' }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Privacy', 'Toestemmingsbeheer (Samsung) of Rechtenbeheer'] }, { type: 'p', text: 'Tik op ‘Locatie’, dan op ‘Camera’, ‘Microfoon’ en ‘Contacten’.' }],
     },
     {
       title: 'Waarschuwing voor onbekende trackers',
