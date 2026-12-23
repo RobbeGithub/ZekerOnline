@@ -4,6 +4,7 @@ import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
 import { today, update, useAppState } from '../storage';
+import { withoutTodo } from '../checkup';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
 import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
@@ -25,6 +26,8 @@ export function MissionScreen({ id }: { id: string }) {
   const saved = s.progress[id];
   const [phase, setPhase] = useState<Phase>(saved !== undefined && !s.done[id] ? 'steps' : 'intro');
   const [index, setIndex] = useState<number>(saved ?? 0);
+  /** This mission was on the list of the yearly check-up: go back there afterwards. */
+  const [fromCheckup] = useState<boolean>(s.checkup.todo.includes(id));
 
   if (!mission) {
     return (
@@ -50,7 +53,7 @@ export function MissionScreen({ id }: { id: string }) {
       delete progress[id];
       const notNeeded = { ...st.notNeeded };
       delete notNeeded[id];
-      return { ...st, done: { ...st.done, [id]: today() }, progress, notNeeded };
+      return withoutTodo({ ...st, done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
     });
     setPhase('done');
     window.scrollTo(0, 0);
@@ -60,9 +63,9 @@ export function MissionScreen({ id }: { id: string }) {
     update((st) => {
       const progress = { ...st.progress };
       delete progress[id];
-      return { ...st, notNeeded: { ...st.notNeeded, [id]: today() }, progress };
+      return withoutTodo({ ...st, notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
     });
-    location.hash = `#/kamer/${mission.room}`;
+    location.hash = fromCheckup ? '#/controle/klaar' : `#/kamer/${mission.room}`;
   };
 
   const start = () => {
@@ -90,7 +93,7 @@ export function MissionScreen({ id }: { id: string }) {
       />
     );
   }
-  if (phase === 'done') return <Done mission={mission} />;
+  if (phase === 'done') return <Done mission={mission} fromCheckup={fromCheckup} />;
 
   const safeIndex = Math.min(index, steps.length - 1);
   const step = steps[safeIndex];
@@ -369,9 +372,9 @@ function StuckPanel({ onSkip, onClose }: { onSkip: () => void; onClose: () => vo
   );
 }
 
-function Done({ mission }: { mission: Mission }) {
+function Done({ mission, fromCheckup }: { mission: Mission; fromCheckup: boolean }) {
   const s = useAppState();
-  const next = nextMission(s);
+  const next = fromCheckup ? undefined : nextMission(s);
   return (
     <GlossaryScope>
     <main class="screen center">
@@ -400,7 +403,12 @@ function Done({ mission }: { mission: Mission }) {
             </a>
           </>
         ) : null}
-        <a class={`btn ${next ? 'secondary' : 'primary'}`} href={`#/kamer/${mission.room}`}>
+        {fromCheckup && (
+          <a class="btn primary" href="#/controle/klaar">
+            Terug naar uw jaarlijkse controle
+          </a>
+        )}
+        <a class={`btn ${next || fromCheckup ? 'secondary' : 'primary'}`} href={`#/kamer/${mission.room}`}>
           Terug naar {roomName(mission)}
         </a>
       </div>

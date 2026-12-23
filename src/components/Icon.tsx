@@ -16,6 +16,7 @@ const PATHS: Record<IconName, JSX.Element> = {
   card: <><rect x="2" y="6" width="20" height="13" rx="2" /><path d="M2 10h20M6 15h4" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
   arrowLeft: <path d="M15 5l-7 7 7 7" />,
   phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
@@ -26,6 +27,7 @@ const PATHS: Record<IconName, JSX.Element> = {
   person: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></>,
   speaker: <><path d="M11 5L6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></>,
   stop: <rect x="6" y="6" width="12" height="12" rx="2" />,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></>,
   printer: <><path d="M7 9V3h10v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v7H7z" /></>,
 };

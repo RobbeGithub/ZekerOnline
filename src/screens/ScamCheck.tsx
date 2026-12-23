@@ -40,6 +40,12 @@ export function ScamCheck({ how, who }: { how?: string; who?: string }) {
 /* ---------- 1. A message or a call? ---------- */
 
 function Start() {
+  const questions = useRef<HTMLHeadingElement>(null);
+  // The questions are further down on this same screen.
+  const toQuestions = () => {
+    questions.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    questions.current?.focus({ preventScroll: true });
+  };
   return (
     <Page back="#/" backLabel="Uw huis">
       <h1 class="h1">Is dit oplichting?</h1>
@@ -48,13 +54,20 @@ function Start() {
       <div class="choice-list">
         <Choice href="#/oplichting/bericht" label="Een bericht" hint="Sms, e-mail of WhatsApp" />
         <Choice href="#/oplichting/telefoon" label="Een telefoontje" hint="Iemand belt u, of heeft u gebeld" />
+        <button type="button" class="choice" onClick={toQuestions}>
+          <span>
+            Iets anders, of ik weet het niet
+            <span class="choice-hint">Kijk naar de typische signalen, met vijf vragen</span>
+          </span>
+          <Icon name="arrowDown" size={22} />
+        </button>
       </div>
       <h2 class="h3">Kunt u kopiëren en plakken?</h2>
       <div class="choice-list">
         <Choice href="#/oplichting/plakken" label="Plak het bericht of het telefoonnummer" hint="ZekerOnline zegt wat eraan opvalt" quiet />
       </div>
       <AlreadyDone />
-      <h2 class="h2">Kijk naar de typische signalen</h2>
+      <h2 class="h2 jump-target" ref={questions} tabIndex={-1}>Kijk naar de typische signalen</h2>
       <p class="body">Beantwoord vijf vragen over het bericht of het telefoontje. Daarna leest u hoe verdacht het is.</p>
       <QuestionList />
     </Page>

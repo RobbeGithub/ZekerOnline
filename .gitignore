@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-preview
+public/herinnering/
 *.log
 .DS_Store
 tests/screens/missions.json

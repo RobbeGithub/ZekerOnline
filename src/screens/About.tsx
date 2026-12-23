@@ -6,6 +6,7 @@ import { resetAll, update, useAppState } from '../storage';
 import { PLATFORM_NAMES, detectPlatform } from '../platform';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
+import { TextSizeChoice } from '../components/TextSize';
 
 export function About() {
   const s = useAppState();
@@ -45,6 +46,11 @@ export function About() {
           <p class="body">
             Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
           </p>
+        </section>
+
+        <section class="card">
+          <h2 class="h3">Grootte van de tekst</h2>
+          <TextSizeChoice />
         </section>
 
         <ReadSettings />

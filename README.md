@@ -4,7 +4,14 @@ A free, step-by-step digital safety companion for people who are not tech-savvy.
 
 Live test version: https://robbegithub.github.io/ZekerOnline/
 
-Version 0.12.1 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+Version 0.13 covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.13
+
+- **Yearly check-up** (`#/controle`): eight questions about things that go wrong by themselves in a year (`src/content/checkup.ts`). One question per screen; answers are kept, so people can stop and go on later. "Nee" and "Ik weet het niet" put the right mission on a list at the end, opened at the step that matters. The home screen shows the check-up a year after the first mission or the last check-up. The logic is in `src/checkup.ts`.
+- **Reminder in the person's own calendar**, because a web app can't reliably send one. iPhone: a calendar file. Android and computers: Google Calendar, or a calendar file for Samsung and others. iPhone home-screen icon: an explanation by hand, because downloads don't work there. The files are made at build time by `scripts/reminders.mjs`, for this year and the next five.
+- **Text size in the app** (A, A+, A++): the A+ button on the home screen, the introduction, and Over ZekerOnline. It comes on top of the phone's own setting, stays on the device, and survives "Alles wissen". Printouts keep their normal size.
+- **"Is dit oplichting?"**: a third choice, "Iets anders, of ik weet het niet", jumps to the five questions further down.
 
 ## What's new in 0.12
 

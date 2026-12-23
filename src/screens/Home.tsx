@@ -1,7 +1,9 @@
 import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
-import { isSettled, useAppState, type AppState } from '../storage';
+import { isSettled, today, useAppState, type AppState } from '../storage';
+import { checkupStatus, longDate, nextCheckup } from '../checkup';
+import { CHECK_QUESTIONS } from '../content/checkup';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
@@ -34,6 +36,8 @@ export function Home() {
   const s = useAppState();
   const next = nextMission(s);
   const doneCount = MISSIONS.filter((m) => isSettled(s, m.id)).length;
+  const check = checkupStatus(s, today());
+  const open = s.checkup.todo.length;
 
   return (
     <>
@@ -43,15 +47,42 @@ export function Home() {
             <div class="brand">ZekerOnline</div>
             <h1 class="h1">{greeting()}</h1>
           </div>
-          <a class="icon-btn" href="#/over" aria-label="Over ZekerOnline en instellingen">
-            <Icon name="menu" />
-          </a>
+          <div class="topbar-buttons">
+            <a class="icon-btn" href="#/tekst" aria-label="Tekst groter of kleiner maken">
+              <span class="icon-text" aria-hidden="true">A+</span>
+            </a>
+            <a class="icon-btn" href="#/over" aria-label="Over ZekerOnline en instellingen">
+              <Icon name="menu" />
+            </a>
+          </div>
         </header>
 
         <a class="search-entry" href="#/zoeken">
           <Icon name="search" size={24} strokeWidth={2.2} />
           <span>Waar zoekt u hulp bij?</span>
         </a>
+
+        {(check === 'due' || check === 'busy') && (
+          <section class="card next-step">
+            <div class="eyebrow">Jaarlijkse controle</div>
+            <div class="next-title">Klopt alles nog?</div>
+            <div class="muted">{CHECK_QUESTIONS.length} korte vragen {'·'} ongeveer 5 minuten</div>
+            <a class="btn primary" href="#/controle">
+              {check === 'busy' ? 'Verder' : 'Begin'}
+              <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+            </a>
+          </section>
+        )}
+        {check === 'todo' && (
+          <section class="card next-step">
+            <div class="eyebrow">Na uw jaarlijkse controle</div>
+            <div class="next-title">{open === 1 ? 'Nog één ding om na te kijken' : `Nog ${open} dingen om na te kijken`}</div>
+            <a class="btn primary" href="#/controle/klaar">
+              Toon de lijst
+              <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+            </a>
+          </section>
+        )}
 
         {next ? (
           <section class="card next-step">
@@ -65,13 +96,14 @@ export function Home() {
               <Icon name="arrowRight" size={22} strokeWidth={2.2} />
             </a>
           </section>
-        ) : (
+        ) : check === 'new' || check === 'planned' ? (
           <section class="card next-step">
             <div class="eyebrow good">Uw hele huis is in orde</div>
             <div class="next-title">Goed gedaan.</div>
-            <p class="body">Kom over een maand eens terug: dan kijken we samen of alles nog klopt.</p>
+            <p class="body">Kijk elk jaar na of alles nog klopt. Uw volgende controle: {longDate(nextCheckup(s, today()))}.</p>
+            <a class="btn secondary" href="#/controle">Zet een herinnering</a>
           </section>
-        )}
+        ) : null}
 
         <section class="house">
           <div class="row-between">
@@ -107,6 +139,10 @@ export function Home() {
           <a class="handoff-link" href="#/overzicht">
             <Icon name="printer" size={20} />
             Overzicht van alle opdrachten
+          </a>
+          <a class="handoff-link" href="#/controle">
+            <Icon name="clock" size={20} />
+            Jaarlijkse controle: klopt alles nog?
           </a>
         </section>
 

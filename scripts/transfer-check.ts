@@ -15,6 +15,7 @@ const full: AppState = {
   done: Object.fromEntries(MISSIONS.map((m) => [m.id, '2026-12-20'])),
   progress: {}, choices: { 'email-wachtwoord': 'outlook', itsme: 'beide', computer: 'windows' }, notNeeded: {},
   card: { bankId: 'kbc', bankName: '', bankPhone: '', helperName: 'Jan Peeters', helperPhone: '0470 12 34 56' },
+  readRate: 'normal', textSize: 'larger', checkup: { answers: { kaart: 'ja' }, last: '2026-12-21', todo: ['updates', 'back-up'] },
 };
 
 (async () => {
@@ -28,17 +29,22 @@ const full: AppState = {
   check('older than 30 minutes is refused', !ro.ok && ro.reason === 'expired');
 
   const t = Math.floor(Date.now() / 60000);
-  const evil = await unpack(b64({ v: 1, t, k: { b: 'kbc', bp: '0900 11 22 33', hn: 'Oplichter<script>', hp: 'bel-mij-nu' }, d: { 'bestaat-niet': '2026-01-01', whatsapp: 'gisteren' }, p: { whatsapp: 999 }, c: { computer: 'linux' }, g: ['bestaat-niet', 1] }));
+  const evil = await unpack(b64({ v: 1, t, k: { b: 'kbc', bp: '0900 11 22 33', hn: 'Oplichter<script>', hp: 'bel-mij-nu' }, d: { 'bestaat-niet': '2026-01-01', whatsapp: 'gisteren' }, p: { whatsapp: 999 }, c: { computer: 'linux' }, g: ['bestaat-niet', 1], u: { l: '2026-12-01', t: ['updates', 'bestaat-niet', '<b>', 7] } }));
   check('hostile link is cleaned', evil.ok && evil.data.card?.bankPhone === '' && !evil.data.card?.helperName.includes('<') && evil.data.card?.helperPhone === '' && Object.keys(evil.data.done).length === 0 && Object.keys(evil.data.progress).length === 0 && Object.keys(evil.data.choices).length === 0 && !evil.data.go,
     JSON.stringify(evil.ok && evil.data.card));
+  check('hostile check-up list is cleaned', evil.ok && JSON.stringify(evil.data.checkup) === '{"last":"2026-12-01","todo":["updates"]}', JSON.stringify(evil.ok && evil.data.checkup));
   check('garbage is refused', !(await unpack('zzzz')).ok && !(await unpack('x123')).ok && !(await unpack('j' + 'a'.repeat(5000))).ok);
 
-  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
   const m = merge(target, r.ok ? r.data : (null as never));
   check('merge keeps own phone type', m.platform === 'ios');
   check('merge opens the step from the other device', m.progress.whatsapp === 2 && !m.done.whatsapp);
   check('merge keeps the earliest date', m.done.lekken === '2026-12-20');
   check('merge takes the card', m.card.bankId === 'kbc' && m.card.helperPhone === '0470 12 34 56');
+
+  check('merge takes the last check-up, but not the text size', m.checkup.last === '2026-12-21' && m.checkup.todo.length === 2 && m.textSize === 'normal');
+  const newer = merge({ ...target, checkup: { answers: {}, last: '2027-01-05', todo: [] } }, r.ok ? r.data : (null as never));
+  check('merge keeps a more recent check-up', newer.checkup.last === '2027-01-05' && newer.checkup.todo.length === 0);
 
   console.log(fail ? `${fail} failed` : 'all passed');
   if (fail) process.exit(1);

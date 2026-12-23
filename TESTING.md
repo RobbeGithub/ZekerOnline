@@ -87,6 +87,16 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Yearly check-up, reminder and text size (version 0.13)
+
+- [ ] "Jaarlijkse controle" at the bottom of the home screen: are all eight questions clear without help? Which one makes people hesitate?
+- [ ] Answer "Nee" or "Ik weet het niet" once: does the list at the end open the right mission, and does it go off the list when it's done?
+- [ ] Android, "Google Agenda": does the calendar app open with the title, the date and "every year" filled in?
+- [ ] Samsung, "Samsung of een andere": does the file open in the calendar?
+- [ ] iPhone, Safari: does "Zet in mijn agenda" show the event? From the home-screen icon there is only an explanation.
+- [ ] A+ and A++ together with large text in the phone's own settings: does everything still fit and read well?
+- [ ] Does someone who needs large text find the A+ button by themselves?
+
 ## Is dit oplichting? (version 0.12)
 
 - [ ] Take a real false message (or one from safeonweb.be). Tap "Een bericht", choose the sender: is it clear which part of the address to compare?

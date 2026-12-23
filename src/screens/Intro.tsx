@@ -2,6 +2,7 @@ import { update } from '../storage';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
 import type { Platform } from '../content/types';
 import { Icon } from '../components/Icon';
+import { TextSizeChoice } from '../components/TextSize';
 
 /** First-visit introduction: what ZekerOnline is, how it works, and what it never does. Also reachable later via #/welkom. */
 export function Intro() {
@@ -20,6 +21,12 @@ export function Intro() {
       <p class="body">Stap voor stap veiliger online. Gratis, zonder reclame, en alles blijft op uw eigen gsm.</p>
 
       <section class="card intro-section">
+        <h2 class="h3">Hoe groot wilt u de tekst?</h2>
+        <TextSizeChoice />
+        <p class="muted small">Later veranderen? Tik op het startscherm op A+.</p>
+      </section>
+
+      <section class="card intro-section">
         <h2 class="h3">Wat is ZekerOnline?</h2>
         <p class="body">
           ZekerOnline helpt u om uw gsm, uw e-mail, uw bank en uw andere accounts beter te beveiligen. Zonder moeilijke woorden, in
@@ -35,6 +42,7 @@ export function Intro() {
           <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
           <li>Zoekt u iets? Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
           <li>U mag altijd stoppen. ZekerOnline onthoudt waar u was.</li>
+          <li>Eén keer per jaar kijkt u met acht korte vragen na of alles nog klopt.</li>
           <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan krijgt u hulp, of slaat u die stap over.</li>
         </ul>
       </section>

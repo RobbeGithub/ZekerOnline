@@ -66,6 +66,12 @@ with sync_playwright() as p:
         if seen < 90 and not QUICK:
             problems.append(f'{w} only {seen} sender screens seen')
 
+        # The third choice jumps to the questions further down
+        go('#/noodkaart'); go('#/oplichting'); pg.locator('main button.choice', has_text='Iets anders').click(); pg.wait_for_timeout(900)
+        top = pg.locator('.jump-target').bounding_box()['y']
+        if not -5 <= top <= 400 or pg.evaluate('scrollY') < 100:
+            problems.append(f'{w} the third choice did not jump to the questions: {top}')
+
         # The phone's back button goes one step back
         go('#/oplichting')
         for label in ('Een bericht', 'Een pakjesdienst', 'bpost'):

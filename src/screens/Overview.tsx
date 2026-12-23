@@ -2,6 +2,7 @@ import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import { isSettled, useAppState } from '../storage';
 import { appAddress, shortDate, todayShort } from '../format';
+import { longDate } from '../checkup';
 import { NUMBERS } from '../content/numbers';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
@@ -43,6 +44,7 @@ export function Overview() {
             Stand op {todayShort()} · {doneCount} van {MISSIONS.length} opdrachten in orde
           </div>
           <div class="paper-meta">Een leeg vakje: nog te doen. Een vinkje: in orde (met de datum), of niet nodig voor u.</div>
+          {s.checkup.last && <div class="paper-meta">Laatste jaarlijkse controle: {longDate(s.checkup.last)}</div>}
           {next && (
             <div class="paper-meta">
               Volgende stap: <strong>{next.title}</strong>

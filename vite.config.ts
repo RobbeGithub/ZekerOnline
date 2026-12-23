@@ -17,6 +17,8 @@ export default defineConfig(({ mode }) => {
         : VitePWA({
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg', 'THIRD-PARTY-NOTICES.txt'],
+            // Calendar files go straight to the server; otherwise the phone would get the app instead of the file.
+            workbox: { navigateFallbackDenylist: [/\/herinnering\//] },
             manifest: {
               name: 'ZekerOnline',
               short_name: 'ZekerOnline',

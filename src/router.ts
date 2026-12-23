@@ -15,6 +15,8 @@ export type Route =
   | { name: 'card' }
   | { name: 'print'; id: string }
   | { name: 'overview' }
+  | { name: 'checkup'; step?: string }
+  | { name: 'textsize' }
   | { name: 'about' };
 
 /** Hash routes keep the app a plain static site: no server rewrites needed. */
@@ -48,6 +50,10 @@ export function parseRoute(hash: string): Route {
       return { name: 'overview' };
     case 'noodkaart':
       return { name: 'card' };
+    case 'controle':
+      return { name: 'checkup', step: second };
+    case 'tekst':
+      return { name: 'textsize' };
     case 'over':
       return { name: 'about' };
     default:

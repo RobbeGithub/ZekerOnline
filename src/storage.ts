@@ -14,6 +14,19 @@ export interface CardData {
   helperPhone: string;
 }
 
+export type TextSize = 'normal' | 'large' | 'larger';
+export type CheckAnswer = 'ja' | 'nee' | 'weetniet';
+
+/** The yearly check-up (see checkup.ts). */
+export interface CheckupData {
+  /** questionId -> answer, in the current or last round. */
+  answers: Record<string, CheckAnswer>;
+  /** Date the last check-up was finished (YYYY-MM-DD), or ''. */
+  last: string;
+  /** Missions the last check-up put on the list, not done yet. */
+  todo: string[];
+}
+
 export interface AppState {
   v: 1;
   /** null = detect from the browser. */
@@ -31,12 +44,15 @@ export interface AppState {
   seenIntro: boolean;
   /** Read-aloud speed. */
   readRate: 'normal' | 'slow';
+  /** Text size in the app, on top of the phone's own setting. Stays on this device. */
+  textSize: TextSize;
+  checkup: CheckupData;
 }
 
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal' };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] } };
 }
 
 function load(): AppState {
@@ -46,7 +62,7 @@ function load(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed.v !== 1) return emptyState();
     const base = emptyState();
-    return { ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) } };
+    return { ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) } };
   } catch {
     return emptyState();
   }
@@ -69,8 +85,14 @@ export function update(fn: (s: AppState) => AppState): void {
   listeners.forEach((l) => l());
 }
 
+/** Calls `fn` after every change. */
+export function subscribe(fn: () => void): void {
+  listeners.add(fn);
+}
+
 export function resetAll(): void {
-  update(() => emptyState());
+  // Someone who needs large text still needs it after wiping everything.
+  update((s) => ({ ...emptyState(), textSize: s.textSize }));
 }
 
 /** Done, or not needed for this person. */

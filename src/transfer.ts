@@ -10,6 +10,7 @@
 import { MISSIONS_BY_ID } from './content/missions';
 import { BANKS, OTHER_BANK } from './content/banks';
 import type { AppState, CardData } from './storage';
+import { CHECK_QUESTIONS } from './content/checkup';
 
 export const TRANSFER_MINUTES = 30;
 
@@ -21,6 +22,8 @@ export interface TransferData {
   progress: Record<string, number>;
   choices: Record<string, string>;
   card: CardData | null;
+  /** the last yearly check-up, and the missions still on its list */
+  checkup: { last: string; todo: string[] } | null;
   /** open this mission at this step after the transfer */
   go?: { id: string; step: number };
 }
@@ -34,6 +37,7 @@ interface Packed {
   c?: Record<string, string>;
   k?: { b?: string; bn?: string; bp?: string; hn?: string; hp?: string };
   g?: [string, number];
+  u?: { l: string; t?: string[] };
 }
 
 function nonEmpty<T extends object>(o: T): T | undefined {
@@ -77,6 +81,7 @@ export async function pack(s: AppState, go?: { id: string; step: number }, now =
     c: nonEmpty(s.choices),
     k: nonEmpty(k),
     g: go ? [go.id, go.step] : undefined,
+    u: s.checkup.last ? { l: s.checkup.last, t: s.checkup.todo.length ? s.checkup.todo : undefined } : undefined,
   };
   const json = new TextEncoder().encode(JSON.stringify(packed));
   if (typeof CompressionStream !== 'undefined') {
@@ -147,7 +152,13 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
     if (Array.isArray(p.g) && MISSIONS_BY_ID[p.g[0]] && Number.isInteger(p.g[1]) && p.g[1] >= 0 && p.g[1] < MISSIONS_BY_ID[p.g[0]].steps.length)
       go = { id: p.g[0], step: p.g[1] };
 
-    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, go } };
+    let checkup: TransferData['checkup'] = null;
+    if (p.u && typeof p.u === 'object' && typeof p.u.l === 'string' && DATE.test(p.u.l)) {
+      const list = Array.isArray(p.u.t) ? p.u.t : [];
+      checkup = { last: p.u.l, todo: [...new Set(CHECK_QUESTIONS.map((q) => q.mission))].filter((m) => list.includes(m)) };
+    }
+
+    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, go } };
   } catch {
     return { ok: false, reason: 'broken' };
   }
@@ -174,6 +185,8 @@ export function merge(s: AppState, d: TransferData): AppState {
     progress,
     choices: { ...s.choices, ...d.choices },
     card: d.card ?? s.card,
+    // The most recent check-up wins.
+    checkup: d.checkup && d.checkup.last > s.checkup.last ? { answers: {}, ...d.checkup } : s.checkup,
     seenIntro: true,
   };
 }

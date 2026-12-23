@@ -16,6 +16,8 @@ import { GlossaryProvider } from './components/Glossary';
 import { Glossary } from './screens/Glossary';
 import { PrintMission } from './screens/PrintMission';
 import { Overview } from './screens/Overview';
+import { Checkup } from './screens/Checkup';
+import { TextSizeScreen } from './screens/TextSize';
 
 export function App() {
   return (
@@ -55,6 +57,10 @@ function Screen() {
       return <Overview />;
     case 'card':
       return <EmergencyCard />;
+    case 'checkup':
+      return <Checkup key={route.step ?? ''} step={route.step} />;
+    case 'textsize':
+      return <TextSizeScreen />;
     case 'about':
       return <About />;
     default:
