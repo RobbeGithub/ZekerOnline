@@ -130,5 +130,5 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'gba', term: 'Gegevensbeschermingsautoriteit (GBA)', match: ['gegevensbeschermingsautoriteit'], text: 'De Belgische dienst die toeziet op de privacywet. U kunt er gratis klacht indienen.', mission: 'gdpr' },
   { id: 'externe-schijf', term: 'Externe schijf', match: ['externe schijf'], text: 'Een losse doos of stick die u aan uw computer koppelt om bestanden op te bewaren, als extra kopie.', mission: 'back-up' },
   { id: 'bladwijzer', term: 'Bladwijzer', match: ['bladwijzer', 'bladwijzers'], text: 'Een opgeslagen website in uw browser. Zo opent u de echte website met één tik, zonder het adres te typen.', mission: 'overheid' },
-  { id: 'wachtwoordmanager', term: 'Wachtwoordmanager', match: ['wachtwoordmanager', 'wachtwoorden-app', 'samsung pass'], text: 'Het deel van uw gsm dat uw wachtwoorden veilig bewaart, achter uw code, vinger of gezicht.', mission: 'email-wachtwoord' },
+  { id: 'wachtwoordmanager', term: 'Wachtwoordmanager', match: ['wachtwoordmanager', 'wachtwoorden-app', 'samsung pass'], text: 'Het deel van uw gsm dat uw wachtwoorden veilig bewaart, achter uw code, vinger of gezicht.', mission: 'wachtwoorden' },
 ];

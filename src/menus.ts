@@ -19,7 +19,7 @@
  * - "Typ uw schermcode": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
  * In an app:
- * - "Open WhatsApp" or "Open de Gmail-app", as the first item: that app on the home screen.
+ * - "Open WhatsApp", "Open de Gmail-app" or "Open de app Wachtwoorden", as the first item: that app on the home screen.
  * - "Instellingen van WhatsApp", as the first item: the person already has that screen open.
  * - "Tik rechtsboven op uw foto of letter" and "Tik rechtsboven op de drie puntjes ⋮": a button at the top right.
  * - "Tik rechtsboven op het tandwiel", and "Staat er rechtsboven een tandwiel? Tik erop" for a gear that not everyone has.
@@ -78,7 +78,7 @@ export interface MenuOptions {
 const BRANDED = /^(.+?) \(Samsung\) of (.+)$/;
 const SEARCH = /^Typ: (.+)$/;
 const BELOW = /^Schuif naar beneden: (.+)$/;
-const OPEN = /^Open (?:de )?(.+?)(?:-app)?$/;
+const OPEN = /^Open (?:de )?(?:app )?(.+?)(?:-app)?$/;
 const CORNER: [RegExp, MenuLine][] = [
   [/^Tik rechtsboven op uw foto of letter$/, { label: 'Uw foto of letter', icon: 'photo' }],
   [/^Tik rechtsboven op de drie puntjes ⋮$/, { label: 'De drie puntjes', icon: 'dots' }],

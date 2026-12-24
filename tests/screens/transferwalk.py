@@ -26,7 +26,7 @@ with sync_playwright() as p:
         B.on('pageerror', lambda e: errors.append(str(e)))
         B.goto(url); B.wait_for_timeout(600)
         t=B.inner_text('main')
-        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','10 van 40','stap 3']:
+        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','10 van 41','stap 3']:
             if must not in t: problems+=1; print(w,'receive missing',must)
         if B.evaluate(JS): problems+=1; print(w,'overflow receive', B.evaluate(JS))
         if w==320: B.screenshot(path='v8_receive.png', full_page=True)

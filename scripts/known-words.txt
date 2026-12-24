@@ -146,6 +146,7 @@ bekijkt
 bel
 belangrijk
 belangrijke
+belangrijker
 belangrijkst
 belangrijkste
 belastingen
@@ -258,6 +259,7 @@ boekte
 boete
 bolletje
 boodschappen
+boven
 bovenaan
 bpost-pakket-info.com
 bpost.be
@@ -820,6 +822,7 @@ kruisje
 kun
 kunnen
 kunt
+kwam
 kwijt
 kwijtraken
 l
@@ -1112,6 +1115,7 @@ oranje
 orde
 oud
 oude
+ouder
 oudere
 ouders
 our
@@ -1218,6 +1222,7 @@ recent
 recente
 rechten
 rechtsboven
+rechtsonder
 reclame
 recyclagepark
 reden
@@ -1296,6 +1301,7 @@ slachtoffer
 slecht
 slechte
 sleutel-icoon
+sleuteltje
 slim
 slimme
 sloten
@@ -1309,6 +1315,7 @@ sms-codes
 smsen
 smst
 snel
+snelkoppeling
 snelle
 sneller
 sociaal
@@ -1333,6 +1340,7 @@ standaardwachtwoord
 stap
 start
 starten
+startscherm
 station
 steeds
 steek
@@ -1429,6 +1437,7 @@ toestel
 toestellen
 toets
 toetsenbord
+toevoegen
 toevoegingen
 toezichthouder
 tonen
@@ -1616,6 +1625,7 @@ voorbeelden
 voordeur
 voorgoed
 voorkomen
+voorstellen
 voorstelt
 voortaan
 vorige
@@ -1660,6 +1670,7 @@ wachtwoord
 wachtwoordcheck
 wachtwoorden
 wachtzaal
+wallet
 wanneer
 want
 was

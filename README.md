@@ -6,6 +6,14 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.23
+
+- **New mission: "Laat uw gsm uw wachtwoorden onthouden"** (`wachtwoorden`, room Voordeur, in the first run right after the email password). How to live with a different password everywhere: where the phone keeps them, saving one, signing in, looking one up for a computer, letting the phone make a strong one, and what to write down so you never lock yourself out. It also explains the warning sign: a phone that doesn't fill in a password it knows may be looking at a false website.
+- **The way to Google Wachtwoordmanager is corrected** and drawn: search for "wachtwoordmanager" in Instellingen. The old path had a screen that isn't there. Checked on a real phone (OnePlus) and with Google's own page.
+- **"Geef uw e-mail een eigen wachtwoord" is shorter**: the explanation moved to the new mission.
+- **"Is uw e-mailadres gelekt?"** uses "Checken" in the Wachtwoordmanager; Google's web page is the second way.
+- 41 missions; 87 of the 182 menu paths are drawn.
+
 ## What's new in 0.22
 
 - **New mission: "Uw oude gsm of computer wegdoen"** (`toestel-weg`, room Ramen), for an iPhone or iPad, an Android device, a Windows computer and a Mac: is everything on the new device, take your account off, wipe it, and what to do when it no longer turns on.

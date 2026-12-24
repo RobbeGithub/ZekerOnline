@@ -31,16 +31,10 @@ export const emailWachtwoord: Mission = {
       title: 'Kies waar u het wachtwoord bewaart',
       blocks: [
         { type: 'p', text: 'Een sterk wachtwoord onthoudt niemand uit het hoofd. Dat hoeft ook niet. Er zijn twee goede manieren om het te bewaren:' },
-        { type: 'list', items: ['Uw gsm onthoudt het. Dat zit al in uw gsm, het is gratis, en alleen u kunt erbij: uw gsm vraagt eerst uw code, vinger of gezicht.', 'Uw wachtwoordboekje op papier, thuis op een vaste plek. Nooit in uw portefeuille of handtas.'] },
-        { type: 'tip', text: 'U mag ook allebei gebruiken: uw gsm onthoudt het wachtwoord, en uw boekje is de reserve als uw gsm kwijt of stuk is.' },
+        { type: 'list', items: ['Uw gsm onthoudt het. Dat is gratis, en uw gsm vraagt eerst uw code, vinger of gezicht.', 'Uw wachtwoordboekje op papier, thuis op een vaste plek. Nooit in uw portefeuille of handtas.'] },
+        { type: 'tip', text: 'U mag ook allebei gebruiken: uw gsm onthoudt het wachtwoord, en uw boekje is de reserve als uw gsm kwijt of stuk is. Hoe u daar elke dag mee werkt, leest u in de opdracht ‘Laat uw gsm uw wachtwoorden onthouden’.' },
         { type: 'warn', text: 'Gebruik nooit overal hetzelfde wachtwoord. Lekt het bij één website, dan proberen oplichters het meteen bij uw e-mail en andere websites. Een eigen wachtwoord per website is veel veiliger.' },
         { type: 'warn', text: 'Zet wachtwoorden nooit in een gewone notitie, een sms, een e-mail aan uzelf of een foto.' },
-      ],
-      ios: [
-        { type: 'p', text: 'Op uw iPhone bewaart de app Wachtwoorden (een sleutel-icoon) uw wachtwoorden. Op een oudere iPhone staan ze in Instellingen › Wachtwoorden. U hoeft daar nu niets te doen.' },
-      ],
-      android: [
-        { type: 'p', text: 'Op uw Android-gsm bewaart Google Wachtwoordmanager uw wachtwoorden. Op een Samsung kan het ook Samsung Pass zijn. U hoeft daar nu niets te doen.' },
       ],
     },
     {
@@ -87,20 +81,17 @@ export const emailWachtwoord: Mission = {
       title: 'Bewaar het nieuwe wachtwoord meteen',
       blocks: [
         { type: 'p', text: 'Terwijl u het nieuwe wachtwoord typt of opslaat, vraagt uw gsm vaak of hij het mag bewaren. Tik dan op ‘Bewaar’ of ‘Opslaan’.' },
-        { type: 'p', text: 'Zag u die vraag niet, of tikte u ze weg? Zet het wachtwoord er dan zelf in:' },
-        { type: 'p', text: 'Of schrijf het in uw boekje: welke dienst (bijvoorbeeld Gmail), uw e-mailadres, en het wachtwoord. Schrijf duidelijk, zodat u een 1 en een l niet verwart.' },
+        { type: 'p', text: 'Gebruikt u een boekje? Schrijf het er nu in: welke dienst (bijvoorbeeld Gmail), uw e-mailadres, en het wachtwoord. Schrijf duidelijk, zodat u een 1 en een l niet verwart.' },
       ],
       ios: [
-        { type: 'path', items: ['Open de app Wachtwoorden (of Instellingen › Wachtwoorden)', 'Uw iPhone vraagt uw gezicht, vinger of code', '+ (onderaan of rechtsboven)', 'Vul de website, uw e-mailadres en het wachtwoord in', 'Bewaar'] },
+        { type: 'p', text: 'Zag u de vraag van uw iPhone niet, of tikte u ze weg? Zet het wachtwoord er dan zelf in:' },
+        { type: 'path', items: ['Open de app Wachtwoorden (of Instellingen › Wachtwoorden)', 'Uw iPhone vraagt uw gezicht, vinger of code', '+ (rechtsonder of rechtsboven)', 'Vul de website, uw e-mailadres en het wachtwoord in', 'Bewaar'] },
+        { type: 'ok', text: 'u het nieuwe wachtwoord terugvindt in uw iPhone of in uw boekje.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Google', 'Automatisch invullen (of zoek ‘Wachtwoordmanager’)', 'Google Wachtwoordmanager', '+ (Toevoegen)', 'Vul de website, uw e-mailadres en het wachtwoord in', 'Opslaan'] },
-      ],
-    },
-    {
-      title: 'Kijk of het bewaard is',
-      blocks: [
-        { type: 'p', text: 'Open de plek waar uw gsm wachtwoorden bewaart, zoals in de vorige stap. Uw gsm vraagt eerst uw code, vinger of gezicht. Zoek de naam van uw e-maildienst. Staat uw nieuwe wachtwoord erbij? Dan is het goed bewaard.' },
+        { type: 'p', text: 'Zag u de vraag van uw gsm niet, of tikte u ze weg? Zet het wachtwoord er dan zelf in:' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Wachtwoord toevoegen'] },
+        { type: 'p', text: 'Vul de website, uw e-mailadres en het wachtwoord in. Tik dan op ‘Opslaan’.' },
         { type: 'ok', text: 'u het nieuwe wachtwoord terugvindt in uw gsm of in uw boekje.' },
       ],
     },
@@ -118,6 +109,147 @@ export const emailWachtwoord: Mission = {
     'Gebruik het wachtwoord van uw e-mail nergens anders.',
     'Vergeten? Tik op ‘Wachtwoord vergeten’ in de echte app of op de echte website. Nooit via een link in een mail.',
     'Kreeg u een bericht dat uw wachtwoord gewijzigd is, terwijl u zelf niets deed? Verander uw wachtwoord dan meteen, in de echte app of op de echte website, en vraag hulp aan iemand die u vertrouwt.',
+  ],
+  checkedOn: null,
+};
+
+export const wachtwoorden: Mission = {
+  id: 'wachtwoorden',
+  room: 'voordeur',
+  title: 'Laat uw gsm uw wachtwoorden onthouden',
+  minutes: 15,
+  why: [
+    'Overal een ander wachtwoord is veilig, maar niemand onthoudt er tientallen. Uw gsm kan dat wel.',
+    'Het helpt ook tegen oplichters. Uw gsm onthoudt bij elk wachtwoord het echte adres van de website. Op een valse website vult hij uw wachtwoord dus niet in.',
+  ],
+  changes: [
+    'U hoeft de meeste wachtwoorden niet meer te onthouden of te typen. Uw gsm vult ze voor u in.',
+    'Uw gsm vraagt daarvoor uw vinger, uw gezicht of de code van uw gsm.',
+    'Die code wordt nog belangrijker. Wie ze kent, kan ook uw wachtwoorden zien.',
+  ],
+  needs: ['Uw gsm, met een slot (opdracht ‘Zet een slot op uw gsm’)', 'De naam en het wachtwoord van één website die u vaak gebruikt', 'Uw wachtwoordboekje'],
+  notUsed: 'Ik gebruik een boekje of iets anders',
+  steps: [
+    {
+      title: 'Waar bewaart uw gsm uw wachtwoorden?',
+      blocks: [{ type: 'p', text: 'Uw gsm heeft een vaste plek voor uw wachtwoorden. Die zit er al in en is gratis. U hoeft niets te installeren. In deze stap kijkt u alleen.' }],
+      ios: [
+        { type: 'p', text: 'Op een iPhone is dat de app Wachtwoorden. Uw iPhone vraagt eerst uw gezicht, vinger of code.' },
+        { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Alle'] },
+        { type: 'p', text: 'Hebt u die app niet? Dan is uw iPhone ouder. Kijk dan in Instellingen › Wachtwoorden.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
+      ],
+      android: [
+        { type: 'p', text: 'Op een Android-gsm is dat Google Wachtwoordmanager. Uw gsm vraagt eerst uw vinger, gezicht of code.' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’'] },
+        { type: 'p', text: 'Vindt uw gsm niets? Open uw wachtwoorden dan met deze knop:' },
+        { type: 'link', label: 'Open uw wachtwoorden bij Google', href: 'https://passwords.google.com' },
+        { type: 'tip', text: 'Zet de Wachtwoordmanager op uw startscherm, dan vindt u hem snel terug. Tik in de Wachtwoordmanager rechtsonder op ‘Instellingen’, en dan op ‘Snelkoppeling toevoegen aan je startscherm’.' },
+        { type: 'p', text: 'Hebt u een Samsung? Dan staan uw wachtwoorden misschien in Samsung Pass. Dat is ook goed. U vindt het in de app Samsung Wallet: tik rechtsonder op ‘Menu’, en dan op ‘Samsung Pass’. Gebruik één van de twee, anders zoekt u later op twee plaatsen. In Samsung Pass zien de volgende stappen er anders uit.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
+      ],
+    },
+    {
+      title: 'Laat uw gsm één wachtwoord bewaren',
+      blocks: [
+        { type: 'p', text: 'Kies een website of app die u vaak gebruikt, zoals een webwinkel. Staat die al in de lijst van stap 1? Dan is deze stap klaar.' },
+        { type: 'p', text: 'Staat die er nog niet in? Open de website of app zelf, niet via een link in een bericht. Meld u aan zoals altijd.' },
+      ],
+      ios: [
+        { type: 'p', text: 'Uw iPhone vraagt daarna of hij het wachtwoord mag bewaren. Zeg ja.' },
+        { type: 'p', text: 'Was u al aangemeld? Meld u dan niet af. Zet het wachtwoord er zelf in:' },
+        { type: 'path', items: ['Open de app Wachtwoorden', '+ (rechtsonder)', 'Vul de website, uw e-mailadres of gebruikersnaam en het wachtwoord in', 'Bewaar'] },
+        { type: 'ok', text: 'u de naam van de website terugvindt in de lijst.' },
+      ],
+      android: [
+        { type: 'p', text: 'Uw gsm vraagt daarna of hij het wachtwoord mag bewaren. Tik op ‘Opslaan’.' },
+        { type: 'p', text: 'Was u al aangemeld? Meld u dan niet af. Zet het wachtwoord er zelf in:' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Wachtwoord toevoegen'] },
+        { type: 'p', text: 'Vul de website, uw e-mailadres of gebruikersnaam en het wachtwoord in. Tik dan op ‘Opslaan’.' },
+        { type: 'ok', text: 'u de naam van de website terugvindt in de lijst.' },
+      ],
+    },
+    {
+      title: 'Zo meldt u zich voortaan aan',
+      blocks: [
+        { type: 'p', text: 'Moet u zich ergens aanmelden waar uw gsm het wachtwoord van kent? Dan gaat het zo:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open zelf de app of de website.',
+            'Tik in het vakje voor uw e-mailadres of gebruikersnaam.',
+            'Uw gsm toont uw naam of e-mailadres, onderaan het scherm of net boven het toetsenbord. Tik erop.',
+            'Uw gsm vraagt uw vinger, gezicht of code. Daarna staat het wachtwoord er.',
+          ],
+        },
+        { type: 'p', text: 'Ziet u uw naam niet? Tik dan op het sleuteltje boven het toetsenbord, als dat er staat. Het werkt niet op elke website. Dan zoekt u het wachtwoord op, zoals in stap 5.' },
+        { type: 'tip', text: 'U hoeft dit nu niet te proberen. Kijk hoe het gaat als u zich de volgende keer ergens aanmeldt.' },
+      ],
+    },
+    {
+      title: 'Vult uw gsm niets in? Let dan op',
+      blocks: [
+        { type: 'p', text: 'Uw gsm vult een wachtwoord alleen in op de echte website. Doet hij dat ergens niet, terwijl hij het wachtwoord wel kent? Dan kan die website vals zijn.' },
+        {
+          type: 'list',
+          items: [
+            'Kwam u er via een link in een sms, mail of WhatsApp? Stop. Typ uw wachtwoord ook niet zelf in. Sluit de pagina.',
+            'Hebt u de website zelf geopend? Dan werkt ze misschien gewoon niet goed samen met uw gsm. Kijk het adres na, letter per letter, voor u iets typt.',
+          ],
+        },
+        { type: 'link', label: 'Kijk het bericht na bij ‘Is dit oplichting?’', href: '#/oplichting' },
+      ],
+    },
+    {
+      title: 'Een wachtwoord opzoeken',
+      blocks: [{ type: 'p', text: 'Wilt u zich aanmelden op een computer of tablet? Zoek het wachtwoord dan op uw gsm op, en typ het over.' }],
+      ios: [
+        { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Alle', 'Tik op een website', 'Tik op ‘Wachtwoord’'] },
+        { type: 'p', text: 'Een lange lijst? Typ de naam van de website in het zoekvak.' },
+        { type: 'warn', text: 'Lees een wachtwoord nooit voor aan de telefoon, en stuur het niet door. Laat een computer van iemand anders uw wachtwoord niet bewaren.' },
+        { type: 'ok', text: 'u het wachtwoord kunt lezen.' },
+      ],
+      android: [
+        { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Typ de naam van de website bij ‘Zoeken’', 'Tik op de website', 'Tik op het oogje (‘Wachtwoord tonen’)'] },
+        { type: 'warn', text: 'Lees een wachtwoord nooit voor aan de telefoon, en stuur het niet door. Laat een computer van iemand anders uw wachtwoord niet bewaren.' },
+        { type: 'ok', text: 'u het wachtwoord kunt lezen.' },
+      ],
+    },
+    {
+      title: 'Laat uw gsm een sterk wachtwoord maken',
+      blocks: [
+        { type: 'p', text: 'Maakt u ergens een nieuw account, of verandert u een wachtwoord? Dan kan uw gsm een sterk wachtwoord maken. U hoeft het niet te onthouden.' },
+      ],
+      ios: [
+        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor. Tik op ‘Gebruik sterk wachtwoord’.' },
+        { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw iPhone? Pas het aan:' },
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Alle', 'Tik op de website', 'Wijzig', 'Typ het nieuwe wachtwoord', 'Gereed'] },
+        { type: 'warn', text: 'Zo verandert u alleen wat uw iPhone onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
+      ],
+      android: [
+        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Tik op ‘Sterk wachtwoord voorstellen’, en dan op ‘Wachtwoord gebruiken’. Dat werkt in Chrome en in sommige apps.' },
+        { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw gsm? Pas het aan:' },
+        { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Tik op de website', 'Bewerken', 'Typ het nieuwe wachtwoord', 'Opslaan'] },
+        { type: 'warn', text: 'Zo verandert u alleen wat uw gsm onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
+      ],
+    },
+    {
+      title: 'Zorg dat u er altijd bij kunt',
+      blocks: [
+        { type: 'p', text: 'Is uw gsm kwijt of stuk? Meestal staan uw wachtwoorden ook in uw Apple-, Google- of Samsung-account. Meldt u zich op een nieuwe gsm aan met dat account, dan komen ze terug.' },
+        { type: 'p', text: 'Twee dingen moet u dus kunnen vinden zonder uw gsm. Schrijf ze in uw wachtwoordboekje thuis:' },
+        { type: 'list', items: ['Het wachtwoord van uw Apple-, Google- of Samsung-account.', 'De code van uw gsm.'] },
+        { type: 'warn', text: 'Neem het boekje nooit mee. Wie uw gsm en de code heeft, kan al uw wachtwoorden zien.' },
+        { type: 'ok', text: 'die twee in uw boekje staan.' },
+      ],
+    },
+  ],
+  doneTitle: 'Uw gsm onthoudt uw wachtwoorden',
+  doneText: [
+    'U hoeft niet alles vandaag in uw gsm te zetten. Telkens als u zich ergens aanmeldt, kan uw gsm dat wachtwoord bewaren. Zo groeit de lijst vanzelf.',
+    'Vult uw gsm niets in, en kwam u er via een link in een bericht? Typ dan niets.',
+    'Uw gsm kan ook nakijken welke wachtwoorden gelekt zijn. Dat doet u in de opdracht ‘Is uw e-mailadres gelekt?’.',
   ],
   checkedOn: null,
 };
@@ -539,8 +671,12 @@ export const lekken: Mission = {
     {
       title: 'Laat uw gsm uw wachtwoorden nakijken',
       blocks: [{ type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Dan zegt hij ook welke gelekt zijn, of welke u op meerdere plaatsen gebruikt. Uw gsm vraagt eerst uw code, vinger of gezicht.' }],
-      ios: [{ type: 'path', items: ['Open de app Wachtwoorden', 'Beveiliging'] }],
-      android: [{ type: 'link', label: 'Open de wachtwoordcheck van Google', href: 'https://passwords.google.com/checkup' }],
+      ios: [{ type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Beveiliging'] }],
+      android: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Tik onderaan op ‘Checken’'] },
+        { type: 'p', text: 'Vindt u het niet? Dan kan het ook met deze knop:' },
+        { type: 'link', label: 'Open de wachtwoordcheck van Google', href: 'https://passwords.google.com/checkup' },
+      ],
     },
     {
       title: 'Geef gelekte wachtwoorden een nieuw wachtwoord',
@@ -591,4 +727,4 @@ export const lekken: Mission = {
   checkedOn: null,
 };
 
-export const VOORDEUR: Mission[] = [emailWachtwoord, emailSlot, emailControle, hoofdaccount, gsmNummer, lekken];
+export const VOORDEUR: Mission[] = [emailWachtwoord, wachtwoorden, emailSlot, emailControle, hoofdaccount, gsmNummer, lekken];

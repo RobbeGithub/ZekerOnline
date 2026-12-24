@@ -100,6 +100,17 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Password manager (version 0.23)
+
+- [ ] "Laat uw gsm uw wachtwoorden onthouden": is every step clear for someone who never used it?
+- [ ] Samsung, Motorola or another brand: does searching for "wachtwoordmanager" in Instellingen find "Wachtwoordmanager"? (Confirmed on a OnePlus only)
+- [ ] Android, open one saved password: is there an eye ("Wachtwoord tonen") and a button "Bewerken"? (From Google's help page)
+- [ ] Android: Wachtwoordmanager › Instellingen › "Snelkoppeling toevoegen aan je startscherm" (from Google's help page)
+- [ ] Android, sign in somewhere: does your name appear at the bottom or above the keyboard? In a browser other than Chrome too?
+- [ ] iPhone: app Wachtwoorden › "Alle" › a website › "Wachtwoord", and "Beveiliging" (from Apple's own pages, not seen on a phone)
+- [ ] Samsung: is Samsung Pass in the app Samsung Wallet, under "Menu"? Its own steps aren't described yet
+- [ ] "Is uw e-mailadres gelekt?" on Android: does "Checken" show which passwords leaked?
+
 ## Old devices, sources and printed topics (version 0.22)
 
 - [ ] "Uw oude gsm of computer wegdoen": read it for your own kind of phone. Is the order clear? **Don't tap the last button of the wiping menu.**
@@ -173,7 +184,7 @@ These paths aren't drawn, because no source confirms every word. Write down the 
 - [x] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps" (its manuals). OnePlus: Toegankelijkheid en gemak › Toegankelijkheid › Gedownloade apps (drawn since 0.19.1)
 - [x] OnePlus: "Systeem en updates" › "Software bijwerken" (0.20)
 - [ ] OnePlus: where under "Over apparaat" is the date of the security update? The drawing says Over de telefoon › Android-versie › Beveiligingspatch.
-- [ ] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen")
+- [x] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen"): confirmed on a OnePlus on 24 December 2026, and drawn since 0.23
 - [ ] Samsung: the pincode of the simkaart (see 0.17)
 - [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)
 
@@ -306,10 +317,11 @@ Tick a box with the date when the mission works on that kind of phone. The first
 | # first run | Room | Mission (`id`) | Choices | Phone-specific steps | iPhone | Samsung | Other Android |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 6 | Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
-| 7 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
+| 7 | Voordeur | Laat uw gsm uw wachtwoorden onthouden (`wachtwoorden`) |  | yes | | | |
+| 8 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 |  | Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
 |  | Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |
-| 11 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
+| 12 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
 |  | Voordeur | Is uw e-mailadres gelekt? (`lekken`) |  | yes | | | |
 | 4 | Ramen | Houd uw gsm up-to-date (`updates`) |  | yes | | | |
 | 5 | Ramen | Zet een slot op uw gsm (`schermslot`) |  | yes | | | |
@@ -320,12 +332,12 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
 |  | Ramen | Uw wifi thuis (`wifi`) |  |  | | | |
 |  | Ramen | Slimme toestellen in huis (`slimme-toestellen`) |  |  | | | |
-| 8 | Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
-| 9 | Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
+| 9 | Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
+| 10 | Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
 |  | Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
 |  | Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
 | 3 | Brievenbus en telefoon | Leer de regels tegen oplichting (`oplichting`) |  |  | | | |
-| 10 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
+| 11 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
 |  | Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
 |  | Woonkamer | Zet Facebook goed in (`facebook`) |  |  | | | |
 |  | Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |

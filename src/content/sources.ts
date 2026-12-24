@@ -20,12 +20,13 @@ export interface MissionSource {
 
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
-  'email-wachtwoord': { from: ['Google', 'Apple'], checked: '2026-12-23', open: 'de menu’s van Outlook, en hoe u een wachtwoord zelf in uw gsm zet.' },
+  'email-wachtwoord': { from: ['Google', 'Apple'], checked: '2026-12-24', open: 'de menu’s van Outlook.' },
+  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'iCreate'], checked: '2026-12-24', open: 'hoe de stappen eruitzien in Samsung Pass.' },
   'email-slot': { from: ['Google', 'Apple'], checked: '2026-12-24', open: 'de menu’s van Outlook en Microsoft Authenticator.' },
   'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23', open: 'de menu’s van Outlook, en waar u ziet of uw mails doorgestuurd worden.' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'gsm-nummer': { from: ['Apple'], checked: '2026-12-23', open: 'waar u op een Android-gsm de pincode van uw simkaart aanzet.' },
-  lekken: { from: ['de Europese Commissie'], checked: '2026-12-24', open: 'de knoppen van haveibeenpwned.com en van de app Wachtwoorden op een iPhone.' },
+  lekken: { from: ['de Europese Commissie', 'Google', 'Apple'], checked: '2026-12-24', open: 'de knoppen van haveibeenpwned.com.' },
   // Ramen
   updates: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   schermslot: { from: ['Google', 'iCulture', 'iCreate'], checked: '2026-12-24', open: 'de menu’s voor het slot zelf op een iPhone en een Samsung, en waar u op een Samsung de tekst van berichten verbergt.' },

@@ -42,7 +42,7 @@ export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIO
  *    BEFORE any mission creates passwords, PINs or backup codes that need to go somewhere.
  * 2. The scam rules: the biggest everyday risk, and nothing can go wrong.
  * 3. The phone itself: updates, then a lock (the phone will hold passwords, so it must be locked first).
- * 4. The email front door: own password, then a second lock (backup codes go into the envelope from step 1).
+ * 4. The email front door: own password, how the phone remembers it from now on, then a second lock (backup codes go into the envelope from step 1).
  * 5. The bank's safety nets, WhatsApp, and the SIM PIN.
  * After that, the rest follows room by room.
  */
@@ -53,6 +53,7 @@ export const FIRST_RUN: string[] = [
   'updates',
   'schermslot',
   'email-wachtwoord',
+  'wachtwoorden',
   'email-slot',
   'bank-meldingen',
   'bank-limieten',
