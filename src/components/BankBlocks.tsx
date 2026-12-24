@@ -119,7 +119,7 @@ export function contactsFor(s: AppState): Contact[] {
   const bank = bankById(s.card.bankId);
   if (bank) {
     // Some banks use Fraudstop itself: one contact is enough.
-    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraudelijn (echt)`, tel: toTel(bank.fraud), note: 'Echt nummer van mijn bank, uit ZekerOnline.' });
+    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraudelijn (echt)`, tel: toTel(bank.fraud), note: 'Echt nummer van mijn bank, uit De Huisbewaarder.' });
     if (bank.outside) list.push({ name: `${bank.name} fraudelijn buiten kantooruren`, tel: toTel(bank.outside) });
   } else if (s.card.bankPhone.trim()) {
     list.push({ name: `${s.card.bankName.trim() || 'Mijn bank'} (echt)`, tel: toTel(s.card.bankPhone), note: 'Echt nummer van mijn bank.' });

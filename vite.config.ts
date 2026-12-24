@@ -20,9 +20,9 @@ export default defineConfig(({ mode }) => {
             // Calendar files go straight to the server; otherwise the phone would get the app instead of the file.
             workbox: { navigateFallbackDenylist: [/\/herinnering\//] },
             manifest: {
-              name: 'ZekerOnline',
-              short_name: 'ZekerOnline',
-              description: 'Stap voor stap veilig online.',
+              name: 'De Huisbewaarder',
+              short_name: 'Huisbewaarder',
+              description: 'Uw hulp om alles online op slot te doen.',
               lang: 'nl-BE',
               start_url: './',
               display: 'standalone',

@@ -8,7 +8,7 @@ const PATHS: Record<IconName, JSX.Element> = {
   mailbox: <><path d="M4 9a4 4 0 0 1 8 0v9H4z" /><path d="M12 9h6a2 2 0 0 1 2 2v7h-8" /><path d="M8 18v3" /></>,
   sofa: <><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3" /><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3z" /><path d="M5 18v2M19 18v2" /></>,
   laptop: <><rect x="5" y="5" width="14" height="10" rx="1" /><path d="M3 19h18" /></>,
-  townhall: <><path d="M3 10l9-6 9 6" /><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8" /><path d="M3 20h18" /></>,
+  cabinet: <><rect x="5" y="3" width="14" height="16.5" rx="1.5" /><path d="M5 11.2h14M10.3 7.2h3.4M10.3 15.4h3.4M7.5 19.5V21M16.5 19.5V21" /></>,
   attic: <><path d="M4 20V10l8-6 8 6v10" /><rect x="9" y="12" width="6" height="5" /></>,
   kit: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6" /></>,
   shield: <><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="M10 10a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.5" /><path d="M12 16.5v.01" /></>,

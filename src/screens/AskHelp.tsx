@@ -9,7 +9,7 @@ import { ReadAloud } from '../components/ReadAloud';
 
 /**
  * Ask someone you trust for help: with one step (from "Ik zit vast"), or with the next mission.
- * ZekerOnline sends nothing: it opens the person's own app with a text that they send themselves.
+ * De Huisbewaarder sends nothing: it opens the person's own app with a text that they send themselves.
  */
 export function AskHelp({ id, step }: { id?: string; step?: string }) {
   const s = useAppState();

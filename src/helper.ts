@@ -1,6 +1,6 @@
 /**
  * Helper support: the person sends someone they trust a link to the step they're on.
- * ZekerOnline sends nothing itself. It opens the person's own sms app, WhatsApp or mail with a text they can
+ * De Huisbewaarder sends nothing itself. It opens the person's own sms app, WhatsApp or mail with a text they can
  * still read and change.
  *
  * What travels: the mission, the step, the kind of phone and the choice (such as "Gmail"). Never a name, a number,
@@ -62,7 +62,7 @@ export function stepMessage(t: HelpTarget, base: string): HelpMessage {
   const steps = stepsFor(t.mission, t.choice);
   return {
     before: plain(
-      `Kun je me helpen? Ik zit vast in ZekerOnline, een gratis app om veiliger online te zijn.\n\nOpdracht: ${t.mission.title}\nStap ${t.index + 1} van ${steps.length}: ${steps[t.index].title}\n\nHier zie je dezelfde uitleg als ik:`,
+      `Kun je me helpen? Ik zit vast in De Huisbewaarder, een gratis app om veiliger online te zijn.\n\nOpdracht: ${t.mission.title}\nStap ${t.index + 1} van ${steps.length}: ${steps[t.index].title}\n\nHier zie je dezelfde uitleg als ik:`,
     ),
     url: base + helpHash(t),
     after: AFTER,
@@ -76,7 +76,7 @@ export function progressMessage(s: AppState, platform: Platform, base: string): 
   const far = `${done} van de ${MISSIONS.length} opdrachten ${done === 1 ? 'is' : 'zijn'} klaar.`;
   if (!next) {
     return {
-      before: `Ik maakte mijn gsm en mijn accounts veiliger met ZekerOnline, een gratis app. ${far}\n\nWil je samen met mij eens nakijken of alles klopt? Hier lees je hoe je me kunt helpen:`,
+      before: `Ik maakte mijn gsm en mijn accounts veiliger met De Huisbewaarder, een gratis app. ${far}\n\nWil je samen met mij eens nakijken of alles klopt? Hier lees je hoe je me kunt helpen:`,
       url: `${base}#/helpen`,
       after: AFTER,
     };
@@ -86,7 +86,7 @@ export function progressMessage(s: AppState, platform: Platform, base: string): 
   const index = Math.min(s.progress[next.id] ?? 0, last);
   return {
     before: plain(
-      `Ik maak mijn gsm en mijn accounts veiliger met ZekerOnline, een gratis app. ${done === 0 ? 'Ik begin er net aan.' : far}\n\nMijn volgende opdracht: ${next.title}\n\nWil je me daarbij helpen? Hier zie je de uitleg:`,
+      `Ik maak mijn gsm en mijn accounts veiliger met De Huisbewaarder, een gratis app. ${done === 0 ? 'Ik begin er net aan.' : far}\n\nMijn volgende opdracht: ${next.title}\n\nWil je me daarbij helpen? Hier zie je de uitleg:`,
     ),
     url: base + helpHash({ mission: next, index, platform, choice }),
     after: AFTER,
@@ -111,5 +111,5 @@ export function whatsappLink(tel: string, text: string): string {
 }
 
 export function mailLink(text: string): string {
-  return `mailto:?subject=${encodeURIComponent('Kun je me helpen met ZekerOnline?')}&body=${encodeURIComponent(text)}`;
+  return `mailto:?subject=${encodeURIComponent('Kun je me helpen met De Huisbewaarder?')}&body=${encodeURIComponent(text)}`;
 }

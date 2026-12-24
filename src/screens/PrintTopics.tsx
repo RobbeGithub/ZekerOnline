@@ -41,7 +41,7 @@ function PaperTopics({ topics, single }: { topics: Topic[]; single: boolean }) {
     <PaperTerms.Provider value={new Set()}>
       <article class="paper" aria-label="Voorbeeld van het afgedrukte blad">
         <header class="paper-head">
-          <div class="paper-brand">ZekerOnline · Oefenhoek</div>
+          <div class="paper-brand">De Huisbewaarder · Oefenhoek</div>
           <h1 class="paper-title">{single ? topics[0].title : 'Zo werken oplichters'}</h1>
           <div class="paper-meta">
             Afgedrukt op {todayShort()}
@@ -112,7 +112,7 @@ function PaperTopics({ topics, single }: { topics: Topic[]; single: boolean }) {
           <p>
             Hulp nodig met uw gsm of computer? Bel gratis <strong>{NUMBERS.digibank.value}</strong> en vraag naar een digibank in uw buurt.
           </p>
-          <p class="paper-small">Juist geantwoord? Tik het antwoord ook aan in ZekerOnline: dan krijgt het onderwerp daar een vinkje. ZekerOnline · {appAddress()}</p>
+          <p class="paper-small">Juist geantwoord? Tik het antwoord ook aan in De Huisbewaarder: dan krijgt het onderwerp daar een vinkje. De Huisbewaarder · {appAddress()}</p>
         </footer>
       </article>
     </PaperTerms.Provider>

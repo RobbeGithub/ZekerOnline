@@ -72,7 +72,7 @@ export function Watched() {
         )}
       </section>
 
-      <p class="beta-note">Deze pagina wordt niet bewaard in ZekerOnline. Ze staat niet bij uw voortgang.</p>
+      <p class="beta-note">Deze pagina wordt niet bewaard in De Huisbewaarder. Ze staat niet bij uw voortgang.</p>
     </main>
   );
 }

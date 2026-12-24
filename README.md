@@ -1,10 +1,19 @@
-# ZekerOnline
+# De Huisbewaarder
+
+Called ZekerOnline until December 2026. The repository and some technical names still use the old name.
 
 A free, step-by-step digital safety companion for people who are not tech-savvy. Dutch (Belgium), addressing users as "u".
 
-Live test version: https://robbegithub.github.io/ZekerOnline/
+Live test version: https://robbegithub.github.io/ZekerOnline/ (moving to https://dehuisbewaarder.be/, see [Hosting](#hosting))
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.24
+
+- **New name: De Huisbewaarder**, with the line "Uw hulp om alles online op slot te doen". Who used the app as ZekerOnline sees a note about it once, on the home screen.
+- **Room "Gemeentehuis" is now "Kast met papieren"**, because a town hall isn't part of a house. The id stays `gemeentehuis`, so links and progress keep working.
+- **Moving to our own address, dehuisbewaarder.be** (`src/moving.ts`, screen `Moving`). A browser keeps progress and the emergency card per address. So on the old address, as soon as the new one works, the home screen makes place for "We zijn verhuisd": one button takes everything along, in the link after the `#`, so no server sees it. The new address shows what comes along and saves it after "Overzetten". Phone type, text size and reading speed come along too; a practice round that isn't finished doesn't.
+- The app never sends anyone to the new address before the app itself is there: it first loads `hier-woont-de-huisbewaarder.svg` from it.
 
 ## What's new in 0.23.1
 
@@ -111,7 +120,7 @@ Released together with 0.15.
 
 - **Yearly check-up** (`#/controle`): eight questions about things that go wrong by themselves in a year (`src/content/checkup.ts`). One question per screen; answers are kept, so people can stop and go on later. "Nee" and "Ik weet het niet" put the right mission on a list at the end, opened at the step that matters. The home screen shows the check-up a year after the first mission or the last check-up. The logic is in `src/checkup.ts`.
 - **Reminder in the person's own calendar**, because a web app can't reliably send one. iPhone: a calendar file. Android and computers: Google Calendar, or a calendar file for Samsung and others. iPhone home-screen icon: an explanation by hand, because downloads don't work there. The files are made at build time by `scripts/reminders.mjs`, for this year and the next five.
-- **Text size in the app** (A, A+, A++): the A+ button on the home screen, the introduction, and Over ZekerOnline. It comes on top of the phone's own setting, stays on the device, and survives "Alles wissen". Printouts keep their normal size.
+- **Text size in the app** (A, A+, A++): the A+ button on the home screen, the introduction, and Over De Huisbewaarder. It comes on top of the phone's own setting, stays on the device, and survives "Alles wissen". Printouts keep their normal size.
 - **"Is dit oplichting?"**: a third choice, "Iets anders, of ik weet het niet", jumps to the five questions further down.
 
 ## What's new in 0.12
@@ -138,13 +147,13 @@ Released together with 0.15.
 
 - **Read aloud**: a "Lees voor" button under the title of every mission screen (intro, each step, done) and every emergency situation. It reads the screen in order and marks the part being read; "Stop met voorlezen" stays at the top of the screen while it reads. It uses the phone's own Dutch voice (Web Speech API, `src/speech.ts`, `src/components/ReadAloud.tsx`), preferring a Belgian voice that runs on the device. Nothing is sent anywhere by ZekerOnline itself.
 - Spoken text is tidied up for the ear: phone numbers digit by digit, menu paths as "Tik achtereenvolgens op: A, dan B", `*#06#` as "sterretje, hekje, nul, zes, hekje", example messages as "Bericht van …". Buttons, the feedback form and card data are not read.
-- **Over ZekerOnline › Voorlezen**: which voice is used, and a speed switch (Gewoon / Trager). Without a Dutch voice the button is hidden, and this section says how to add one on Android, iPhone and in Brave.
-- **Copyright and licences**: © 2026 Robbe Sterckx. Code under EUPL-1.2, texts under CC BY-SA 4.0 (see `NOTICE`). The build generates `THIRD-PARTY-NOTICES.txt` for Preact, uqr, Workbox and Atkinson Hyperlegible; it is linked from Over ZekerOnline › Licenties.
+- **Over De Huisbewaarder › Voorlezen**: which voice is used, and a speed switch (Gewoon / Trager). Without a Dutch voice the button is hidden, and this section says how to add one on Android, iPhone and in Brave.
+- **Copyright and licences**: © 2026 Robbe Sterckx. Code under EUPL-1.2, texts under CC BY-SA 4.0 (see `NOTICE`). The build generates `THIRD-PARTY-NOTICES.txt` for Preact, uqr, Workbox and Atkinson Hyperlegible; it is linked from Over De Huisbewaarder › Licenties.
 
 ## What's new in 0.9
 
 - **Plain-word explanations**: 104 difficult words (tweestapsverificatie, phishing, PUK-code, QR-code, itsme, AVG…) with a two- or three-sentence explanation in `src/content/glossary.ts`. In every mission text, the first time such a word appears on a screen, it is underlined; tapping it opens a short explanation at the bottom of the screen, with a link to the mission that covers it.
-- **Woordenlijst** (`#/woorden`, from "Over ZekerOnline"): all explanations in one place.
+- **Woordenlijst** (`#/woorden`, from "Over De Huisbewaarder"): all explanations in one place.
 - **Search** finds explanations too ("wat is phishing" shows "Wat betekent het?" first).
 - **Future missions get this automatically**: `npm run check:glossary` (also in CI) fails when a mission uses an unexplained abbreviation or a word nobody has reviewed yet. See `CONTENT.md` for all writing rules.
 - CI also fails if the build contains regex lookbehind, which would stop the app loading on iOS 15.
@@ -156,7 +165,7 @@ Released together with 0.15.
 
 ## What's new in 0.8
 
-- **Copy to another device with a QR code** (`#/overzetten`, from "Over ZekerOnline"): progress, choices and the emergency card travel inside the link in the QR code, after the `#`, so no server ever sees them. The other device scans it with its camera, shows exactly what will change, and saves only after "Overzetten". The receiving device keeps its own phone type.
+- **Copy to another device with a QR code** (`#/overzetten`, from "Over De Huisbewaarder"): progress, choices and the emergency card travel inside the link in the QR code, after the `#`, so no server ever sees them. The other device scans it with its camera, shows exactly what will change, and saves only after "Overzetten". The receiving device keeps its own phone type.
 - **Read along on another device** ("Lees deze stap op een tablet of tweede gsm" under every step, `#/overzetten/naar/<mission>/<step>`): the same QR code, which also opens that step on the tablet. This solves the "instructions and settings on the same screen" problem.
 - Safety: a code works for 30 minutes; bank numbers always come from our own list (only the bank's id travels, except for "Een andere bank"); every field is checked and limited; the receiving screen warns that ZekerOnline never sends such a code by message; the data is removed from the address bar and history entry right away.
 - Known limit: on iPhone and iPad, a home-screen icon has its own storage, separate from Safari; the receiving screen says so.
@@ -238,7 +247,7 @@ Fixes from the first test round of 0.4 (6 findings):
 - **Is dit oplichting?**: five yes/no questions and a cautious verdict. Never says "safe".
 - **Er ging iets mis**: six situations with numbered actions (Fraudstop 078 170 170, DOC STOP, police, Safeonweb, 1700).
 - **Voelt u zich bekeken?** (`#/bekeken`): a discreet page for people who fear a partner or relative is watching them. Not stored anywhere, with a "Snel weg" button.
-- **Over ZekerOnline**: the "we will never" promise, privacy, choice of iPhone/Android, reset.
+- **Over De Huisbewaarder**: the "we will never" promise, privacy, choice of iPhone/Android, reset.
 
 All guides are marked `checkedOn: null` until tested on real phones (see TESTING.md).
 
@@ -295,6 +304,26 @@ src/
 
 Every push to `main` deploys to https://robbegithub.github.io/ZekerOnline/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
 
+### Connecting dehuisbewaarder.be
+
+Not done yet. **First get version 0.24 or later on every phone that uses the app** (open it once, online): older versions don't know how to move, and can't be updated at the old address afterwards.
+
+1. GitHub account › Settings › Pages › Add a domain: `dehuisbewaarder.be`. Put the TXT record it shows at the registrar, and verify. Leave that record there: it stops others from using the domain on GitHub.
+2. At the registrar, remove the existing A, AAAA and CNAME records of the domain and of `www` (the registrar's own page), and any `*` record. Then add:
+
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | (the domain itself) | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records) |
+   | (the domain itself) | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 (four records) |
+   | www | CNAME | robbegithub.github.io |
+
+3. When the DNS works: repository › Settings › Pages › Custom domain: `dehuisbewaarder.be`. No `CNAME` file is needed, because the site is published by a workflow.
+4. Wait for the certificate (up to a day) and tick **Enforce HTTPS**. Tell nobody the new address before that: on http, a phone keeps its data apart from https.
+5. Check: the new address, `www`, an old link, moving on a phone, and the feedback form (FormSubmit may ask to confirm the new address).
+6. Change the live address in this file, `CLAUDE.md`, `TESTING.md` and `.github/workflows/deploy.yml`.
+
+Never rename the repository while phones still use the old address: it is part of that address. And never let the domain expire.
+
 ## Testing
 
 See [TESTING.md](TESTING.md). Guides that don't match a real screen can be reported with the "Uitleg klopt niet met mijn scherm" issue form.
@@ -303,6 +332,6 @@ See [TESTING.md](TESTING.md). Guides that don't match a real screen can be repor
 
 © 2026 Robbe Sterckx. See [NOTICE](NOTICE).
 
-- **Texts** (missions, explanations, emergency situations in `src/content/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Anyone may reuse them, for example a digibank or Safeonweb, if they name "ZekerOnline, Robbe Sterckx" and share changes under the same licence.
+- **Texts** (missions, explanations, emergency situations in `src/content/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Anyone may reuse them, for example a digibank or Safeonweb, if they name "De Huisbewaarder, Robbe Sterckx" and share changes under the same licence.
 - **Third-party components** (Preact, uqr, Workbox: MIT; Atkinson Hyperlegible: SIL OFL 1.1): their notices are generated into `public/THIRD-PARTY-NOTICES.txt` on every build and served with the app.
 - **Code**: [EUPL-1.2](LICENSE), the European Union Public Licence. Anyone may use, study, change and share the code. Anyone who offers a changed version to others, including as an online service, must share their changes under the same licence. The EUPL has official versions in all EU languages, including Dutch, and is compatible with the GPL and AGPL.

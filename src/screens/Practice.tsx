@@ -88,7 +88,7 @@ function Start() {
           <span>Alles hier is een voorbeeld. U kunt niets fout doen, en er wordt niets verstuurd of betaald.</span>
         </div>
         <p class="muted">
-          {learn !== 'done' && 'Eerst leren is een goed idee, maar het hoeft niet. '}U mag altijd stoppen: ZekerOnline onthoudt waar u was. Er zijn {PRACTICE.length} vragen. In een nieuwe ronde krijgt u eerst vragen die u nog niet had.
+          {learn !== 'done' && 'Eerst leren is een goed idee, maar het hoeft niet. '}U mag altijd stoppen: De Huisbewaarder onthoudt waar u was. Er zijn {PRACTICE.length} vragen. In een nieuwe ronde krijgt u eerst vragen die u nog niet had.
         </p>
       </main>
       <BottomNav />
@@ -270,7 +270,7 @@ function Pause({ onNext }: { onNext: () => void }) {
       <p class="body">
         {again
           ? `U hebt alle ${ROUND_SIZE} vragen gehad. Nu ${at.left === 1 ? 'komt de vraag terug die u miste' : `komen de ${at.left} vragen terug die u miste`}. ${at.left === 1 ? 'Is die juist' : 'Zijn die juist'}, dan krijgt u uw groene vinkje.`
-          : 'De volgende vijf vragen zijn iets moeilijker. U mag ook even stoppen: ZekerOnline onthoudt waar u was.'}
+          : 'De volgende vijf vragen zijn iets moeilijker. U mag ook even stoppen: De Huisbewaarder onthoudt waar u was.'}
       </p>
       <div class="actions">
         <button type="button" class="btn primary" onClick={onNext}>

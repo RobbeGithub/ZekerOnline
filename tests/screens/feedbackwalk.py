@@ -29,7 +29,7 @@ with sync_playwright() as p:
         if 'Bedankt' not in pg.inner_text('section.feedback'): problems+=1; print(w,'no thanks')
         url,data=posted[-1]; d=json.loads(data)
         if url!='https://formsubmit.co/ajax/a14af7252bf3bcb4e6822f11731a8e7c': problems+=1; print(w,'url',url)
-        for k in ['_subject','Wat loopt er mis','Toelichting','Opdracht','Stap','Keuze','Uitleg voor','Toestel','Versie ZekerOnline','Van','_replyto']:
+        for k in ['_subject','Wat loopt er mis','Toelichting','Opdracht','Stap','Keuze','Uitleg voor','Toestel','Versie van de app','Van','_replyto']:
             if k not in d: problems+=1; print(w,'missing field',k)
         if d.get('_replyto')!='test@voorbeeld.be': problems+=1; print(w,'replyto',d.get('_replyto'))
         blob=data.lower()

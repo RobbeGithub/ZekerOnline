@@ -44,7 +44,7 @@ export function Overview() {
 
       <article class="paper paper-overview" aria-label="Voorbeeld van het afgedrukte blad">
         <header class="paper-head">
-          <div class="paper-brand">ZekerOnline</div>
+          <div class="paper-brand">De Huisbewaarder</div>
           <h1 class="paper-title">Mijn digitale huis</h1>
           <div class="paper-meta">
             Stand op {todayShort()} · {doneCount} van {MISSIONS.length} opdrachten in orde
@@ -110,7 +110,7 @@ export function Overview() {
             Hulp nodig? Bel gratis <strong>{NUMBERS.digibank.value}</strong> en vraag naar een digibank. Fraude met uw bank of kaart: Fraudstop{' '}
             <strong>{NUMBERS.fraudstop.value}</strong>, dag en nacht.
           </p>
-          <p class="paper-small">Dit blad bevat geen wachtwoorden of codes. ZekerOnline · {appAddress()}</p>
+          <p class="paper-small">Dit blad bevat geen wachtwoorden of codes. De Huisbewaarder · {appAddress()}</p>
         </footer>
       </article>
     </main>

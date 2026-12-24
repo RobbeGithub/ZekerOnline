@@ -7,7 +7,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { App } from './app';
 import { followTextSize } from './textsize';
 
-// A phone keeps ZekerOnline saved so it works offline. When a new version is out, install it right away and
+// A phone keeps De Huisbewaarder saved so it works offline. When a new version is out, install it right away and
 // reload the page once, so nobody keeps an old version (an old version doesn't know new links, such as a
 // transfer code). Also look for a new version each time the app comes back to the screen.
 registerSW({

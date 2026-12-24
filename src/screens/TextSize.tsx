@@ -14,7 +14,7 @@ export function TextSizeScreen() {
         <a class="btn primary" href="#/">Klaar</a>
         <h2 class="h3">Ook in uw andere apps grotere tekst?</h2>
         <p class="body">
-          Uw keuze hierboven geldt alleen in ZekerOnline. Open de instellingen van uw gsm en zoek naar ‘tekstgrootte’ of ‘lettergrootte’. Daar maakt u
+          Uw keuze hierboven geldt alleen in De Huisbewaarder. Open de instellingen van uw gsm en zoek naar ‘tekstgrootte’ of ‘lettergrootte’. Daar maakt u
           de tekst in al uw apps groter.
         </p>
       </main>

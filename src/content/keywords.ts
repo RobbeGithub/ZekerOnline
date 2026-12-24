@@ -93,9 +93,9 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/tekst', label: 'Tekst groter of kleiner maken', keywords: ['tekst groter', 'grote letters', 'letters groter', 'lettergrootte', 'tekstgrootte', 'te klein', 'kleine letters', 'slecht zien', 'slechtziend', 'bril', 'ogen', 'lezen lukt niet'] },
   { href: '#/oefenen', label: 'Oefenhoek: leer oplichting herkennen, en test uzelf', keywords: ['leren', 'soorten oplichting', 'trucs', 'oefenen', 'oefening', 'oefenhoek', 'quiz', 'test', 'mezelf testen', 'vragen beantwoorden', 'leren herkennen', 'voorbeelden', 'spel', 'spelletje'] },
   { href: '#/vraaghulp', label: 'Vraag hulp aan iemand die u vertrouwt', keywords: ['hulp vragen', 'iemand vragen', 'ik zit vast', 'vast', 'lukt niet', 'het lukt niet', 'vertrouwenspersoon', 'familie', 'dochter helpt', 'zoon helpt', 'samen doen', 'bericht sturen om hulp'] },
-  { href: '#/helpen', label: 'Iemand anders helpen met ZekerOnline', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
-  { href: '#/welkom', label: 'Hoe werkt ZekerOnline?', keywords: ['uitleg', 'hoe werkt', 'help', 'zekeronline', 'begin'] },
-  { href: '#/over', label: 'Over ZekerOnline: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
+  { href: '#/helpen', label: 'Iemand anders helpen met De Huisbewaarder', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
+  { href: '#/welkom', label: 'Hoe werkt De Huisbewaarder?', keywords: ['uitleg', 'hoe werkt', 'help', 'huisbewaarder', 'zekeronline', 'begin'] },
+  { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];
 
 /** Shown before the person types, and when nothing is found. */

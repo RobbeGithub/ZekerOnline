@@ -18,6 +18,7 @@ const full: AppState = {
   card: { bankId: 'kbc', bankName: '', bankPhone: '', helperName: 'Jan Peeters', helperPhone: '0470 12 34 56' },
   readRate: 'normal', textSize: 'larger', checkup: { answers: { kaart: 'ja' }, last: '2026-12-21', todo: ['updates', 'back-up'] },
   practice: { done: '2026-12-22', rounds: 2, seen: { kapper: 1 }, round: null, learned: Object.fromEntries(TOPICS.map((t) => [t.id, '2026-12-23'])) },
+  renamedSeen: false, movedOn: '',
 };
 
 (async () => {
@@ -53,6 +54,18 @@ const full: AppState = {
   check('merge takes the last check-up, but not the text size', m.checkup.last === '2026-12-21' && m.checkup.todo.length === 2 && m.textSize === 'normal');
   const newer = merge({ ...target, checkup: { answers: {}, last: '2027-01-05', todo: [] } }, r.ok ? r.data : (null as never));
   check('merge keeps a more recent check-up', newer.checkup.last === '2027-01-05' && newer.checkup.todo.length === 0);
+
+  // Moving to the new address on the same phone: the phone's own settings come along.
+  const slow: AppState = { ...full, readRate: 'slow' };
+  const mv = await unpack(await pack(slow, undefined, Date.now(), true));
+  const fresh: AppState = { ...target, platform: null, done: {}, progress: {}, renamedSeen: true };
+  const after = merge(fresh, mv.ok ? mv.data : (null as never));
+  check('moving takes phone type, text size and reading speed along', mv.ok && after.platform === 'android' && after.textSize === 'larger' && after.readRate === 'slow');
+  check('moving takes everything else along', Object.keys(after.done).length === MISSIONS.length && after.card.helperPhone === '0470 12 34 56' && after.checkup.last === '2026-12-21' && after.practice.done === '2026-12-22' && after.choices.computer === 'windows');
+  check('after moving, no note about the new name', after.renamedSeen && after.movedOn === '');
+  check('a normal transfer has no settings', r.ok && r.data.move === null);
+  const evilMove = await unpack(b64({ v: 1, t, m: { p: '<b>', s: 'enorm', r: 7 } }));
+  check('hostile settings are cleaned', evilMove.ok && JSON.stringify(evilMove.data.move) === '{"platform":null,"textSize":"normal","readRate":"normal"}', JSON.stringify(evilMove.ok && evilMove.data.move));
 
   console.log(fail ? `${fail} failed` : 'all passed');
   if (fail) process.exit(1);

@@ -45,11 +45,11 @@ export function StepFeedback(p: Props) {
     ...(p.choiceLabel ? ([['Keuze', p.choiceLabel]] as [string, string][]) : []),
     ...(p.platformLabel ? ([['Uitleg voor', p.platformLabel]] as [string, string][]) : []),
     ['Toestel', device || 'onbekend'],
-    ['Versie ZekerOnline', APP_VERSION],
+    ['Versie van de app', APP_VERSION],
     ['Van', who.trim() || '(niet ingevuld)'],
   ];
   const plain = fields.map(([k, v]) => `${k}: ${v}`).join('\n');
-  const subject = `ZekerOnline melding: ${p.missionTitle}, stap ${p.stepNumber}`;
+  const subject = `De Huisbewaarder melding: ${p.missionTitle}, stap ${p.stepNumber}`;
 
   const send = async () => {
     if (!reason && !note.trim()) {
@@ -137,7 +137,7 @@ export function StepFeedback(p: Props) {
         <summary>Wat sturen we mee?</summary>
         <p class="small-label">
           Welke opdracht en stap dit is, en welk soort toestel, systeem en browser u gebruikt. Niets van uw noodkaart. Uw melding gaat per
-          e-mail naar de makers van ZekerOnline, via de gratis doorstuurdienst FormSubmit.
+          e-mail naar de makers van De Huisbewaarder, via de gratis doorstuurdienst FormSubmit.
         </p>
         <pre class="feedback-preview">{plain}</pre>
       </details>

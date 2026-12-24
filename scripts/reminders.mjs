@@ -32,7 +32,7 @@ for (let y = thisYear; y <= thisYear + 5; y++)
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//ZekerOnline//Jaarlijkse controle//NL',
+      'PRODID:-//De Huisbewaarder//Jaarlijkse controle//NL',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
       `UID:jaarlijkse-controle-${y}-${mm}@zekeronline`,

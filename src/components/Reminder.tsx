@@ -40,7 +40,7 @@ export function Reminder({ date }: { date: string }) {
             <Icon name="calendar" size={22} />
             Google Agenda
           </a>
-          <a class="btn secondary" href={reminderFile(date)} download={`zekeronline-${date.slice(0, 7)}.ics`}>
+          <a class="btn secondary" href={reminderFile(date)} download={`huisbewaarder-${date.slice(0, 7)}.ics`}>
             <Icon name="calendar" size={22} />
             Samsung of een andere
           </a>
@@ -53,7 +53,7 @@ export function Reminder({ date }: { date: string }) {
       <p class="body">
         Liever op papier? Schrijf op uw kalender, bij {day}: ‘{REMINDER_TITLE}’
       </p>
-      <p class="muted small">ZekerOnline stuurt u zelf nooit een bericht. Krijgt u er toch een ‘van ZekerOnline’? Dan is het vals.</p>
+      <p class="muted small">De Huisbewaarder stuurt u zelf nooit een bericht. Krijgt u er toch een ‘van De Huisbewaarder’? Dan is het vals.</p>
     </section>
   );
 }

@@ -72,7 +72,7 @@ function Start() {
         {s.checkup.last && <p class="muted">Uw laatste controle: {longDate(s.checkup.last)}.</p>}
         {(status === 'planned' || (status === 'new' && Object.keys(s.done).length > 0)) && (
           <>
-            {status === 'new' && <p class="body">Bent u nog maar pas begonnen met ZekerOnline? Dan hoeft u nu niets na te kijken. Zet alvast een herinnering.</p>}
+            {status === 'new' && <p class="body">Bent u nog maar pas begonnen met De Huisbewaarder? Dan hoeft u nu niets na te kijken. Zet alvast een herinnering.</p>}
             <Reminder date={nextCheckup(s, today())} />
           </>
         )}
@@ -120,7 +120,7 @@ function Question({ index }: { index: number }) {
             </button>
           ))}
         </div>
-        <a class="handoff-link" href="#/">Later verder. ZekerOnline onthoudt uw antwoorden</a>
+        <a class="handoff-link" href="#/">Later verder. De Huisbewaarder onthoudt uw antwoorden</a>
       </main>
     </GlossaryScope>
   );
@@ -164,7 +164,7 @@ function Result() {
           <p class="body">Goed gedaan. Volgens uw antwoorden klopt alles nog. Volgend jaar kijkt u het opnieuw na.</p>
         ) : (
           <>
-            <p class="body">Kies waar u mee begint. U hoeft niet alles vandaag te doen: ZekerOnline onthoudt uw lijst.</p>
+            <p class="body">Kies waar u mee begint. U hoeft niet alles vandaag te doen: De Huisbewaarder onthoudt uw lijst.</p>
             <div class="choice-list">
               {open.map((q) => (
                 <TodoLink key={q.id} q={q} />

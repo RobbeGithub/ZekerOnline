@@ -14,7 +14,7 @@ const check = (name: string, ok: boolean, extra: unknown = '') => {
     console.log(`FAIL ${name} ${extra}`);
   }
 };
-const BASE = 'https://robbegithub.github.io/ZekerOnline/';
+const BASE = 'https://dehuisbewaarder.be/';
 const SECRET = ['Peeters', '0470', '470123456', 'kbc', 'Geheime Bank', '09 999'];
 const state: AppState = {
   v: 1, platform: 'android', done: {}, progress: {}, choices: {}, notNeeded: {}, seenIntro: true, readRate: 'normal', textSize: 'normal',

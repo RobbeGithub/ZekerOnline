@@ -31,10 +31,10 @@ export const noodkaart: Mission = {
     {
       title: 'Kies uw bank',
       blocks: [
-        { type: 'p', text: 'Kies uw bank in de lijst. ZekerOnline vult dan het echte fraudenummer van uw bank in.' },
+        { type: 'p', text: 'Kies uw bank in de lijst. De Huisbewaarder vult dan het echte fraudenummer van uw bank in.' },
         { type: 'p', text: 'Staat uw bank er niet bij? Kies ‘Een andere bank’ en typ het nummer van de achterkant van uw bankkaart over.' },
         { type: 'card-form' },
-        { type: 'tip', text: 'Wat u hier invult, blijft op uw gsm. ZekerOnline stuurt het nergens naartoe. U kunt het later altijd aanpassen.' },
+        { type: 'tip', text: 'Wat u hier invult, blijft op uw gsm. De Huisbewaarder stuurt het nergens naartoe. U kunt het later altijd aanpassen.' },
       ],
     },
     {

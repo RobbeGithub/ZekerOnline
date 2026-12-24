@@ -55,7 +55,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'ai-apps': { from: ['Anthropic', 'Mistral'], checked: '2026-12-22', open: 'de menu’s van ChatGPT, Gemini en Copilot.' },
   'foto-cloud': { from: ['Google'], checked: '2026-12-23', open: 'de menu’s van Foto’s op een iPhone.' },
   locatie: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  // Gemeentehuis
+  // Kast met papieren (id gemeentehuis)
   itsme: { from: ['itsme', 'MyGov.be', 'de Vlaamse overheid', 'Test Aankoop'], checked: '2026-12-24', open: 'waar u in itsme uw code verandert.' },
   overheid: { from: ['My eBox', 'de FOD Financiën', 'de Vlaamse overheid'], checked: '2026-12-22', open: 'waar u in My eBox uw e-mailadres invult.' },
   eid: { from: ['de FOD Binnenlandse Zaken', 'de Vlaamse overheid'], checked: '2026-12-24' },

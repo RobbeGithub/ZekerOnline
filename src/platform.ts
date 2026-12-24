@@ -1,7 +1,7 @@
 import type { Platform } from './content/types';
 import { useAppState } from './storage';
 
-/** Best guess from the browser. The person can override it in "Over ZekerOnline". */
+/** Best guess from the browser. The person can override it in "Over De Huisbewaarder". */
 export function detectPlatform(): Platform {
   const ua = navigator.userAgent;
   const isIpadOs = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;

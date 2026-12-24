@@ -106,7 +106,7 @@ export function buildIndex(): SearchDoc[] {
     const kw = MISSION_KEYWORDS[m.id] ?? [];
     addWords(words, m.title, 5);
     kw.forEach((k) => addWords(words, k, 4));
-    if (room) addWords(words, `${room.name} ${room.about}`, 2);
+    if (room) addWords(words, `${room.name.replace('\u00ad', '')} ${room.about}`, 2);
     m.steps.forEach((st) => addWords(words, st.title, 2));
     m.choose?.options.forEach((o) => addWords(words, o.label, 3));
     addWords(words, m.doneTitle, 1);

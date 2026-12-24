@@ -12,7 +12,7 @@ export type RoomId =
   | 'noodkit';
 
 export type IconName =
-  | 'door' | 'window' | 'safe' | 'mailbox' | 'sofa' | 'laptop' | 'townhall' | 'attic' | 'kit'
+  | 'door' | 'window' | 'safe' | 'mailbox' | 'sofa' | 'laptop' | 'cabinet' | 'attic' | 'kit'
   | 'shield' | 'alert' | 'card' | 'check' | 'arrowRight' | 'arrowLeft' | 'phone' | 'menu'
   | 'lock' | 'info' | 'mail' | 'clock' | 'person' | 'printer' | 'search' | 'speaker' | 'stop' | 'calendar' | 'arrowDown' | 'practice' | 'mobile' | 'gear';
 

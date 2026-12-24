@@ -26,11 +26,11 @@ export function Helping({ id, step, platform, choice }: { id?: string; step?: st
     return (
       <main class="screen">
         <div class="eyebrow">U helpt iemand</div>
-        <h1 class="h1">{id ? 'Deze stap vinden we niet' : 'Zo helpt u iemand met ZekerOnline'}</h1>
+        <h1 class="h1">{id ? 'Deze stap vinden we niet' : 'Zo helpt u iemand met De Huis­bewaarder'}</h1>
         <p class="body">
           {id
             ? 'Misschien is de uitleg intussen veranderd. Bel de persoon die u wilt helpen, en vraag welke opdracht en welke stap er op het scherm staan.'
-            : 'ZekerOnline is een gratis app die mensen stap voor stap helpt om veiliger online te zijn. Iemand kan u een link sturen naar de stap waar hij of zij vastzit. U ziet dan dezelfde uitleg.'}
+            : 'De Huisbewaarder is een gratis app die mensen stap voor stap helpt om veiliger online te zijn. Iemand kan u een link sturen naar de stap waar hij of zij vastzit. U ziet dan dezelfde uitleg.'}
         </p>
         <CallFirst />
         <Tips />
@@ -50,7 +50,7 @@ export function Helping({ id, step, platform, choice }: { id?: string; step?: st
     <GlossaryScope>
       <main class="screen">
         <div class="eyebrow">U helpt iemand</div>
-        <h1 class="h1">Iemand vraagt uw hulp bij ZekerOnline</h1>
+        <h1 class="h1">Iemand vraagt uw hulp bij De Huis­bewaarder</h1>
         <p class="body">Hieronder ziet u dezelfde uitleg als de persoon die u de link stuurde.</p>
         <CallFirst />
 
@@ -143,7 +143,7 @@ function Footer() {
       <p class="muted">Wat u hier bekijkt, verandert niets op uw toestel, en ook niets op de gsm van die persoon.</p>
       <a class="handoff-link" href="#/welkom">
         <Icon name="info" size={20} />
-        Wat is ZekerOnline?
+        Wat is De Huisbewaarder?
       </a>
     </>
   );

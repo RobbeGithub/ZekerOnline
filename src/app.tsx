@@ -23,6 +23,8 @@ import { Learn } from './screens/Learn';
 import { Practice } from './screens/Practice';
 import { AskHelp } from './screens/AskHelp';
 import { Helping } from './screens/Helping';
+import { Moving } from './screens/Moving';
+import { useMustMove } from './moving';
 
 export function App() {
   return (
@@ -35,6 +37,7 @@ export function App() {
 function Screen() {
   const route = useRoute();
   const s = useAppState();
+  const mustMove = useMustMove();
   switch (route.name) {
     case 'intro':
       return <Intro />;
@@ -77,6 +80,8 @@ function Screen() {
     case 'about':
       return <About />;
     default:
+      // Only the home screen: the emergency help, the card and links to a step keep working on the old address.
+      if (mustMove) return <Moving />;
       return s.seenIntro ? <Home /> : <Intro />;
   }
 }

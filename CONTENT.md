@@ -6,7 +6,7 @@ Rules for every new or changed mission in `src/content/missions/`. The checks in
 
 ## What goes where
 
-The main purpose of ZekerOnline is securing people's assets. Ask this about every new idea, so the app stays small:
+The main purpose of De Huisbewaarder is securing people's assets. Ask this about every new idea, so the app stays small:
 
 - **Does it lock something?** (a setting, a password, a limit, a back-up) Then it's a mission, preferably a line or a step in an existing one.
 - **Does it teach a trick of scammers?** Then it's a topic in the practice corner (`src/content/topics.ts`), or a question there.

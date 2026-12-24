@@ -10,7 +10,7 @@ const PACKAGES = [
 ];
 
 const parts = [
-  'ZekerOnline uses these open-source components. Their licences require these notices to accompany the app.',
+  'De Huisbewaarder uses these open-source components. Their licences require these notices to accompany the app.',
   '',
 ];
 for (const [pkg, name] of PACKAGES) {

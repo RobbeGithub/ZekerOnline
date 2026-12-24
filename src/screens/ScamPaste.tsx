@@ -70,13 +70,13 @@ export function ScamPaste() {
             <ol class="bullets numbered">
               <li>Houd uw vinger op het bericht, naast de link. Niet op de link zelf.</li>
               <li>Tik op ‘Kopiëren’.</li>
-              <li>Kom terug naar ZekerOnline en tik op ‘Plakken’.</li>
+              <li>Kom terug naar De Huisbewaarder en tik op ‘Plakken’.</li>
             </ol>
             <p class="body">Lukt het niet? Ga terug en kies ‘Een bericht’. Dan hoeft u niets te kopiëren.</p>
           </section>
           <div class="note tip">
             <Icon name="info" size={22} />
-            <span>Wat u plakt, blijft op uw gsm. ZekerOnline bewaart het niet en stuurt het nergens naartoe.</span>
+            <span>Wat u plakt, blijft op uw gsm. De Huisbewaarder bewaart het niet en stuurt het nergens naartoe.</span>
           </div>
         </>
       )}
@@ -123,7 +123,7 @@ export function ScamPaste() {
             {result.level === 'careful' && <p class="body">Doe niets meteen. Lees eerst wat ons opvalt.</p>}
             {result.level === 'none' && (
               <p class="body">
-                Dat betekent niet dat het bericht echt is. ZekerOnline kent niet elke truc. Vraagt iemand geld, een code of een app? Dan is het bijna zeker oplichting.
+                Dat betekent niet dat het bericht echt is. De Huisbewaarder kent niet elke truc. Vraagt iemand geld, een code of een app? Dan is het bijna zeker oplichting.
               </p>
             )}
           </section>

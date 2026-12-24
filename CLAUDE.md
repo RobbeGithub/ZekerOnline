@@ -1,4 +1,6 @@
-# Working on ZekerOnline
+# Working on De Huisbewaarder
+
+The app was called ZekerOnline until 24 December 2026. The repository, the storage key and the log's older entries still use that name.
 
 Notes for Claude, so a new session can pick up where the last one stopped. Read this file first, then `CONTENT.md`, then the latest entries of the project log `claude/safehome-log.md` (claude.ai Project "safeHOME").
 
@@ -13,7 +15,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 
 ## Trust rules (never break these)
 
-- ZekerOnline never asks for passwords or codes, never phones users, never offers remote access.
+- De Huisbewaarder never asks for passwords or codes, never phones users, never offers remote access.
 - All data stays on the device (localStorage). Only what the person sends themselves leaves the phone: a feedback report, or a message that asks someone they trust for help. That message never has anything from the emergency card in it.
 - No ads, no data sales, no affiliate links.
 - The scam check never says "safe".
@@ -23,7 +25,9 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 - `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms, glossary, search keywords. Types in `content/types.ts`.
 - `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/afdrukken/leren/<topic>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/controle/<1-8|klaar>`, `#/tekst`, `#/oefenen/vraag`, `#/vraaghulp/<id>/<step>`, `#/helpen/<id>/<step>/<phone>/<choice>`, `#/noodkaart`, `#/over`…).
 - `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper; `src/components/HelperBlocks.tsx` shows them on a helper's phone, without buttons that act on that phone. **A new block type needs all three.**
-- `src/storage.ts`: state in localStorage key `zekeronline:v1`, merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
+- `src/storage.ts`: state in localStorage key `zekeronline:v1` (never rename it: everyone would lose their progress), merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
+- `src/moving.ts` + `src/screens/Moving.tsx`: the move from the GitHub address to dehuisbewaarder.be. Phones with the app saved can't be updated at the old address once the domain is connected, so test every change here with `tests/screens/movewalk.py`. The steps for connecting the domain are in `README.md` ("Connecting dehuisbewaarder.be"). Never rename the repository: its name is part of the old address.
+- The name is always "De Huisbewaarder", with a capital D, also in the middle of a sentence. Only the icon on the phone says "Huisbewaarder".
 - `src/search.ts` + `src/content/keywords.ts`: on-device search. New screens go in `SCREENS`, with a test query in `scripts/search-check.ts`.
 - `src/content/senders.ts` + `src/scam.ts`: "Is dit oplichting?" (screens `ScamCheck`, `ScamPaste`, `ScamQuestions`; shared parts in `components/ScamParts.tsx`). Only add an address found on the organisation's own site or an official source. New kinds of messages: first a case in `scripts/scam-check.ts`, then the rule.
 - `src/checkup.ts` + `src/content/checkup.ts`: the yearly check-up. "Ja" must always mean "still in order". `scripts/reminders.mjs` makes the calendar files at build time (`public/herinnering/`, not in git).

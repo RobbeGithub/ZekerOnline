@@ -18,13 +18,13 @@ export function About() {
     <>
       <main class="screen with-nav">
         <BackLink href="#/" label="Uw huis" />
-        <h1 class="h1">Over ZekerOnline</h1>
+        <h1 class="h1">Over De Huis­bewaarder</h1>
         <p class="body">
-          ZekerOnline helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame.
+          De Huisbewaarder helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame. Tot december 2026 heette de app ZekerOnline.
         </p>
 
         <section class="card">
-          <h2 class="h3">Wat ZekerOnline nooit doet</h2>
+          <h2 class="h3">Wat De Huisbewaarder nooit doet</h2>
           <ul class="needs">
             {[
               'U opbellen',
@@ -38,13 +38,13 @@ export function About() {
               </li>
             ))}
           </ul>
-          <p class="body strong">Vraagt iemand dit “namens ZekerOnline”? Dan is het oplichting.</p>
+          <p class="body strong">Vraagt iemand dit “namens De Huisbewaarder”? Dan is het oplichting.</p>
         </section>
 
         <section class="card">
           <h2 class="h3">Uw gegevens</h2>
           <p class="body">
-            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en ZekerOnline verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
+            Alles blijft op dit toestel: uw voortgang en uw noodkaart. Er is geen account, en De Huisbewaarder verzamelt niets. Alleen als u zelf een melding verstuurt over een stap, gaat die melding per e-mail naar de makers. Daarin staat niets van uw noodkaart.
           </p>
           <p class="body">
             Vraagt u iemand om hulp? Dan verstuurt u zelf een bericht, met uw eigen sms-app, WhatsApp of mail. U ziet vooraf wat erin staat: bij welke opdracht en stap u bent, of hoeveel opdrachten klaar zijn. Meer niet.
@@ -60,7 +60,7 @@ export function About() {
 
         <section class="card">
           <h2 class="h3">Moeilijke woorden</h2>
-          <p class="body">Alle moeilijke woorden uit ZekerOnline, gewoon uitgelegd.</p>
+          <p class="body">Alle moeilijke woorden uit De Huisbewaarder, gewoon uitgelegd.</p>
           <a class="btn secondary" href="#/woorden">Bekijk de woordenlijst</a>
         </section>
 
@@ -108,11 +108,11 @@ export function About() {
           )}
         </section>
 
-        <a class="btn secondary" href="#/welkom">Bekijk de uitleg van ZekerOnline opnieuw</a>
+        <a class="btn secondary" href="#/welkom">Bekijk de uitleg van De Huisbewaarder opnieuw</a>
         <section class="card">
           <h2 class="h3">Licenties</h2>
-          <p class="body">© 2026 Robbe Sterckx. De code valt onder de EUPL-1.2, de teksten onder CC BY-SA 4.0: u mag ze hergebruiken als u ZekerOnline vermeldt en uw aanpassingen op dezelfde manier deelt.</p>
-          <p class="body">Namen en logo’s van banken, apps en diensten zijn van hun eigenaars. ZekerOnline is niet met hen verbonden.</p>
+          <p class="body">© 2026 Robbe Sterckx. De code valt onder de EUPL-1.2, de teksten onder CC BY-SA 4.0: u mag ze hergebruiken als u De Huisbewaarder vermeldt en uw aanpassingen op dezelfde manier deelt.</p>
+          <p class="body">Namen en logo’s van banken, apps en diensten zijn van hun eigenaars. De Huisbewaarder is niet met hen verbonden.</p>
           <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">Open-sourceonderdelen en hun licenties</a>
         </section>
 

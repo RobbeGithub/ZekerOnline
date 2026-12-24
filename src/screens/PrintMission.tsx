@@ -192,7 +192,7 @@ export function PrintHelp({ iosHomeScreen }: { iosHomeScreen: boolean }) {
       <span>
         {iosHomeScreen ? (
           <>
-            Gebeurt er niets als u op ‘Afdrukken’ tikt? Dat kan bij ZekerOnline op het beginscherm van een iPhone. Open dan ZekerOnline in Safari, tik op{' '}
+            Gebeurt er niets als u op ‘Afdrukken’ tikt? Dat kan bij De Huisbewaarder op het beginscherm van een iPhone. Open dan De Huisbewaarder in Safari, tik op{' '}
             <strong>Deel</strong> en dan op <strong>Druk af</strong>.{' '}
           </>
         ) : (
@@ -226,7 +226,7 @@ function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string;
     <PaperTerms.Provider value={new Set()}>
       <article class="paper" aria-label="Voorbeeld van het afgedrukte blad">
         <header class="paper-head">
-          <div class="paper-brand">ZekerOnline · {roomName(mission)}</div>
+          <div class="paper-brand">De Huisbewaarder · {roomName(mission)}</div>
           <h1 class="paper-title">{mission.title}</h1>
           <div class="paper-meta">
             {meta && <>Uitleg voor: {meta} · </>}
@@ -292,7 +292,7 @@ function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string;
             </p>
           ))}
           <p class="paper-small">
-            Alles gelukt? Open de opdracht in ZekerOnline en tik bij elke stap op ‘Gelukt’. Dan weet de app dat deze opdracht klaar is.
+            Alles gelukt? Open de opdracht in De Huisbewaarder en tik bij elke stap op ‘Gelukt’. Dan weet de app dat deze opdracht klaar is.
           </p>
         </section>
 
@@ -347,7 +347,7 @@ export function PaperFooter({ beta, sources = [] }: { beta?: boolean; sources?: 
       </p>
       {beta && <p>Proefversie: deze uitleg is nog niet op elk toestel getest. Ziet uw scherm er anders uit, kijk dan in de app.</p>}
       {sources.length > 0 && <p class="paper-small">{sources.join(' ')}</p>}
-      <p class="paper-small">ZekerOnline · {appAddress()}</p>
+      <p class="paper-small">De Huisbewaarder · {appAddress()}</p>
     </footer>
   );
 }
@@ -511,7 +511,7 @@ export function PaperLink({ label, href }: { label: string; href: string }) {
   if (href.startsWith('#/')) {
     return (
       <p class="paper-link">
-        In ZekerOnline: <strong>{label}</strong>
+        In De Huisbewaarder: <strong>{label}</strong>
       </p>
     );
   }

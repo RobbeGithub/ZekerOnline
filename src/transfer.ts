@@ -11,7 +11,8 @@ import { MISSIONS_BY_ID } from './content/missions';
 import { MOVED } from './content/moved';
 import { TOPICS, TOPICS_BY_ID } from './content/topics';
 import { BANKS, OTHER_BANK } from './content/banks';
-import type { AppState, CardData } from './storage';
+import type { AppState, CardData, TextSize } from './storage';
+import type { Platform } from './content/types';
 import { CHECK_QUESTIONS } from './content/checkup';
 
 export const TRANSFER_MINUTES = 30;
@@ -32,6 +33,8 @@ export interface TransferData {
   learned: string[];
   /** open this mission at this step after the transfer */
   go?: { id: string; step: number };
+  /** Moving to the new address on the same device: then the settings of this device come along too. */
+  move: { platform: Platform | null; textSize: TextSize; readRate: 'normal' | 'slow' } | null;
 }
 
 interface Packed {
@@ -47,6 +50,8 @@ interface Packed {
   o?: string;
   /** learned topics; without dates, to keep the QR code small */
   l?: string[];
+  /** moving on the same device: phone type, text size, read-aloud speed */
+  m?: { p?: string; s?: string; r?: string };
 }
 
 function nonEmpty<T extends object>(o: T): T | undefined {
@@ -71,7 +76,7 @@ async function pipe(bytes: Uint8Array, stream: CompressionStream | Decompression
 }
 
 /** Returns the part after "#/ontvang/". "z" = compressed, "j" = plain (older browsers). */
-export async function pack(s: AppState, go?: { id: string; step: number }, now = Date.now()): Promise<string> {
+export async function pack(s: AppState, go?: { id: string; step: number }, now = Date.now(), move = false): Promise<string> {
   const card = s.card;
   const k: Packed['k'] = {};
   if (card.bankId) k.b = card.bankId;
@@ -93,6 +98,7 @@ export async function pack(s: AppState, go?: { id: string; step: number }, now =
     u: s.checkup.last ? { l: s.checkup.last, t: s.checkup.todo.length ? s.checkup.todo : undefined } : undefined,
     o: s.practice.done || undefined,
     l: TOPICS.some((x) => s.practice.learned[x.id]) ? TOPICS.filter((x) => s.practice.learned[x.id]).map((x) => x.id) : undefined,
+    m: move ? { p: s.platform ?? undefined, s: s.textSize, r: s.readRate } : undefined,
   };
   const json = new TextEncoder().encode(JSON.stringify(packed));
   if (typeof CompressionStream !== 'undefined') {
@@ -174,13 +180,23 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
     const sent = [...(Array.isArray(p.l) ? p.l : []), ...fromMissions];
     const learned = TOPICS.map((x) => x.id).filter((id) => sent.includes(id));
 
-    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', learned, go } };
+    const pick = <T extends string>(v: unknown, from: readonly T[]) => from.find((x) => x === v);
+    const move: TransferData['move'] =
+      p.m && typeof p.m === 'object'
+        ? {
+            platform: pick(p.m.p, ['ios', 'android', 'other'] as const) ?? null,
+            textSize: pick(p.m.s, ['normal', 'large', 'larger'] as const) ?? 'normal',
+            readRate: pick(p.m.r, ['normal', 'slow'] as const) ?? 'normal',
+          }
+        : null;
+
+    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', learned, go, move } };
   } catch {
     return { ok: false, reason: 'broken' };
   }
 }
 
-/** The receiving device keeps its own phone type; everything else is merged in. */
+/** The receiving device keeps its own phone type and text size, except when moving on the same device. Everything else is merged in. */
 export function merge(s: AppState, d: TransferData): AppState {
   const day = new Date(d.t * 60000).toISOString().slice(0, 10);
   const learned = { ...s.practice.learned };
@@ -199,6 +215,7 @@ export function merge(s: AppState, d: TransferData): AppState {
   }
   return {
     ...s,
+    ...(d.move ?? {}),
     done,
     notNeeded,
     progress,

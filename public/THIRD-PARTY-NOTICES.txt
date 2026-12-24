@@ -1,4 +1,4 @@
-ZekerOnline uses these open-source components. Their licences require these notices to accompany the app.
+De Huisbewaarder uses these open-source components. Their licences require these notices to accompany the app.
 
 ========================================================================
 Preact: preact 10.29.8 (MIT)

@@ -4,7 +4,7 @@ import type { Platform } from '../content/types';
 import { Icon } from '../components/Icon';
 import { TextSizeChoice } from '../components/TextSize';
 
-/** First-visit introduction: what ZekerOnline is, how it works, and what it never does. Also reachable later via #/welkom. */
+/** First-visit introduction: what De Huisbewaarder is, how it works, and what it never does. Also reachable later via #/welkom. */
 export function Intro() {
   const platform = usePlatform();
   const start = () => {
@@ -17,8 +17,9 @@ export function Intro() {
   return (
     <main class="screen">
       <div class="eyebrow">Welkom</div>
-      <h1 class="h1 large">ZekerOnline</h1>
-      <p class="body">Stap voor stap veiliger online. Gratis, zonder reclame, en alles blijft op uw eigen gsm.</p>
+      <h1 class="h1 large">De Huis­bewaarder</h1>
+      <p class="body strong">Uw hulp om alles online op slot te doen.</p>
+      <p class="body">Stap voor stap. Gratis, zonder reclame, en alles blijft op uw eigen gsm.</p>
 
       <section class="card intro-section">
         <h2 class="h3">Hoe groot wilt u de tekst?</h2>
@@ -27,10 +28,10 @@ export function Intro() {
       </section>
 
       <section class="card intro-section">
-        <h2 class="h3">Wat is ZekerOnline?</h2>
+        <h2 class="h3">Wat is De Huisbewaarder?</h2>
         <p class="body">
-          ZekerOnline helpt u om uw gsm, uw e-mail, uw bank en uw andere accounts beter te beveiligen. Zonder moeilijke woorden, in
-          kleine stappen. U hoeft niets van computers te kennen.
+          Een huisbewaarder kijkt of alle deuren en ramen dicht zijn. De Huisbewaarder doet dat samen met u, voor uw gsm, uw e-mail, uw bank
+          en uw andere accounts. Zonder moeilijke woorden, in kleine stappen. U hoeft niets van computers te kennen.
         </p>
       </section>
 
@@ -41,7 +42,7 @@ export function Intro() {
           <li>In elke kamer staan korte opdrachten van 5 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
           <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
           <li>Zoekt u iets? Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
-          <li>U mag altijd stoppen. ZekerOnline onthoudt waar u was.</li>
+          <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
           <li>In de oefenhoek leert u oplichting herkennen, met voorbeelden en uitleg.</li>
           <li>Eén keer per jaar kijkt u met acht korte vragen na of alles nog klopt.</li>
           <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
@@ -58,13 +59,13 @@ export function Intro() {
       </section>
 
       <section class="card intro-section">
-        <h2 class="h3">Wat ZekerOnline nooit doet</h2>
+        <h2 class="h3">Wat De Huisbewaarder nooit doet</h2>
         <ul class="bullets">
           <li>Nooit vragen naar uw wachtwoorden, codes of bankgegevens.</li>
           <li>Nooit naar u bellen of u een bericht sturen.</li>
           <li>Niets doorsturen: wat u invult, blijft op deze gsm. Alleen wat u zelf verstuurt, vertrekt: een melding aan de makers, of een vraag om hulp aan iemand die u kiest.</li>
         </ul>
-        <p class="body">Vraagt iemand ‘namens ZekerOnline’ toch om een code? Dan is het oplichting.</p>
+        <p class="body">Vraagt iemand ‘namens De Huisbewaarder’ toch om een code? Dan is het oplichting.</p>
       </section>
 
       <section class="intro-section">

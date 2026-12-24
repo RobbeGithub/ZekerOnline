@@ -1,6 +1,6 @@
 import type { Mission } from '../types';
 
-/** Gemeentehuis: itsme, government sites (MyGov.be, My eBox, Mijn Burgerprofiel, MyMinfin), the eID card. */
+/** Kast met papieren (id "gemeentehuis", its name until 0.23.1): itsme, government sites (MyGov.be, My eBox, Mijn Burgerprofiel, MyMinfin), the eID card. */
 
 export const itsme: Mission = {
   id: 'itsme',

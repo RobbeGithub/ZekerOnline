@@ -64,7 +64,7 @@ function Start() {
       </div>
       <h2 class="h3">Kunt u kopiëren en plakken?</h2>
       <div class="choice-list">
-        <Choice href="#/oplichting/plakken" label="Plak het bericht of het telefoonnummer" hint="ZekerOnline zegt wat eraan opvalt" quiet />
+        <Choice href="#/oplichting/plakken" label="Plak het bericht of het telefoonnummer" hint="De Huisbewaarder zegt wat eraan opvalt" quiet />
       </div>
       <AlreadyDone />
       <h2 class="h2 jump-target" ref={questions} tabIndex={-1}>Kijk naar de typische signalen</h2>

@@ -3,7 +3,7 @@ import type { Platform } from './content/types';
 import { MOVED } from './content/moved';
 
 /**
- * Everything ZekerOnline knows about the person lives here, on their own device.
+ * Everything De Huisbewaarder knows about the person lives here, on their own device.
  * There is no server and no account. Nothing in this object ever leaves the device.
  */
 export interface CardData {
@@ -70,12 +70,17 @@ export interface AppState {
   textSize: TextSize;
   checkup: CheckupData;
   practice: PracticeData;
+  /** The note about the new name (December 2026) has been read. Only false for who used the app as ZekerOnline. */
+  renamedSeen: boolean;
+  /** On the old address only: date the data was taken along to the new address (YYYY-MM-DD), or ''. See moving.ts. */
+  movedOn: string;
 }
 
+/** Still the old name of the app on purpose: with another key, everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, renamedSeen: true, movedOn: '' };
 }
 
 /** Missions that became topics in the practice corner: who had finished one keeps the tick. */
@@ -98,7 +103,7 @@ function load(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed.v !== 1) return emptyState();
     const base = emptyState();
-    return keepMovedTicks({ ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } });
+    return keepMovedTicks({ ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) }, renamedSeen: parsed.renamedSeen ?? false });
   } catch {
     return emptyState();
   }

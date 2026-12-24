@@ -1,4 +1,4 @@
-# Testing ZekerOnline
+# Testing De Huisbewaarder
 
 Four kinds of testing, in this order. The first two matter most: a wrong guide can confuse or lock out the very people this app is for.
 
@@ -97,8 +97,26 @@ The interview guide in the project has more questions and a note sheet you can r
 - Largest text size on the phone: nothing overlaps or gets cut off.
 - VoiceOver (iPhone) or TalkBack (Android) on the home screen and one mission: every button has a sensible name.
 - Offline: open the installed app once, switch to airplane mode, open it again.
-- **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
+- **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## New name and moving (version 0.24)
+
+Before the domain is connected:
+
+- [ ] The home screen shows "ZekerOnline heet nu De Huisbewaarder" once. After "Begrepen" it stays away. Progress and emergency card are still there.
+- [ ] The app still opens normally from the old icon, and there's no moving screen yet.
+- [ ] A new icon on the home screen is called "Huisbewaarder". Is the name readable?
+- [ ] Do the texts still sound natural with the new name? "Kast met papieren": is it clear what's in there?
+
+After the domain is connected (steps in README, "Connecting dehuisbewaarder.be"):
+
+- [ ] Open the app from the old icon: "We zijn verhuisd" appears, and "Verhuis mee" opens dehuisbewaarder.be with your own numbers in the list.
+- [ ] After "Overzetten": the same progress, emergency card and text size.
+- [ ] Is "Toevoegen aan startscherm" or "App installeren" in the browser menu? Does the new icon open the new address?
+- [ ] An old link to a step, an old printed QR code or address, and www.dehuisbewaarder.be arrive at the right place.
+- [ ] Send one report with the feedback form from the new address. Does it arrive?
+- [ ] iPhone: where does the data end up when the app was opened from a home-screen icon? (Nothing tested yet)
 
 ## Password manager (version 0.23)
 
@@ -215,7 +233,7 @@ In "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
 
 - [ ] Tap "Toon het menu". Does it show the menus of your own brand, or ask for the brand?
 - [ ] Compare every drawn screen with your real phone: the same words, the same order, no screen missing?
-- [ ] Go back and forth between ZekerOnline and Instellingen: is the drawing still open when you come back?
+- [ ] Go back and forth between De Huisbewaarder and Instellingen: is the drawing still open when you come back?
 - [ ] Watch someone outside IT, with the words only and with the drawing. Does the drawing help, or is it just more to read? Do they understand the grey bars?
 - [ ] Do they find the "Toon het menu" button by themselves?
 
@@ -233,7 +251,7 @@ In "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
 - [ ] In a mission step: "Ik zit vast" › "Vraag hulp". Try the sms button: does the message app open with the right person and the whole text?
 - [ ] The WhatsApp button: does the chat with that person open, with the text ready? Without a number on the emergency card: does WhatsApp ask who it's for?
 - [ ] "Met een andere app": does the phone's share menu open?
-- [ ] Open the link on another phone, best of someone who doesn't know ZekerOnline: is it clear what they have to do? Do they see the right step?
+- [ ] Open the link on another phone, best of someone who doesn't know De Huisbewaarder: is it clear what they have to do? Do they see the right step?
 - [ ] An iPhone: does the sms button fill in the text?
 - [ ] The two buttons at the top of the home screen, "Tekst" and "Menu": clear, also with the phone's own large text?
 
@@ -270,12 +288,12 @@ In "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
 ## Read aloud (version 0.10)
 
 - [ ] Android, Chrome: "Lees voor" appears under the title; the voice is Dutch and sounds Belgian or at least Dutch, not English.
-- [ ] Brave: does the button appear? Brave can hide the phone's voices; if it is missing, Over ZekerOnline › Voorlezen should explain what to do.
+- [ ] Brave: does the button appear? Brave can hide the phone's voices; if it is missing, Over De Huisbewaarder › Voorlezen should explain what to do.
 - [ ] iPhone, Safari: the button works; the voice is Dutch.
 - [ ] The part being read is marked, and the page scrolls along.
 - [ ] "Stop met voorlezen" stops it right away, also halfway through. Going to the next step stops it too.
 - [ ] Phone numbers are read digit by digit; a menu path sounds like "Tik achtereenvolgens op …, dan …".
-- [ ] Over ZekerOnline › Voorlezen › Trager: noticeably slower, still natural.
+- [ ] Over De Huisbewaarder › Voorlezen › Trager: noticeably slower, still natural.
 - [ ] Note any word the voice pronounces so badly that a tester doesn't understand it.
 
 ## Plain-word explanations (version 0.9)
@@ -287,11 +305,11 @@ In "Zet een slot op uw gsm" (Ramen), steps 2, 3 and 4.
 
 ## Copy to another device (version 0.8)
 
-- [ ] Over ZekerOnline › Naar een ander toestel › Toon de code: the tablet's camera recognises the code and opens the link.
+- [ ] Over De Huisbewaarder › Naar een ander toestel › Toon de code: the tablet's camera recognises the code and opens the link.
 - [ ] The receiving screen shows the right bank, fraud line and trusted person; after "Overzetten" the progress is there.
 - [ ] "Lees deze stap op een tablet of tweede gsm" on a step: the tablet opens that exact step.
 - [ ] After 30 minutes the code no longer works ("Deze code werkt niet meer").
-- [ ] iPad with ZekerOnline on the home screen: check what happens (expected: the icon doesn't see the data; Safari does).
+- [ ] iPad with De Huisbewaarder on the home screen: check what happens (expected: the icon doesn't see the data; Safari does).
 
 ## Tester feedback (version 0.7)
 
@@ -350,9 +368,9 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Claude, Mistral, Meta AI, Een andere |  | | | |
 |  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |
 |  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
-|  | Gemeentehuis | Uw digitale sleutel: itsme of MyGov.be (`itsme`) | itsme, MyGov.be, Allebei, Geen van beide |  | | | |
-|  | Gemeentehuis | Uw echte overheidspost: My eBox (`overheid`) |  |  | | | |
-|  | Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
+|  | Kast met papieren | Uw digitale sleutel: itsme of MyGov.be (`itsme`) | itsme, MyGov.be, Allebei, Geen van beide |  | | | |
+|  | Kast met papieren | Uw echte overheidspost: My eBox (`overheid`) |  |  | | | |
+|  | Kast met papieren | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
 |  | Zolder | Ruim oude accounts op (`oude-accounts`) |  | yes | | | |
 |  | Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |
 |  | Zolder | Wat vindt men over u online? (`zoek-uzelf`) |  |  | | | |

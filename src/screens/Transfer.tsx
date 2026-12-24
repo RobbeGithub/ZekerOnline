@@ -37,7 +37,7 @@ export function Transfer({ goId, goStep }: { goId?: string; goStep?: number }) {
   return (
     <>
       <main class="screen with-nav">
-        <BackLink href={back} label={mission ? 'Terug naar de opdracht' : 'Over ZekerOnline'} />
+        <BackLink href={back} label={mission ? 'Terug naar de opdracht' : 'Over De Huisbewaarder'} />
         <h1 class="h1">{mission ? 'Lees mee op een ander toestel' : 'Naar een ander toestel'}</h1>
         {mission ? (
           <p class="body">
@@ -84,7 +84,7 @@ export function Transfer({ goId, goStep }: { goId?: string; goStep?: number }) {
 
         <h2 class="h3">Op een computer?</h2>
         <p class="body">
-          Een computer kan de code meestal niet scannen. Open daar ZekerOnline in de browser, tik op ‘Waar zoekt u hulp bij?’ en zoek
+          Een computer kan de code meestal niet scannen. Open daar De Huisbewaarder in de browser, tik op ‘Waar zoekt u hulp bij?’ en zoek
           {mission ? ` ‘${mission.title}’` : ' de opdracht'}.
         </p>
       </main>
