@@ -4,7 +4,7 @@ Four kinds of testing, in this order. The first two matter most: a wrong guide c
 
 ## 1. Get the app on a phone
 
-**Online (best).** Every push to `main` builds the app and puts it on GitHub Pages: https://robbegithub.github.io/ZekerOnline/. Open that address on the phone, then add it to the home screen:
+**Online (best).** Every push to `main` builds the app and puts it online at https://dehuisbewaarder.be/. Open that address on the phone, then add it to the home screen:
 
 - iPhone (Safari): share button › **Zet op beginscherm**.
 - Android (Chrome): menu ⋮ › **App installeren** or **Toevoegen aan startscherm**.
@@ -100,23 +100,14 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## New name and moving (version 0.24)
+## New name and address (version 0.24.1)
 
-Before the domain is connected:
-
-- [ ] The home screen shows "ZekerOnline heet nu De Huisbewaarder" once. After "Begrepen" it stays away. Progress and emergency card are still there.
-- [ ] The app still opens normally from the old icon, and there's no moving screen yet.
-- [ ] A new icon on the home screen is called "Huisbewaarder". Is the name readable?
-- [ ] Do the texts still sound natural with the new name? "Kast met papieren": is it clear what's in there?
-
-After the domain is connected (steps in README, "Connecting dehuisbewaarder.be"):
-
-- [ ] Open the app from the old icon: "We zijn verhuisd" appears, and "Verhuis mee" opens dehuisbewaarder.be with your own numbers in the list.
-- [ ] After "Overzetten": the same progress, emergency card and text size.
-- [ ] Is "Toevoegen aan startscherm" or "App installeren" in the browser menu? Does the new icon open the new address?
-- [ ] An old link to a step, an old printed QR code or address, and www.dehuisbewaarder.be arrive at the right place.
-- [ ] Send one report with the feedback form from the new address. Does it arrive?
-- [ ] iPhone: where does the data end up when the app was opened from a home-screen icon? (Nothing tested yet)
+- [ ] https://dehuisbewaarder.be/ opens the app, with a lock or without a warning in the address bar. http://dehuisbewaarder.be/ and www.dehuisbewaarder.be go to the same address.
+- [ ] Put the app on the home screen from the new address. The icon is called "Huisbewaarder". Is the name readable?
+- [ ] Open the app without internet: does it still work?
+- [ ] Do the texts sound natural with the new name? "Kast met papieren": is it clear what's in there?
+- [ ] Send one report with the feedback form from the new address. Does it arrive? FormSubmit may ask to confirm the new address first.
+- [ ] Send a helper link and copy your data with the QR code: do both open dehuisbewaarder.be?
 
 ## Password manager (version 0.23)
 

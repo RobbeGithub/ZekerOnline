@@ -20,7 +20,7 @@ export function About() {
         <BackLink href="#/" label="Uw huis" />
         <h1 class="h1">Over De Huis­bewaarder</h1>
         <p class="body">
-          De Huisbewaarder helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame. Tot december 2026 heette de app ZekerOnline.
+          De Huisbewaarder helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame.
         </p>
 
         <section class="card">

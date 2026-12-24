@@ -6,7 +6,6 @@ import { merge, unpack, type TransferData, type UnpackResult } from '../transfer
 import { update, useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
-import { NEW_ADDRESS } from '../moving';
 
 /** The receiving side: shows what will change, and only saves after "Overzetten". */
 export function Receive({ payload }: { payload?: string }) {
@@ -30,19 +29,15 @@ export function Receive({ payload }: { payload?: string }) {
         <main class="screen with-nav">
           <div class="note good">
             <Icon name="check" size={22} />
-            <span>{saved.move ? `Klaar, u bent verhuisd. Uw voortgang en noodkaart staan nu op ${NEW_ADDRESS}.` : 'Klaar. Uw voortgang en noodkaart staan nu ook op dit toestel.'}</span>
+            <span>Klaar. Uw voortgang en noodkaart staan nu ook op dit toestel.</span>
           </div>
-          {saved.move && !ios && <NewIcon />}
-          {!saved.move && (
-            <div class="note tip">
-              <Icon name="info" size={22} />
-              <span>
-                Gebruikt u De Huisbewaarder op dit toestel meestal in een andere browser, bijvoorbeeld Brave of Samsung Internet? Daar staan de
-                gegevens nog niet. Gebruik De Huisbewaarder dan voortaan in deze browser, of scan de code opnieuw en open de link in die andere
-                browser.
-              </span>
-            </div>
-          )}
+          <div class="note tip">
+            <Icon name="info" size={22} />
+            <span>
+              Gebruikt u De Huisbewaarder op dit toestel meestal in een andere browser, bijvoorbeeld Brave of Samsung Internet? Daar staan de
+              gegevens nog niet. Gebruik De Huisbewaarder dan voortaan in deze browser, of scan de code opnieuw en open de link in die andere browser.
+            </span>
+          </div>
           {ios && (
             <div class="note tip">
               <Icon name="info" size={22} />
@@ -107,18 +102,17 @@ export function Receive({ payload }: { payload?: string }) {
   return (
     <>
       <main class="screen with-nav">
-        <h1 class="h1">{d.move ? 'Uw gegevens meenemen naar het nieuwe adres?' : 'Gegevens overzetten naar dit toestel?'}</h1>
+        <h1 class="h1">Gegevens overzetten naar dit toestel?</h1>
         <div class="note warn">
           <Icon name="alert" size={22} />
           <span>
-            {d.move
-              ? 'Tikte u net zelf op ‘Verhuis mee’? Zo niet: tik op ‘Niet overzetten’. De Huisbewaarder stuurt u nooit een link om te verhuizen via een bericht of mail.'
-              : 'Kwam deze code van uw eigen gsm, die naast u ligt? Zo niet: tik op ‘Niet overzetten’. De Huisbewaarder stuurt u nooit zo’n code via een bericht of mail.'}
+            Kwam deze code van uw eigen gsm, die naast u ligt? Zo niet: tik op ‘Niet overzetten’. De Huisbewaarder stuurt u nooit zo’n code via een
+            bericht of mail.
           </span>
         </div>
 
         <section class="card left">
-          <h2 class="h3">{d.move ? 'Dit gaat mee' : 'Dit komt op dit toestel'}</h2>
+          <h2 class="h3">Dit komt op dit toestel</h2>
           <ul class="bullets">
             <li>{doneCount} van {MISSIONS.length} opdrachten klaar of niet nodig.</li>
             {d.learned.length > 0 && <li>{d.learned.length} van {TOPICS.length} onderwerpen geleerd in de oefenhoek.</li>}
@@ -155,19 +149,5 @@ export function Receive({ payload }: { payload?: string }) {
       </main>
       <BottomNav />
     </>
-  );
-}
-
-/** After moving on an Android phone: the old icon still opens the old address. */
-function NewIcon() {
-  return (
-    <section class="card">
-      <h2 class="h3">Zet het nieuwe icoon op uw startscherm</h2>
-      <ol class="bullets numbered">
-        <li>Tik in uw browser op de drie puntjes: ⋮</li>
-        <li>Tik op ‘Toevoegen aan startscherm’ of ‘App installeren’.</li>
-        <li>Haal daarna het oude icoon van ZekerOnline weg: houd het ingedrukt, en kies om het te verwijderen.</li>
-      </ol>
-    </section>
   );
 }

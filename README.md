@@ -1,12 +1,14 @@
 # De Huisbewaarder
 
-Called ZekerOnline until December 2026. The repository and some technical names still use the old name.
-
 A free, step-by-step digital safety companion for people who are not tech-savvy. Dutch (Belgium), addressing users as "u".
 
-Live test version: https://robbegithub.github.io/ZekerOnline/ (moving to https://dehuisbewaarder.be/, see [Hosting](#hosting))
+Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
+
+## What's new in 0.24.1
+
+- **https://dehuisbewaarder.be/ is the address of the app.** Everything that was only there for the move from the old address is gone: the moving screen, the note about the new name, and the old name in the texts.
 
 ## What's new in 0.24
 
@@ -302,27 +304,18 @@ src/
 
 ## Hosting
 
-Every push to `main` deploys to https://robbegithub.github.io/ZekerOnline/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
+Every push to `main` deploys to https://dehuisbewaarder.be/ through `.github/workflows/deploy.yml`. Pull requests are type-checked and built by `.github/workflows/check.yml`. On a free GitHub plan, Pages needs a public repository.
 
-### Connecting dehuisbewaarder.be
+The domain dehuisbewaarder.be is registered at Vimexx and connected in the repository's Settings › Pages. No `CNAME` file is needed, because a workflow publishes the site. The DNS records:
 
-Not done yet. **First get version 0.24 or later on every phone that uses the app** (open it once, online): older versions don't know how to move, and can't be updated at the old address afterwards.
+| Name | Type | Value |
+| --- | --- | --- |
+| @ | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records) |
+| www | CNAME | robbegithub.github.io. |
 
-1. GitHub account › Settings › Pages › Add a domain: `dehuisbewaarder.be`. Put the TXT record it shows at the registrar, and verify. Leave that record there: it stops others from using the domain on GitHub.
-2. At the registrar, remove the existing A, AAAA and CNAME records of the domain and of `www` (the registrar's own page), and any `*` record. Then add:
-
-   | Name | Type | Value |
-   | --- | --- | --- |
-   | (the domain itself) | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records) |
-   | (the domain itself) | AAAA | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 (four records) |
-   | www | CNAME | robbegithub.github.io |
-
-3. When the DNS works: repository › Settings › Pages › Custom domain: `dehuisbewaarder.be`. No `CNAME` file is needed, because the site is published by a workflow.
-4. Wait for the certificate (up to a day) and tick **Enforce HTTPS**. Tell nobody the new address before that: on http, a phone keeps its data apart from https.
-5. Check: the new address, `www`, an old link, moving on a phone, and the feedback form (FormSubmit may ask to confirm the new address).
-6. Change the live address in this file, `CLAUDE.md`, `TESTING.md` and `.github/workflows/deploy.yml`.
-
-Never rename the repository while phones still use the old address: it is part of that address. And never let the domain expire.
+- **Enforce HTTPS must stay on.** On http the app can't be saved on a phone, and the browser keeps the data apart from https.
+- **Never let the domain expire.** Someone else could take it over and imitate the app.
+- The repository still has the app's first name (ZekerOnline). Leave `public/hier-woont-de-huisbewaarder.svg` where it is: a phone that saved version 0.24 at the old address looks for that picture, and then shows the way to the new address.
 
 ## Testing
 

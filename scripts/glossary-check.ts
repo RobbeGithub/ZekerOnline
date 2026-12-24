@@ -20,7 +20,7 @@ const ALLOW = new Set(
   `iphone ipad whatsapp google apple microsoft facebook instagram tiktok linkedin samsung oneplus oppo realme kbc belfius ing argenta crelan
   chatgpt claude mistral gemini copilot meta openai anthropic paypal vinted 2dehands netflix proximus telenet orange base digi
   scarlet mobile vikings myproximus chrome edge safari firefox brave outlook gmail hotmail messenger norton mcafee europol
-  europa eu belgie zekeronline huisbewaarder id face touch beller-id ok f4 esc ctrl alt shift cmd option fod bosa mac macos windows
+  europa eu belgie huisbewaarder id face touch beller-id ok f4 esc ctrl alt shift cmd option fod bosa mac macos windows
   smartthings smartscreen myminfin tax-on-web my pension pop imap pin gba payconiq bancontact store play app-store
   whatsapp-groep whatsapp-gesprekken paypal-app iphone-opslag ai-trading ai-modellen facebook-account google-foto
   icloud.com gmail.com outlook.com mygov.be my.itsme.be haveibeenpwned.com bel-me-niet-meer.be bpost

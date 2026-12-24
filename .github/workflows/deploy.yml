@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Every push to main builds the app and puts it online at
-# https://robbegithub.github.io/ZekerOnline/
+# https://dehuisbewaarder.be/
 on:
   push:
     branches: [main]

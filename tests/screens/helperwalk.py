@@ -75,7 +75,7 @@ with sync_playwright() as p:
             if pg.inner_text('h1') != title:
                 problems.append(f'{w} back at: {pg.inner_text("h1")}')
 
-            # The helper opens the link on a phone that never saw ZekerOnline. Nothing may be stored there.
+            # The helper opens the link on a phone that never saw De Huisbewaarder. Nothing may be stored there.
             link = body[body.index('#/helpen'):].split()[0]
             other = b.new_context(viewport={'width': w, 'height': 800}, user_agent=IPHONE)
             hp = other.new_page()

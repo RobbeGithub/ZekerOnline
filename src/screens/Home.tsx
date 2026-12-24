@@ -1,8 +1,7 @@
 import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
-import { isSettled, today, update, useAppState, type AppState } from '../storage';
-import { isOldAddress, NEW_ADDRESS } from '../moving';
+import { isSettled, today, useAppState, type AppState } from '../storage';
 import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
 import { learnedCount, practiceStatus, testStatus } from '../practice';
@@ -65,21 +64,6 @@ export function Home() {
             </a>
           </div>
         </header>
-
-        {!s.renamedSeen && (
-          <section class="card">
-            <h2 class="h3">ZekerOnline heet nu De Huisbewaarder</h2>
-            <p class="body">Het is dezelfde app. Uw voortgang en uw noodkaart staan er nog.</p>
-            {isOldAddress() && (
-              <p class="body">
-                Binnenkort verhuizen we naar een eigen adres: {NEW_ADDRESS}. U leest dan hier hoe u meeverhuist. We sturen u daarover nooit een bericht.
-              </p>
-            )}
-            <button type="button" class="btn secondary" onClick={() => update((st) => ({ ...st, renamedSeen: true }))}>
-              Begrepen
-            </button>
-          </section>
-        )}
 
         <a class="search-entry" href="#/zoeken">
           <Icon name="search" size={24} strokeWidth={2.2} />

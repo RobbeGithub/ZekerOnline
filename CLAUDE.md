@@ -1,6 +1,6 @@
 # Working on De Huisbewaarder
 
-The app was called ZekerOnline until 24 December 2026. The repository, the storage key and the log's older entries still use that name.
+The app was called ZekerOnline until 24 December 2026. Only the repository, the storage key and the log's older entries still use that name.
 
 Notes for Claude, so a new session can pick up where the last one stopped. Read this file first, then `CONTENT.md`, then the latest entries of the project log `claude/safehome-log.md` (claude.ai Project "safeHOME").
 
@@ -26,7 +26,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 - `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/afdrukken/leren/<topic>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/controle/<1-8|klaar>`, `#/tekst`, `#/oefenen/vraag`, `#/vraaghulp/<id>/<step>`, `#/helpen/<id>/<step>/<phone>/<choice>`, `#/noodkaart`, `#/over`…).
 - `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper; `src/components/HelperBlocks.tsx` shows them on a helper's phone, without buttons that act on that phone. **A new block type needs all three.**
 - `src/storage.ts`: state in localStorage key `zekeronline:v1` (never rename it: everyone would lose their progress), merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
-- `src/moving.ts` + `src/screens/Moving.tsx`: the move from the GitHub address to dehuisbewaarder.be. Phones with the app saved can't be updated at the old address once the domain is connected, so test every change here with `tests/screens/movewalk.py`. The steps for connecting the domain are in `README.md` ("Connecting dehuisbewaarder.be"). Never rename the repository: its name is part of the old address.
+- The app lives at https://dehuisbewaarder.be/ (GitHub Pages, domain at Vimexx; DNS and warnings in `README.md`, "Hosting"). Robbe's decision: that address is the baseline, so don't build anything for the old GitHub address. Leave `public/hier-woont-de-huisbewaarder.svg` in place.
 - The name is always "De Huisbewaarder", with a capital D, also in the middle of a sentence. Only the icon on the phone says "Huisbewaarder".
 - `src/search.ts` + `src/content/keywords.ts`: on-device search. New screens go in `SCREENS`, with a test query in `scripts/search-check.ts`.
 - `src/content/senders.ts` + `src/scam.ts`: "Is dit oplichting?" (screens `ScamCheck`, `ScamPaste`, `ScamQuestions`; shared parts in `components/ScamParts.tsx`). Only add an address found on the organisation's own site or an official source. New kinds of messages: first a case in `scripts/scam-check.ts`, then the rule.
@@ -47,7 +47,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 3. The full round of screen tests at 390, 320 and 260 px, once: `bash tests/screens/all.sh` (see "Testing without long waits"). Every line must say `ok`.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
 5. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
-6. Commit as "<version>: <what>" and push to `main`. The deploy workflow runs all checks and then publishes to https://robbegithub.github.io/ZekerOnline/. Check it with `gh run list -R RobbeGithub/ZekerOnline --limit 1`. The shell can't reach github.io; use WebFetch to look at the live site.
+6. Commit as "<version>: <what>" and push to `main`. The deploy workflow runs all checks and then publishes to https://dehuisbewaarder.be/. Check it with `gh run list -R RobbeGithub/ZekerOnline --limit 1`. The shell can't reach the live site, and WebFetch couldn't either on 25 December 2026; the deployment's `environment_url` (`gh api repos/RobbeGithub/ZekerOnline/deployments/<id>/statuses`) shows the address GitHub uses.
 7. Add a dated entry to the project log `claude/safehome-log.md`: what was built, the checks, and what Robbe should check on his phone. Update the version line under "Current status" and the open feature list.
 
 ## Testing without long waits
