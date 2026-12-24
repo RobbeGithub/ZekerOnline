@@ -118,7 +118,8 @@ export function contactsFor(s: AppState): Contact[] {
   ];
   const bank = bankById(s.card.bankId);
   if (bank) {
-    list.push({ name: `${bank.name} fraudelijn (echt)`, tel: toTel(bank.fraud), note: 'Echt nummer van mijn bank, uit ZekerOnline.' });
+    // Some banks use Fraudstop itself: one contact is enough.
+    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraudelijn (echt)`, tel: toTel(bank.fraud), note: 'Echt nummer van mijn bank, uit ZekerOnline.' });
     if (bank.outside) list.push({ name: `${bank.name} fraudelijn buiten kantooruren`, tel: toTel(bank.outside) });
   } else if (s.card.bankPhone.trim()) {
     list.push({ name: `${s.card.bankName.trim() || 'Mijn bank'} (echt)`, tel: toTel(s.card.bankPhone), note: 'Echt nummer van mijn bank.' });
@@ -167,12 +168,12 @@ export function BankApp() {
   const s = useAppState();
   const platform = usePlatform();
   const bank = bankById(s.card.bankId);
-  if (!bank) {
+  if (!bank?.app) {
     return (
       <div class="form">
-        <p class="body">Kies eerst uw bank. Dan tonen we de echte app.</p>
+        {!bank && <p class="body">Kies eerst uw bank. Dan tonen we de echte app.</p>}
         <BankSelect />
-        {s.card.bankId === OTHER_BANK && (
+        {(bank || s.card.bankId === OTHER_BANK) && (
           <p class="body">
             Zoek in de App Store of de Play Store naar de naam van uw bank. Kijk bij de maker: daar moet de naam van uw bank staan.
           </p>

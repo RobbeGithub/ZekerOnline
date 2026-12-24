@@ -6,6 +6,7 @@ WIDTHS = [int(w) for w in (sys.argv[1].split(',') if len(sys.argv) > 1 else ['39
 PDF = '--pdf' in sys.argv
 BASE = 'http://localhost:4173/'
 M = json.load(open('missions.json'))
+T = json.load(open('topics.json'))['topics']
 OVERFLOW_JS = open('overflow_js.txt').read()
 os.makedirs('pdf', exist_ok=True)
 
@@ -45,6 +46,21 @@ with sync_playwright() as p:
                     f = f"pdf/{m['id']}{'-'+opt if opt else ''}.pdf"
                     pg.pdf(path=f, format='A4', prefer_css_page_size=True)
                     pages[f] = len(PdfReader(f).pages)
+        # The topics of "Leren": all together, and one by one
+        for tid in [None] + [t['id'] for t in T]:
+            pg.goto(BASE + '#/afdrukken/leren' + (f'/{tid}' if tid else '')); pg.reload(); pg.wait_for_selector('article.paper', timeout=8000)
+            text = pg.inner_text('article.paper')
+            these = [t for t in T if tid in (None, t['id'])]
+            for t in these:
+                for line in t['lines'] + [t['title'], t['right'], *t['wrong']]:
+                    if line not in text: problems.append((W, 'topic', tid, t['id'], 'missing', line[:50]))
+            if pg.locator('.paper-topic').count() != len(these): problems.append((W, 'topic', tid, 'count'))
+            bad = pg.evaluate(OVERFLOW_JS)
+            if bad: problems.append((W, 'topic', tid, bad))
+            if PDF and W == WIDTHS[0]:
+                f = f"pdf/leren-{tid or 'alles'}.pdf"
+                pg.pdf(path=f, format='A4', prefer_css_page_size=True)
+                pages[f] = len(PdfReader(f).pages)
         ctx.close()
     b.close()
 for x in problems[:30]: print(x)

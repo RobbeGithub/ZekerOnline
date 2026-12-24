@@ -5,6 +5,7 @@ import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Step } from '../content/types';
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { bankById } from '../content/banks';
+import { sourceLines } from '../content/sources';
 import type { GlossaryEntry } from '../content/glossary';
 import { GLOSSARY_BY_ID, splitText } from '../glossary';
 import { useAppState, type AppState } from '../storage';
@@ -49,7 +50,7 @@ function blockTexts(b: Block): string[] {
 }
 
 /** The difficult words in a printout, alphabetically. */
-function termsIn(texts: string[]): GlossaryEntry[] {
+export function termsIn(texts: string[]): GlossaryEntry[] {
   const seen = new Set<string>();
   for (const t of texts)
     splitText(t, (id) => {
@@ -63,9 +64,9 @@ function termsIn(texts: string[]): GlossaryEntry[] {
 }
 
 /** On paper, a difficult word is underlined the first time it appears; the explanation is at the back. */
-const PaperTerms = createContext<Set<string>>(new Set());
+export const PaperTerms = createContext<Set<string>>(new Set());
 
-function PText({ text }: { text: string }) {
+export function PText({ text }: { text: string }) {
   const used = useContext(PaperTerms);
   const parts = splitText(text, (id) => {
     if (used.has(id)) return false;
@@ -309,27 +310,33 @@ function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string;
           </section>
         )}
 
-        {terms.length > 0 && (
-          <section class="paper-section">
-            <h2 class="paper-h2">Moeilijke woorden</h2>
-            <dl class="paper-terms">
-              {terms.map((t) => (
-                <div key={t.id}>
-                  <dt>{t.term}</dt>
-                  <dd>{t.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+        <PaperTermList terms={terms} />
 
-        <PaperFooter beta={mission.checkedOn === null} />
+        <PaperFooter beta={mission.checkedOn === null} sources={sourceLines(mission.id)} />
       </article>
     </PaperTerms.Provider>
   );
 }
 
-export function PaperFooter({ beta }: { beta?: boolean }) {
+/** "Moeilijke woorden", at the back of a printout. */
+export function PaperTermList({ terms }: { terms: GlossaryEntry[] }) {
+  if (terms.length === 0) return null;
+  return (
+    <section class="paper-section">
+      <h2 class="paper-h2">Moeilijke woorden</h2>
+      <dl class="paper-terms">
+        {terms.map((t) => (
+          <div key={t.id}>
+            <dt>{t.term}</dt>
+            <dd>{t.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function PaperFooter({ beta, sources = [] }: { beta?: boolean; sources?: string[] }) {
   return (
     <footer class="paper-foot">
       <p>
@@ -339,6 +346,7 @@ export function PaperFooter({ beta }: { beta?: boolean }) {
         Fraude met uw bank of kaart: bel <strong>{NUMBERS.fraudstop.value}</strong> (Fraudstop), dag en nacht.
       </p>
       {beta && <p>Proefversie: deze uitleg is nog niet op elk toestel getest. Ziet uw scherm er anders uit, kijk dan in de app.</p>}
+      {sources.length > 0 && <p class="paper-small">{sources.join(' ')}</p>}
       <p class="paper-small">ZekerOnline · {appAddress()}</p>
     </footer>
   );
@@ -474,7 +482,7 @@ function PaperBlock({ block, exampleNumber, s }: { block: Block; exampleNumber: 
       );
     case 'bank-app': {
       const bank = bankById(s.card.bankId);
-      return bank ? (
+      return bank?.app ? (
         <p>
           De echte app van {bank.name} heet <strong>{bank.app}</strong>. Zoek die naam in de App Store of de Play Store. Kijk bij de maker: daar moet{' '}
           <strong>{bank.maker}</strong> staan.
@@ -499,7 +507,7 @@ function PaperBlock({ block, exampleNumber, s }: { block: Block; exampleNumber: 
   }
 }
 
-function PaperLink({ label, href }: { label: string; href: string }) {
+export function PaperLink({ label, href }: { label: string; href: string }) {
   if (href.startsWith('#/')) {
     return (
       <p class="paper-link">

@@ -295,6 +295,7 @@ export const schermslot: Mission = {
   changes: [
     'U opent uw gsm voortaan met een code, of met uw vingerafdruk of gezicht. De code blijft altijd de reservesleutel.',
     'Uw gsm gaat vanzelf op slot als u hem even laat liggen.',
+    'De tekst van een bericht verschijnt pas als u uw gsm opent.',
   ],
   needs: ['Uw gsm', 'Een code van 6 cijfers die u kunt onthouden'],
   steps: [
@@ -359,6 +360,22 @@ export const schermslot: Mission = {
         { type: 'p', text: 'Andere merken:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'] },
         { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘vergrendelen’.' },
+      ],
+    },
+    {
+      title: 'Verberg de tekst van uw berichten',
+      blocks: [
+        { type: 'p', text: 'Krijgt u een sms met een code? Dan is die vaak te lezen op uw scherm, ook als uw gsm op slot is. Wie uw gsm in handen heeft, kan ze dan gebruiken.' },
+        { type: 'p', text: 'Met deze instelling ziet u wel dat er een bericht is. De tekst verschijnt pas als u uw gsm opent.' },
+      ],
+      ios: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Toon voorvertoning'] },
+        { type: 'p', text: 'Kies ‘Indien ontgrendeld’.' },
+      ],
+      android: [
+        { type: 'path', items: ['Instellingen', 'Meldingen', 'Meldingen op vergrendelscherm'] },
+        { type: 'p', text: 'Kies de regel die gevoelige inhoud verbergt als uw gsm op slot is. De woorden verschillen per merk. Op een Samsung zoekt u ‘Inhoud verbergen’.' },
+        { type: 'p', text: 'Vindt u het niet? Typ ‘vergrendelscherm’ in het zoekvak van Instellingen. Lukt het ook dan niet, ga dan verder: uw gsm zit al op slot.' },
       ],
     },
     {

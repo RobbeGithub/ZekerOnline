@@ -88,6 +88,8 @@ const CORNER: [RegExp, MenuLine][] = [
 const BOTTOM = /^Tik (rechtsonder|onderaan) op ‘(.+)’$/;
 const capital = (t: string) => (t.startsWith('iPhone') ? t : t[0].toUpperCase() + t.slice(1));
 const TWO = /^(.+?),? of (.+)$/;
+/** One menu line with "of" in it. */
+const WHOLE = ['Zet over of stel iPhone opnieuw in'];
 /** Screens where these lines are tabs at the top. */
 const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveiliging en inloggen'], Google: ['Alle services'] };
 /** Of those screens: the ones with more tabs than fit. */
@@ -96,7 +98,7 @@ const SWIPE = ['Je Google-account beheren'];
 const HEADINGS = ['Inloggen bij Google', 'Je apparaten', 'Je koppelingen met apps en services van derden'];
 
 function forBrand(item: string, brand: Brand): string {
-  const m = item.match(BRANDED) ?? item.match(TWO);
+  const m = WHOLE.includes(item) ? null : (item.match(BRANDED) ?? item.match(TWO));
   return m ? m[brand === 'samsung' ? 1 : 2].replace(/ \(andere merken\)$/, '') : item;
 }
 
@@ -131,7 +133,7 @@ function taps(item: string): MenuLine[][] {
     .split(' › ')
     .flatMap((i) => (/: (aan|uit)$/.test(i) ? [i] : i.split(': ')))
     .map((i) => {
-      const both = i.match(/^(.+?) \(of (.+)\)$/) ?? i.match(TWO);
+      const both = WHOLE.includes(i) ? null : (i.match(/^(.+?) \(of (.+)\)$/) ?? i.match(TWO));
       return both ? [line(both[1]), line(both[2])] : [line(i)];
     });
 }

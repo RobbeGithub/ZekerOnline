@@ -3,6 +3,7 @@ import { MISSIONS_BY_ID, nextMission } from '../content/missions';
 import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
+import { sourceLines } from '../content/sources';
 import { today, update, useAppState } from '../storage';
 import { withoutTodo } from '../checkup';
 import { stepsFor } from '../helper';
@@ -158,6 +159,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
       {mission.checkedOn === null && (
         <p class="beta-note">Proefversie: deze uitleg is nog niet op elk toestel getest.</p>
       )}
+      <Sources lines={sourceLines(mission.id)} />
 
       <div class="actions">
         <button type="button" class="btn primary" onClick={onStart}>
@@ -303,6 +305,19 @@ function StepView(props: {
       />
     </main>
     </GlossaryScope>
+  );
+}
+
+/** Closed at first: who wants to know can look, the others don't have to read it. */
+function Sources({ lines }: { lines: string[] }) {
+  if (lines.length === 0) return null;
+  return (
+    <details class="sources">
+      <summary>Waar komt deze uitleg vandaan?</summary>
+      {lines.map((x) => (
+        <p key={x}>{x}</p>
+      ))}
+    </details>
   );
 }
 

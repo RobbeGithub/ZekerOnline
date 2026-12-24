@@ -533,4 +533,130 @@ export const slimmeToestellen: Mission = {
   checkedOn: null,
 };
 
-export const RAMEN: Mission[] = [updates, schermslot, toestelKwijt, appsOpruimen, computer, browser, wifi, slimmeToestellen];
+export const toestelWeg: Mission = {
+  id: 'toestel-weg',
+  room: 'ramen',
+  title: 'Uw oude gsm of computer wegdoen',
+  minutes: 20,
+  why: [
+    'Op een oude gsm, tablet of computer staan nog uw foto’s, uw berichten en vaak ook uw wachtwoorden. Wie het toestel krijgt, krijgt die mee.',
+    'Foto’s of apps verwijderen is niet genoeg. U moet het hele toestel wissen.',
+  ],
+  changes: ['Het oude toestel wordt helemaal leeg, zoals toen u het kocht.', 'Uw accounts blijven bestaan. Op uw nieuwe toestel verandert er niets.'],
+  needs: ['Het oude toestel, met de lader', 'Uw nieuwe toestel, of een ander toestel dat u gebruikt', 'Het wachtwoord van uw Apple-, Google- of Microsoft-account'],
+  notUsed: 'Ik doe geen toestel weg',
+  choose: {
+    question: 'Welk toestel doet u weg?',
+    options: [
+      { id: 'iphone', label: 'iPhone of iPad' },
+      { id: 'android', label: 'Android-gsm of -tablet', hint: 'Bijvoorbeeld Samsung, Motorola of OnePlus' },
+      { id: 'windows', label: 'Windows-computer', hint: 'Bijvoorbeeld HP, Dell, Lenovo, Acer, Asus' },
+      { id: 'mac', label: 'Mac', hint: 'Een computer van Apple' },
+    ],
+  },
+  steps: [
+    {
+      title: 'Hebt u alles op uw nieuwe toestel?',
+      blocks: [{ type: 'warn', text: 'Wissen kunt u niet ongedaan maken. Kijk dus eerst op uw nieuwe toestel of u alles hebt wat u nodig hebt:' }],
+      byChoice: {
+        iphone: [
+          { type: 'list', items: ['Uw foto’s en contacten staan erop.', 'WhatsApp werkt, met uw oude gesprekken.', 'Uw bankapp en itsme werken.', 'Gebruikt u een authenticator-app? Dan staan al uw accounts ook in die app.'] },
+          { type: 'tip', text: 'Ontbreekt er iets? Maak eerst een back-up van het oude toestel (opdracht ‘Maak een back-up van uw gsm’).' },
+        ],
+        android: [
+          { type: 'list', items: ['Uw foto’s en contacten staan erop.', 'WhatsApp werkt, met uw oude gesprekken.', 'Uw bankapp en itsme werken.', 'Gebruikt u een authenticator-app? Dan staan al uw accounts ook in die app.'] },
+          { type: 'tip', text: 'Ontbreekt er iets? Maak eerst een back-up van het oude toestel (opdracht ‘Maak een back-up van uw gsm’).' },
+        ],
+        windows: [{ type: 'list', items: ['Uw foto’s en documenten staan erop, of op een externe schijf.', 'U kunt uw e-mail lezen.', 'De programma’s die u nodig hebt, werken.'] }],
+        mac: [{ type: 'list', items: ['Uw foto’s en documenten staan erop, of op een externe schijf.', 'U kunt uw e-mail lezen.', 'De programma’s die u nodig hebt, werken.'] }],
+      },
+    },
+    {
+      title: 'Wacht nog een week',
+      blocks: [
+        { type: 'p', text: 'Leg het oude toestel een week in de kast. Hebt u het in die week niet nodig gehad? Dan mag u het wissen.' },
+        { type: 'p', text: 'U vindt deze opdracht dan terug bij de Ramen, op de plaats waar u gebleven was.' },
+        { type: 'tip', text: 'Gebruikt u uw nieuwe toestel al lang? Dan hoeft u niet te wachten. Ga verder.' },
+      ],
+    },
+    {
+      title: 'Haal uw account van het toestel',
+      only: ['android'],
+      blocks: [
+        { type: 'p', text: 'Doe dit op het oude toestel, vóór u het wist. Anders vraagt het na het wissen opnieuw naar uw wachtwoord, en kan de volgende eigenaar het niet gebruiken.' },
+        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: accounts', 'Open de lijst met accounts (soms: ‘Accounts beheren’)', 'Tik op uw Google-account', 'Account verwijderen'] },
+        { type: 'p', text: 'Uw Google-account blijft bestaan. U haalt het alleen van dit toestel.' },
+        { type: 'p', text: 'Staat er ook een Samsung-account in de lijst? Haal dat er ook af.' },
+        { type: 'ok', text: 'uw accounts niet meer in de lijst staan.' },
+      ],
+    },
+    {
+      title: 'Haal de kaartjes eruit',
+      only: ['iphone', 'android'],
+      blocks: [
+        { type: 'p', text: 'Haal de simkaart uit het oude toestel. Met die kaart kan iemand anders bellen met uw nummer.' },
+        { type: 'p', text: 'Vindt u geen simkaart? Dan hebt u misschien een eSIM: die zit vast in het toestel. Kijk of u met uw nieuwe gsm kunt bellen met uw eigen nummer. Lukt dat niet, bel dan eerst uw provider.' },
+      ],
+      byChoice: {
+        android: [{ type: 'p', text: 'Zit er ook een geheugenkaart in? Dat is een kaartje waarop vaak uw foto’s staan. Haal het eruit en houd het zelf.' }],
+      },
+    },
+    {
+      title: 'Wis het toestel',
+      blocks: [{ type: 'p', text: 'Steek het oude toestel in de lader. Kijk goed of u het juiste toestel in uw handen hebt.' }],
+      byChoice: {
+        iphone: [
+          { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Zet over of stel iPhone opnieuw in', 'Wis alle inhoud en instellingen'] },
+          { type: 'p', text: 'Op een iPad staat er ‘iPad’ in plaats van ‘iPhone’.' },
+          { type: 'p', text: 'Het toestel vraagt uw schermcode, en misschien het wachtwoord van uw Apple-account. Dat is in orde: zo weet Apple dat u de eigenaar bent, en gaat ‘Zoek mijn’ uit.' },
+          { type: 'warn', text: 'Ziet u ook ‘Herstel alle instellingen’? Kies dat niet. Dan blijven uw foto’s en apps staan.' },
+          { type: 'ok', text: 'er ‘Hallo’ op het scherm staat, zoals bij een nieuw toestel.' },
+        ],
+        android: [
+          { type: 'p', text: 'Samsung:' },
+          { type: 'path', items: ['Instellingen', 'Algemeen beheer', 'Resetten', 'Fabrieksgegevens herstellen', 'Schuif naar beneden en tik op ‘Resetten’', 'Alles verwijderen'] },
+          { type: 'p', text: 'Andere merken:' },
+          { type: 'path', items: ['Instellingen', 'Systeem', 'Opties voor resetten', 'Alle gegevens wissen (fabrieksinstellingen terugzetten)'] },
+          { type: 'p', text: 'Vindt u het niet? Typ ‘wissen’ of ‘resetten’ in het zoekvak van Instellingen. Het toestel vraagt uw schermcode. Dat is in orde.' },
+          { type: 'ok', text: 'het toestel opnieuw start en vraagt welke taal u wilt, zoals bij een nieuw toestel.' },
+        ],
+        windows: [
+          { type: 'path', items: ['Start', 'Instellingen', 'Systeem', 'Systeemherstel', 'Pc opnieuw instellen'] },
+          { type: 'p', text: 'Windows 10? Daar staat ‘Systeemherstel’ onder ‘Bijwerken en beveiliging’.' },
+          { type: 'p', text: 'Windows stelt u een paar vragen. Kies dit:' },
+          { type: 'list', ordered: true, items: ['‘Alles verwijderen’.', '‘Lokaal opnieuw installeren’.', 'Klik op ‘Instellingen wijzigen’ en zet ‘Gegevens opschonen’ aan. Dan kan niemand uw bestanden nog terughalen.'] },
+          { type: 'tip', text: 'Dat duurt soms enkele uren. Laat de computer in het stopcontact zitten, en zet hem niet uit.' },
+          { type: 'ok', text: 'de computer opnieuw start en vraagt in welk land u woont, zoals bij een nieuwe computer.' },
+        ],
+        mac: [
+          { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Algemeen', 'Zet over of stel opnieuw in', 'Wis alle inhoud en instellingen'] },
+          { type: 'p', text: 'De Wisassistent opent. Hij vraagt het wachtwoord van uw Mac, en misschien dat van uw Apple-account. Dat is in orde.' },
+          { type: 'p', text: 'Ziet u ‘Wis alle inhoud en instellingen’ niet? Dan is uw Mac waarschijnlijk van vóór 2018. Laat hem wissen in een computerwinkel, of vraag hulp in een digibank: bel gratis 1700.' },
+          { type: 'ok', text: 'er ‘Hallo’ op het scherm staat, zoals bij een nieuwe Mac.' },
+        ],
+      },
+    },
+    {
+      title: 'Gaat het toestel niet meer aan?',
+      blocks: [
+        { type: 'p', text: 'Dan kunt u het niet wissen. Maar uw gegevens staan er nog wel op. Geef het toestel dus niet weg, en verkoop het niet.' },
+        { type: 'tip', text: 'Is het wissen gelukt? Dan is deze stap niet voor u. Ga verder.' },
+      ],
+      byChoice: {
+        iphone: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aan krijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
+        android: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aan krijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
+        windows: [{ type: 'p', text: 'Vraag een computerwinkel om de harde schijf eruit te halen. Op die schijf staan al uw bestanden. Houd ze thuis, of laat ze in de winkel stukmaken. De rest van de computer mag naar het recyclagepark.' }],
+        mac: [{ type: 'p', text: 'Vraag in een computerwinkel of ze de Mac nog aan krijgen, of de schijf kunnen vernietigen. Op die schijf staan al uw bestanden. De rest mag naar het recyclagepark.' }],
+      },
+    },
+  ],
+  doneTitle: 'Uw oude toestel is leeg',
+  doneText: [
+    'Nu mag u het toestel weggeven, verkopen of naar het recyclagepark brengen.',
+    'Kijk eens of het oude toestel ook uit uw account is. Dat ziet u in de opdracht ‘Controleer uw Apple- of Google-account’.',
+    'Doet u later nog een toestel weg? Open deze opdracht opnieuw en kies ‘Andere keuze’.',
+  ],
+  checkedOn: null,
+};
+
+export const RAMEN: Mission[] = [updates, schermslot, toestelKwijt, appsOpruimen, computer, browser, wifi, slimmeToestellen, toestelWeg];

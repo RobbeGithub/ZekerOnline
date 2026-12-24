@@ -136,6 +136,12 @@ a.room:hover { border-color: var(--ink-2); }
 .chip.todo { color: var(--grey); background: var(--grey-tint); }
 .chip.soon { color: var(--grey); background: transparent; border: 1px dashed var(--line-2); }
 .beta-note { margin: 4px 0 0; font-size: calc(15px * var(--ts)); color: var(--muted); line-height: 1.4; }
+.sources { font-size: calc(15px * var(--ts)); color: var(--muted); line-height: 1.45; }
+.sources summary { display: flex; align-items: center; min-height: 44px; color: var(--blue); font-size: calc(16px * var(--ts)); cursor: pointer; }
+.sources summary::before { content: '▸'; margin-right: 8px; }
+.sources[open] summary::before { content: '▾'; }
+.sources summary::-webkit-details-marker { display: none; }
+.sources p { margin: 0 0 6px; overflow-wrap: anywhere; }
 
 /* Bottom navigation: the three buttons that are always there */
 .bottom-nav {
@@ -408,6 +414,8 @@ html { overflow-wrap: break-word; }
 .paper-terms { display: flex; flex-direction: column; gap: 8px; }
 .paper-terms dt { font-weight: 700; }
 .paper-terms dd { margin: 0; }
+.paper-options { list-style: none; padding-left: 0 !important; }
+.paper-options li { display: flex; gap: 8px; align-items: flex-start; }
 .paper-foot { border-top: 2px solid #111; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .paper-done { border-top: 1px solid #bbb; padding-top: 12px; }
 /* House overview */

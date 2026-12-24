@@ -184,7 +184,7 @@ export const zoekUzelf: Mission = {
   why: [
     'Wat iedereen over u kan vinden, kunnen oplichters ook vinden. Ze gebruiken het om geloofwaardig te klinken: ‘Goedemiddag mevrouw Peeters, uit Mechelen…’.',
   ],
-  changes: ['U weet wat er over u te vinden is, en vraagt om te wissen wat er niet hoort.', 'U krijgt minder reclame per post en telefoon.'],
+  changes: ['U weet wat er over u te vinden is, en vraagt om te wissen wat er niet hoort.', 'U krijgt minder reclame per post, telefoon en mail.'],
   needs: ['Uw gsm of computer'],
   steps: [
     {
@@ -218,6 +218,14 @@ export const zoekUzelf: Mission = {
         { type: 'link', label: 'Uitleg van de Vlaamse overheid', href: 'https://www.vlaanderen.be/ongewenst-reclamedrukwerk' },
         { type: 'link', label: 'Open bel-me-niet-meer.be', href: 'https://www.bel-me-niet-meer.be' },
         { type: 'tip', text: 'Een sticker ‘Geen reclame’ op uw brievenbus houdt folders tegen die niet op uw naam staan.' },
+      ],
+    },
+    {
+      title: 'Minder reclame in uw mail',
+      blocks: [
+        { type: 'p', text: 'Een nieuwsbrief waarvoor u zich ooit inschreef, bijvoorbeeld van een winkel die u kent? Uitschrijven werkt: de link staat onderaan de mail.' },
+        { type: 'p', text: 'Rommel van onbekenden? Tik nergens op, ook niet op ‘uitschrijven’. Markeer de mail als spam:' },
+        { type: 'list', items: ['Gmail: open de mail, tik op ⋮ rechtsboven, ‘Spam melden’.', 'Outlook: open de mail, tik op ··· , ‘Rapporteren’ of ‘Ongewenste e-mail’.', 'iPhone Mail: veeg de mail naar links, ‘Meer’, ‘Verplaats naar Ongewenst’.'] },
       ],
     },
   ],

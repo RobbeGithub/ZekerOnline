@@ -87,9 +87,11 @@ export const PRACTICE: PracticeQuestion[] = [
   choose('adres-bpost', 1, 'links', {}, 'Welk adres is echt van bpost?',
     'bpost.be', [['bpost-pakket-info.com', 'Daar staan extra woorden bij, en het eindigt op .com.']],
     'Het echte adres is kort: bpost.be. Oplichters plakken er vaak woorden bij, zoals ‘pakket’ of ‘info’.'),
-  choose('adres-netflix', 1, 'links', {}, 'Welk adres is echt van Netflix?',
-    'netflix.com', [['netflix-betaling.com', 'Het woord ‘betaling’ hoort er niet bij.']],
-    'Het echte adres is netflix.com. Typ het zelf in, of open de app. Dan hoeft u geen link te vertrouwen.'),
+  choose('chatbot-brief', 1, 'chatbot', { story: 'U laat een chatbot, zoals ChatGPT, een brief aan uw bank schrijven.' }, 'Wat typt u niet in?',
+    'Mijn rekeningnummer', [
+      ['Dat de brief beleefd moet zijn', 'Dat mag u typen. Het zegt niets over u.'],
+      ['Dat ik een vraag heb over mijn kaart', 'Dat mag u typen, zolang u er geen nummers bij zet.'],
+    ], 'Wat u in een chatbot typt, kan bewaard worden. Laat namen, adressen en nummers weg, en vul ze daarna zelf in.'),
   choose('sirene', 1, 'meekijken', { story: 'U leest iets op het internet. Plots wordt het scherm rood. Er klinkt een sirene, en er staat: ‘VIRUS! Bel meteen dit nummer!’' }, 'Wat doet u?',
     'Ik sluit de pagina en bel niet', [
       ['Ik bel het nummer op het scherm', 'Dan belt u met de oplichters zelf.'],
@@ -247,11 +249,11 @@ export const PRACTICE: PracticeQuestion[] = [
       ['belfius.be.belfius-aanmelden.com', 'Het begint goed, maar alleen het einde telt. Dat is hier belfius-aanmelden.com.'],
       ['belfius-aanmelden.com', 'Het woord ‘aanmelden’ hoort er niet bij.'],
     ], 'Kijk altijd naar het einde van een adres. Daar moet belfius.be staan.'),
-  choose('boete-betalen', 3, 'links', { story: 'U kreeg een echte verkeersboete, met de post. U wilt ze online betalen.' }, 'Waar doet u dat?',
-    'Ik typ zelf justonweb.be in', [
-      ['Via de link in een sms van de politie', 'De politie stuurt nooit een sms om een boete te betalen.'],
-      ['Op boete-betalen-be.com', 'Dat adres is niet van de overheid.'],
-    ], 'Justonweb.be is de echte website voor verkeersboetes. Typ het adres zelf in.'),
+  choose('chatbot-nummer', 3, 'chatbot', { story: 'U vraagt aan een chatbot het telefoonnummer van uw bank. U krijgt meteen een nummer.' }, 'Belt u dat nummer?',
+    'Nee, ik neem het nummer op mijn bankkaart', [
+      ['Ja, want een computer vergist zich niet', 'Een chatbot kan een fout nummer geven, en klinkt dan even zeker.'],
+      ['Ja, en ik vraag of het echt de bank is', 'Een oplichter zegt gewoon ja.'],
+    ], 'Een nummer van een chatbot kan oud of fout zijn. Het juiste staat op uw bankkaart en op uw noodkaart.'),
   choose('itsme-onverwacht', 3, 'codes', { from: 'Vraag in uw app itsme', message: 'Bevestig uw aanmelding bij uw bank.', story: 'U bent op dat moment nergens mee bezig.' }, 'Wat doet u?',
     'Ik weiger', [
       ['Ik bevestig, want de vraag staat in de echte app', 'De app is echt. Maar iemand anders deed die aanvraag, en niet u.'],

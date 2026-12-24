@@ -57,6 +57,7 @@ afgesproken
 afgetroggeld
 afhalen
 afmelden
+afnemen
 afsluiten
 afspraak
 afspreken
@@ -261,6 +262,8 @@ bovenaan
 bpost-pakket-info.com
 bpost.be
 brandverzekering
+breng
+brengen
 brief
 briefje
 brieven
@@ -292,6 +295,7 @@ codes
 codewoord
 collecties
 computer
+computerwinkel
 connecties
 contactadres
 contacten
@@ -357,6 +361,7 @@ dieven
 dingen
 dit
 document
+documenten
 doe
 doelwit
 doen
@@ -388,6 +393,7 @@ dun
 duren
 dus
 duur
+duurt
 dwars
 e-mail
 e-mailadres
@@ -409,6 +415,7 @@ eigenaar
 einde
 eindigen
 eindigt
+elektriciteit
 elk
 elkaar
 elke
@@ -433,6 +440,7 @@ erop
 erover
 ertoe
 ertussen
+eruit
 eruitziet
 ervoor
 euro
@@ -495,6 +503,7 @@ gebeurd
 gebeurde
 gebeuren
 gebeurt
+gebleven
 geblokkeerd
 geboortedatum
 geboortejaar
@@ -517,14 +526,17 @@ gegeven
 gegevens
 gegevensbeheer
 gehackte
+gehad
 geheim
 geheime
 geheimhouding
 geheugen
+geheugenkaart
 geinstalleerd
 gekocht
 gekopieerde
 gekozen
+gekregen
 geld
 gelden
 geldt
@@ -609,6 +621,7 @@ haast
 had
 haken
 halen
+hallo
 hand
 handelen
 handen
@@ -616,6 +629,7 @@ handig
 handtas
 hang
 hangt
+harde
 have
 heb
 hebben
@@ -624,6 +638,7 @@ heeft
 heel
 heet
 heette
+hele
 helemaal
 help
 helpdesk
@@ -677,6 +692,7 @@ ik
 immers
 improve
 inbrekers
+indien
 indienen
 info
 informatie
@@ -733,6 +749,7 @@ kan
 kandidaat
 kans
 kantoor
+kast
 kbc-veilig-online.com
 kbc.be
 keer
@@ -814,6 +831,7 @@ lader
 lage
 lager
 lagere
+land
 lang
 lange
 langer
@@ -849,6 +867,7 @@ lieve
 liever
 liggen
 ligt
+lijken
 lijkt
 lijn
 lijst
@@ -857,6 +876,7 @@ log
 loggen
 logo
 logt
+lokaal
 lokmiddel
 loodgieter
 loopt
@@ -961,6 +981,7 @@ nadat
 nadenkt
 nagemaakt
 nakijken
+namaak-app
 namaak-apps
 namaken
 namen
@@ -1039,6 +1060,8 @@ online
 onmiddellijk
 ons
 onschuldig
+ontbreekt
+ontgrendeld
 ontgrendelen
 onthoud
 onthouden
@@ -1074,6 +1097,7 @@ oplichting
 opnieuw
 oproep
 oproepen
+opschonen
 opschrijven
 opslaan
 opslaat
@@ -1185,6 +1209,7 @@ raadt
 raakt
 raden
 raken
+ramen
 ramp
 rapporteren
 rare
@@ -1194,6 +1219,7 @@ recente
 rechten
 rechtsboven
 reclame
+recyclagepark
 reden
 regel
 regelen
@@ -1206,12 +1232,14 @@ reist
 rekening
 rekeningen
 rekeningnummer
+rekeningnummers
 rekeninguittreksel
 remote
 reserve
 reserverekening
 reservesleutel
 reservesleutels
+resetten
 rest
 resultaat
 reviews
@@ -1231,6 +1259,7 @@ s
 safe
 safeonweb.be
 samen
+samsung-account
 schaam
 schaamt
 schakelaar
@@ -1311,6 +1340,7 @@ steelt
 steken
 stel
 stelen
+stellen
 stelt
 stemwedstrijd
 sterk
@@ -1328,13 +1358,16 @@ straatnaam
 streep
 streepjes
 stuk
+stukmaken
 sturen
 stuur
 stuurde
 stuurt
 support
 systeem
+systeemherstel
 taak
+taal
 taalfouten
 tablet
 tandwiel
@@ -1354,6 +1387,7 @@ telefoonnummer
 telefoonnummers
 telefoons
 telefoontje
+telefoontjes
 telkens
 telt
 tenzij
@@ -1426,6 +1460,7 @@ uitzet
 uitzetten
 unie
 updaten
+uren
 uur
 uw
 uzelf
@@ -1455,6 +1490,8 @@ veranderd
 veranderen
 verandert
 verantwoordelijk
+verbergen
+verbergt
 verbeter
 verbeterde
 verbeteren
@@ -1471,10 +1508,12 @@ verdwijnen
 verdwijnt
 vergeet
 vergeten
+vergissen
 vergrendeld
 vergrendelde
 vergrendelen
 vergrendeling
+vergrendelscherm
 vergrootglas
 verhogen
 verhoog
@@ -1485,6 +1524,7 @@ verjaardag
 verjaardagen
 verkeersboete
 verkocht
+verkoop
 verkoopt
 verkooptelefoontjes
 verkopen
@@ -1500,6 +1540,7 @@ verlopen
 verloren
 vermelding
 vermoedelijke
+vernietigen
 verplaats
 verplicht
 verplichting
@@ -1630,7 +1671,9 @@ week
 weer
 weet
 weg
+wegdoen
 weggeeft
+weggeven
 weggooit
 wegnemen
 weiger
@@ -1661,8 +1704,10 @@ wilt
 winkel
 winst
 wis
+wisassistent
 wissen
 wist
+woont
 woord
 woorden
 worden

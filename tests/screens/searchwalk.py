@@ -2,7 +2,7 @@ import json, sys
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
 QUERIES=['', 'mijn bank belt', 'gsm gestolen', 'sms over een pakje', 'facebook gehackt', 'nieuwe gsm', 'virus op mijn computer', 'card stop', 'identiteitskaart kwijt', 'wachtwoort', 'xyzzy', 'iemand volgt mij', 'Bijzonderlangwoordzonderspatiesdatnergensbestaat']
-st={"v":1,"platform":"android","done":{"email-wachtwoord":"2026-12-20"},"progress":{"bank-nooit":2},"choices":{},"notNeeded":{},"card":{"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""},"seenIntro":True}
+st={"v":1,"platform":"android","done":{"email-wachtwoord":"2026-12-20"},"progress":{"bank-limieten":2},"choices":{},"notNeeded":{},"card":{"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""},"seenIntro":True}
 problems=0; errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

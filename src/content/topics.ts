@@ -16,7 +16,8 @@ import type { WrongOption } from './practice';
  * Sources (24 December 2026): money mules: politie.be (brochure geldezels), Febelfin, Belfius. Blackmail: VRT NWS with the
  * federal police (10 November 2025), Child Focus, Test Aankoop. Romance fraud: FOD Economie through VRT NWS, BNP Paribas
  * Fortis, KBC. One-cent trick: VRT NWS, federal police. Fourteen days to change your mind: FOD Economie.
- * Investment fraud and false friends: the former missions `beleggen` and `nepvrienden`.
+ * Investment fraud, false friends, calls from "the bank", false mails and chatbots: the former missions `beleggen`,
+ * `nepvrienden`, `bank-nooit`, `email-spam` and `ai-nooit`.
  */
 export interface TopicQuestion {
   from?: string;
@@ -58,14 +59,19 @@ export const TOPICS: Topic[] = [
       'U moet snel zijn: ‘vandaag nog’, of ‘binnen 24 uur’.',
       'Na de link moet u betalen, u aanmelden of uw kaartgegevens invullen.',
       'Het einde van het adres klopt niet. Echt is bpost.be. Vals is bpost-pakket-info.com.',
+      'De naam van de afzender klopt, maar zijn adres niet. In een mail tikt u op de naam: dan ziet u het adres.',
     ],
     todo: [
       'Tik niet op de link.',
       'Open zelf de app, of typ zelf het adres van de website in.',
       'Weet u niet of het bericht echt is? Kijk het na bij ‘Is dit oplichting?’.',
+      'Is het vals? Stuur het door naar verdacht@safeonweb.be, en verwijder het daarna.',
     ],
     know: 'Een slotje naast het adres betekent niet dat de website echt is. En soms weet een oplichter echt dat u een hotel boekte of een pakje verwacht.',
-    links: [{ label: 'Open ‘Is dit oplichting?’', href: '#/oplichting' }],
+    links: [
+      { label: 'Open ‘Is dit oplichting?’', href: '#/oplichting' },
+      { label: 'Al iets ingevuld? Wat nu?', href: '#/hulp/link' },
+    ],
     question: {
       from: 'Sms van “uw bank”',
       message: 'Uw bankapp vervalt vandaag. Tik hier om ze te vernieuwen.',
@@ -78,7 +84,7 @@ export const TOPICS: Topic[] = [
       why: 'Is er echt iets met uw bankapp, dan ziet u het in de app zelf. De link in de sms hebt u daar niet voor nodig.',
     },
     missions: ['sms-oproepen', 'browser'],
-    keywords: ['phishing', 'valse sms', 'valse mail', 'valse link', 'pakje', 'boete', 'hotel', 'booking', 'slotje', 'valse website herkennen'],
+    keywords: ['phishing', 'valse sms', 'valse mail', 'valse link', 'pakje', 'boete', 'hotel', 'booking', 'slotje', 'valse website herkennen', 'mail van bank', 'bpost mail', 'afzender', 'link in mail', 'spam'],
   },
   {
     id: 'bijlage',
@@ -94,6 +100,7 @@ export const TOPICS: Topic[] = [
       'Kijk zelf in de app of op de website van het bedrijf of er echt een factuur is.',
       'Kent u de afzender? Bel hem, en vraag of hij het bestand stuurde.',
     ],
+    links: [{ label: 'Toch geopend? Wat nu?', href: '#/hulp/overname' }],
     know: 'Staat er op een factuur een nieuw rekeningnummer? Bel het bedrijf dan altijd eerst, op een nummer dat u al had.',
     question: {
       story: 'U krijgt een mail met een factuur van € 240, van een firma die u niet kent.',
@@ -105,7 +112,7 @@ export const TOPICS: Topic[] = [
       ],
       why: 'U kocht daar niets, dus u hoeft niets na te kijken. Stuur de mail door naar verdacht@safeonweb.be, en verwijder ze daarna.',
     },
-    missions: ['email-spam', 'computer'],
+    missions: ['computer', 'back-up'],
     keywords: ['bijlage', 'factuur', 'valse factuur', 'bestand', 'virus in mail', 'document', 'inhoud inschakelen', 'gedownload'],
   },
   {
@@ -114,17 +121,20 @@ export const TOPICS: Topic[] = [
     how: 'Iemand belt en zegt dat hij van uw bank, van Card Stop of van de politie is. Hij kent uw naam. Soms staat zelfs het echte nummer van uw bank op uw scherm. Er is zogezegd iets mis met uw rekening.',
     signs: [
       'U moet geld overschrijven naar een ‘veilige rekening’.',
-      'De beller vraagt een code, uw pincode of uw kaartlezer.',
+      'De beller vraagt een code of uw pincode, of wil dat u een app installeert.',
       'Iemand zal uw bankkaart bij u thuis komen ophalen.',
       'U mag niet ophangen, of er met niemand over praten.',
     ],
     todo: [
       'Hang op. Dat mag altijd.',
-      'Wacht een minuut.',
+      'Wacht een minuut, of neem een andere telefoon. Soms blijft de oplichter nog even aan de lijn.',
       'Bel zelf uw bank, op het nummer op uw noodkaart of op de achterkant van uw bankkaart.',
     ],
     know: 'Een ‘veilige rekening’ bestaat niet. En niemand van uw bank komt ooit een kaart ophalen.',
-    links: [{ label: 'Bekijk uw noodkaart', href: '#/noodkaart' }],
+    links: [
+      { label: 'Bekijk uw noodkaart', href: '#/noodkaart' },
+      { label: 'Gaf u al iets? Wat nu?', href: '#/hulp/geld' },
+    ],
     question: {
       from: 'Oproep van “de politie”',
       message: '“Wij pakten een dief met uw rekeningnummer op zak. Een agent komt straks uw bankkaart ophalen.”',
@@ -137,7 +147,7 @@ export const TOPICS: Topic[] = [
       why: 'De politie en de bank komen nooit een bankkaart ophalen. Staat er toch iemand aan de deur? Doe niet open, en bel 101.',
     },
     missions: ['noodkaart', 'bank-limieten'],
-    keywords: ['bank belt', 'card stop belt', 'politie belt', 'veilige rekening', 'kaart ophalen', 'spoofing', 'vals nummer'],
+    keywords: ['bank belt', 'bank belde', 'gebeld door bank', 'bellen bank', 'fraudedienst', 'card stop belt', 'politie belt', 'veilige rekening', 'kaart ophalen', 'koerier kaart', 'spoofing', 'vals nummer', 'nummer bank op scherm', 'terugbellen'],
   },
   {
     id: 'codes',
@@ -227,7 +237,7 @@ export const TOPICS: Topic[] = [
       why: 'Een wedstrijd waarvoor u moet inloggen via een link, is een bekende truc. Het account van uw neef is misschien gestolen.',
     },
     missions: ['oplichting', 'whatsapp'],
-    keywords: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd', 'nieuw nummer', 'mama', 'kleinkind', 'nagemaakte stem', 'deepfake', 'profiel melden'],
+    keywords: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd', 'nieuw nummer', 'mama', 'kleinkind', 'nagemaakte stem', 'stem nagemaakt', 'stemkloon', 'deepfake', 'profiel melden'],
   },
   {
     id: 'liefde',
@@ -410,6 +420,34 @@ export const TOPICS: Topic[] = [
     },
     missions: ['lekken', 'delen'],
     keywords: ['chantage', 'afpersing', 'sextortion', 'blote foto', 'naaktfoto', 'dreigen', 'gefilmd', 'webcam', 'camera', 'child focus'],
+  },
+  {
+    id: 'chatbot',
+    title: 'Chatbots en valse AI-apps',
+    how: 'Een chatbot, zoals ChatGPT, lijkt een gesprek met een vriend. Maar het is een dienst van een bedrijf, en wat u typt, kan bewaard worden. In de appwinkels staan ook namaak-apps die op ChatGPT lijken. Ze vragen vaak een duur abonnement.',
+    signs: [
+      'De maker van de app klopt niet. Echt zijn OpenAI (ChatGPT), Google (Gemini), Microsoft (Copilot), Anthropic (Claude) en Mistral AI (Mistral).',
+      'De app vraagt meteen geld, bijvoorbeeld een bedrag per week.',
+    ],
+    todo: [
+      'Kijk in de winkel onder de naam van de app: daar staat de maker.',
+      'Typ geen wachtwoorden, codes of rekeningnummers. Stuur ook geen foto van uw identiteitskaart.',
+      'Hulp nodig bij een brief? Laat namen, adressen en nummers weg. Die vult u daarna zelf in.',
+      'Zoek een telefoonnummer altijd zelf op. Een chatbot kan zich vergissen.',
+    ],
+    know: 'Hebt u al een abonnement op een namaak-app? Zeg het op in de App Store of de Play Store, bij ‘Abonnementen’. Alleen de app verwijderen is niet genoeg.',
+    question: {
+      story: 'U zoekt ChatGPT in de Play Store. Bovenaan staat ‘AI Chat Pro’, van een maker die u niet kent. De eerste week is gratis, daarna betaalt u € 8 per week.',
+      question: 'Wat doet u?',
+      right: 'Ik installeer ze niet',
+      wrong: [
+        w('Ik neem de gratis week, en stop daarna', 'Vergeet u te stoppen, dan betaalt u elke week. En u weet niet wie uw gesprekken leest.'),
+        w('Ik installeer ze, want ze staat in de Play Store', 'Ook in de Play Store staan namaak-apps. Kijk altijd naar de maker.'),
+      ],
+      why: 'De maker van ChatGPT is OpenAI. Staat er een andere naam, dan is het een andere app.',
+    },
+    missions: ['ai-apps'],
+    keywords: ['ai', 'chatbot', 'chatgpt', 'nep app', 'namaak app', 'valse app', 'ai app', 'wat mag ik typen'],
   },
 ];
 

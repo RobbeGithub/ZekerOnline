@@ -60,6 +60,10 @@ function TopicList() {
             </a>
           ))}
         </div>
+        <a class="handoff-link" href="#/afdrukken/leren">
+          <Icon name="printer" size={20} />
+          Liever op papier? Druk alle onderwerpen af
+        </a>
       </main>
       <BottomNav />
     </>
@@ -212,6 +216,10 @@ function TopicScreen({ topic: t }: { topic: Topic }) {
             </div>
           </section>
         )}
+        <a class="handoff-link" href={`#/afdrukken/leren/${t.id}`}>
+          <Icon name="printer" size={20} />
+          Liever op papier? Druk dit onderwerp af
+        </a>
       </main>
       <BottomNav />
     </GlossaryScope>

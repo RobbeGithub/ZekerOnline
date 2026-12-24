@@ -137,7 +137,7 @@ export const itsme: Mission = {
       blocks: [
         { type: 'p', text: 'itsme en MyGov.be werken maar op één gsm. Op een nieuwe gsm installeert u de app opnieuw uit de App Store of de Play Store, en activeert u ze opnieuw. De app legt uit hoe.' },
         { type: 'p', text: 'Zet de app op uw oude gsm daarna uit. Bij MyGov.be: open de app, tik op ‘Profiel’ en kies ‘Verbinding en profiel’ om ze te deactiveren.' },
-        { type: 'tip', text: 'Geeft u uw oude gsm weg of verkoopt u hem? Wis hem eerst helemaal. Dan verdwijnen itsme en MyGov.be ook.' },
+        { type: 'tip', text: 'Geeft u uw oude gsm weg of verkoopt u hem? Wis hem eerst helemaal (opdracht ‘Uw oude gsm of computer wegdoen’, bij de Ramen). Dan verdwijnen itsme en MyGov.be ook.' },
       ],
     },
     {
@@ -172,8 +172,8 @@ export const itsme: Mission = {
 export const overheid: Mission = {
   id: 'overheid',
   room: 'gemeentehuis',
-  title: 'Overheid online: echt of vals?',
-  minutes: 15,
+  title: 'Uw echte overheidspost: My eBox',
+  minutes: 10,
   why: [
     'Valse berichten over een terugbetaling van belastingen, een premie of een boete zijn heel gewoon. Ze zien er officieel uit.',
     'Als u weet waar echte overheidspost staat, herkent u de valse meteen.',
@@ -222,32 +222,6 @@ export const overheid: Mission = {
         { type: 'link', label: 'Over Mijn Burgerprofiel', href: 'https://www.vlaanderen.be/uw-overheid/mijn-burgerprofiel' },
       ],
     },
-    {
-      title: 'Oefen: echt of vals?',
-      blocks: [
-        {
-          type: 'example',
-          from: 'Sms van “FOD Financiën”',
-          message: 'U hebt recht op een terugbetaling van € 247,60. Vul uw bankgegevens in voor 15/12: myminfin-terugbetaling.be',
-          answer: 'scam',
-          explain: 'Een terugbetaling komt vanzelf op de rekening die de overheid al kent. Ze vraagt nooit uw bankgegevens via een link.',
-        },
-        {
-          type: 'example',
-          from: 'Mail van My eBox',
-          message: 'U hebt een nieuw document in uw eBox. Meld u aan op myebox.be om het te lezen.',
-          answer: 'real',
-          explain: 'Zo’n mail vraagt niets van u. Wilt u het document lezen? Typ zelf myebox.be in plaats van op een link te tikken.',
-        },
-        {
-          type: 'example',
-          from: 'Sms van “Politie”',
-          message: 'U reed te snel. Betaal uw boete van € 53 vandaag, anders verdubbelt ze: boete-betalen-be.com',
-          answer: 'scam',
-          explain: 'Een echte verkeersboete komt per brief of in uw eBox, nooit met een link in een sms.',
-        },
-      ],
-    },
   ],
   doneTitle: 'U kent de echte weg',
   doneText: ['Vraagt een brief of bericht ‘van de overheid’ om te betalen, gegevens in te vullen of op een link te tikken? Log zelf in op My eBox, of bel de dienst op het nummer van hun echte website.'],
@@ -278,6 +252,7 @@ export const eid: Mission = {
       blocks: [
         { type: 'p', text: 'Een koper op 2dehands, een ‘werkgever’ die u nooit zag, of een ‘verhuurder’ die vooraf een foto van uw kaart én een selfie vraagt? Dat is identiteitsfraude. Met die foto’s openen ze rekeningen in uw naam.' },
         { type: 'p', text: 'Staat er een foto van uw kaart op uw gsm? Verwijder hem, of zet hem achter een extra slot (opdracht ‘Uw foto’s: wie ziet wat?’, in het Bureau).' },
+        { type: 'link', label: 'Stuurde u al een foto naar iemand? Dit doet u nu', href: '#/hulp/identiteit' },
       ],
     },
     {

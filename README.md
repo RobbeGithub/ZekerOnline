@@ -6,6 +6,16 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.22
+
+- **New mission: "Uw oude gsm of computer wegdoen"** (`toestel-weg`, room Ramen), for an iPhone or iPad, an Android device, a Windows computer and a Mac: is everything on the new device, take your account off, wipe it, and what to do when it no longer turns on.
+- **Steps added to existing missions**, no new ones: hide the text of messages on the lock screen (`schermslot`), know your direct debits (`bank-meldingen`), a company writes that your data leaked (`lekken`), what a passkey is (`email-slot`), less advertising in your mail (`zoek-uzelf`).
+- **Emergency help**: "Iemand heeft een foto van mijn identiteitskaart", with the free check at the National Bank for loans in your name. "Iemand kreeg toegang" now also covers a strange file and files that no longer open.
+- **Seven more banks** (20 in all), with the fraud lines of Febelfin's list of June 2026. For CPH and Europabank the app isn't named, because we couldn't check it.
+- **Every mission says where its explanation comes from**, when it was last checked, and what isn't checked yet: "Waar komt deze uitleg vandaan?", closed at first, and at the bottom of the printout. Content in `src/content/sources.ts`; `npm run check:sources` guards it and names old checks.
+- **Three more missions became topics**, because they teach and don't lock anything: "Wat uw bank nooit vraagt", "Herken valse mails" and "Wat u nooit aan een chatbot geeft". Now 40 missions and 13 topics (new: "Chatbots en valse AI-apps"). Old links and finished missions keep working. "Overheid online: echt of vals?" stays a mission, without the exercise, as "Uw echte overheidspost: My eBox", because it sets something up.
+- **The topics can be printed**, one by one or all together (`#/afdrukken/leren`), with the answers at the very back.
+
 ## What's new in 0.21
 
 - **The practice corner has two parts, each with its own green tick** (`#/oefenen`):

@@ -11,7 +11,7 @@ export const bankMeldingen: Mission = {
     'Met een melding bij elke betaling ziet u een vreemde betaling binnen de minuut, en niet pas weken later op uw rekeninguittreksel.',
     'Hoe sneller u belt, hoe groter de kans dat het geld nog tegengehouden kan worden.',
   ],
-  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.'],
+  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U weet welke bedrijven zelf geld van uw rekening mogen halen.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.'],
   needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren'],
   steps: [
     {
@@ -50,6 +50,24 @@ export const bankMeldingen: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen (soms: ‘Meldingen en Snelle instellingen’)', 'App-meldingen', 'Uw bankapp: aan'] },
         { type: 'p', text: 'Ziet u meteen een lijst met apps, of staat er geen schakelaar? Tik dan op uw bankapp, en zet de meldingen daar aan.' },
         { type: 'tip', text: 'Staat uw bankapp er niet bij? De lijst toont soms alleen de apps van de laatste dagen. Kies dan ‘Alles beheren’ of ‘Alle’.' },
+      ],
+    },
+    {
+      title: 'Kent u al uw domiciliëringen?',
+      blocks: [
+        { type: 'p', text: 'Met een domiciliëring haalt een bedrijf zelf geld van uw rekening, bijvoorbeeld voor uw elektriciteit. Kijk één keer of u ze allemaal kent.' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Zoek ‘Domiciliëringen’', 'Bekijk de lijst'] },
+        { type: 'p', text: 'Vindt u de lijst niet? Vraag ze in uw bankkantoor of aan de klantendienst.' },
+        { type: 'p', text: 'Staat er een bedrijf tussen dat u niet kent?' },
+        {
+          type: 'list',
+          items: [
+            'Vraag uw bank om de domiciliëring te stoppen.',
+            'Ging er al geld weg? U kunt het tot 8 weken later terugvragen aan uw bank. Gaf u nooit toestemming? Dan hebt u 13 maanden.',
+          ],
+        },
+        { type: 'tip', text: 'Hebt u een abonnement bij dat bedrijf? Zeg het dan ook daar op. Alleen de domiciliëring stoppen is niet genoeg.' },
+        { type: 'ok', text: 'u elk bedrijf in de lijst kent.' },
       ],
     },
     {
@@ -129,93 +147,6 @@ export const bankLimieten: Mission = {
   ],
   doneTitle: 'Uw limieten beschermen u',
   doneText: ['Moet u eens een groot bedrag betalen? Verhoog de limiet zelf, in uw bankapp, en zet ze daarna terug.'],
-  checkedOn: null,
-};
-
-export const bankNooit: Mission = {
-  id: 'bank-nooit',
-  room: 'kluis',
-  title: 'Wat uw bank nooit vraagt',
-  minutes: 10,
-  why: [
-    'De meeste bankfraude in België begint met een telefoontje van ‘uw bank’, ‘Card Stop’ of ‘de fraudedienst’. De beller is vriendelijk, weet uw naam en soms zelfs uw rekeningnummer, en heeft haast.',
-    'Er zijn vier dingen die een echte bank nooit vraagt. En er is één manier om veilig terug te bellen.',
-  ],
-  needs: ['10 minuten'],
-  steps: [
-    {
-      title: 'Vier dingen die nooit gebeuren',
-      blocks: [
-        {
-          type: 'list',
-          items: [
-            'Geld overzetten naar een ‘veilige rekening’, ‘een reserverekening’ of ‘uw nieuwe rekening’.',
-            'Codes doorgeven: van uw kaartlezer, uw bankapp, itsme of een sms. Of iets bevestigen in uw app omdat de beller dat vraagt.',
-            'Een app installeren zodat ‘een medewerker kan meekijken’.',
-            'Uw bankkaart of pincode meegeven aan een koerier, of in een envelop steken.',
-          ],
-        },
-        { type: 'warn', text: 'Vraagt iemand een van deze vier? Dan is het oplichting. Hoe echt het ook lijkt.' },
-      ],
-    },
-    {
-      title: 'Het nummer op uw scherm bewijst niets',
-      blocks: [
-        { type: 'p', text: 'Oplichters kunnen een vals nummer laten verschijnen: het echte nummer van uw bank, of zelfs ‘KBC’ of ‘Politie’. Dat heet ‘spoofing’. Ook een sms kan tussen de echte berichten van uw bank verschijnen.' },
-        { type: 'p', text: 'En ze weten vaak al iets over u: uw naam, uw adres, uw bank. Dat komt uit gelekte gegevens. Het bewijst niet dat ze van de bank zijn.' },
-      ],
-    },
-    {
-      title: 'Zo belt u veilig terug',
-      blocks: [
-        { type: 'list', items: ['Haak in. U mag dat altijd, ook midden in een zin.', 'Wacht een minuut, of bel met een ander toestel. Bij sommige vaste telefoons blijft de lijn even open: dan hoort u de oplichter opnieuw.', 'Bel zelf het nummer op de achterkant van uw bankkaart, of op uw noodkaart.', 'Vraag of er echt iets aan de hand is.'] },
-        { type: 'p', text: 'Een echte bankmedewerker vindt dat altijd goed. Een oplichter probeert u aan de lijn te houden: ‘Niet inhaken, anders verliest u alles.’ Dat is het teken.' },
-      ],
-    },
-    {
-      title: 'Oefen: echt of oplichting?',
-      blocks: [
-        {
-          type: 'example',
-          from: 'Oproep, het nummer van uw bank op het scherm',
-          message: '“Hier de fraudedienst. Er zijn verdachte betalingen op uw rekening. Om uw geld te beschermen, zetten we het samen over naar een veilige rekening. Blijf aan de lijn.”',
-          answer: 'scam',
-          explain: 'Een veilige rekening bestaat niet. Het nummer op het scherm kan vals zijn. Haak in en bel zelf terug.',
-        },
-        {
-          type: 'example',
-          from: 'Oproep',
-          message: '“Hier Card Stop. Uw kaart is gekopieerd. Een collega komt ze vanavond bij u ophalen, steek ze in een envelop met uw pincode.”',
-          answer: 'scam',
-          explain: 'Niemand komt ooit uw kaart ophalen. Uw pincode geeft u aan niemand.',
-        },
-        {
-          type: 'example',
-          from: 'Sms van “Bank”',
-          message: 'Uw bankkaart vervalt vandaag. Verleng ze hier om blokkering te voorkomen: bank-kaart-verlengen.be',
-          answer: 'scam',
-          explain: 'Een nieuwe kaart komt vanzelf met de post. Een bank stuurt geen link om iets te ‘verlengen’.',
-        },
-        {
-          type: 'example',
-          from: 'Melding van uw eigen bankapp',
-          message: 'Betaling van € 23,40 met uw kaart bij de supermarkt.',
-          answer: 'real',
-          explain: 'Een melding over een betaling die u zelf deed, zonder link en zonder vraag. Kent u de betaling niet? Open zelf uw bankapp en kijk daar.',
-        },
-      ],
-    },
-    {
-      title: 'Is het toch gebeurd?',
-      blocks: [
-        { type: 'p', text: 'Schaam u niet: oplichters zijn professionals, en het overkomt ook slimme mensen. Snel handelen helpt: soms kan het geld nog tegengehouden worden.' },
-        { type: 'list', items: ['Bel meteen Fraudstop: 078 170 170, of de fraudelijn van uw bank.', 'Doe aangifte bij de politie en vraag het nummer van het pv.'] },
-        { type: 'link', label: 'Er ging iets mis: wat nu?', href: '#/hulp' },
-      ],
-    },
-  ],
-  doneTitle: 'U kent de trucs',
-  doneText: ['Belt iemand ‘van de bank’ en vraagt hij geld, een code of een app? Haak in en bel zelf uw bank, met het nummer op de achterkant van uw kaart. Wie haast maakt, is verdacht.'],
   checkedOn: null,
 };
 
@@ -333,4 +264,4 @@ export const betaalapps: Mission = {
   checkedOn: null,
 };
 
-export const KLUIS: Mission[] = [bankMeldingen, bankLimieten, bankNooit, naamcheck, betaalapps];
+export const KLUIS: Mission[] = [bankMeldingen, bankLimieten, naamcheck, betaalapps];

@@ -1,6 +1,6 @@
 # Screen tests
 
-Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:scam`, `check:checkup`, `check:helper`, `check:practice`, `check:menus`, `check:glossary`) run in CI; these screen tests run by hand before each release.
+Playwright (Python) walk-throughs of the built app at phone widths. They catch text running off the screen, console errors and broken flows. The npm checks (`check:search`, `check:transfer`, `check:scam`, `check:checkup`, `check:helper`, `check:practice`, `check:sources`, `check:menus`, `check:glossary`) run in CI; these screen tests run by hand before each release.
 
 ## Set up once
 
@@ -26,7 +26,7 @@ From the repository root:
 ```
 npm run build
 npx vite preview --port 4173 &      # the tests expect the app at http://localhost:4173/
-npm run test:missions               # writes missions.json and practice.json for the scripts below
+npm run test:missions               # writes missions.json, practice.json and topics.json for the scripts below
 cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py

@@ -5,7 +5,7 @@
  * 3. nothing the check can say calls a message safe or real.
  */
 import { analyse, findLinks, findNumbers, imitates, mainPart, officialName, type FindingKind, type Level } from '../src/scam';
-import { SENDERS, SENDER_BY_ID, SENDER_GROUPS } from '../src/content/senders';
+import { OTHER_OFFICIAL, SENDERS, SENDER_BY_ID, SENDER_GROUPS } from '../src/content/senders';
 import { BANKS } from '../src/content/banks';
 import { MISSIONS } from '../src/content/missions';
 import type { Block } from '../src/content/types';
@@ -41,7 +41,9 @@ for (const s of SENDERS) {
   texts.push(s.never ?? '', s.call ?? '', s.open);
 }
 for (const g of SENDER_GROUPS) for (const id of g.senders) check(Boolean(SENDER_BY_ID[id]), `group ${g.id}: sender ${id} exists`);
-for (const b of BANKS) check(SENDERS.some((s) => s.bankId === b.id), `bank ${b.id} has a sender`);
+// Banks whose web address we haven't seen at the source yet (TESTING.md). The others are in the tap list, or at least recognised.
+const NO_ADDRESS = ['bankdekremer', 'cph', 'europabank'];
+for (const b of BANKS) check(SENDERS.some((s) => s.bankId === b.id) || OTHER_OFFICIAL.some((o) => o.name === b.name) !== NO_ADDRESS.includes(b.id), `bank ${b.id} has a known address`);
 
 /* 2. Messages */
 type Case = [text: string, level: Level, kinds: FindingKind[], sender?: string];

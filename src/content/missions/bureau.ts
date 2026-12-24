@@ -97,60 +97,6 @@ export const aiApps: Mission = {
   checkedOn: null,
 };
 
-export const aiNooit: Mission = {
-  id: 'ai-nooit',
-  room: 'bureau',
-  title: 'Wat u nooit aan een chatbot geeft',
-  minutes: 5,
-  why: [
-    'Een chatbot lijkt een gesprek met een vriend. Maar het is een dienst van een bedrijf, en wat u typt, kan bewaard worden.',
-    'Oplichters gebruiken AI ook: voor valse apps, nepfilmpjes met bekende Belgen en zelfs nagemaakte stemmen.',
-  ],
-  needs: ['5 minuten'],
-  steps: [
-    {
-      title: 'Dit typt u nooit in een chatbot',
-      blocks: [
-        {
-          type: 'list',
-          items: [
-            'Een foto of scan van uw identiteitskaart of paspoort.',
-            'Uw rekeningnummer, bankkaart of codes.',
-            'Wachtwoorden.',
-            'Privézaken van anderen, zoals de ziekte van een buur.',
-          ],
-        },
-        { type: 'tip', text: 'Wilt u hulp bij een brief? Laat namen, adressen en nummers weg. Die vult u daarna zelf in.' },
-      ],
-    },
-    {
-      title: 'Valse AI-apps',
-      blocks: [
-        { type: 'p', text: 'In de appwinkels staan namaak-apps met namen als ‘ChatGPT AI Chat Pro’. Ze vragen vaak een duur abonnement.' },
-        { type: 'p', text: 'Kijk in de winkel onder de naam van de app bij de maker: OpenAI (ChatGPT), Google (Gemini), Microsoft (Copilot), Anthropic (Claude) of Mistral AI (Mistral). Is de maker iemand anders? Installeer ze niet.' },
-        { type: 'tip', text: 'Hebt u al zo’n abonnement? Zeg het op in de App Store of de Play Store, bij ‘Abonnementen’.' },
-      ],
-    },
-    {
-      title: 'Nepfilmpjes en nagemaakte stemmen',
-      blocks: [
-        { type: 'p', text: 'Met AI kunnen oplichters filmpjes maken waarin een bekende Belg een belegging aanprijst. En ze kunnen de stem van uw kind of kleinkind namaken, uit een filmpje op sociale media.' },
-        {
-          type: 'example',
-          from: 'Oproep, onbekend nummer',
-          message: '“Oma, ik ben het! Ik heb een ongeluk gehad, ik heb dringend geld nodig voor de advocaat. Zeg niets tegen mama.”',
-          answer: 'scam',
-          explain: 'Haast, geheimhouding en geld: drie alarmbellen. Haak in en bel uw kleinkind of zijn ouders zelf. Vraag naar uw familiecodewoord.',
-        },
-        { type: 'p', text: 'Hebt u nog geen familiecodewoord? Dat maakt u in de opdracht ‘Leer de regels tegen oplichting’.' },
-      ],
-    },
-  ],
-  doneTitle: 'U gebruikt AI met verstand',
-  doneText: ['Hoe echt een stem of filmpje ook lijkt: bij geld en haast belt u zelf terug.'],
-  checkedOn: null,
-};
-
 export const fotoCloud: Mission = {
   id: 'foto-cloud',
   room: 'bureau',
@@ -276,4 +222,4 @@ export const locatie: Mission = {
   checkedOn: null,
 };
 
-export const BUREAU: Mission[] = [aiApps, aiNooit, fotoCloud, locatie];
+export const BUREAU: Mission[] = [aiApps, fotoCloud, locatie];

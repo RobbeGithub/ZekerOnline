@@ -49,9 +49,16 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Bel-me-niet-meer list, Robinson list | vlaanderen.be (ongewenste telefoonoproepen, ongewenst reclamedrukwerk) |
 | FSMA warnings and search | fsma.be |
 | Child Focus 116 000, free, day and night | childfocus.be (checked through better-internet-for-kids.europa.eu, 24 December 2026) |
-| The facts in the 12 topics of the practice corner | The sources at the top of `src/content/topics.ts` |
+| The facts in the 13 topics of the practice corner | The sources at the top of `src/content/topics.ts` |
 | KBO Public Search and ConsumerConnect | economie.fgov.be |
 | Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
+| Fraud lines of the seven banks added in 0.22 (Bank de Kremer, Bank Van Breda, CPH, Deutsche Bank, Europabank, MeDirect, Nagelmackers) | Febelfin's list of June 2026 (24 December 2026). **Not yet compared with the banks' own websites** |
+| Apps of CPH and Europabank: name and maker (not in the app yet). Bank de Kremer: the App Store page itself (name and maker come from a list of apps) | The bank's own website |
+| Web addresses of Bank de Kremer, CPH and Europabank (not in the scam check yet, see `NO_ADDRESS` in `scripts/scam-check.ts`) | The bank's own website |
+| Direct debits: 8 weeks to get the money back, 13 months without permission | wikifin.be (24 December 2026) |
+| Loans in your name: free, with itsme or an eID card reader, at the National Bank. **The Dutch page behind the button was found through the English one, not opened** | nbb.be, vlaanderen.be (24 December 2026) |
+| A company must tell people about a leak that is a high risk for them | commission.europa.eu (24 December 2026) |
+| Passkeys: "toegangssleutel" (Google), "wachtwoordsleutel" (Microsoft), and the warning about devices of others | support.google.com, microsoft.com (24 December 2026) |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin). All 13 match Febelfin's newer list, file of June 2026 (checked 24 December 2026) |
 | Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com, myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
 | The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
@@ -93,10 +100,24 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Old devices, sources and printed topics (version 0.22)
+
+- [ ] "Uw oude gsm of computer wegdoen": read it for your own kind of phone. Is the order clear? **Don't tap the last button of the wiping menu.**
+- [ ] Android, look only: does searching for "accounts" in Instellingen bring up the list, and does it say "Account verwijderen"? Is the wiping menu called "Alle gegevens wissen (fabrieksinstellingen terugzetten)"? Samsung: Algemeen beheer › Resetten › Fabrieksgegevens herstellen
+- [ ] iPhone, look only: Instellingen › Algemeen › "Zet over of stel iPhone opnieuw in" › "Wis alle inhoud en instellingen"
+- [ ] Windows 11, look only: Systeem › Systeemherstel › "Pc opnieuw instellen", and Windows 10: is it called "Systeemherstel" there too?
+- [ ] Android: Instellingen › Meldingen › "Meldingen op vergrendelscherm": what is the choice that hides the text called, word for word? The app describes it, because the words weren't confirmed (OnePlus, Samsung)
+- [ ] iPhone: Instellingen › Meldingen › "Toon voorvertoning" or "Toon voorvertoningen"? And "Indien ontgrendeld"?
+- [ ] Your bank app: is there a list of direct debits, and is it called "Domiciliëringen"?
+- [ ] "Er ging iets mis" › "Iemand heeft een foto van mijn identiteitskaart": are the steps clear, and does the button open the National Bank in Dutch?
+- [ ] "Waar komt deze uitleg vandaan?" on the first screen of a mission: easy to open, and easy to ignore?
+- [ ] "Leren" now has 13 topics. Who had all 12 needs one more for the green tick
+- [ ] Print one topic, and look at the preview of all topics (about 12 pages)
+
 ## Practice corner: "Leren" and "Oefenen" (version 0.21)
 
-- [ ] Read all 12 topics. Is every line clear, and do you agree with the advice?
-- [ ] Is the right answer to each of the 12 questions clear from the text above it?
+- [ ] Read all 13 topics. Is every line clear, and do you agree with the advice?
+- [ ] Is the right answer to each of the 13 questions clear from the text above it?
 - [ ] After an answer: is the explanation in view, and is "Volgend onderwerp" easy to find?
 - [ ] The buttons in the topics: FSMA, KBO, ConsumerConnect and facebook.com/hacked open; "Bel Child Focus" shows 116000 and "Bel Tele-Onthaal" shows 106 (don't call)
 - [ ] The home screen shows how far both parts are. A green tick you already had for the test is still there
@@ -288,11 +309,12 @@ Tick a box with the date when the mission works on that kind of phone. The first
 | 7 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 |  | Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
 |  | Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |
-| 12 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
+| 11 | Voordeur | Bescherm uw gsm-nummer (`gsm-nummer`) |  | yes | | | |
 |  | Voordeur | Is uw e-mailadres gelekt? (`lekken`) |  | yes | | | |
 | 4 | Ramen | Houd uw gsm up-to-date (`updates`) |  | yes | | | |
 | 5 | Ramen | Zet een slot op uw gsm (`schermslot`) |  | yes | | | |
 |  | Ramen | Bescherm uw gsm tegen verlies en diefstal (`toestel-kwijt`) |  | yes | | | |
+|  | Ramen | Uw oude gsm of computer wegdoen (`toestel-weg`) | iPhone of iPad, Android, Windows, Mac | yes | | | |
 |  | Ramen | Ruim apps op die u niet kent (`apps-opruimen`) |  | yes | | | |
 |  | Ramen | Maak uw computer veilig (`computer`) | Windows, Mac |  | | | |
 |  | Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
@@ -300,23 +322,20 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Ramen | Slimme toestellen in huis (`slimme-toestellen`) |  |  | | | |
 | 8 | Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
 | 9 | Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
-| 10 | Kluis | Wat uw bank nooit vraagt (`bank-nooit`) |  |  | | | |
 |  | Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
 |  | Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
 | 3 | Brievenbus en telefoon | Leer de regels tegen oplichting (`oplichting`) |  |  | | | |
-| 11 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
+| 10 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
 |  | Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
-|  | Brievenbus en telefoon | Herken valse mails (`email-spam`) |  |  | | | |
 |  | Woonkamer | Zet Facebook goed in (`facebook`) |  |  | | | |
 |  | Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |
 |  | Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
 |  | Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
 |  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Claude, Mistral, Meta AI, Een andere |  | | | |
-|  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
 |  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |
 |  | Bureau | Wie weet waar u bent? (`locatie`) |  | yes | | | |
 |  | Gemeentehuis | Uw digitale sleutel: itsme of MyGov.be (`itsme`) | itsme, MyGov.be, Allebei, Geen van beide |  | | | |
-|  | Gemeentehuis | Overheid online: echt of vals? (`overheid`) |  |  | | | |
+|  | Gemeentehuis | Uw echte overheidspost: My eBox (`overheid`) |  |  | | | |
 |  | Gemeentehuis | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
 |  | Zolder | Ruim oude accounts op (`oude-accounts`) |  | yes | | | |
 |  | Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |

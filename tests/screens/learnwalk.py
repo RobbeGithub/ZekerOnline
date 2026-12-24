@@ -88,6 +88,11 @@ with sync_playwright() as p:
                 pg.goto(BASE + '#/'); pg.goto(BASE + f'#/missie/{mission}'); pg.wait_for_timeout(60)
                 if pg.inner_text('h1') != title: bad(f'old link {mission}: {pg.inner_text("h1")}')
                 need('geleerd', f'old tick {mission}')
+            for h, href in (('#/oefenen/leren', '#/afdrukken/leren'), (f'#/oefenen/leren/{T[0]["id"]}', f'#/afdrukken/leren/{T[0]["id"]}')):
+                pg.goto(BASE + h); pg.wait_for_selector(f'a.handoff-link[href="{href}"]')
+                pg.click('a.handoff-link'); pg.wait_for_selector('article.paper'); scan(f'print {href}')
+                pg.locator('a.back').first.click(); pg.wait_for_timeout(60)
+                if not pg.url.endswith(h): bad(f'print {href}: back goes to {pg.url}')
             pg.goto(BASE + '#/oefenen/leren/bestaat-niet'); pg.wait_for_timeout(60)
             if pg.locator('.topic-row').count() != len(T): bad('an unknown topic should open the list')
             print(w, size, len(T), 'topics')

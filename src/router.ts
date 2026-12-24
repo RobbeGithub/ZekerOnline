@@ -15,6 +15,7 @@ export type Route =
   | { name: 'receive'; payload?: string }
   | { name: 'card' }
   | { name: 'print'; id: string }
+  | { name: 'printtopics'; topic?: string }
   | { name: 'overview' }
   | { name: 'checkup'; step?: string }
   | { name: 'textsize' }
@@ -50,6 +51,8 @@ export function parseRoute(hash: string): Route {
     case 'ontvang':
       return { name: 'receive', payload: second };
     case 'afdrukken':
+      // #/afdrukken/leren, #/afdrukken/leren/bijlage
+      if (second === 'leren') return { name: 'printtopics', topic: third };
       if (second && Object.prototype.hasOwnProperty.call(MOVED, second)) return { name: 'practice', step: 'leren', topic: MOVED[second] };
       return second ? { name: 'print', id: second } : { name: 'overview' };
     case 'overzicht':

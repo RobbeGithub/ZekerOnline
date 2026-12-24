@@ -26,14 +26,14 @@ with sync_playwright() as p:
         B.on('pageerror', lambda e: errors.append(str(e)))
         B.goto(url); B.wait_for_timeout(600)
         t=B.inner_text('main')
-        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','11 van 42','stap 3']:
+        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','10 van 40','stap 3']:
             if must not in t: problems+=1; print(w,'receive missing',must)
         if B.evaluate(JS): problems+=1; print(w,'overflow receive', B.evaluate(JS))
         if w==320: B.screenshot(path='v8_receive.png', full_page=True)
         B.click('button:has-text("Overzetten") >> nth=0'); B.wait_for_timeout(300)
         if '/ontvang/' in B.url: problems+=1; print(w,'payload still in url')
         got=json.loads(B.evaluate("localStorage.getItem('zekeronline:v1')"))
-        if got['card']['helperName']!='Jan Peeters' or len(got['done'])!=10 or got['progress'].get('whatsapp')!=2 or not got['seenIntro']: problems+=1; print(w,'stored wrong',got)
+        if got['card']['helperName']!='Jan Peeters' or len(got['done'])!=9 or not got['practice']['learned'].get('bank') or got['progress'].get('whatsapp')!=2 or not got['seenIntro']: problems+=1; print(w,'stored wrong',got)
         B.click('a.btn.primary'); B.wait_for_timeout(400)
         if B.inner_text('h1')!=step_title: problems+=1; print(w,'opened step',B.inner_text('h1'),'expected',step_title)
         # back button shouldn't bring the payload back

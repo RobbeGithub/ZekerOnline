@@ -56,7 +56,6 @@ export const FIRST_RUN: string[] = [
   'email-slot',
   'bank-meldingen',
   'bank-limieten',
-  'bank-nooit',
   'whatsapp',
   'gsm-nummer',
 ];

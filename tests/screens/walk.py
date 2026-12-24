@@ -41,6 +41,11 @@ with sync_playwright() as p:
             page.goto(BASE + '#/')
             page.evaluate(f"localStorage.setItem('zekeronline:v1', {json.dumps(state(platform))})")
             page.goto(BASE + f'#/missie/{mid}'); page.reload(); page.wait_for_selector('h1')
+            # where the explanation comes from: closed at first, and readable when opened
+            page.click('details.sources summary')
+            over = page.evaluate(OVERFLOW_JS)
+            if over: problems.append(f'{platform} {mid} OVERFLOW in the sources: {over}')
+            if len(page.inner_text('details.sources')) < 60: problems.append(f'{platform} {mid} no sources')
             page.click('text=Ik begin')
             page.wait_for_timeout(50)
             options = page.evaluate("""() => [...document.querySelectorAll('button.choice')].map(b => b.innerText.split('\\n')[0])""")
@@ -97,6 +102,24 @@ with sync_playwright() as p:
             if page.inner_text('h1') in (label, 'Er ging iets mis. Wat is er gebeurd?') or not page.locator('.actions-list, .btn.primary').count():
                 problems.append(f'situation "{label}": {href} opens nothing')
     print('emergency situations', n)
+
+    # every bank: the emergency card and the step about the bank's own app
+    page.goto(BASE + '#/'); page.wait_for_selector('h1')
+    one = json.loads(state('android')); one['progress'] = {'bank-meldingen': 0}
+    page.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(one))
+    page.goto(BASE + '#/missie/bank-meldingen'); page.reload(); page.wait_for_selector('select')
+    banks = page.eval_on_selector_all('select option', 'os => os.map(o => [o.value, o.textContent]).filter(o => o[0])')
+    for bank, name in banks:
+        one['card']['bankId'] = bank
+        for route in ('#/missie/bank-meldingen', '#/noodkaart'):
+            page.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(one))
+            page.goto(BASE + route); page.reload(); page.wait_for_selector('h1')
+            text = page.inner_text('main')
+            over = page.evaluate(OVERFLOW_JS)
+            if over: problems.append(f'OVERFLOW for bank {bank} on {route}: {over}')
+            if 'undefined' in text: problems.append(f'bank {bank} on {route}: undefined')
+            if route == '#/noodkaart' and bank != 'andere' and name not in text: problems.append(f'bank {bank}: not on the card')
+    print('banks', len(banks))
     b.close()
 
 print('width', WIDTH, 'runs', len(stats))

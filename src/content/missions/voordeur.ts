@@ -221,6 +221,15 @@ export const emailSlot: Mission = {
       },
     },
     {
+      title: 'Vraagt uw gsm om een ‘toegangssleutel’ te maken?',
+      blocks: [
+        { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Een ander woord is passkey. Daarmee meldt u zich aan met uw vinger, uw gezicht of uw schermcode, zonder wachtwoord.' },
+        { type: 'p', text: 'Mag u ja zeggen? Ja, op uw eigen gsm. Een toegangssleutel werkt niet op een valse website. Zo kan een oplichter hem niet van u afnemen.' },
+        { type: 'warn', text: 'Maak er geen op een toestel van iemand anders, of op een toestel waarvan iemand anders de code kent. Wie dat toestel kan openen, kan dan ook in uw account.' },
+        { type: 'tip', text: 'Het hoeft niet. Krijgt u de vraag niet, of wilt u het liever niet? Ga dan gewoon verder.' },
+      ],
+    },
+    {
       title: 'Bewaar uw reservecodes op papier',
       blocks: [
         { type: 'p', text: 'Reservecodes zijn eenmalige sleutels, voor als uw gsm kwijt of stuk is. Schrijf ze over en steek ze in uw envelop met reservesleutels thuis.' },
@@ -555,6 +564,25 @@ export const lekken: Mission = {
         { type: 'p', text: 'U krijgt dan gratis een mail als uw adres in een nieuw lek opduikt.' },
         { type: 'warn', text: 'Ook zo’n mail kan vals zijn. Klik dus niet op de link in de mail, maar open zelf haveibeenpwned.com om te kijken.' },
         { type: 'ok', text: 'u weet of uw adres gelekt is, en de belangrijkste gelekte wachtwoorden veranderd zijn.' },
+      ],
+    },
+    {
+      title: 'Een bedrijf schrijft: ‘Uw gegevens zijn gelekt’',
+      blocks: [
+        { type: 'p', text: 'Zo’n bericht kan echt zijn: een bedrijf moet u verwittigen als een lek gevaarlijk is voor u. Maar oplichters sturen het ook. Tik dus niet op een link in het bericht. Open zelf de website van het bedrijf, en kijk of het lek daar ook staat.' },
+        { type: 'p', text: 'Is het echt? Kijk wat er gelekt is:' },
+        {
+          type: 'list',
+          items: [
+            'Uw wachtwoord: verander het bij dat bedrijf, en overal waar u het nog gebruikt.',
+            'Uw bankkaart: bel Fraudstop, 078 170 170, en kijk uw betalingen na.',
+            'Uw rekeningnummer: kijk een paar maanden lang of er geen vreemde betalingen op uw rekening staan.',
+            'Een kopie van uw identiteitskaart: volg de stappen achter de knop hieronder.',
+            'Uw naam, adres of telefoonnummer: die kunt u niet veranderen. Verwacht wel valse berichten en telefoontjes van mensen die veel over u weten.',
+          ],
+        },
+        { type: 'link', label: 'Er is een kopie van mijn identiteitskaart gelekt', href: '#/hulp/identiteit' },
+        { type: 'tip', text: 'Nog geen bericht gekregen? Dan hoeft u nu niets te doen. U vindt deze stap later terug.' },
       ],
     },
   ],

@@ -42,6 +42,10 @@ Topics ("Leren") are in `src/content/topics.ts`, questions ("Oefenen") in `src/c
 
 Every mission can be printed (`src/screens/PrintMission.tsx`). Write instructions that work on paper too: "Lees elk bericht en kies: echt, of oplichting?" rather than "Tik op wat u denkt". Steps about the person's own phone ("tik op Instellingen") are fine: they follow those on the phone.
 
+## Sources
+
+Every mission has an entry in `src/content/sources.ts`: which sources were really used, the day it was last compared with them, and what isn't checked yet. The app shows it on the first screen of the mission and on paper. Changed or checked a mission? Change the entry too. Never name a source you didn't use, and never move the date without checking. `npm run check:sources` fails on a mission without an entry, and names the checks that are more than six months old.
+
 ## Search
 
 People search in their own words. Add everyday words, brand names and problem descriptions to `MISSION_KEYWORDS` in `src/content/keywords.ts`, and a real query to `scripts/search-check.ts`.
@@ -50,4 +54,4 @@ People search in their own words. Add everyday words, brand names and problem de
 
 - A new block type needs a screen version (`src/components/Blocks.tsx`), a paper version (`PaperBlock` in `src/screens/PrintMission.tsx`) and a version for a helper's phone (`src/components/HelperBlocks.tsx`).
 - No regex lookbehind (`(?<=`, `(?<!`): iOS 15 can't parse it and the whole app would fail to load. CI checks the build for it.
-- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:menus`, `npm run check:glossary`.
+- Before pushing: `npm run build`, `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:sources`, `npm run check:menus`, `npm run check:glossary`.

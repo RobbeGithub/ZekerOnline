@@ -481,6 +481,11 @@ export const GROUP_BY_ID: Record<string, SenderGroup> = Object.fromEntries(SENDE
 /** Official, but not in the tap list: only recognised in a pasted message. */
 export const OTHER_OFFICIAL: { name: string; sites: string[] }[] = [
   { name: 'Safeonweb', sites: ['safeonweb.be'] },
+  // Four smaller banks (24 December 2026): nagelmackers.be from its own pages, the others from the bank's own details in the App Store.
+  { name: 'Nagelmackers', sites: ['nagelmackers.be'] },
+  { name: 'Deutsche Bank', sites: ['deutschebank.be'] },
+  { name: 'MeDirect', sites: ['medirect.be'] },
+  { name: 'Bank Van Breda', sites: ['bankvanbreda.be'] },
   { name: 'de federale overheid', sites: ['belgium.be', 'fgov.be', 'fed.be'] },
 ];
 

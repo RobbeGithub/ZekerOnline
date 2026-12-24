@@ -97,7 +97,7 @@ for (const { where, path } of drawn) {
       check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
         check(text.toLowerCase().includes(t.label.toLowerCase()), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || t.label === 'Zet toegangscode aan' || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
+        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || ['Zet toegangscode aan', 'Zet over of stel iPhone opnieuw in'].includes(t.label) || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
       }
     }
   }

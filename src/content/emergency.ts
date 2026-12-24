@@ -82,14 +82,35 @@ export const SITUATIONS: Situation[] = [
     ],
   },
   {
+    id: 'identiteit',
+    label: 'Iemand heeft een foto van mijn identiteitskaart',
+    actions: [
+      { ...fraudstop, text: `Gaf u ook een code, uw bankkaart of uw bankgegevens? Bel meteen Fraudstop: ${NUMBERS.fraudstop.value}` },
+      { text: 'Stuurde u de foto zelf? Stuur niets meer, en bewaar de berichten', note: 'Maak schermafbeeldingen van het gesprek, het profiel en het telefoonnummer. Dat is uw bewijs. Blokkeer die persoon daarna.' },
+      { text: 'Doe aangifte bij de politie', note: 'Met die foto kan iemand zich voordoen als u. Bewaar het nummer van uw aangifte. Krijgt u later een rekening voor iets dat u niet kocht? Dan toont u daarmee dat iemand uw kaart misbruikt. Vraag ook of u beter een nieuwe kaart neemt.' },
+      { text: 'Verwittig uw bank', note: 'Vraag om extra op te letten. Gebruik het nummer op uw bankkaart, of ga naar uw kantoor.' },
+      {
+        // nbb.be and vlaanderen.be, 24 December 2026: free, with itsme or an eID card reader.
+        text: 'Kijk of er een lening op uw naam staat',
+        note: 'De Nationale Bank houdt een lijst bij van alle leningen: de Centrale voor kredieten aan particulieren. U kijkt gratis na wat er op uw naam staat, met itsme of met uw identiteitskaart en een kaartlezer. Doe dat over een paar maanden nog eens.',
+        links: [{ label: 'Open de uitleg van de Nationale Bank', href: 'https://www.nbb.be/nl/kredietcentrales/ckp/raadplegen/info-voor-particulieren/de-ckp-raadplegen' }],
+      },
+      noShame,
+    ],
+  },
+  {
     id: 'overname',
-    label: 'Iemand kreeg toegang tot mijn computer of gsm',
+    label: 'Iemand kreeg toegang tot mijn computer of gsm, of ik opende een vreemd bestand',
     actions: [
       { text: 'Zet het internet uit op dat toestel', note: 'Gsm of tablet: zet wifi en mobiele data uit. Computer: zet wifi uit en trek de internetkabel uit.' },
       {
         ...fraudstop,
         text: `Deed u bankzaken op dat toestel? Bel Fraudstop: ${NUMBERS.fraudstop.value}`,
         note: `Bel met een andere telefoon. Hebt u er geen? Bellen lukt ook zonder internet. ${fraudstop.note}`,
+      },
+      {
+        text: 'Gaan uw bestanden niet meer open, en vraagt iemand geld? Betaal niet',
+        note: 'Ook wie betaalt, krijgt zijn bestanden vaak niet terug. Doe aangifte bij de politie. Hebt u een back-up op een externe schijf? Sluit die schijf nog niet aan: eerst moet de computer schoon zijn.',
       },
       { text: 'Laat het toestel nakijken', note: 'Bel gratis 1700 voor een digibank in uw buurt, of vraag iemand die u vertrouwt.', tel: NUMBERS.digibank.tel },
       { text: 'Verander daarna uw wachtwoorden', note: 'Doe dat vanaf een ander toestel dat u vertrouwt.' },

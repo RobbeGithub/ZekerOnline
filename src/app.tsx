@@ -15,6 +15,7 @@ import { useAppState } from './storage';
 import { GlossaryProvider } from './components/Glossary';
 import { Glossary } from './screens/Glossary';
 import { PrintMission } from './screens/PrintMission';
+import { PrintTopics } from './screens/PrintTopics';
 import { Overview } from './screens/Overview';
 import { Checkup } from './screens/Checkup';
 import { TextSizeScreen } from './screens/TextSize';
@@ -57,6 +58,8 @@ function Screen() {
       return <Receive key={route.payload ?? ''} payload={route.payload} />;
     case 'print':
       return <PrintMission key={route.id} id={route.id} />;
+    case 'printtopics':
+      return <PrintTopics key={route.topic ?? ''} id={route.topic} />;
     case 'overview':
       return <Overview />;
     case 'card':
