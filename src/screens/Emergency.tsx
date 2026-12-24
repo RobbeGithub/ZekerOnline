@@ -66,6 +66,12 @@ export function Emergency({ initial }: { initial?: string } = {}) {
                         Doorsturen
                       </a>
                     )}
+                    {a.links?.map((l) => (
+                      <a key={l.href} class="btn secondary" href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                        {l.href.startsWith('tel:') && <Icon name="phone" size={22} />}
+                        {l.label}
+                      </a>
+                    ))}
                   </div>
                 </li>
               ))}

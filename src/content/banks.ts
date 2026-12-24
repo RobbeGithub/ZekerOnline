@@ -5,6 +5,7 @@ import type { Platform } from './types';
  *
  * Fraud lines: the police list "telefoonnummers fraudelijn" (politie.be, July 2025, referring to Febelfin),
  * https://www.politie.be/5351/sites/5351/files/media/file/2025-07/telefoonnummers%20fraudelijn.pdf
+ * All 13 match Febelfin's newer list (febelfin.be, flyer_fraude_nl-tel.pdf, file of June 2026; compared on 24 December 2026).
  * Belfius (02 222 46 00) and Argenta (03 285 53 33) also confirmed on the banks' own pages (December 2026).
  * Where the list says "Card Stop" outside opening hours, `outside` is left empty: the card then shows Fraudstop.
  *

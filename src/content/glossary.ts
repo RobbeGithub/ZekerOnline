@@ -85,7 +85,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'fraudstop', term: 'Fraudstop', match: ['fraudstop', 'card stop'], text: 'Het noodnummer 078 170 170, dag en nacht. U wordt doorverbonden met uw eigen bank, die uw rekening en kaarten kan blokkeren.', mission: 'noodkaart' },
   { id: 'fraudelijn', term: 'Fraudelijn', match: ['fraudelijn'], text: 'Het eigen noodnummer van uw bank voor fraude. Het staat op uw noodkaart en vaak op de achterkant van uw bankkaart.', mission: 'noodkaart' },
   { id: 'docstop', term: 'DOC STOP', match: ['doc stop'], text: 'Het gratis nummer 00800 2123 2123, dag en nacht, om een verloren of gestolen identiteitskaart te laten blokkeren.', mission: 'eid' },
-  { id: 'safeonweb', term: 'Safeonweb', match: ['safeonweb'], text: 'De dienst van de Belgische overheid tegen online oplichting. Verdachte berichten stuurt u door naar verdacht@safeonweb.be.' },
+  { id: 'safeonweb', term: 'Safeonweb', match: ['safeonweb'], text: 'De dienst van de Belgische overheid tegen online oplichting. Verdachte berichten stuurt u door naar verdacht@safeonweb.be. Valse nummers en profielen meldt u op fraud.safeonweb.be.' },
   { id: 'digibank', term: 'Digibank', match: ['digibank', 'digibanken'], text: 'Een plek in uw buurt waar u gratis hulp krijgt met uw gsm of computer. Bel 1700 om er een te vinden.' },
   { id: 'fsma', term: 'FSMA', match: ['fsma'], text: 'De Belgische toezichthouder op beleggingen. Op haar website staat een lijst met waarschuwingen voor valse beleggingsbedrijven.', mission: 'beleggen' },
   { id: 'crypto', term: 'Crypto', match: ['crypto', 'bitcoin', 'cryptomunt'], text: 'Digitaal geld, zoals bitcoin, buiten de gewone banken. De waarde gaat sterk op en neer, en oplichters gebruiken het graag.', mission: 'beleggen' },

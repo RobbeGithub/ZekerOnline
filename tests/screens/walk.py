@@ -87,6 +87,15 @@ with sync_playwright() as p:
         page.goto(BASE + '#/hulp'); page.wait_for_selector('button.choice')
         page.locator('button.choice').nth(i).click()
         page.wait_for_timeout(30)
+        label = page.inner_text('h1')
+        over = page.evaluate(OVERFLOW_JS)
+        if over: problems.append(f'OVERFLOW on situation "{label}": {over}')
+        # every button to another situation or mission must open it
+        for href in page.eval_on_selector_all('.actions-list a[href^="#/"]', 'as => as.map(a => a.getAttribute("href"))'):
+            page.goto(BASE + '#/'); page.wait_for_selector('h1')
+            page.goto(BASE + href); page.wait_for_selector('h1'); page.wait_for_timeout(30)
+            if page.inner_text('h1') in (label, 'Er ging iets mis. Wat is er gebeurd?') or not page.locator('.actions-list, .btn.primary').count():
+                problems.append(f'situation "{label}": {href} opens nothing')
     print('emergency situations', n)
     b.close()
 

@@ -1,10 +1,12 @@
-import { NUMBERS } from './numbers';
+import { FRAUD_FORM, NUMBERS } from './numbers';
 
 export interface EmergencyAction {
   text: string;
   note?: string;
   tel?: string;
   mail?: string;
+  /** Extra buttons: another situation, a mission, a website or a number that isn't urgent. */
+  links?: { label: string; href: string }[];
 }
 
 export interface Situation {
@@ -30,28 +32,65 @@ const report: EmergencyAction = {
   mail: NUMBERS.safeonweb.mail,
 };
 
+const reportFraud: EmergencyAction = {
+  text: FRAUD_FORM.lead,
+  note: `${FRAUD_FORM.how} ${FRAUD_FORM.never} ${FRAUD_FORM.police}`,
+  links: [{ label: FRAUD_FORM.button, href: FRAUD_FORM.href }],
+};
+
 const noShame: EmergencyAction = {
   text: 'Schaam u niet',
-  note: 'Dit overkomt elk jaar duizenden verstandige mensen. Vertel het aan iemand die u vertrouwt.',
+  note: `Oplichting overkomt elk jaar duizenden verstandige mensen. Vertel het aan iemand die u vertrouwt. Blijft het u bezighouden? Bel ${NUMBERS.teleonthaal.label}: ${NUMBERS.teleonthaal.value}. Dag en nacht, anoniem.`,
+  links: [{ label: `Bel ${NUMBERS.teleonthaal.label}: ${NUMBERS.teleonthaal.value}`, href: `tel:${NUMBERS.teleonthaal.tel}` }],
 };
 
 export const SITUATIONS: Situation[] = [
   {
     id: 'geld',
     label: 'Ik heb geld overgeschreven of mijn bankgegevens gegeven',
-    actions: [fraudstop, police, report, noShame],
+    actions: [fraudstop, police, report, reportFraud, noShame],
   },
   {
     id: 'code',
     label: 'Ik gaf een code door, of tikte op “Ja” in itsme of mijn bankapp',
-    actions: [fraudstop, police, noShame],
+    actions: [
+      fraudstop,
+      {
+        text: 'Was het in itsme? Blokkeer itsme',
+        // Menu words: itsme's own help page (English) and Robbe's phone, 24 December 2026.
+        note: 'Open de app itsme, tik op het menu, op ‘Beveiliging en privacy’ en op ‘Itsme blokkeren’. Of gebruik de knop hieronder. itsme vraagt uw gsm-nummer en al uw voornamen, zoals op uw identiteitskaart. U kunt itsme later opnieuw activeren.',
+        links: [{ label: 'Open de blokkeerpagina van itsme', href: 'https://my.itsme.be/nl/block' }],
+      },
+      police,
+      reportFraud,
+      noShame,
+    ],
+  },
+  {
+    id: 'wachtwoord',
+    label: 'Ik typte mijn wachtwoord op een valse website',
+    actions: [
+      { ...fraudstop, text: `Was het de website van uw bank, of gaf u ook een code of kaartnummer? Bel meteen Fraudstop: ${NUMBERS.fraudstop.value}` },
+      { text: 'Verander het wachtwoord op de echte website', note: 'Open de app of typ het adres zelf in. Gebruik de link uit het bericht niet.' },
+      { text: 'Gebruikt u dat wachtwoord ook ergens anders? Verander het daar ook', note: 'Begin met uw e-mail. Wie in uw e-mail kan, kan ook uw andere wachtwoorden veranderen.' },
+      {
+        text: 'Was het het wachtwoord van uw e-mail? Kijk wie er in uw e-mail kan',
+        note: 'Een oplichter kan zijn eigen toestel aanmelden, of uw mails laten doorsturen. Een opdracht toont u stap voor stap waar u dat ziet.',
+        links: [{ label: 'Open de opdracht', href: '#/missie/email-controle' }],
+      },
+      report,
+    ],
   },
   {
     id: 'overname',
     label: 'Iemand kreeg toegang tot mijn computer of gsm',
     actions: [
-      { text: 'Zet het internet uit', note: 'Zet wifi en mobiele data uit, of zet uw gsm in vliegtuigmodus.' },
-      { ...fraudstop, text: `Deed u bankzaken op dat toestel? Bel Fraudstop: ${NUMBERS.fraudstop.value}` },
+      { text: 'Zet het internet uit op dat toestel', note: 'Gsm of tablet: zet wifi en mobiele data uit. Computer: zet wifi uit en trek de internetkabel uit.' },
+      {
+        ...fraudstop,
+        text: `Deed u bankzaken op dat toestel? Bel Fraudstop: ${NUMBERS.fraudstop.value}`,
+        note: `Bel met een andere telefoon. Hebt u er geen? Bellen lukt ook zonder internet. ${fraudstop.note}`,
+      },
       { text: 'Laat het toestel nakijken', note: 'Bel gratis 1700 voor een digibank in uw buurt, of vraag iemand die u vertrouwt.', tel: NUMBERS.digibank.tel },
       { text: 'Verander daarna uw wachtwoorden', note: 'Doe dat vanaf een ander toestel dat u vertrouwt.' },
     ],
@@ -71,7 +110,15 @@ export const SITUATIONS: Situation[] = [
     label: 'Ik klikte op een link, maar deed verder niets',
     actions: [
       { text: 'Geen paniek', note: 'Alleen klikken is meestal niet erg. Sluit de pagina.' },
-      { text: 'Typte u daar toch een wachtwoord, code of bankgegevens?', note: 'Kies dan hierboven wat past.' },
+      {
+        text: 'Typte u op die pagina toch iets in?',
+        note: 'Kies dan wat u intypte: uw wachtwoord, een code of uw bankgegevens.',
+        links: [
+          { label: 'Mijn wachtwoord', href: '#/hulp/wachtwoord' },
+          { label: 'Een code', href: '#/hulp/code' },
+          { label: 'Mijn bankgegevens', href: '#/hulp/geld' },
+        ],
+      },
       report,
     ],
   },
@@ -90,8 +137,8 @@ export const SITUATIONS: Situation[] = [
     id: 'kwijt',
     label: 'Mijn gsm, portefeuille of identiteitskaart is kwijt of gestolen',
     actions: [
-      { text: `Bankkaart erbij? Bel Fraudstop: ${NUMBERS.fraudstop.value}`, note: 'Zij blokkeren uw kaarten. Dag en nacht.', tel: NUMBERS.fraudstop.tel },
-      { text: `Identiteitskaart erbij? Bel DOC STOP: ${NUMBERS.docstop.value}`, note: 'Gratis, dag en nacht. Lukt het niet: +32 2 518 21 23.', tel: NUMBERS.docstop.tel },
+      { text: `Bankkaart erbij? Bel Fraudstop: ${NUMBERS.fraudstop.value}`, note: `Zij blokkeren uw kaarten. Dag en nacht. Vanuit het buitenland: ${NUMBERS.fraudstop.abroad}.`, tel: NUMBERS.fraudstop.tel },
+      { text: `Identiteitskaart erbij? Bel DOC STOP: ${NUMBERS.docstop.value}`, note: `Gratis, dag en nacht. Lukt het niet, of bent u in het buitenland: ${NUMBERS.docstop.abroad}.`, tel: NUMBERS.docstop.tel },
       { text: 'Gsm kwijt? Blokkeer uw simkaart en itsme', note: 'Bel uw provider vanaf een andere telefoon. Blokkeer itsme op my.itsme.be/nl/block. Zoek uw gsm via icloud.com/find of google.com/android/find.' },
       { text: 'Gestolen? Doe aangifte bij de politie', note: 'Vraag het nummer van uw aangifte (pv-nummer). Uw bank en verzekeraar vragen daarnaar.' },
     ],

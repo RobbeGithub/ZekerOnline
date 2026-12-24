@@ -35,18 +35,21 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Fact | Source |
 | --- | --- |
 | Fraudstop and Card Stop, 078 170 170 | Febelfin, and your bank's website |
+| From abroad: +32 78 170 170 (Fraudstop, Card Stop) and +32 2 518 21 23 (DOC STOP) | cardstop.be, vlaanderen.be (24 December 2026) |
 | 112 and 101 | Belgian government (112.be) |
+| fraud.safeonweb.be: which details it asks, and that your own name isn't needed | The form itself (24 December 2026) |
+| Tele-Onthaal, 106, anonymous, day and night | tele-onthaal.be; named on fraud.safeonweb.be (24 December 2026) |
 | 1700 for a digibank | Vlaamse overheid (vlaanderen.be/digibanken) |
 | verdacht@safeonweb.be | Safeonweb (safeonweb.be) |
 | DOC STOP, 00800 2123 2123 (fallback +32 2 518 21 23) | vlaanderen.be, belgium.be |
 | 1712 helpline | Vlaamse overheid (1712.be) |
-| itsme block page my.itsme.be/nl/block | itsme |
+| itsme block page my.itsme.be/nl/block (sends you on to my.itsme-id.com/account/block); asks the phone number and all first names | itsme (support.itsme-id.com, "Block my itsme"; 24 December 2026) |
 | Windows 10 extended updates until 12 October 2027; in the EEA free with a Microsoft account, sign-in at least every 60 days | microsoft.com/windows/extended-security-updates |
 | Name check on transfers since October 2025 | Febelfin, your bank |
 | Bel-me-niet-meer list, Robinson list | vlaanderen.be (ongewenste telefoonoproepen, ongewenst reclamedrukwerk) |
 | FSMA warnings and search | fsma.be |
 | Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
-| Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin) |
+| Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin). All 13 match Febelfin's newer list, file of June 2026 (checked 24 December 2026) |
 | Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com, myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
 | The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
 | Solidaris and other health insurers: add their real address | Their own website |
@@ -86,6 +89,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## Emergency help (version 0.20.1)
+
+- [ ] "Er ging iets mis" › "Ik typte mijn wachtwoord op een valse website": are the five steps clear?
+- [ ] "Ik klikte op een link": do the three buttons open the right situation?
+- [ ] itsme app: menu › "Beveiliging en privacy" › "Itsme blokkeren". Look only, don't block. ("Itsme blokkeren" reported by Robbe, 24 December 2026; "Beveiliging en privacy" comes from itsme's English help and a Dutch guide)
+- [ ] "Bel nu" for Fraudstop: does the phone show +32 78 170 170? Don't call.
+- [ ] "Open het formulier": does fraud.safeonweb.be open in Dutch?
+- [ ] Print the emergency card: are both numbers "Vanuit het buitenland" on it, and does it still fit?
 
 ## Google Foto's, Maps and the Play Store (version 0.20)
 

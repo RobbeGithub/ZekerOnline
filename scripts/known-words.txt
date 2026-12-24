@@ -452,6 +452,7 @@ fotos
 found
 fout
 foute
+fraud.safeonweb.be
 fraude
 fraudedienst
 fraudenummer
@@ -694,6 +695,7 @@ kaart
 kaart-app
 kaartgegevens
 kaartje
+kaartnummer
 kaft
 kan
 kandidaat
@@ -922,6 +924,7 @@ neem
 neemt
 neer
 nemen
+nepaccount
 nepartikel
 nergens
 net
@@ -1631,6 +1634,7 @@ zoals
 zodat
 zodra
 zoeken
+zoekertje
 zoekt
 zoekvak
 zoekwebsite

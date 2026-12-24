@@ -464,7 +464,7 @@ html { overflow-wrap: break-word; }
 .btn svg { flex: none; }
 /* Very narrow, or very large text: the step number goes above the text instead of beside it */
 @media (max-width: 300px) { .actions-list li { flex-direction: column; gap: 8px; } .actions-list .action-body { width: 100%; } .actions-list .btn { padding: 10px; font-size: calc(18px * var(--ts)); } }
-.btn .nowrap { white-space: nowrap; }
+.btn .nowrap, .noodkaart .nowrap { white-space: nowrap; }
 
 /* 0.13: text size */
 html[data-text='large'] { --ts: 1.2; --th: 1.1; }

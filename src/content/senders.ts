@@ -95,7 +95,7 @@ export const SENDERS: Sender[] = [
     words: ['cardstop', 'card stop'],
     open: 'de app van uw bank',
     never: 'Card Stop vraagt nooit uw pincode of andere codes van uw bank.',
-    tel: { label: 'Bel Card Stop zelf', value: '078 170 170', tel: '078170170' },
+    tel: { label: 'Bel Card Stop zelf', value: '078 170 170', tel: '+3278170170' },
   },
 
   {

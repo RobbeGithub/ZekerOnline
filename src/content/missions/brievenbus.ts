@@ -1,4 +1,5 @@
 import type { Mission } from '../types';
+import { fraudForm } from '../fraud-form';
 import { oplichting } from './basis';
 
 /** Brievenbus en telefoon: where scams arrive. WhatsApp, texts and calls, email. */
@@ -137,6 +138,13 @@ export const smsOproepen: Mission = {
       ],
       ios: [{ type: 'p', text: 'Schermafbeelding: druk tegelijk kort op de zijknop en de knop ‘volume omhoog’.' }],
       android: [{ type: 'p', text: 'Schermafbeelding: druk tegelijk kort op de aan-uitknop en de knop ‘volume omlaag’.' }],
+    },
+    {
+      title: 'Meld het nummer van een valse beller',
+      blocks: [
+        ...fraudForm('Belde een oplichter u op? Meld zijn telefoonnummer op fraud.safeonweb.be, een formulier van Safeonweb. Het nummer staat in de lijst met oproepen op uw gsm.'),
+        { type: 'tip', text: 'Niemand gebeld? Ga verder. U vindt het formulier later terug bij ‘Is dit oplichting?’.' },
+      ],
     },
     {
       title: 'Al op een link getikt?',

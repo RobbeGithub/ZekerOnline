@@ -128,7 +128,7 @@ with sync_playwright() as p:
         for size in ('large', 'larger'):
             fresh(state(textSize=size, done={"updates": "2025-10-10"}, checkup={"answers": {}, "last": "", "todo": []}))
             scan(f'{size} home'); shot(f'{size}-home')
-            for h in ('#/welkom', '#/over', '#/tekst', '#/controle', '#/controle/1', '#/controle/5', '#/zoeken', '#/noodkaart', '#/hulp', '#/hulp/besmet', '#/bekeken', '#/woorden', '#/overzetten',
+            for h in ('#/welkom', '#/over', '#/tekst', '#/controle', '#/controle/1', '#/controle/5', '#/zoeken', '#/noodkaart', '#/hulp', '#/hulp/besmet', '#/hulp/code', '#/hulp/wachtwoord', '#/hulp/link', '#/bekeken', '#/woorden', '#/overzetten',
                       '#/overzicht', '#/afdrukken/updates', '#/kamer/voordeur', '#/kamer/kluis', '#/oplichting', '#/oplichting/bericht', '#/oplichting/bericht/banken', '#/oplichting/bericht/kbc',
                       '#/oplichting/bericht/belastingen', '#/oplichting/telefoon/bnp', '#/oplichting/telefoon/familie', '#/oplichting/plakken', '#/oplichting/vragen'):
                 go(h); scan(f'{size} {h}')

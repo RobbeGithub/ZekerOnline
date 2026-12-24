@@ -1,4 +1,5 @@
 import type { Mission } from '../types';
+import { fraudForm } from '../fraud-form';
 
 /** Woonkamer: Facebook, Instagram and other social media, second-hand sites, oversharing, fake friends. */
 
@@ -199,6 +200,7 @@ export const tweedehands: Mission = {
       title: 'Toch opgelicht?',
       blocks: [
         { type: 'list', items: ['Meld de verkoper of koper op de website, via ‘Melden’ op zijn profiel.', 'Gaf u kaartgegevens of een bankcode? Bel meteen Fraudstop: 078 170 170.', 'Doe aangifte bij de politie. Bewaar de chat en de advertentie als schermafbeelding.'] },
+        ...fraudForm('Meld het profiel, het zoekertje of het rekeningnummer van de oplichter ook op fraud.safeonweb.be, een formulier van Safeonweb.'),
         { type: 'link', label: 'Er ging iets mis: wat nu?', href: '#/hulp' },
       ],
     },
@@ -301,6 +303,7 @@ export const nepvrienden: Mission = {
       blocks: [
         { type: 'path', items: ['Open het nepprofiel', '··· (drie puntjes)', 'Melden', 'Doet zich voor als iemand anders'] },
         { type: 'p', text: 'Laat het ook weten aan de echte persoon, zodat die zijn vrienden kan waarschuwen.' },
+        ...fraudForm('Vroeg het nepaccount u geld of een code? Meld het profiel dan ook op fraud.safeonweb.be, een formulier van Safeonweb.'),
       ],
     },
     {

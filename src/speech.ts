@@ -37,7 +37,7 @@ export function whenVoicesReady(cb: () => void): () => void {
   };
 }
 
-const digits = (s: string) => s.replace(/\D/g, '').split('').join(' ');
+const digits = (s: string) => (s.startsWith('+') ? 'plus ' : '') + s.replace(/\D/g, '').split('').join(' ');
 
 /** Make a text sound right: phone numbers digit by digit, menu arrows as "dan", no quote marks. */
 export function forSpeech(text: string): string {
@@ -47,7 +47,7 @@ export function forSpeech(text: string): string {
     .replace(/[›→]/g, ', dan ')
     .replace(/[‘’“”"]/g, '')
     .replace(/(\S+)@(\S+)/g, (_m, a: string, b: string) => `${a} apenstaartje ${b.replace(/\./g, ' punt ')}`)
-    .replace(/\b([a-z0-9-]+)\.(be|com|eu)\b(\/\S*)?/gi, (_m, a: string, tld: string) => `${a.replace(/\./g, ' punt ')} punt ${tld}`)
+    .replace(/\b([a-z0-9-]+(?:\.[a-z0-9-]+)*)\.(be|com|eu)\b(\/\S*)?/gi, (_m, a: string, tld: string) => `${a.replace(/\./g, ' punt ')} punt ${tld}`)
     .replace(/\s+/g, ' ')
     .trim();
 }

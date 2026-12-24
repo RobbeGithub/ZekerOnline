@@ -27,13 +27,13 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   beleggen: ['beleggen', 'crypto', 'bitcoin', 'trading', 'fsma', 'investeren', 'snelle winst', 'advertentie bekende belg', 'herstelzin', 'beurs'],
   oplichting: ['oplichter', 'oplichters', 'fraude', 'opgelicht', 'bedrogen', 'scam', 'codewoord', 'familiecodewoord', 'kleinkind', 'nieuw nummer', 'hallo mama', 'haast', 'regels'],
   whatsapp: ['whatsapp', 'whats app', 'app berichten', 'tweestapsverificatie whatsapp', 'pincode whatsapp', 'groepen', 'gekoppelde apparaten', 'onbekende bellers', 'whatsapp gehackt'],
-  'sms-oproepen': ['sms', 'pakje', 'pakket', 'bpost', 'postnl', 'dhl', 'boete', 'spam', 'bel me niet meer', 'telefoon verkoop', 'onbekend nummer', 'filter', 'phishing'],
+  'sms-oproepen': ['sms', 'pakje', 'pakket', 'bpost', 'postnl', 'dhl', 'boete', 'spam', 'bel me niet meer', 'telefoon verkoop', 'onbekend nummer', 'filter', 'phishing', 'nummer melden', 'vals nummer', 'fraude melden'],
   'email-spam': ['valse mail', 'spam', 'phishing', 'mail van bank', 'bpost mail', 'afzender', 'uitschrijven', 'nieuwsbrief', 'link in mail'],
   facebook: ['facebook', 'fb', 'messenger', 'privacy facebook', 'facebook gehackt', 'meta', 'meta ai', 'privacycontrole'],
   'sociale-media': ['instagram', 'insta', 'tiktok', 'linkedin', 'sociale media', 'privé account'],
   tweedehands: ['2dehands', 'tweedehands', 'vinted', 'marketplace', 'facebook marketplace', 'verkopen', 'kopen', 'koper', 'verkoper', 'zoekertjes'],
   delen: ['delen', 'vakantie', 'reis', 'quiz', 'geboortedatum', 'foto online', 'privacy'],
-  nepvrienden: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd'],
+  nepvrienden: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd', 'profiel melden'],
   'ai-apps': ['ai', 'chatgpt', 'chat gpt', 'gemini', 'copilot', 'claude', 'mistral', 'le chat', 'vibe', 'chatbot', 'kunstmatige intelligentie', 'training'],
   'ai-nooit': ['ai', 'chatbot', 'deepfake', 'nepfilmpje', 'stem nagemaakt', 'stemkloon', 'nep app', 'chatgpt'],
   'foto-cloud': ['fotos', 'foto', 'google foto', 'icloud foto', 'album', 'gedeeld album', 'foto identiteitskaart', 'foto bankkaart', 'verborgen', 'vergrendelde map'],
@@ -54,6 +54,7 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
 export const SITUATION_KEYWORDS: Record<string, string[]> = {
   geld: ['geld overgeschreven', 'geld weg', 'geld kwijt', 'betaald', 'opgelicht', 'bankgegevens gegeven', 'fraude', 'bedrogen', 'veilige rekening'],
   code: ['code gegeven', 'code doorgegeven', 'ja getikt', 'bevestigd', 'itsme bevestigd', 'kaartlezer code'],
+  wachtwoord: ['wachtwoord ingevuld', 'wachtwoord ingegeven', 'wachtwoord gegeven', 'wachtwoord getypt', 'paswoord ingevuld', 'paswoord gegeven', 'valse website', 'valse pagina', 'nepsite', 'ingelogd op valse website'],
   overname: ['anydesk', 'teamviewer', 'meekijken', 'toegang gegeven', 'overgenomen', 'op afstand', 'app geinstalleerd'],
   account: ['gehackt', 'account gehackt', 'facebook gehackt', 'mail gehackt', 'kan niet inloggen', 'buitengesloten', 'wachtwoord veranderd', 'overgenomen'],
   link: ['link geklikt', 'op link getikt', 'link geopend', 'verkeerde link', 'sms link'],
@@ -62,7 +63,7 @@ export const SITUATION_KEYWORDS: Record<string, string[]> = {
 };
 
 /** Words that mean "something is going wrong right now": emergency situations go first. */
-export const URGENT_WORDS = ['gestolen', 'kwijt', 'verloren', 'gehackt', 'overgeschreven', 'opgelicht', 'bedrogen', 'besmet', 'geblokkeerd', 'overgenomen', 'diefstal', 'fraude', 'weg', 'gegeven', 'geklikt', 'getikt', 'virus', 'buitengesloten'];
+export const URGENT_WORDS = ['gestolen', 'kwijt', 'verloren', 'gehackt', 'overgeschreven', 'opgelicht', 'bedrogen', 'besmet', 'geblokkeerd', 'overgenomen', 'diefstal', 'fraude', 'weg', 'gegeven', 'ingevuld', 'ingegeven', 'geklikt', 'getikt', 'virus', 'buitengesloten'];
 
 export const NUMBER_KEYWORDS: Record<string, string[]> = {
   fraudstop: ['fraudstop', 'card stop', 'cardstop', 'kaart blokkeren', 'bankkaart blokkeren', 'fraude', 'bank', 'bankkaart kwijt'],
@@ -72,6 +73,7 @@ export const NUMBER_KEYWORDS: Record<string, string[]> = {
   digibank: ['1700', 'digibank', 'hulp gsm', 'hulp computer', 'cursus', 'uitleg', 'vlaamse infolijn'],
   helpline1712: ['1712', 'geweld', 'misbruik', 'controle', 'partner', 'bedreigd'],
   safeonweb: ['safeonweb', 'verdacht bericht', 'doorsturen', 'melden', 'phishing melden', 'verdacht'],
+  teleonthaal: ['tele onthaal', 'teleonthaal', '106', 'praten', 'luisterend oor', 'eenzaam', 'verdriet', 'schaamte'],
 };
 
 export interface ScreenEntry {

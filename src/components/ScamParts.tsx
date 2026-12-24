@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { NUMBERS } from '../content/numbers';
+import { FRAUD_FORM, NUMBERS } from '../content/numbers';
 import type { Sender } from '../content/senders';
 import { BackLink, BottomNav } from './BottomNav';
 import { Icon } from './Icon';
@@ -36,6 +36,19 @@ export function AlreadyDone() {
       <h2 class="h3">Hebt u al iets gedaan?</h2>
       <p class="body">Geld overgeschreven, een code gegeven, een app geïnstalleerd of op een link getikt?</p>
       <a class="btn primary" href="#/hulp">Er ging iets mis</a>
+    </section>
+  );
+}
+
+/** Safeonweb's form: for the number of a caller, or of a "new number" in the family. Goes below AlreadyDone: urgent help first. */
+export function ReportNumber() {
+  return (
+    <section class="card">
+      <h2 class="h3">Was het oplichting? Meld het nummer</h2>
+      <p class="body">Meld het telefoonnummer van de oplichter op fraud.safeonweb.be, een formulier van Safeonweb. {FRAUD_FORM.how}</p>
+      <p class="body"><strong>{FRAUD_FORM.never}</strong></p>
+      <a class="btn secondary" href={FRAUD_FORM.href} target="_blank" rel="noopener noreferrer">{FRAUD_FORM.button}</a>
+      <p class="body">{FRAUD_FORM.police}</p>
     </section>
   );
 }

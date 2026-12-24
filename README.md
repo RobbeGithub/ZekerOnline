@@ -6,6 +6,20 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.20.1
+
+Fixes in the emergency help, after comparing the app with a printed guide.
+
+- **New situation**: "Ik typte mijn wachtwoord op een valse website". The situation about a link now has buttons to the right situation; before, it said "kies hierboven" while the choices weren't on that screen.
+- **Someone has access to the phone or computer**: call Fraudstop with another phone. The app no longer advises airplane mode, because then the same phone can't call.
+- **Tapped "Ja" in itsme**: block itsme, in the app or on its website.
+- **From abroad**: +32 78 170 170 (Fraudstop) and +32 2 518 21 23 (DOC STOP) are on the emergency card. The Fraudstop and Card Stop buttons dial +32, which works everywhere.
+- **Safeonweb's form** for false phone numbers, profiles, adverts and account numbers (`FRAUD_FORM` in `src/content/numbers.ts`, blocks in `src/content/fraud-form.ts`): in the emergency help, in "Is dit oplichting?" for calls and family, and in three missions. The form also asks for an account and a card number, meaning the scammer's, so the app always warns not to type your own.
+- **Tele-Onthaal (106)** under "Schaam u niet", and in search.
+- Read aloud says "plus" before +32, and reads an address such as fraud.safeonweb.be with "punt" in every place.
+- Word explanations no longer underline half of a web address, such as "safeonweb" in fraud.safeonweb.be.
+- An emergency action can have extra buttons (`links` in `src/content/emergency.ts`). `walk.py` checks that each one opens something, and looks for overflow in every situation.
+
 ## What's new in 0.20
 
 - **Drawn menus for Google Foto's, Google Maps and the Play Store**, and for the bank app's notifications on Android: 78 of 165 paths. New in the drawings: a button in the row at the bottom, and a gear at the top right.

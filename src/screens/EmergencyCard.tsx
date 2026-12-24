@@ -28,6 +28,7 @@ export function EmergencyCard() {
             <div>
               <dt>{fraudstop.label}: fraude met bank of kaart (dag en nacht)</dt>
               <dd>{fraudstop.value}</dd>
+              <dd class="small-dd">Vanuit het buitenland: <span class="nowrap">{fraudstop.abroad}</span></dd>
             </div>
             {(bankName || bankPhone) && (
               <div>
@@ -47,6 +48,7 @@ export function EmergencyCard() {
               <div key={n.value}>
                 <dt>{n.label}</dt>
                 <dd>{n.value}</dd>
+                {'abroad' in n && <dd class="small-dd">Vanuit het buitenland: <span class="nowrap">{n.abroad}</span></dd>}
               </div>
             ))}
             <div>

@@ -5,7 +5,7 @@ import { GROUP_BY_ID, SENDERS, SENDER_BY_ID, SENDER_GROUPS, type Sender } from '
 import { useAppState } from '../storage';
 import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
-import { Address, AlreadyDone, CheckYourself, Choice, Page } from '../components/ScamParts';
+import { Address, AlreadyDone, CheckYourself, Choice, Page, ReportNumber } from '../components/ScamParts';
 import { ScamPaste } from './ScamPaste';
 import { QuestionList, ScamQuestions } from './ScamQuestions';
 
@@ -306,6 +306,7 @@ function Call({ sender }: { sender: Sender }) {
       {(sender.call || sender.never) && <p class="body">{sender.call ?? sender.never}</p>}
       <CallRules bank={Boolean(bank) || sender.id === 'cardstop'} />
       <AlreadyDone />
+      <ReportNumber />
       <Choice href={`#/oplichting/bericht/${sender.id}`} label="Kreeg u ook een bericht? Kijk dan hier" quiet />
     </Page>
   );
@@ -349,6 +350,7 @@ function Family({ how }: { how: How }) {
       </ol>
       <Choice href="#/missie/oplichting" label="Nog geen codewoord? Spreek er een af" hint="In de opdracht ‘Leer de regels tegen oplichting’" quiet />
       <AlreadyDone />
+      <ReportNumber />
     </Page>
   );
 }
@@ -369,6 +371,7 @@ function SomeoneElse({ how }: { how: How }) {
         <Choice href="#/oplichting/vragen" label="Beantwoord vijf korte vragen" />
       </div>
       <AlreadyDone />
+      {how === 'telefoon' && <ReportNumber />}
     </Page>
   );
 }
