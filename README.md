@@ -6,6 +6,15 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.23.1
+
+Corrections to "Laat uw gsm uw wachtwoorden onthouden", found on a real phone the same day:
+
+- **New step: which app fills in your passwords?** A phone can have another app chosen, and then the passwords saved with Google never appear. Also says that Microsoft Authenticator no longer fills in passwords (its codes still work).
+- **Milder warning** when the phone fills in nothing: it only means something on a website where it did so before.
+- The text no longer says that the phone always asks for a finger, face or code. New for Android: how to turn that check on.
+- The tip about the shortcut says to scroll down.
+
 ## What's new in 0.23
 
 - **New mission: "Laat uw gsm uw wachtwoorden onthouden"** (`wachtwoorden`, room Voordeur, in the first run right after the email password). How to live with a different password everywhere: where the phone keeps them, saving one, signing in, looking one up for a computer, letting the phone make a strong one, and what to write down so you never lock yourself out. It also explains the warning sign: a phone that doesn't fill in a password it knows may be looking at a false website.

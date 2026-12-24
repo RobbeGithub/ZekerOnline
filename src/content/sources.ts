@@ -21,7 +21,7 @@ export interface MissionSource {
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
   'email-wachtwoord': { from: ['Google', 'Apple'], checked: '2026-12-24', open: 'de menu’s van Outlook.' },
-  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'iCreate'], checked: '2026-12-24', open: 'hoe de stappen eruitzien in Samsung Pass.' },
+  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate'], checked: '2026-12-24', open: 'hoe de stappen eruitzien in Samsung Pass, en hoe de instellingen op andere merken heten.' },
   'email-slot': { from: ['Google', 'Apple'], checked: '2026-12-24', open: 'de menu’s van Outlook en Microsoft Authenticator.' },
   'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23', open: 'de menu’s van Outlook, en waar u ziet of uw mails doorgestuurd worden.' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },

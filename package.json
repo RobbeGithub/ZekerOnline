@@ -1,7 +1,7 @@
 {
   "name": "zekeronline",
   "private": true,
-  "version": "0.23.0",
+  "version": "0.23.1",
   "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {

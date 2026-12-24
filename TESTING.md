@@ -104,9 +104,13 @@ The interview guide in the project has more questions and a note sheet you can r
 
 - [ ] "Laat uw gsm uw wachtwoorden onthouden": is every step clear for someone who never used it?
 - [ ] Samsung, Motorola or another brand: does searching for "wachtwoordmanager" in Instellingen find "Wachtwoordmanager"? (Confirmed on a OnePlus only)
-- [ ] Android, open one saved password: is there an eye ("Wachtwoord tonen") and a button "Bewerken"? (From Google's help page)
-- [ ] Android: Wachtwoordmanager › Instellingen › "Snelkoppeling toevoegen aan je startscherm" (from Google's help page)
-- [ ] Android, sign in somewhere: does your name appear at the bottom or above the keyboard? In a browser other than Chrome too?
+- [x] Android, open one saved password: the eye and the button "Bewerken" are there, and the phone asks for a finger or code first (OnePlus, 24 December 2026)
+- [x] Android: Wachtwoordmanager › Instellingen › scroll down › "Snelkoppeling toevoegen aan je startscherm" (OnePlus, 24 December 2026)
+- [x] Android, sign in somewhere: the account appears just above the keyboard, with a key next to it (OnePlus with Brave, 24 December 2026, after choosing Google as "Automatische invulservice")
+- [ ] The same in Chrome
+- [ ] Android: what is "Automatische invulservice" called on other brands? A Samsung should have "Voorkeursservice" under Algemeen beheer (from Samsung's user forum, not an official page)
+- [ ] Android: turn on "Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen", then sign in somewhere. Does the phone ask first? And in Chrome?
+- [ ] iPhone: Instellingen › Algemeen › "Vul automatisch in en wachtwoorden" (from Apple's own page)
 - [ ] iPhone: app Wachtwoorden › "Alle" › a website › "Wachtwoord", and "Beveiliging" (from Apple's own pages, not seen on a phone)
 - [ ] Samsung: is Samsung Pass in the app Samsung Wallet, under "Menu"? Its own steps aren't described yet
 - [ ] "Is uw e-mailadres gelekt?" on Android: does "Checken" show which passwords leaked?

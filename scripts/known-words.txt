@@ -71,6 +71,7 @@ alarmsignalen
 alarmteken
 album
 albums
+algemeen
 alle
 allebei
 alleen
@@ -134,6 +135,7 @@ beginscherm
 begint
 begon
 behalve
+beheer
 beheert
 beheren
 beide
@@ -306,6 +308,7 @@ contactgegevens
 contactloos
 contactpersoon
 contant
+controle
 controleer
 controleert
 controleren
@@ -1486,6 +1489,7 @@ vandaag
 vanzelf
 vast
 vaste
+vastheeft
 vasthoudt
 veeg
 veel
@@ -1624,6 +1628,7 @@ vooral
 voorbeelden
 voordeur
 voorgoed
+voorkeursservice
 voorkomen
 voorstellen
 voorstelt
@@ -1647,6 +1652,7 @@ vroeger
 vroegere
 vuilnisbakje
 vul
+vulde
 vullen
 vult
 waar

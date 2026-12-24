@@ -5,7 +5,7 @@
  * people describe a problem ("mijn bank belt"). Keep them lowercase; accents don't matter.
  */
 export const MISSION_KEYWORDS: Record<string, string[]> = {
-  wachtwoorden: ['wachtwoordmanager', 'password manager', 'wachtwoorden bewaren', 'wachtwoorden onthouden', 'wachtwoord opzoeken', 'wachtwoord zien', 'wachtwoord onthouden', 'automatisch invullen', 'sterk wachtwoord maken', 'wachtwoordkluis', 'sleutelhanger', 'samsung pass', 'google wachtwoorden', 'te veel wachtwoorden'],
+  wachtwoorden: ['wachtwoordmanager', 'password manager', 'wachtwoorden bewaren', 'wachtwoorden onthouden', 'wachtwoord opzoeken', 'wachtwoord zien', 'wachtwoord onthouden', 'automatisch invullen', 'sterk wachtwoord maken', 'wachtwoordkluis', 'sleutelhanger', 'samsung pass', 'google wachtwoorden', 'te veel wachtwoorden', 'automatische invulservice', 'wachtwoord wordt niet ingevuld', 'gsm vult niets in'],
   'email-wachtwoord': ['wachtwoord', 'paswoord', 'wachtwoord vergeten', 'wachtwoord veranderen', 'gmail', 'outlook', 'hotmail', 'mail', 'email', 'inloggen', 'sterk wachtwoord', 'wachtwoordboekje'],
   'email-slot': ['tweestapsverificatie', 'twee stappen', '2fa', 'verificatie', 'authenticator', 'microsoft authenticator', 'reservecodes', 'backupcodes', 'code bij inloggen', 'gmail', 'outlook', 'hotmail', 'herstelgegevens', 'passkey', 'toegangssleutel', 'wachtwoordsleutel'],
   'email-controle': ['gehackt', 'mail gehackt', 'iemand in mijn mail', 'meelezen', 'doorsturen', 'doorgestuurd', 'regels', 'filters', 'apparaten', 'aanmelding', 'vreemde aanmelding', 'gmail', 'outlook'],
