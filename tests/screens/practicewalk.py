@@ -1,4 +1,4 @@
-"""The practice corner: whole rounds with right and wrong answers, stopping and going on, and all 80 questions on screen."""
+"""The practice corner: whole rounds with right and wrong answers, stopping and going on, and all 100 questions on screen."""
 import json, sys
 from playwright.sync_api import sync_playwright
 JS = open('overflow_js.txt').read()
@@ -74,7 +74,8 @@ with sync_playwright() as p:
         need('Oefenhoek', 'home'); scan('home'); shot('home-015')
         pg.click('a.room.wide'); pg.wait_for_timeout(60)
         scan('start'); shot('oefenhoek')
-        pg.locator('main button', has_text='Begin').click(); pg.wait_for_selector('.progress')
+        need('1. Leren', 'start'); need('2. Oefenen', 'start')
+        pg.locator('main button', has_text='Begin met oefenen').click(); pg.wait_for_selector('.progress')
         for i in range(20):
             if i in (5, 10, 15):
                 need(f'Niveau {i // 5} van 4 klaar', f'pause {i}'); scan(f'pause {i}')
@@ -94,12 +95,12 @@ with sync_playwright() as p:
         need('Alle 20 vragen zijn juist', 'finished'); need('18 vragen had u meteen juist', 'finished'); scan('finished'); shot('oefenen-klaar')
         first = saved()['round']['ids']
         if not saved()['done']: problems.append(f'{w} no green tick saved')
-        pg.click('text=Terug naar uw huis'); pg.wait_for_selector('a.room.wide.done')
-        if 'In orde' not in pg.inner_text('a.room.wide'): problems.append(f'{w} home: not in orde')
+        pg.click('text=Terug naar uw huis'); pg.wait_for_selector('a.room.wide.busy')
+        if 'Oefenen: klaar' not in pg.inner_text('a.room.wide'): problems.append(f'{w} home: the test is not shown as done')
         shot('home-klaar')
 
-        # The next rounds: other questions, until all 80 were on screen
-        for r in range(3 if not QUICK else 1):
+        # The next rounds: other questions, until all 100 were on screen
+        for r in range(len(Q) // 20 - 1 if not QUICK else 1):
             pg.click('a.room.wide'); pg.locator('main button', has_text='Begin een nieuwe ronde').click(); pg.wait_for_selector('.progress')
             ids = saved()['round']['ids']
             if set(ids) & set(first): problems.append(f'{w} round {r + 2}: questions come back too early')
@@ -108,7 +109,7 @@ with sync_playwright() as p:
                 if i in (5, 10, 15): pg.locator('main button', has_text='Naar niveau').click(); pg.wait_for_timeout(10)
                 answer()
             need('En dat van de eerste keer', 'perfect round')
-            pg.click('text=Terug naar uw huis'); pg.wait_for_selector('a.room.wide.done')
+            pg.click('text=Terug naar uw huis'); pg.wait_for_selector('a.room.wide.busy')
 
         # The largest text
         fresh(state(textSize='larger', practice={"done": "", "rounds": 1, "seen": {}, "round": {"ids": sorted(Q, key=lambda i: Q[i]['level'])[:5] + ['code-ongevraagd'], "first": {}, "missed": []}}), '#/')

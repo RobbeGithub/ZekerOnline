@@ -24,7 +24,6 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   'bank-nooit': ['bank belt', 'bank belde', 'gebeld door bank', 'bellen bank', 'fraudedienst', 'card stop belt', 'veilige rekening', 'koerier kaart', 'spoofing', 'nummer bank op scherm', 'terugbellen'],
   naamcheck: ['overschrijving', 'overschrijven', 'naam klopt niet', 'naamcontrole', 'iban', 'rekeningnummer', 'rekeningnummer veranderd', 'factuur', 'verification of payee'],
   betaalapps: ['payconiq', 'bancontact', 'bancontact pay', 'wero', 'paypal', 'online winkelen', 'webshop', 'webwinkel', 'qr code', 'qr', 'parkeren', 'betalen gsm'],
-  beleggen: ['beleggen', 'crypto', 'bitcoin', 'trading', 'fsma', 'investeren', 'snelle winst', 'advertentie bekende belg', 'herstelzin', 'beurs'],
   oplichting: ['oplichter', 'oplichters', 'fraude', 'opgelicht', 'bedrogen', 'scam', 'codewoord', 'familiecodewoord', 'kleinkind', 'nieuw nummer', 'hallo mama', 'haast', 'regels'],
   whatsapp: ['whatsapp', 'whats app', 'app berichten', 'tweestapsverificatie whatsapp', 'pincode whatsapp', 'groepen', 'gekoppelde apparaten', 'onbekende bellers', 'whatsapp gehackt'],
   'sms-oproepen': ['sms', 'pakje', 'pakket', 'bpost', 'postnl', 'dhl', 'boete', 'spam', 'bel me niet meer', 'telefoon verkoop', 'onbekend nummer', 'filter', 'phishing', 'nummer melden', 'vals nummer', 'fraude melden'],
@@ -33,7 +32,6 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   'sociale-media': ['instagram', 'insta', 'tiktok', 'linkedin', 'sociale media', 'privé account'],
   tweedehands: ['2dehands', 'tweedehands', 'vinted', 'marketplace', 'facebook marketplace', 'verkopen', 'kopen', 'koper', 'verkoper', 'zoekertjes'],
   delen: ['delen', 'vakantie', 'reis', 'quiz', 'geboortedatum', 'foto online', 'privacy'],
-  nepvrienden: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd', 'profiel melden'],
   'ai-apps': ['ai', 'chatgpt', 'chat gpt', 'gemini', 'copilot', 'claude', 'mistral', 'le chat', 'vibe', 'chatbot', 'kunstmatige intelligentie', 'training'],
   'ai-nooit': ['ai', 'chatbot', 'deepfake', 'nepfilmpje', 'stem nagemaakt', 'stemkloon', 'nep app', 'chatgpt'],
   'foto-cloud': ['fotos', 'foto', 'google foto', 'icloud foto', 'album', 'gedeeld album', 'foto identiteitskaart', 'foto bankkaart', 'verborgen', 'vergrendelde map'],
@@ -73,6 +71,7 @@ export const NUMBER_KEYWORDS: Record<string, string[]> = {
   digibank: ['1700', 'digibank', 'hulp gsm', 'hulp computer', 'cursus', 'uitleg', 'vlaamse infolijn'],
   helpline1712: ['1712', 'geweld', 'misbruik', 'controle', 'partner', 'bedreigd'],
   safeonweb: ['safeonweb', 'verdacht bericht', 'doorsturen', 'melden', 'phishing melden', 'verdacht'],
+  childfocus: ['child focus', '116000', 'kind bedreigd', 'kleinkind bedreigd', 'sextortion'],
   teleonthaal: ['tele onthaal', 'teleonthaal', '106', 'praten', 'luisterend oor', 'eenzaam', 'verdriet', 'schaamte'],
 };
 
@@ -92,7 +91,7 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/overzicht', label: 'Overzicht van uw huis: alle opdrachten, ook om af te drukken', keywords: ['overzicht', 'alle opdrachten', 'afdrukken', 'printen', 'papier', 'op papier', 'lijst', 'wat is klaar', 'al klaar', 'gedaan', 'voortgang', 'stand van zaken'] },
   { href: '#/controle', label: 'Jaarlijkse controle: klopt alles nog?', keywords: ['jaarlijkse controle', 'controle', 'jaarlijks', 'elk jaar', 'nakijken', 'klopt alles nog', 'herinnering', 'agenda', 'kalender', 'onderhoud', 'checkup', 'check-up'] },
   { href: '#/tekst', label: 'Tekst groter of kleiner maken', keywords: ['tekst groter', 'grote letters', 'letters groter', 'lettergrootte', 'tekstgrootte', 'te klein', 'kleine letters', 'slecht zien', 'slechtziend', 'bril', 'ogen', 'lezen lukt niet'] },
-  { href: '#/oefenen', label: 'Oefenhoek: herkent u oplichting?', keywords: ['oefenen', 'oefening', 'oefenhoek', 'quiz', 'test', 'mezelf testen', 'vragen beantwoorden', 'leren herkennen', 'voorbeelden', 'spel', 'spelletje'] },
+  { href: '#/oefenen', label: 'Oefenhoek: leer oplichting herkennen, en test uzelf', keywords: ['leren', 'soorten oplichting', 'trucs', 'oefenen', 'oefening', 'oefenhoek', 'quiz', 'test', 'mezelf testen', 'vragen beantwoorden', 'leren herkennen', 'voorbeelden', 'spel', 'spelletje'] },
   { href: '#/vraaghulp', label: 'Vraag hulp aan iemand die u vertrouwt', keywords: ['hulp vragen', 'iemand vragen', 'ik zit vast', 'vast', 'lukt niet', 'het lukt niet', 'vertrouwenspersoon', 'familie', 'dochter helpt', 'zoon helpt', 'samen doen', 'bericht sturen om hulp'] },
   { href: '#/helpen', label: 'Iemand anders helpen met ZekerOnline', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
   { href: '#/welkom', label: 'Hoe werkt ZekerOnline?', keywords: ['uitleg', 'hoe werkt', 'help', 'zekeronline', 'begin'] },

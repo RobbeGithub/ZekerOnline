@@ -14,6 +14,7 @@ import { NUMBERS } from './content/numbers';
 import { MISSION_KEYWORDS, NUMBER_KEYWORDS, SCREENS, SITUATION_KEYWORDS, URGENT_WORDS } from './content/keywords';
 import { GLOSSARY } from './content/glossary';
 import { SENDERS } from './content/senders';
+import { TOPICS } from './content/topics';
 
 const STOP = new Set(
   'de het een en of ik mijn me mij m u uw is zijn ben was van in op aan met voor naar te dat die dit wat hoe er om niet geen kan kun wil moet ook nog al bij als je jij mn we wij ons hij zij ze wordt werd heb heeft hebben gaat doe doen wie waar waarom zo maar dan door over uit tot nu iets iemand graag'.split(' '),
@@ -73,7 +74,7 @@ export function wordMatch(q: string, w: string): number {
   return 0;
 }
 
-export type ResultKind = 'situation' | 'mission' | 'number' | 'screen' | 'word';
+export type ResultKind = 'situation' | 'mission' | 'topic' | 'number' | 'screen' | 'word';
 
 export interface SearchDoc {
   kind: ResultKind;
@@ -119,6 +120,14 @@ export function buildIndex(): SearchDoc[] {
       words,
       phrases: kw.map(normalize),
     });
+  }
+
+  for (const t of TOPICS) {
+    const words = new Map<string, number>();
+    addWords(words, t.title, 5);
+    t.keywords.forEach((k) => addWords(words, k, 4));
+    addWords(words, t.how, 1);
+    docs.push({ kind: 'topic', id: t.id, label: t.title, detail: 'Oefenhoek · ongeveer 1 minuut', href: `#/oefenen/leren/${t.id}`, words, phrases: t.keywords.map(normalize) });
   }
 
   for (const s of SITUATIONS) {
@@ -185,19 +194,20 @@ export interface SearchResult {
   situations: Hit[];
   words: Hit[];
   missions: Hit[];
+  topics: Hit[];
   numbers: Hit[];
   screens: Hit[];
   total: number;
 }
 
-const LIMITS: Record<ResultKind, number> = { situation: 3, mission: 8, number: 3, screen: 2, word: 3 };
+const LIMITS: Record<ResultKind, number> = { situation: 3, mission: 8, topic: 2, number: 3, screen: 2, word: 3 };
 
 export function search(query: string): SearchResult {
   const q = tokens(query);
   const raw = normalize(query).split(' ');
   const urgent = raw.some((w) => URGENT_WORDS.includes(w));
   const asksMeaning = /^(wat is|wat zijn|wat betekent|wat wil zeggen|betekenis)\b/.test(normalize(query));
-  const empty: SearchResult = { query, urgent, asksMeaning, situations: [], words: [], missions: [], numbers: [], screens: [], total: 0 };
+  const empty: SearchResult = { query, urgent, asksMeaning, situations: [], words: [], missions: [], topics: [], numbers: [], screens: [], total: 0 };
   if (q.length === 0) return empty;
 
   const whole = normalize(query);
@@ -241,10 +251,11 @@ export function search(query: string): SearchResult {
     // Emergency situations are shown when the query sounds urgent, or when they match every word.
     situations: pick('situation').filter((h) => urgent || h.matched === q.length),
     missions: pick('mission'),
+    topics: pick('topic'),
     numbers: pick('number'),
     screens: pick('screen'),
     total: 0,
   };
-  result.total = result.situations.length + result.words.length + result.missions.length + result.numbers.length + result.screens.length;
+  result.total = result.situations.length + result.words.length + result.missions.length + result.topics.length + result.numbers.length + result.screens.length;
   return result;
 }

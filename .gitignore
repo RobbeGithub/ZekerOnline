@@ -6,6 +6,7 @@ public/herinnering/
 .DS_Store
 tests/screens/missions.json
 tests/screens/practice.json
+tests/screens/topics.json
 tests/screens/pdf/
 tests/screens/*.png
 tests/screens/shots/

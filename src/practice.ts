@@ -1,11 +1,15 @@
 /**
- * The practice corner: which 20 questions someone gets, and how far they are. Everything stays on the device.
+ * The practice corner has two parts, each with its own green tick. Everything stays on the device.
  *
+ * "Leren": the topics in content/topics.ts. A topic is learned when its question is answered right.
+ *
+ * "Oefenen": which 20 questions someone gets, and how far they are.
  * - Four levels of five questions, from easy to hard.
- * - Questions not seen yet come first, so 80 questions make four rounds without a repeat.
- * - A question answered wrong comes back after the 20, until it's right. Then the corner gets its green tick.
+ * - Questions not seen yet come first, so 100 questions make five rounds without a repeat.
+ * - A question answered wrong comes back after the 20, until it's right. Then this part gets its green tick.
  */
 import { PRACTICE, PRACTICE_BY_ID, type Level, type PracticeQuestion } from './content/practice';
+import { TOPICS, TOPICS_BY_ID } from './content/topics';
 import type { AppState, PracticeData, PracticeRound } from './storage';
 
 export const LEVELS: Level[] = [1, 2, 3, 4];
@@ -82,13 +86,43 @@ export function withPractice(p: PracticeData, id: string, right: boolean, today:
 
 export type PracticeStatus = 'done' | 'busy' | 'todo';
 
+/** "Oefenen": the 20 questions. */
+export function testStatus(p: PracticeData): PracticeStatus {
+  if (p.done) return 'done';
+  return currentRound(p) ? 'busy' : 'todo';
+}
+
+export function learnedCount(p: PracticeData): number {
+  return TOPICS.filter((t) => p.learned[t.id]).length;
+}
+
+/** "Leren": the topics. */
+export function learnStatus(p: PracticeData): PracticeStatus {
+  const n = learnedCount(p);
+  return n === TOPICS.length ? 'done' : n > 0 ? 'busy' : 'todo';
+}
+
+/** The whole corner, for the home screen: both ticks. */
 export function practiceStatus(s: AppState): PracticeStatus {
-  if (s.practice.done) return 'done';
-  return currentRound(s.practice) ? 'busy' : 'todo';
+  const parts = [learnStatus(s.practice), testStatus(s.practice)];
+  if (parts.every((x) => x === 'done')) return 'done';
+  return parts.every((x) => x === 'todo') ? 'todo' : 'busy';
+}
+
+export function withLearned(p: PracticeData, topicId: string, today: string): PracticeData {
+  if (!TOPICS_BY_ID[topicId] || p.learned[topicId]) return p;
+  return { ...p, learned: { ...p.learned, [topicId]: today } };
+}
+
+/** The first topic after this one that isn't learned yet, going round. null when everything is learned. */
+export function nextTopic(p: PracticeData, after?: string): string | null {
+  const from = after ? TOPICS.findIndex((t) => t.id === after) + 1 : 0;
+  const order = [...TOPICS.slice(from), ...TOPICS.slice(0, from)];
+  return order.find((t) => !p.learned[t.id])?.id ?? null;
 }
 
 /** The answers in an order that differs per question and per round, but stays the same when the screen is opened again. */
-export function optionsFor(q: PracticeQuestion, seed: string): string[] {
+export function optionsFor(q: Pick<PracticeQuestion, 'id' | 'answer' | 'right' | 'wrong'>, seed: string): string[] {
   if (q.answer) return ['Echt', 'Oplichting'];
   const all = [q.right!, ...(q.wrong ?? []).map((w) => w.text)];
   const hash = (t: string) => {
@@ -105,9 +139,9 @@ export function rightAnswer(q: PracticeQuestion): string {
   return q.answer ? (q.answer === 'scam' ? 'Oplichting' : 'Echt') : q.right!;
 }
 
-/** Missions about the questions that went wrong the first time, most missed first. */
-export function missionsToReview(r: PracticeRound, max = 3): string[] {
+/** Topics about the questions that went wrong the first time, most missed first. */
+export function topicsToReview(r: PracticeRound, max = 3): string[] {
   const n: Record<string, number> = {};
-  for (const id of r.ids) if (r.first[id] === false) n[PRACTICE_BY_ID[id].mission] = (n[PRACTICE_BY_ID[id].mission] ?? 0) + 1;
+  for (const id of r.ids) if (r.first[id] === false) n[PRACTICE_BY_ID[id].topic] = (n[PRACTICE_BY_ID[id].topic] ?? 0) + 1;
   return Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, max).map(([id]) => id);
 }

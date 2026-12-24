@@ -95,7 +95,7 @@ export const herstel: Mission = {
       title: 'Wat zijn reservesleutels?',
       blocks: [
         { type: 'p', text: 'Reservesleutels zijn alles wat u nodig hebt als u een wachtwoord vergeet, of als uw gsm kwijt of stuk is. U krijgt ze in de volgende opdrachten:' },
-        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en PUK-code van uw simkaart (opdracht ‘Bescherm uw gsm-nummer’)', 'de herstelsleutel van uw computer, als u er een krijgt'] },
+        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en PUK-code van uw simkaart (opdracht ‘Bescherm uw gsm-nummer’)', 'de herstelsleutel van uw computer, als u er een krijgt', 'de herstelzin van uw crypto (12 of 24 woorden), als u crypto hebt'] },
         { type: 'p', text: 'U hoeft ze nu nog niet te hebben. U maakt alleen de plek klaar.' },
       ],
     },

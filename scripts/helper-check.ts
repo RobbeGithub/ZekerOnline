@@ -19,7 +19,7 @@ const SECRET = ['Peeters', '0470', '470123456', 'kbc', 'Geheime Bank', '09 999']
 const state: AppState = {
   v: 1, platform: 'android', done: {}, progress: {}, choices: {}, notNeeded: {}, seenIntro: true, readRate: 'normal', textSize: 'normal',
   card: { bankId: 'kbc', bankName: 'Geheime Bank', bankPhone: '09 999 99 99', helperName: 'An Peeters', helperPhone: '0470 12 34 56' },
-  checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null },
+  checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} },
 };
 const open = (url: string) => {
   const r = parseRoute(url.slice(url.indexOf('#')));

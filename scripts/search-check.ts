@@ -11,7 +11,8 @@ const CASES: [string, string][] = [
   ['wachtwoord vergeten', 'mission:email-wachtwoord'],
   ['wachtwoort', 'mission:email-wachtwoord'],
   ['whatsap', 'mission:whatsapp'],
-  ['facebook gehackt', 'mission:nepvrienden'],
+  ['facebook gehackt', 'topic:familie'],
+  ['nepaccount', 'topic:familie'],
   ['facebook gehackt', 'situation:account'],
   ['nieuwe gsm', 'mission:hoofdaccount'],
   ['nieuwe gsm', 'mission:back-up'],
@@ -26,7 +27,14 @@ const CASES: [string, string][] = [
   ['2dehands', 'mission:tweedehands'],
   ['vinted', 'mission:tweedehands'],
   ['foto van mijn identiteitskaart', 'mission:foto-cloud'],
-  ['bitcoin', 'mission:beleggen'],
+  ['bitcoin', 'topic:beleggen'],
+  ['geldezel', 'topic:geldezel'],
+  ['iemand dreigt met een foto', 'topic:chantage'],
+  ['valse factuur', 'topic:bijlage'],
+  ['datingsite', 'topic:liefde'],
+  ['abonnement opzeggen', 'topic:webwinkel'],
+  ['child focus', 'number:childfocus'],
+  ['leren', 'screen:#/oefenen'],
   ['testament', 'mission:nalatenschap'],
   ['updates', 'mission:updates'],
   ['wifi wachtwoord', 'mission:wifi'],
@@ -84,7 +92,7 @@ let fail = 0;
 for (const [q, want] of CASES) {
   const r = search(q);
   const [kind, id] = want.split(/:(.*)/);
-  const group = kind === 'situation' ? r.situations : kind === 'mission' ? r.missions : kind === 'number' ? r.numbers : kind === 'word' ? r.words : r.screens;
+  const group = kind === 'situation' ? r.situations : kind === 'mission' ? r.missions : kind === 'topic' ? r.topics : kind === 'number' ? r.numbers : kind === 'word' ? r.words : r.screens;
   const pos = group.findIndex((h) => h.doc.id === id);
   const ok = pos >= 0 && pos < 3;
   if (!ok) fail++;

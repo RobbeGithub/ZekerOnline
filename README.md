@@ -6,6 +6,17 @@ Live test version: https://robbegithub.github.io/ZekerOnline/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.21
+
+- **The practice corner has two parts, each with its own green tick** (`#/oefenen`):
+  - **"Leren"** (`#/oefenen/leren`, `#/oefenen/leren/<topic>`): 12 topics about how scammers work, one screen each: how it goes, how to recognise it, what to do, and one question. A right answer ticks the topic off; after a wrong one, people choose again. New in the app: false attachments, romance fraud, money mules, blackmail with photos, "free" trial packages, the one-cent trick, a false message from a hotel.
+  - **"Oefenen"** (`#/oefenen/vraag`): the test as it was, now with 100 questions (five rounds without a repeat). A missed question links to its topic.
+  - Learning first is the advice, but the test is always open. The home screen shows how far both parts are.
+- **Two missions became topics**, because they teach and don't lock anything: "Beleggen en crypto" and "Nepaccounts van vrienden herkennen". Now 42 missions. Old links open the topic, and who had finished the mission keeps the tick (`src/content/moved.ts`). Two things stayed outside the topics as well: the recovery phrase of crypto is in "Maak een vaste plek voor uw reservesleutels", and facebook.com/hacked is in the emergency help.
+- **What goes where** (in `CONTENT.md`): locking something is a mission, recognising a trick is a topic, and what to do afterwards is "Er ging iets mis".
+- Learned topics travel with the QR copy, and search finds them ("geldezel", "valse factuur"). Child Focus (116 000) is new in the numbers. Five new word explanations.
+- Content in `src/content/topics.ts`, screens in `src/screens/Learn.tsx`. `npm run check:practice` checks the topics too, and `learnwalk.py` is a new screen test.
+
 ## What's new in 0.20.1
 
 Fixes in the emergency help, after comparing the app with a printed guide.

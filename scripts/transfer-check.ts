@@ -1,6 +1,7 @@
 /** Run: npm run check:transfer. Round trip, expiry, and hostile links. */
 import { pack, unpack, merge } from '../src/transfer';
 import { MISSIONS } from '../src/content/missions';
+import { TOPICS } from '../src/content/topics';
 import type { AppState } from '../src/storage';
 
 let fail = 0;
@@ -16,7 +17,7 @@ const full: AppState = {
   progress: {}, choices: { 'email-wachtwoord': 'outlook', itsme: 'beide', computer: 'windows' }, notNeeded: {},
   card: { bankId: 'kbc', bankName: '', bankPhone: '', helperName: 'Jan Peeters', helperPhone: '0470 12 34 56' },
   readRate: 'normal', textSize: 'larger', checkup: { answers: { kaart: 'ja' }, last: '2026-12-21', todo: ['updates', 'back-up'] },
-  practice: { done: '2026-12-22', rounds: 2, seen: { kapper: 1 }, round: null },
+  practice: { done: '2026-12-22', rounds: 2, seen: { kapper: 1 }, round: null, learned: Object.fromEntries(TOPICS.map((t) => [t.id, '2026-12-23'])) },
 };
 
 (async () => {
@@ -36,9 +37,12 @@ const full: AppState = {
   check('hostile check-up list is cleaned', evil.ok && JSON.stringify(evil.data.checkup) === '{"last":"2026-12-01","todo":["updates"]}', JSON.stringify(evil.ok && evil.data.checkup));
   check('garbage is refused', !(await unpack('zzzz')).ok && !(await unpack('x123')).ok && !(await unpack('j' + 'a'.repeat(5000))).ok);
 
-  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null }, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
+  const target: AppState = { ...full, platform: 'ios', done: { whatsapp: '2026-11-01' }, progress: { lekken: 1 }, choices: {}, textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' } };
   const m = merge(target, r.ok ? r.data : (null as never));
   check('the green tick of the practice corner travels', m.practice.done === '2026-12-22' && m.practice.rounds === 0);
+  check('learned topics travel', TOPICS.every((x) => /^\d{4}-\d\d-\d\d$/.test(m.practice.learned[x.id])));
+  const older = await unpack(b64({ v: 1, t, d: { beleggen: '2026-12-01', whatsapp: '2026-12-01' }, l: ['bestaat-niet', '<b>', 7] }));
+  check('a finished mission that became a topic arrives as learned', older.ok && older.data.learned.join() === 'beleggen' && Object.keys(older.data.done).join() === 'whatsapp', JSON.stringify(older.ok && older.data.learned));
   const evilTick = await unpack(b64({ v: 1, t, o: '<b>ja</b>' }));
   check('hostile practice date is cleaned', evilTick.ok && evilTick.data.practice === '');
   check('merge keeps own phone type', m.platform === 'ios');

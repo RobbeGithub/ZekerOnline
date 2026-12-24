@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Platform } from './content/types';
+import { MOVED } from './content/moved';
 
 /**
  * Everything ZekerOnline knows about the person lives here, on their own device.
@@ -44,6 +45,8 @@ export interface PracticeData {
   /** questionId -> the last round it was asked in, so that new questions come first. */
   seen: Record<string, number>;
   round: PracticeRound | null;
+  /** topicId -> date its question was answered right, in "Leren". */
+  learned: Record<string, string>;
 }
 
 export interface AppState {
@@ -72,7 +75,20 @@ export interface AppState {
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} } };
+}
+
+/** Missions that became topics in the practice corner: who had finished one keeps the tick. */
+function keepMovedTicks(s: AppState): AppState {
+  const moved = Object.keys(MOVED).filter((id) => s.done[id]);
+  if (!moved.length) return s;
+  const done = { ...s.done };
+  const learned = { ...s.practice.learned };
+  for (const id of moved) {
+    learned[MOVED[id]] ??= done[id];
+    delete done[id];
+  }
+  return { ...s, done, practice: { ...s.practice, learned } };
 }
 
 function load(): AppState {
@@ -82,7 +98,7 @@ function load(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed.v !== 1) return emptyState();
     const base = emptyState();
-    return { ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } };
+    return keepMovedTicks({ ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } });
   } catch {
     return emptyState();
   }

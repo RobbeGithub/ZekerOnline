@@ -18,6 +18,7 @@ import { PrintMission } from './screens/PrintMission';
 import { Overview } from './screens/Overview';
 import { Checkup } from './screens/Checkup';
 import { TextSizeScreen } from './screens/TextSize';
+import { Learn } from './screens/Learn';
 import { Practice } from './screens/Practice';
 import { AskHelp } from './screens/AskHelp';
 import { Helping } from './screens/Helping';
@@ -65,7 +66,7 @@ function Screen() {
     case 'textsize':
       return <TextSizeScreen />;
     case 'practice':
-      return <Practice key={route.step ?? ''} step={route.step} />;
+      return route.step === 'leren' ? <Learn key={route.topic ?? ''} id={route.topic} /> : <Practice key={route.step ?? ''} step={route.step} />;
     case 'askhelp':
       return <AskHelp key={`${route.id}-${route.step}`} id={route.id} step={route.step} />;
     case 'helping':

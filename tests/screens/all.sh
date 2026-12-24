@@ -19,7 +19,7 @@ rm -rf results; mkdir -p results
 run() { local name=$1; shift; python3 "$@" > "results/$name.txt" 2>&1; echo "exit $?" >> "results/$name.txt"; }
 # Two at a time: more makes the tests time out on a small machine.
 ( run scam scamwalk.py; for w in 390 320 260; do run "walk$w" walk.py "$w"; done ) & a=$!
-( for t in search transfer feedback gloss read checkup helper practice menu; do run "$t" "${t}walk.py"; done; run print printwalk.py 390,320,260 --pdf ) & b=$!
+( for t in search transfer feedback gloss read checkup helper practice learn menu; do run "$t" "${t}walk.py"; done; run print printwalk.py 390,320,260 --pdf ) & b=$!
 wait $a $b
 fail=0
 for f in results/*.txt; do

@@ -4,7 +4,8 @@ import type { Room } from '../content/types';
 import { isSettled, today, useAppState, type AppState } from '../storage';
 import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
-import { practiceStatus } from '../practice';
+import { learnedCount, practiceStatus, testStatus } from '../practice';
+import { TOPICS } from '../content/topics';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
@@ -147,7 +148,11 @@ export function Home() {
             <Icon name="practice" size={26} strokeWidth={1.6} />
             <span class="wide-text">
               <span class="room-name">Oefenhoek</span>
-              <span class="muted small">Herkent u oplichting? Test uzelf</span>
+              <span class="muted small">
+                {practiceStatus(s) === 'todo'
+                  ? 'Leer oplichting herkennen, en test uzelf'
+                  : `Leren: ${learnedCount(s.practice)} van ${TOPICS.length} · Oefenen: ${{ done: 'klaar', busy: 'bezig', todo: 'nog niet' }[testStatus(s.practice)]}`}
+              </span>
             </span>
             <span class={`chip ${practiceStatus(s)}`}>{STATUS_LABEL[practiceStatus(s)]}</span>
           </a>

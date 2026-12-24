@@ -2,6 +2,7 @@ import { createContext, type ComponentChildren } from 'preact';
 import { useContext, useEffect, useRef, useState } from 'preact/hooks';
 import { GLOSSARY_BY_ID, splitText } from '../glossary';
 import { MISSIONS_BY_ID } from '../content/missions';
+import { TOPICS_BY_ID } from '../content/topics';
 import { Icon } from './Icon';
 
 /** Opens the explanation sheet. One per app. */
@@ -31,6 +32,8 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
   }, []);
 
   const mission = entry?.mission ? MISSIONS_BY_ID[entry.mission] : undefined;
+  const topic = entry?.topic ? TOPICS_BY_ID[entry.topic] : undefined;
+  const onThisTopic = topic && (location.hash === `#/oefenen/leren/${topic.id}` || location.hash.startsWith('#/helpen/'));
   const onThisMission = mission && (location.hash.startsWith(`#/missie/${mission.id}`) || location.hash.startsWith('#/helpen/'));
 
   return (
@@ -55,6 +58,11 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
             {mission && !onThisMission && (
               <a class="btn secondary" href={`#/missie/${mission.id}`}>
                 Meer in de opdracht ‘{mission.title}’
+              </a>
+            )}
+            {topic && !onThisTopic && (
+              <a class="btn secondary" href={`#/oefenen/leren/${topic.id}`}>
+                Meer in de oefenhoek: ‘{topic.title}’
               </a>
             )}
             <a class="feedback-toggle" href={`#/woorden/${entry.id}`}>

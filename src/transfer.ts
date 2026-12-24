@@ -8,6 +8,8 @@
  * field is checked and limited.
  */
 import { MISSIONS_BY_ID } from './content/missions';
+import { MOVED } from './content/moved';
+import { TOPICS, TOPICS_BY_ID } from './content/topics';
 import { BANKS, OTHER_BANK } from './content/banks';
 import type { AppState, CardData } from './storage';
 import { CHECK_QUESTIONS } from './content/checkup';
@@ -24,8 +26,10 @@ export interface TransferData {
   card: CardData | null;
   /** the last yearly check-up, and the missions still on its list */
   checkup: { last: string; todo: string[] } | null;
-  /** date the practice corner was finished, or ''. A round that isn't finished stays on the old device. */
+  /** date the practice test was finished, or ''. A round that isn't finished stays on the old device. */
   practice: string;
+  /** topics learned in the practice corner */
+  learned: string[];
   /** open this mission at this step after the transfer */
   go?: { id: string; step: number };
 }
@@ -41,6 +45,8 @@ interface Packed {
   g?: [string, number];
   u?: { l: string; t?: string[] };
   o?: string;
+  /** learned topics; without dates, to keep the QR code small */
+  l?: string[];
 }
 
 function nonEmpty<T extends object>(o: T): T | undefined {
@@ -86,6 +92,7 @@ export async function pack(s: AppState, go?: { id: string; step: number }, now =
     g: go ? [go.id, go.step] : undefined,
     u: s.checkup.last ? { l: s.checkup.last, t: s.checkup.todo.length ? s.checkup.todo : undefined } : undefined,
     o: s.practice.done || undefined,
+    l: TOPICS.some((x) => s.practice.learned[x.id]) ? TOPICS.filter((x) => s.practice.learned[x.id]).map((x) => x.id) : undefined,
   };
   const json = new TextEncoder().encode(JSON.stringify(packed));
   if (typeof CompressionStream !== 'undefined') {
@@ -162,7 +169,12 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
       checkup = { last: p.u.l, todo: [...new Set(CHECK_QUESTIONS.map((q) => q.mission))].filter((m) => list.includes(m)) };
     }
 
-    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', go } };
+    // A device with an older version still sends the missions that became topics.
+    const fromMissions = p.d && typeof p.d === 'object' ? Object.keys(MOVED).filter((id) => typeof p.d![id] === 'string').map((id) => MOVED[id]) : [];
+    const sent = [...(Array.isArray(p.l) ? p.l : []), ...fromMissions];
+    const learned = TOPICS.map((x) => x.id).filter((id) => sent.includes(id));
+
+    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', learned, go } };
   } catch {
     return { ok: false, reason: 'broken' };
   }
@@ -170,6 +182,9 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
 
 /** The receiving device keeps its own phone type; everything else is merged in. */
 export function merge(s: AppState, d: TransferData): AppState {
+  const day = new Date(d.t * 60000).toISOString().slice(0, 10);
+  const learned = { ...s.practice.learned };
+  for (const id of d.learned) if (TOPICS_BY_ID[id]) learned[id] ??= day;
   const done = { ...s.done };
   for (const [id, date] of Object.entries(d.done)) if (!done[id] || date < done[id]) done[id] = date;
   const notNeeded = { ...s.notNeeded, ...d.notNeeded };
@@ -191,7 +206,7 @@ export function merge(s: AppState, d: TransferData): AppState {
     card: d.card ?? s.card,
     // The most recent check-up wins.
     checkup: d.checkup && d.checkup.last > s.checkup.last ? { answers: {}, ...d.checkup } : s.checkup,
-    practice: { ...s.practice, done: s.practice.done || d.practice },
+    practice: { ...s.practice, done: s.practice.done || d.practice, learned },
     seenIntro: true,
   };
 }

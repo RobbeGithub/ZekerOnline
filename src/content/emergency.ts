@@ -99,7 +99,11 @@ export const SITUATIONS: Situation[] = [
     id: 'account',
     label: 'Ik kan niet meer in mijn e-mail of een account',
     actions: [
-      { text: 'Ga naar de officiële hulppagina van de dienst', note: 'Typ het adres zelf in. Klik niet op links in berichten.' },
+      {
+        text: 'Ga naar de officiële hulppagina van de dienst',
+        note: 'Typ het adres zelf in. Klik niet op links in berichten. Gaat het om Facebook? Gebruik dan de knop hieronder.',
+        links: [{ label: 'Open facebook.com/hacked', href: 'https://www.facebook.com/hacked' }],
+      },
       { text: 'Waarschuw uw familie en vrienden', note: 'Oplichters kunnen uw account gebruiken om hen om geld te vragen.' },
       { ...fraudstop, text: `Hoort uw bank bij dat e-mailadres? Bel Fraudstop: ${NUMBERS.fraudstop.value}` },
       { text: 'Hulp nodig? Bel gratis 1700', note: 'Voor een digibank in uw buurt.', tel: NUMBERS.digibank.tel },

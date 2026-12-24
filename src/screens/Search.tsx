@@ -166,6 +166,24 @@ export function Search() {
               </section>
             )}
 
+            {result.topics.length > 0 && (
+              <section class="result-group" aria-label="Leer het herkennen">
+                <h2 class="h3">Leer het herkennen</h2>
+                {result.topics.map((h) => (
+                  <a key={h.doc.id} class="choice mission-row" href={h.doc.href}>
+                    <span>
+                      {h.doc.label}
+                      <span class="result-sub">
+                        {h.doc.detail}
+                        {s.practice.learned[h.doc.id] ? ' · Geleerd' : ''}
+                      </span>
+                    </span>
+                    <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+                  </a>
+                ))}
+              </section>
+            )}
+
             {result.numbers.length > 0 && (
               <section class="result-group" aria-label="Nummers">
                 <h2 class="h3">Nummers</h2>

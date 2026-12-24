@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { MISSIONS, MISSIONS_BY_ID } from '../src/content/missions';
 import { GLOSSARY } from '../src/content/glossary';
+import { TOPICS, TOPICS_BY_ID } from '../src/content/topics';
 import type { Block } from '../src/content/types';
 
 /** Names and keys everyone knows, or that are menu labels to tap exactly as written. */
@@ -47,6 +48,8 @@ function texts(): { mission: string; text: string }[] {
       }
     }
   }
+  // The topics in the practice corner. The question is an example message, so only its explanations count.
+  for (const t of TOPICS) for (const text of [t.how, ...t.signs, ...t.todo, t.know, t.question.why, ...t.question.wrong.map((x) => x.why)]) if (text) out.push({ mission: `oefenhoek/${t.id}`, text });
   return out;
 }
 
@@ -89,6 +92,10 @@ for (const g of GLOSSARY) {
   if (g.mission && !MISSIONS_BY_ID[g.mission]) {
     fail++;
     console.log(`FAIL glossary '${g.id}' points to unknown mission '${g.mission}'`);
+  }
+  if (g.topic && !TOPICS_BY_ID[g.topic]) {
+    fail++;
+    console.log(`FAIL glossary '${g.id}' points to unknown topic '${g.topic}'`);
   }
   if (g.text.length > 320) {
     fail++;

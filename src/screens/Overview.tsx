@@ -1,5 +1,7 @@
 import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
+import { TOPICS } from '../content/topics';
+import { learnedCount, practiceStatus } from '../practice';
 import { isSettled, useAppState } from '../storage';
 import { appAddress, shortDate, todayShort } from '../format';
 import { longDate } from '../checkup';
@@ -48,9 +50,9 @@ export function Overview() {
             Stand op {todayShort()} · {doneCount} van {MISSIONS.length} opdrachten in orde
           </div>
           <div class="paper-meta">Een leeg vakje: nog te doen. Een vinkje: in orde (met de datum), of niet nodig voor u.</div>
-          {(s.checkup.last || s.practice.done) && (
+          {(s.checkup.last || practiceStatus(s) !== 'todo') && (
             <div class="paper-meta">
-              {[s.checkup.last && `Laatste jaarlijkse controle: ${longDate(s.checkup.last)}`, s.practice.done && `Oefenhoek in orde: ${shortDate(s.practice.done)}`]
+              {[s.checkup.last && `Laatste jaarlijkse controle: ${longDate(s.checkup.last)}`, learnedCount(s.practice) > 0 && `Oefenhoek: ${learnedCount(s.practice)} van ${TOPICS.length} onderwerpen geleerd`, s.practice.done && `Oefentest in orde: ${shortDate(s.practice.done)}`]
                 .filter(Boolean)
                 .join(' · ')}
             </div>

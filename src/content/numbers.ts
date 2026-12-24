@@ -11,6 +11,8 @@ export const NUMBERS = {
   digibank: { label: 'Digibank in uw buurt', value: '1700', tel: '1700', note: 'Gratis. De Vlaamse Infolijn zegt u waar u in de buurt hulp krijgt met uw gsm of computer.' },
   helpline1712: { label: 'Hulplijn 1712', value: '1712', tel: '1712', note: 'Gratis en anoniem. Voor vragen over geweld en misbruik, ook als iemand u controleert.' },
   // Source: the page fraud.safeonweb.be itself (24 December 2026).
+  // Source: Child Focus through better-internet-for-kids.europa.eu; police.be (24 December 2026).
+  childfocus: { label: 'Child Focus', value: '116 000', tel: '116000', note: 'Voor kinderen en jongeren die bedreigd of misbruikt worden, ook online. Gratis, dag en nacht.' },
   teleonthaal: { label: 'Tele-Onthaal', value: '106', tel: '106', note: 'Iemand die naar u luistert. Anoniem, dag en nacht.' },
   safeonweb: { label: 'Verdacht bericht doorsturen', value: 'verdacht@safeonweb.be', mail: 'verdacht@safeonweb.be', note: 'Zo worden anderen gewaarschuwd.' },
 } as const;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { MISSIONS, MISSIONS_BY_ID } from '../content/missions';
+import { TOPICS } from '../content/topics';
 import { bankById, OTHER_BANK } from '../content/banks';
 import { merge, unpack, type TransferData, type UnpackResult } from '../transfer';
 import { update, useAppState } from '../storage';
@@ -114,7 +115,8 @@ export function Receive({ payload }: { payload?: string }) {
           <h2 class="h3">Dit komt op dit toestel</h2>
           <ul class="bullets">
             <li>{doneCount} van {MISSIONS.length} opdrachten klaar of niet nodig.</li>
-            {d.practice && <li>Uw groene vinkje van de oefenhoek.</li>}
+            {d.learned.length > 0 && <li>{d.learned.length} van {TOPICS.length} onderwerpen geleerd in de oefenhoek.</li>}
+            {d.practice && <li>Uw groene vinkje van ‘Oefenen’ in de oefenhoek.</li>}
             {go && <li>De opdracht ‘{go.title}’ gaat open bij stap {d.go!.step + 1}.</li>}
             {d.card ? (
               <>

@@ -539,6 +539,15 @@ button.is-right, button.btn.is-right { border-color: var(--green) !important; ba
 button.is-wrong, button.btn.is-wrong { border-color: var(--amber) !important; background: var(--amber-tint); color: var(--amber-ink); }
 button.is-other { color: var(--muted); }
 
+/* 0.21: learning in the practice corner */
+.practice-part, .topic-question { display: flex; flex-direction: column; gap: 12px; }
+.practice-part .row-between { flex-wrap: wrap; gap: 8px; }
+.practice-part .chip.big { align-self: center; }
+/* Above the fixed bar at the bottom, with room for the next button. */
+.topic-question .practice-result { scroll-margin: 90px 0 210px; }
+.topic-row.learned { border-color: var(--green); }
+.topic-row.learned svg { color: var(--green); }
+
 /* 0.16: drawn menus (trial) */
 .menu-path { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .menu-toggle { min-height: 48px; font-size: calc(17px * var(--ts)); }

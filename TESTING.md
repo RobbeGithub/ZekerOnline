@@ -48,6 +48,9 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Name check on transfers since October 2025 | Febelfin, your bank |
 | Bel-me-niet-meer list, Robinson list | vlaanderen.be (ongewenste telefoonoproepen, ongewenst reclamedrukwerk) |
 | FSMA warnings and search | fsma.be |
+| Child Focus 116 000, free, day and night | childfocus.be (checked through better-internet-for-kids.europa.eu, 24 December 2026) |
+| The facts in the 12 topics of the practice corner | The sources at the top of `src/content/topics.ts` |
+| KBO Public Search and ConsumerConnect | economie.fgov.be |
 | Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin). All 13 match Febelfin's newer list, file of June 2026 (checked 24 December 2026) |
 | Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com, myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
@@ -89,6 +92,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over ZekerOnline › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## Practice corner: "Leren" and "Oefenen" (version 0.21)
+
+- [ ] Read all 12 topics. Is every line clear, and do you agree with the advice?
+- [ ] Is the right answer to each of the 12 questions clear from the text above it?
+- [ ] After an answer: is the explanation in view, and is "Volgend onderwerp" easy to find?
+- [ ] The buttons in the topics: FSMA, KBO, ConsumerConnect and facebook.com/hacked open; "Bel Child Focus" shows 116000 and "Bel Tele-Onthaal" shows 106 (don't call)
+- [ ] The home screen shows how far both parts are. A green tick you already had for the test is still there
+- [ ] The 20 new questions in "Oefenen" (they come first in a new round)
 
 ## Emergency help (version 0.20.1)
 
@@ -291,7 +303,6 @@ Tick a box with the date when the mission works on that kind of phone. The first
 | 10 | Kluis | Wat uw bank nooit vraagt (`bank-nooit`) |  |  | | | |
 |  | Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
 |  | Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
-|  | Kluis | Beleggen en crypto: herken de fraude (`beleggen`) |  |  | | | |
 | 3 | Brievenbus en telefoon | Leer de regels tegen oplichting (`oplichting`) |  |  | | | |
 | 11 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
 |  | Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
@@ -300,7 +311,6 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |
 |  | Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
 |  | Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
-|  | Woonkamer | Nepaccounts van vrienden herkennen (`nepvrienden`) |  |  | | | |
 |  | Bureau | AI-apps: wat leren ze van u? (`ai-apps`) | ChatGPT, Gemini, Copilot, Claude, Mistral, Meta AI, Een andere |  | | | |
 |  | Bureau | Wat u nooit aan een chatbot geeft (`ai-nooit`) |  |  | | | |
 |  | Bureau | Uw foto’s: wie ziet wat? (`foto-cloud`) |  | yes | | | |

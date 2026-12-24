@@ -4,6 +4,15 @@ Texts in `src/content/` are © Robbe Sterckx under CC BY-SA 4.0 (see NOTICE). Do
 
 Rules for every new or changed mission in `src/content/missions/`. The checks in CI (`npm run check:*`) enforce part of this; the rest is for the writer.
 
+## What goes where
+
+The main purpose of ZekerOnline is securing people's assets. Ask this about every new idea, so the app stays small:
+
+- **Does it lock something?** (a setting, a password, a limit, a back-up) Then it's a mission, preferably a line or a step in an existing one.
+- **Does it teach a trick of scammers?** Then it's a topic in the practice corner (`src/content/topics.ts`), or a question there.
+- **Is it for after something happened?** Then it goes in "Er ging iets mis" (`src/content/emergency.ts`).
+- **None of these?** Leave it out.
+
 ## Every step that changes something
 
 1. **Where you start**: the app or screen, and how to open it.
@@ -27,7 +36,7 @@ A path can also be shown as drawn phone screens: set `drawn: true` on the block,
 
 ## Practice corner
 
-Questions are in `src/content/practice.ts`; the rules are at the top of that file. In short: only facts that are already in the app with a source, never a newly invented web address, always explain why, and keep enough real messages in every level.
+Topics ("Leren") are in `src/content/topics.ts`, questions ("Oefenen") in `src/content/practice.ts`; the rules are at the top of those files. In short: only facts that are already in the app with a source, never a newly invented web address, always explain why, and keep enough real messages in every level.
 
 ## Paper
 

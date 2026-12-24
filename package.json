@@ -1,7 +1,7 @@
 {
   "name": "zekeronline",
   "private": true,
-  "version": "0.20.1",
+  "version": "0.21.0",
   "description": "ZekerOnline: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
@@ -18,7 +18,7 @@
     "check:practice": "esbuild scripts/practice-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/practice-check.cjs && node node_modules/.cache/practice-check.cjs",
     "check:menus": "esbuild scripts/menu-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/menu-check.cjs && node node_modules/.cache/menu-check.cjs",
     "check:glossary": "esbuild scripts/glossary-check.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/glossary-check.mjs && node node_modules/.cache/glossary-check.mjs",
-    "test:missions": "esbuild tests/screens/export-missions.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-missions.mjs && node node_modules/.cache/export-missions.mjs > tests/screens/missions.json && esbuild tests/screens/export-practice.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-practice.mjs && node node_modules/.cache/export-practice.mjs > tests/screens/practice.json"
+    "test:missions": "esbuild tests/screens/export-missions.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-missions.mjs && node node_modules/.cache/export-missions.mjs > tests/screens/missions.json && esbuild tests/screens/export-practice.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-practice.mjs && node node_modules/.cache/export-practice.mjs > tests/screens/practice.json && esbuild tests/screens/export-topics.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/export-topics.mjs && node node_modules/.cache/export-topics.mjs > tests/screens/topics.json"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",

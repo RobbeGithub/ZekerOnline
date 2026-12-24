@@ -13,6 +13,8 @@ export interface GlossaryEntry {
   text: string;
   /** A mission where this is explained or set up. */
   mission?: string;
+  /** A topic in the practice corner that explains it, when there is no mission. */
+  topic?: string;
   /** false: an everyday word. It's in the word list and in search, but not underlined in the texts. */
   inline?: boolean;
 }
@@ -40,6 +42,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'qr-code', term: 'QR-code', match: ['qr-code', 'qr-codes'], text: 'Een vierkantje met zwarte blokjes. Als u het met de camera van uw gsm scant, opent er een website of app.' },
   { inline: false, id: 'scannen', term: 'Scannen', match: ['scannen', 'scant', 'scan'], text: 'Uw gsm-camera op een code richten, zodat de gsm ze leest. U hoeft geen foto te nemen.' },
   { id: 'phishing', term: 'Phishing', match: ['phishing'], text: 'Valse berichten of websites die eruitzien als die van uw bank, bpost of de overheid. Ze willen uw wachtwoord, codes of bankgegevens.', mission: 'email-spam' },
+  { id: 'bijlage', term: 'Bijlage', match: ['bijlage', 'bijlagen'], text: 'Een bestand dat bij een mail zit, zoals een factuur of een foto. In een bijlage kan een virus zitten. Open er dus geen die u niet verwacht.', topic: 'bijlage' },
   { id: 'spam', term: 'Spam', match: ['spam', 'spambescherming'], text: 'Ongevraagde berichten, vaak reclame en soms oplichting.', mission: 'sms-oproepen' },
   { id: 'spoofing', term: 'Spoofing', match: ['spoofing'], text: 'Een truc waarbij een oplichter een vals nummer of een valse naam op uw scherm laat verschijnen, bijvoorbeeld het nummer van uw bank.', mission: 'bank-nooit' },
   { id: 'tweede-slot', term: 'Tweede slot', match: ['twee-factor-authenticatie', 'tweestapsverificatie whatsapp', 'tweede slot', 'tweestapsverificatie', 'verificatie in twee stappen', '2fa'], text: 'Een extra controle bij het aanmelden: na uw wachtwoord moet u ook nog bevestigen met uw gsm. Wie alleen uw wachtwoord heeft, komt er dan niet in.', mission: 'email-slot' },
@@ -87,9 +90,13 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'docstop', term: 'DOC STOP', match: ['doc stop'], text: 'Het gratis nummer 00800 2123 2123, dag en nacht, om een verloren of gestolen identiteitskaart te laten blokkeren.', mission: 'eid' },
   { id: 'safeonweb', term: 'Safeonweb', match: ['safeonweb'], text: 'De dienst van de Belgische overheid tegen online oplichting. Verdachte berichten stuurt u door naar verdacht@safeonweb.be. Valse nummers en profielen meldt u op fraud.safeonweb.be.' },
   { id: 'digibank', term: 'Digibank', match: ['digibank', 'digibanken'], text: 'Een plek in uw buurt waar u gratis hulp krijgt met uw gsm of computer. Bel 1700 om er een te vinden.' },
-  { id: 'fsma', term: 'FSMA', match: ['fsma'], text: 'De Belgische toezichthouder op beleggingen. Op haar website staat een lijst met waarschuwingen voor valse beleggingsbedrijven.', mission: 'beleggen' },
-  { id: 'crypto', term: 'Crypto', match: ['crypto', 'bitcoin', 'cryptomunt'], text: 'Digitaal geld, zoals bitcoin, buiten de gewone banken. De waarde gaat sterk op en neer, en oplichters gebruiken het graag.', mission: 'beleggen' },
-  { id: 'herstelzin', term: 'Herstelzin', match: ['herstelzin'], text: 'Een reeks van 12 of 24 woorden die toegang geeft tot crypto. Wie die woorden heeft, heeft het geld.', mission: 'beleggen' },
+  { id: 'fsma', term: 'FSMA', match: ['fsma'], text: 'De Belgische toezichthouder op beleggingen. Op haar website staat een lijst met waarschuwingen voor valse beleggingsbedrijven.', topic: 'beleggen' },
+  { id: 'crypto', term: 'Crypto', match: ['crypto', 'bitcoin', 'cryptomunt'], text: 'Digitaal geld, zoals bitcoin, buiten de gewone banken. De waarde gaat sterk op en neer, en oplichters gebruiken het graag.', topic: 'beleggen' },
+  { id: 'herstelzin', term: 'Herstelzin', match: ['herstelzin'], text: 'Een reeks van 12 of 24 woorden die toegang geeft tot crypto. Wie die woorden heeft, heeft het geld.', topic: 'beleggen' },
+  { id: 'tele-onthaal', term: 'Tele-Onthaal', match: ['tele-onthaal'], text: 'Een telefoonlijn waar iemand naar u luistert. U hoeft uw naam niet te zeggen. Het nummer is 106, dag en nacht.', topic: 'chantage' },
+  { id: 'geldezel', term: 'Geldezel', match: ['geldezel', 'geldezels'], text: 'Iemand die zijn rekening of bankkaart laat gebruiken om gestolen geld door te sturen. Dat kan gestraft worden, ook als men niet wist dat het geld gestolen was.', topic: 'geldezel' },
+  { id: 'kbo', term: 'KBO', match: ['kbo'], text: 'De lijst van de overheid met alle Belgische bedrijven. Iedereen kan er gratis een bedrijf in opzoeken, op naam of op nummer.', topic: 'webwinkel' },
+  { id: 'consumerconnect', term: 'ConsumerConnect', match: ['consumerconnect', 'consumerconnect.be'], text: 'Een website van de overheid. U kunt er een probleem met een winkel of een bedrijf melden.', topic: 'webwinkel' },
   { id: 'naamcontrole', term: 'Naamcontrole', match: ['naamcontrole'], text: 'Bij een overschrijving kijkt uw bank of de naam past bij het rekeningnummer. Klopt het niet, dan ziet u een waarschuwing.', mission: 'naamcheck' },
   { id: 'wero', term: 'Wero', match: ['wero'], text: 'Een Europese manier om met uw gsm geld te sturen naar iemand, via de app van uw bank.', mission: 'betaalapps' },
   { id: 'bancontact-pay', term: 'Bancontact Pay', match: ['bancontact pay'], text: 'De app om met uw gsm te betalen in de winkel of online. Vroeger heette ze Payconiq.', mission: 'betaalapps' },
