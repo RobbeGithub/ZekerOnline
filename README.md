@@ -335,7 +335,10 @@ The domain dehuisbewaarder.be is registered at Vimexx and connected in the repos
 | --- | --- | --- |
 | @ | A | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (four records) |
 | www | CNAME | robbegithub.github.io. |
+| _github-pages-challenge-RobbeGithub | TXT | the code from github.com/settings/pages |
 
+- **Verify the domain first** (github.com/settings/pages, the account's settings, not the repository's), and only then connect it in the repository. That keeps others on GitHub from using the domain. The TXT record must stay. Done on 25 December 2026.
+- **Connecting a domain can take days.** On 24 and 25 December 2026 GitHub reported `NotServedByPagesError` although every record was right; others had the same in the autumn of 2026. Don't keep removing and adding the domain.
 - **Enforce HTTPS must stay on.** On http the app can't be saved on a phone, and the browser keeps the data apart from https.
 - **Never let the domain expire.** Someone else could take it over and imitate the app.
 - The repository still has the app's first name (ZekerOnline). Leave `public/hier-woont-de-huisbewaarder.svg` where it is: a phone that saved version 0.24 at the old address looks for that picture, and then shows the way to the new address.
