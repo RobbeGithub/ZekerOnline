@@ -42,6 +42,7 @@ const digits = (s: string) => (s.startsWith('+') ? 'plus ' : '') + s.replace(/\D
 /** Make a text sound right: phone numbers digit by digit, menu arrows as "dan", no quote marks. */
 export function forSpeech(text: string): string {
   return text
+    .replace(/\u00ad/g, '')
     .replace(/\*#06#/g, 'sterretje, hekje, nul, zes, hekje')
     .replace(/(\+?\d[\d ]{6,}\d)/g, (m) => m.split(' ').map(digits).join(', '))
     .replace(/[›→]/g, ', dan ')

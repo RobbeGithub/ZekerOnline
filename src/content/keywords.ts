@@ -95,7 +95,7 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/vraaghulp', label: 'Vraag hulp aan iemand die u vertrouwt', keywords: ['hulp vragen', 'iemand vragen', 'ik zit vast', 'vast', 'lukt niet', 'het lukt niet', 'vertrouwenspersoon', 'familie', 'dochter helpt', 'zoon helpt', 'samen doen', 'bericht sturen om hulp'] },
   { href: '#/helpen', label: 'Iemand anders helpen met De Huisbewaarder', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
   { href: '#/startscherm', label: 'De Huisbewaarder op uw startscherm zetten', keywords: ['installeren', 'app installeren', 'icoon', 'startscherm', 'beginscherm', 'snelkoppeling', 'app downloaden', 'huisbewaarder installeren'] },
-  { href: '#/welkom', label: 'Hoe werkt De Huisbewaarder?', keywords: ['uitleg', 'hoe werkt', 'help', 'huisbewaarder', 'begin'] },
+  { href: '#/uitleg', label: 'Hoe werkt De Huisbewaarder?', keywords: ['uitleg', 'hoe werkt', 'hoe werkt deze app', 'help', 'huisbewaarder', 'begin', 'kennismaking', 'welkom'] },
   { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];
 

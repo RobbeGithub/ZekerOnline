@@ -15,6 +15,7 @@ const PATHS: Record<IconName, JSX.Element> = {
   alert: <><path d="M12 3l9.5 17h-19z" /><path d="M12 10v4M12 17v.01" /></>,
   card: <><rect x="2" y="6" width="20" height="13" rx="2" /><path d="M2 10h20M6 15h4" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7" />,
+  cross: <path d="M6 6l12 12M18 6L6 18" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
   arrowLeft: <path d="M15 5l-7 7 7 7" />,

@@ -6,6 +6,12 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.26
+
+- **The introduction is now six short screens** (`#/welkom`, `#/welkom/2` … `6`) instead of one long page: what a huisbewaarder does, the house, small steps, help at the bottom of the screen, what we never do, and which phone you have. Every screen can be read aloud. Nothing moves on by itself, the drawings move once, and they stand still when the phone asks for less motion.
+- **The longer explanation has its own page**, "Hoe werkt De Huisbewaarder?" (`#/uitleg`): in the menu, in search, and for someone who helps. It now says that most tasks take 10 to 15 minutes (it said 5 to 15, but five of them take 20).
+- **Clearer buttons for the text size**, everywhere: one growing letter, a blue border, and solid blue for the chosen size.
+
 ## What's new in 0.25.1
 
 - **All Dutch texts read again**, after Robbe found "blote foto's" (now "naaktfoto's"). 92 corrections: literal translations from English, words that should be written as one, and clumsy sentences.
@@ -236,7 +242,7 @@ Fixes from the first test round of 0.4 (6 findings):
 
 ## What's new in 0.3
 
-- First-visit introduction (`#/welkom`): what ZekerOnline is, how it works, what it never does, and which phone you have.
+- First-visit introduction (`#/welkom`): what ZekerOnline is, how it works, what it never does, and which phone you have. (Six short screens since 0.26.)
 - New first-run order: emergency card and a fixed place for reserve keys first, then scam rules, the phone, email, bank, WhatsApp, SIM PIN.
 - Emergency card: choose your bank from a list (13 Belgian banks with their official fraud lines, from the police/Febelfin list), or type another; one tap puts Fraudstop, your bank, your trusted person and DOC STOP in your contacts (a vCard made on the phone); the printable card uses the same number list as the app.
 - The bank mission "Bewaar het echte nummer van uw bank" is merged into the emergency card.

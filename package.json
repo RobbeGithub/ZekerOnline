@@ -1,7 +1,7 @@
 {
   "name": "huisbewaarder",
   "private": true,
-  "version": "0.25.1",
+  "version": "0.26.0",
   "description": "De Huisbewaarder: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {

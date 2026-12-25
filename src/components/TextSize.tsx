@@ -1,7 +1,7 @@
 import { update, useAppState } from '../storage';
 import { TEXT_SIZES } from '../textsize';
 
-/** A, A+ or A++. The whole app changes at once, so the person sees the result right away. */
+/** Three growing letters. The whole app changes at once, so the person sees the result right away. */
 export function TextSizeChoice() {
   const { textSize } = useAppState();
   return (

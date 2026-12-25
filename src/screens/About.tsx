@@ -24,6 +24,8 @@ export function About() {
           De Huisbewaarder helpt u stap voor stap om veilig te zijn op uw gsm en op internet. Het is gratis en zonder reclame.
         </p>
 
+        <a class="btn secondary" href="#/uitleg">Hoe werkt De Huis­bewaarder?</a>
+
         <section class="card">
           <h2 class="h3">Wat De Huisbewaarder nooit doet</h2>
           <ul class="needs">
@@ -117,7 +119,6 @@ export function About() {
           )}
         </section>
 
-        <a class="btn secondary" href="#/welkom">Bekijk de uitleg van De Huisbewaarder opnieuw</a>
         <section class="card">
           <h2 class="h3">Licenties</h2>
           <p class="body">© 2026 Robbe Sterckx. De code valt onder de EUPL-1.2, de teksten onder CC BY-SA 4.0: u mag ze hergebruiken als u De Huisbewaarder vermeldt en uw aanpassingen op dezelfde manier deelt.</p>

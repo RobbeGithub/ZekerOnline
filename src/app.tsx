@@ -8,6 +8,7 @@ import { About } from './screens/About';
 import { RoomScreen } from './screens/RoomScreen';
 import { Watched } from './screens/Watched';
 import { Intro } from './screens/Intro';
+import { HowItWorks } from './screens/HowItWorks';
 import { Search } from './screens/Search';
 import { Transfer } from './screens/Transfer';
 import { Receive } from './screens/Receive';
@@ -38,7 +39,9 @@ function Screen() {
   const s = useAppState();
   switch (route.name) {
     case 'intro':
-      return <Intro />;
+      return <Intro key={route.step ?? '1'} step={route.step} />;
+    case 'howitworks':
+      return <HowItWorks />;
     case 'mission':
       return <MissionScreen key={route.id} id={route.id} />;
     case 'room':
@@ -80,6 +83,6 @@ function Screen() {
     case 'about':
       return <About />;
     default:
-      return s.seenIntro ? <Home /> : <Intro />;
+      return s.seenIntro ? <Home /> : <Intro key="1" />;
   }
 }

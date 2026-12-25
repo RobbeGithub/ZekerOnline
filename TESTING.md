@@ -100,6 +100,17 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## The introduction (version 0.26)
+
+You only see it by itself on a phone that never opened the app. To look again: Menu, "Hoe werkt De Huisbewaarder?", "Bekijk de kennismaking opnieuw".
+
+- [ ] The first screen: the huisbewaarder walks past the house, and every window and the door lock. Smooth, and only once?
+- [ ] "Terug" and "Verder" are solid and easy to see, at the bottom of every screen. Also with your large text?
+- [ ] The three buttons for the text size: clear which one is chosen? The same buttons are in the menu and under "Tekst".
+- [ ] The back button of the phone goes one screen back.
+- [ ] "Lees voor" on the second and fourth screen: does it sound right?
+- [ ] Give it to someone who has never seen the app. Where do they stop, and what do they ask?
+
 ## Dutch texts (version 0.25.1)
 
 - [ ] Read a few missions and topics as if you see them for the first time. Does a sentence sound translated? Note the sentence and the screen.

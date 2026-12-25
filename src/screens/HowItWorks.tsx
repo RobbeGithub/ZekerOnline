@@ -1,0 +1,67 @@
+import { BackLink, BottomNav } from '../components/BottomNav';
+import { ReadAloud } from '../components/ReadAloud';
+
+/** The longer explanation (#/uitleg): everything the six screens of the introduction leave out. In the menu, in search, and for a helper. */
+export function HowItWorks() {
+  return (
+    <>
+      <main class="screen with-nav">
+        <BackLink href="#/" label="Uw huis" />
+        <h1 class="h1">Hoe werkt <span class="keep">De Huis­bewaarder?</span></h1>
+        <ReadAloud />
+        <p class="body">
+          Een huisbewaarder kijkt of alle deuren en ramen dicht zijn. De Huisbewaarder doet dat samen met u, voor uw gsm, uw e-mail, uw bank en uw
+          andere accounts. Zonder moeilijke woorden, in kleine stappen. U hoeft niets van computers te kennen.
+        </p>
+
+        <section class="card">
+          <h2 class="h3">Uw huis</h2>
+          <ul class="bullets">
+            <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, de kluis is uw bank, en de noodkit helpt als er iets misgaat.</li>
+            <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
+            <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
+            <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="h3">Zoekt u iets, of lukt iets niet?</h2>
+          <ul class="bullets">
+            <li>Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
+            <li>Lukt een stap niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
+            <li>Liever op papier? Elke opdracht kunt u afdrukken.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="h3">Altijd onderaan uw scherm</h2>
+          <ul class="bullets">
+            <li><strong>Is dit oplichting?</strong> Kreeg u een verdacht bericht of telefoontje? U ziet het echte adres of nummer, en wat u best doet.</li>
+            <li><strong>Er ging iets mis:</strong> wat u meteen doet als u toch op iets tikte, iets betaalde of een code gaf.</li>
+            <li><strong>Noodkaart:</strong> de belangrijkste nummers, om af te drukken.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="h3">Oefenen en nakijken</h2>
+          <ul class="bullets">
+            <li>In de oefenhoek leert u oplichting herkennen, met voorbeelden en uitleg.</li>
+            <li>Eén keer per jaar kijkt u met acht korte vragen na of alles nog klopt.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2 class="h3">Uw gegevens</h2>
+          <p class="body">
+            Wat u invult, blijft op deze gsm. Alleen wat u zelf verstuurt, gaat weg: een melding aan de makers, of een vraag om hulp aan iemand die u
+            kiest.
+          </p>
+          <a class="btn secondary" href="#/over">Meer over uw gegevens</a>
+        </section>
+
+        <a class="btn secondary" href="#/welkom">Bekijk de kennismaking opnieuw</a>
+      </main>
+      <BottomNav />
+    </>
+  );
+}

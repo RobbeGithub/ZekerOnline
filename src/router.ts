@@ -6,7 +6,8 @@ export type Route =
   | { name: 'mission'; id: string }
   | { name: 'room'; id: string }
   | { name: 'watched' }
-  | { name: 'intro' }
+  | { name: 'intro'; step?: string }
+  | { name: 'howitworks' }
   | { name: 'scam'; how?: string; who?: string }
   | { name: 'help'; id?: string }
   | { name: 'search' }
@@ -35,7 +36,10 @@ export function parseRoute(hash: string): Route {
     case 'kamer':
       return second ? { name: 'room', id: second } : { name: 'home' };
     case 'welkom':
-      return { name: 'intro' };
+      // #/welkom, #/welkom/2 … #/welkom/6
+      return { name: 'intro', step: second };
+    case 'uitleg':
+      return { name: 'howitworks' };
     case 'bekeken':
       return { name: 'watched' };
     case 'oplichting':

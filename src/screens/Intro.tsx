@@ -1,96 +1,209 @@
-import { update } from '../storage';
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
+import { update, useAppState } from '../storage';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
-import type { Platform } from '../content/types';
+import type { IconName, Platform } from '../content/types';
+import { CaretakerHouse } from '../components/CaretakerHouse';
 import { Icon } from '../components/Icon';
+import { ReadAloud } from '../components/ReadAloud';
 import { TextSizeChoice } from '../components/TextSize';
 
-/** First-visit introduction: what De Huisbewaarder is, how it works, and what it never does. Also reachable later via #/welkom. */
-export function Intro() {
-  const platform = usePlatform();
-  const start = () => {
+/**
+ * First-visit introduction: six short screens, one idea each (#/welkom, #/welkom/2 … 6, so the phone's own back button works).
+ * Nothing moves on by itself: the person taps "Verder". The drawings move once, and not at all when the phone asks for less motion.
+ * The longer explanation is on #/uitleg (HowItWorks).
+ */
+const SCREENS = [Caretaker, House, SmallSteps, Help, Never, YourPhone];
+
+export function Intro({ step }: { step?: string }) {
+  const { seenIntro } = useAppState();
+  const heading = useRef<HTMLDivElement>(null);
+  const last = SCREENS.length;
+  const n = Math.min(last, Math.max(1, Math.floor(Number(step)) || 1));
+  const Content = SCREENS[n - 1];
+
+  // A screen reader starts at the title of the new screen, not at the button that is gone.
+  useEffect(() => {
+    if (n > 1) heading.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, []);
+
+  const finish = () => {
     update((st) => ({ ...st, seenIntro: true }));
     location.hash = '#/';
     window.scrollTo(0, 0);
   };
-  const options: Platform[] = ['ios', 'android'];
 
   return (
-    <main class="screen">
-      <div class="eyebrow">Welkom</div>
-      <h1 class="h1 large">De Huis­bewaarder</h1>
-      <p class="body strong">Uw hulp om alles online op slot te doen.</p>
-      <p class="body">Stap voor stap. Gratis, zonder reclame, en alles blijft op uw eigen gsm.</p>
+    <main class="screen intro">
+      <div class="topbar">
+        <ReadAloud />
+        {n < last && <a class="intro-skip" href={`#/welkom/${last}`}>Overslaan</a>}
+      </div>
+      <div class="intro-count">
+        <div class="progress" aria-hidden="true">
+          {SCREENS.map((_, i) => <span key={i} class={i < n ? 'on' : ''} />)}
+        </div>
+        <span class="eyebrow">{n} van {last}</span>
+      </div>
+      <div class="intro-content" ref={heading}>
+        <Content />
+      </div>
+      <div class="intro-nav">
+        {n > 1 && <a class="btn secondary" href={n === 2 ? '#/welkom' : `#/welkom/${n - 1}`}>Terug</a>}
+        {n < last ? (
+          <a class="btn primary" href={`#/welkom/${n + 1}`}>
+            Verder
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </a>
+        ) : (
+          <button type="button" class="btn primary" onClick={finish}>{seenIntro ? 'Klaar' : 'Begin'}</button>
+        )}
+      </div>
+    </main>
+  );
+}
 
-      <section class="card intro-section">
+function Title({ children }: { children: ComponentChildren }) {
+  return <h1 class="h1" tabIndex={-1}>{children}</h1>;
+}
+
+function Caretaker() {
+  return (
+    <>
+      <CaretakerHouse />
+      <Title>Welkom bij <span class="keep">De Huis­bewaarder</span></Title>
+      <p class="body">Een huisbewaarder zorgt voor een huis. Hij kijkt of alle ramen en deuren op slot zijn.</p>
+      <p class="body">Deze app doet dat samen met u, voor uw gsm, uw e-mail en uw bank.</p>
+      <section class="intro-size">
         <h2 class="h3">Hoe groot wilt u de tekst?</h2>
         <TextSizeChoice />
-        <p class="muted small">Later veranderen? Tik bovenaan het startscherm op ‘Tekst’.</p>
       </section>
+    </>
+  );
+}
 
-      <section class="card intro-section">
-        <h2 class="h3">Wat is De Huisbewaarder?</h2>
-        <p class="body">
-          Een huisbewaarder kijkt of alle deuren en ramen dicht zijn. De Huisbewaarder doet dat samen met u, voor uw gsm, uw e-mail, uw bank
-          en uw andere accounts. Zonder moeilijke woorden, in kleine stappen. U hoeft niets van computers te kennen.
-        </p>
-      </section>
+const PLACES: { icon: IconName; room: string; what: string }[] = [
+  { icon: 'door', room: 'Voordeur', what: 'uw e-mail' },
+  { icon: 'window', room: 'Ramen', what: 'uw gsm' },
+  { icon: 'safe', room: 'Kluis', what: 'uw bank' },
+  { icon: 'mailbox', room: 'Brievenbus', what: 'uw berichten' },
+];
 
-      <section class="card intro-section">
-        <h2 class="h3">Hoe werkt het?</h2>
-        <ul class="bullets">
-          <li>Uw digitale leven is een huis met negen kamers. De voordeur is uw e-mail, de kluis is uw bank, de noodkit helpt als er iets misgaat.</li>
-          <li>In elke kamer staan korte opdrachten van 5 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
-          <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
-          <li>Zoekt u iets? Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
-          <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
-          <li>In de oefenhoek leert u oplichting herkennen, met voorbeelden en uitleg.</li>
-          <li>Eén keer per jaar kijkt u met acht korte vragen na of alles nog klopt.</li>
-          <li>Lukt iets niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
-        </ul>
-      </section>
-
-      <section class="card intro-section">
-        <h2 class="h3">Altijd onderaan uw scherm</h2>
-        <ul class="bullets">
-          <li><strong>Is dit oplichting?</strong> Kreeg u een verdacht bericht of telefoontje? U ziet het echte adres of nummer, en wat u best doet.</li>
-          <li><strong>Er ging iets mis:</strong> wat u meteen doet als u toch op iets tikte, iets betaalde of een code gaf.</li>
-          <li><strong>Noodkaart:</strong> de belangrijkste nummers, om af te drukken.</li>
-        </ul>
-      </section>
-
-      <section class="card intro-section">
-        <h2 class="h3">Wat De Huisbewaarder nooit doet</h2>
-        <ul class="bullets">
-          <li>Nooit vragen naar uw wachtwoorden, codes of bankgegevens.</li>
-          <li>Nooit naar u bellen of u een bericht sturen.</li>
-          <li>Niets doorsturen: wat u invult, blijft op deze gsm. Alleen wat u zelf verstuurt, vertrekt: een melding aan de makers, of een vraag om hulp aan iemand die u kiest.</li>
-        </ul>
-        <p class="body">Vraagt iemand ‘namens De Huisbewaarder’ toch om een code? Dan is het oplichting.</p>
-      </section>
-
-      <section class="intro-section">
-        <h2 class="h3">Welke gsm hebt u?</h2>
-        <p class="body">We denken: {platform === 'other' ? 'dat weten we niet zeker' : PLATFORM_NAMES[platform]}. Klopt dat niet? Kies hieronder.</p>
-        <div class="switch" role="group" aria-label="Welke gsm hebt u?">
-          {options.map((p) => (
-            <button type="button" key={p} class={platform === p ? 'on' : ''} aria-pressed={platform === p} onClick={() => update((st) => ({ ...st, platform: p }))}>
-              {PLATFORM_NAMES[p]}
-            </button>
+function House() {
+  return (
+    <>
+      <Title>Uw huis is alles wat u online hebt</Title>
+      <div class="intro-house">
+        <svg viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="160,2 318,43 2,43" />
+        </svg>
+        <ul>
+          {PLACES.map((p, i) => (
+            <li key={p.room} data-read data-say={`${p.room}: ${p.what}.`}>
+              <Icon name={p.icon} size={30} />
+              <span>{p.room}</span>
+              <strong class={`appear later-${i + 1}`}>{p.what}</strong>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </div>
+      <p class="body">De voordeur is uw e-mail. Wie daar binnenraakt, kan vaak ook in de andere kamers.</p>
+      <p class="body">Er zijn negen kamers. Samen doen we ze één voor één op slot.</p>
+    </>
+  );
+}
 
+function SmallSteps() {
+  return (
+    <>
+      <Title>In kleine stappen</Title>
+      <div class="card" aria-hidden="true">
+        <strong class="intro-example">Een opdracht</strong>
+        {[1, 2, 3].map((k) => (
+          <div key={k} class="intro-step">
+            <span>Stap {k}</span>
+            <span class={`chip big done appear later-${k}`}>Gelukt</span>
+          </div>
+        ))}
+      </div>
+      <p class="body">In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten.</p>
+      <p class="body">Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</p>
+      <p class="body">Stoppen mag altijd. De Huisbewaarder onthoudt waar u was.</p>
+    </>
+  );
+}
+
+const BUTTONS: { icon: IconName; tone: string; name: string; when: string }[] = [
+  { icon: 'shield', tone: 'ic-blue', name: 'Is dit oplichting?', when: 'Kreeg u een vreemd bericht of telefoontje?' },
+  { icon: 'alert', tone: 'ic-orange', name: 'Er ging iets mis', when: 'Tikte u toch op iets, betaalde u, of gaf u een code?' },
+  { icon: 'card', tone: 'ic-blue', name: 'Noodkaart', when: 'Alle belangrijke nummers bij elkaar.' },
+];
+
+function Help() {
+  return (
+    <>
+      <Title>Hulp staat altijd onderaan</Title>
+      <p class="body">Deze drie knoppen vindt u onderaan uw scherm:</p>
+      <ul class="intro-list">
+        {BUTTONS.map((b, i) => (
+          <li key={b.name} class={`appear later-${i + 1}`} data-read data-say={`${b.name} ${b.when}`}>
+            <Icon name={b.icon} size={30} class={b.tone} />
+            <span>
+              <strong>{b.name}</strong>
+              {b.when}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+const NEVER = ['Uw wachtwoord of een code vragen', 'U opbellen of u een bericht sturen', 'Geld vragen of reclame tonen', 'Uw gegevens verzamelen'];
+
+function Never() {
+  return (
+    <>
+      <Title>Dit doen we nooit</Title>
+      <ul class="intro-list">
+        {NEVER.map((t, i) => (
+          <li key={t} class={`appear later-${i + 1}`} data-read>
+            <Icon name="cross" size={26} strokeWidth={3} class="ic-red" />
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="body">Wat u invult, blijft op deze gsm.</p>
+      <p class="body strong">Vraagt iemand ‘namens De Huisbewaarder’ toch een code? Dan is het oplichting.</p>
+    </>
+  );
+}
+
+function YourPhone() {
+  const platform = usePlatform();
+  const options: Platform[] = ['ios', 'android'];
+  return (
+    <>
+      <Title>Welke gsm hebt u?</Title>
+      <p class="body">Dan ziet u de uitleg die bij uw gsm past.</p>
+      <div class="choice-list" role="group" aria-label="Welke gsm hebt u?">
+        {options.map((p) => (
+          <button
+            type="button"
+            key={p}
+            class={`choice ${platform === p ? 'selected' : ''}`}
+            aria-pressed={platform === p}
+            onClick={() => update((st) => ({ ...st, platform: p }))}
+          >
+            <span>{PLATFORM_NAMES[p]}</span>
+            {platform === p && <Icon name="check" size={24} strokeWidth={2.6} />}
+          </button>
+        ))}
+      </div>
       <div class="note tip">
         <Icon name="person" size={22} />
         <span>Tip: doe het samen met iemand die u vertrouwt. Dat is gezelliger, en twee weten meer dan één.</span>
       </div>
-
-      <div class="actions">
-        <button type="button" class="btn primary" onClick={start}>
-          Begin
-          <Icon name="arrowRight" size={22} strokeWidth={2.2} />
-        </button>
-      </div>
-    </main>
+    </>
   );
 }

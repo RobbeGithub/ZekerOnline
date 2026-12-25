@@ -141,7 +141,7 @@ function Footer() {
   return (
     <>
       <p class="muted">Wat u hier bekijkt, verandert niets op uw toestel, en ook niets op de gsm van die persoon.</p>
-      <a class="handoff-link" href="#/welkom">
+      <a class="handoff-link" href="#/uitleg">
         <Icon name="info" size={20} />
         Wat is De Huisbewaarder?
       </a>

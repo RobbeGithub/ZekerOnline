@@ -32,6 +32,7 @@ python3 walk.py 390                 # every mission, every choice, both platform
 python3 searchwalk.py
 python3 transferwalk.py             # QR code is decoded with OpenCV
 python3 installwalk.py 390           # the icon on the home screen, with Chrome's own check whether the app can be installed; --shots
+python3 introwalk.py 390             # the introduction in six screens: first visit, back, skip, text size, solid buttons, no motion; --shots
 python3 scamwalk.py                 # "Is dit oplichting?"; --shots saves screenshots in shots/, --quick skips most senders
 python3 checkupwalk.py 390           # yearly check-up, reminder, and every kind of screen in A+ and A++
 python3 helperwalk.py 390            # asking for help, and every step as the helper sees it; --quick, --shots
