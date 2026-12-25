@@ -43,8 +43,8 @@ export function MenuPath({ items, options = {}, ownPhone = true }: { items: stri
       {/* Read aloud already reads the path itself. */}
       <div id={id} class="menu-drawing" data-noread hidden={!open}>
         {branded && (
-          <div class="switch" role="group" aria-label="Welk merk van gsm?">
-            <span class="muted small">Welk merk van gsm?</span>
+          <div class="switch" role="group" aria-label="Welk merk van gsm is het?">
+            <span class="muted small">Welk merk van gsm is het?</span>
             {(['samsung', 'other'] as Brand[]).map((b) => (
               <button type="button" key={b} class={brand === b ? 'on' : ''} aria-pressed={brand === b} onClick={() => choose(b)}>
                 {BRAND_NAMES[b]}

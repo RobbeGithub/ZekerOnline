@@ -100,6 +100,11 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Dutch texts (version 0.25.1)
+
+- [ ] Read a few missions and topics as if you see them for the first time. Does a sentence sound translated? Note the sentence and the screen.
+- [ ] Do the new names of the missions say what you do there? Kluis: "Krijg een melding bij elke betaling" and "Verlaag uw limieten". Woonkamer: "Stel Facebook goed in". Zolder: "Vraag uw gegevens op, of laat ze wissen" and "Wat staat er online over u?".
+
 ## On the home screen, like an app (version 0.25)
 
 Only works on https, so first the domain with "Enforce HTTPS".
@@ -357,14 +362,14 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Ramen | Ruim uw internetbrowser op (`browser`) | Google Chrome, Microsoft Edge, Safari, Een andere |  | | | |
 |  | Ramen | Uw wifi thuis (`wifi`) |  |  | | | |
 |  | Ramen | Slimme toestellen in huis (`slimme-toestellen`) |  |  | | | |
-| 9 | Kluis | Zie elke betaling meteen (`bank-meldingen`) |  | yes | | | |
-| 10 | Kluis | Zet uw limieten laag (`bank-limieten`) |  |  | | | |
+| 9 | Kluis | Krijg een melding bij elke betaling (`bank-meldingen`) |  | yes | | | |
+| 10 | Kluis | Verlaag uw limieten (`bank-limieten`) |  |  | | | |
 |  | Kluis | De naamcontrole bij overschrijvingen (`naamcheck`) |  |  | | | |
 |  | Kluis | Betaalapps en online winkelen (`betaalapps`) |  |  | | | |
 | 3 | Brievenbus en telefoon | Leer de regels tegen oplichting (`oplichting`) |  |  | | | |
 | 11 | Brievenbus en telefoon | Beveilig uw WhatsApp (`whatsapp`) |  | yes | | | |
 |  | Brievenbus en telefoon | Minder oplichting via sms en telefoon (`sms-oproepen`) |  | yes | | | |
-|  | Woonkamer | Zet Facebook goed in (`facebook`) |  |  | | | |
+|  | Woonkamer | Stel Facebook goed in (`facebook`) |  |  | | | |
 |  | Woonkamer | Instagram, TikTok en LinkedIn (`sociale-media`) | Instagram, TikTok, LinkedIn |  | | | |
 |  | Woonkamer | Veilig kopen en verkopen op 2dehands en Vinted (`tweedehands`) |  |  | | | |
 |  | Woonkamer | Wat deelt u beter niet? (`delen`) |  |  | | | |
@@ -375,8 +380,8 @@ Tick a box with the date when the mission works on that kind of phone. The first
 |  | Kast met papieren | Uw echte overheidspost: My eBox (`overheid`) |  |  | | | |
 |  | Kast met papieren | Bescherm uw identiteitskaart (`eid`) |  |  | | | |
 |  | Zolder | Ruim oude accounts op (`oude-accounts`) |  | yes | | | |
-|  | Zolder | Laat uw gegevens zien of wissen (`gdpr`) |  |  | | | |
-|  | Zolder | Wat vindt men over u online? (`zoek-uzelf`) |  |  | | | |
+|  | Zolder | Vraag uw gegevens op, of laat ze wissen (`gdpr`) |  |  | | | |
+|  | Zolder | Wat staat er online over u? (`zoek-uzelf`) |  |  | | | |
 | 1 | Noodkit | Maak uw noodkaart (`noodkaart`) |  | yes | | | |
 | 2 | Noodkit | Maak een vaste plek voor uw reservesleutels (`herstel`) |  |  | | | |
 |  | Noodkit | Maak een back-up van uw gsm (`back-up`) |  | yes | | | |

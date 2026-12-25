@@ -22,7 +22,7 @@ export function Watched() {
         </button>
       </div>
 
-      <h1 class="h1">Voelt u zich bekeken?</h1>
+      <h1 class="h1">Houdt iemand u in de gaten?</h1>
       <p class="body">
         Leest iemand uit uw omgeving uw berichten, volgt hij of zij waar u bent, of moet u uw codes afgeven? Dat is niet normaal, en u
         staat er niet alleen voor.

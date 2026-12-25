@@ -110,7 +110,7 @@ export const SITUATIONS: Situation[] = [
       },
       {
         text: 'Gaan uw bestanden niet meer open, en vraagt iemand geld? Betaal niet',
-        note: 'Ook wie betaalt, krijgt zijn bestanden vaak niet terug. Doe aangifte bij de politie. Hebt u een back-up op een externe schijf? Sluit die schijf nog niet aan: eerst moet de computer schoon zijn.',
+        note: 'Ook wie betaalt, krijgt zijn bestanden vaak niet terug. Doe aangifte bij de politie. Hebt u een back-up op een externe schijf? Sluit die schijf nog niet aan: eerst moet het virus van de computer weg zijn.',
       },
       { text: 'Laat het toestel nakijken', note: 'Bel gratis 1700 voor een digibank in uw buurt, of vraag iemand die u vertrouwt.', tel: NUMBERS.digibank.tel },
       { text: 'Verander daarna uw wachtwoorden', note: 'Doe dat vanaf een ander toestel dat u vertrouwt.' },
@@ -126,7 +126,7 @@ export const SITUATIONS: Situation[] = [
         links: [{ label: 'Open facebook.com/hacked', href: 'https://www.facebook.com/hacked' }],
       },
       { text: 'Waarschuw uw familie en vrienden', note: 'Oplichters kunnen uw account gebruiken om hen om geld te vragen.' },
-      { ...fraudstop, text: `Hoort uw bank bij dat e-mailadres? Bel Fraudstop: ${NUMBERS.fraudstop.value}` },
+      { ...fraudstop, text: `Gebruikt u dat e-mailadres ook voor uw bank? Bel Fraudstop: ${NUMBERS.fraudstop.value}` },
       { text: 'Hulp nodig? Bel gratis 1700', note: 'Voor een digibank in uw buurt.', tel: NUMBERS.digibank.tel },
     ],
   },
@@ -149,7 +149,7 @@ export const SITUATIONS: Situation[] = [
   },
   {
     id: 'besmet',
-    label: 'Een scherm zegt dat mijn computer besmet of geblokkeerd is',
+    label: 'Op mijn scherm staat dat mijn computer besmet of geblokkeerd is',
     actions: [
       { text: 'Bel het nummer op het scherm niet', note: 'Het is een website die u bang wil maken. Uw computer is niet besmet. Een echte waarschuwing toont nooit een telefoonnummer, sirenes of een stem.' },
       { text: 'Houd de toets Esc 3 seconden ingedrukt, en klik dan op het kruisje van de browser', note: 'Lukt dat niet? Windows: druk tegelijk op Alt en F4. Mac: druk tegelijk op Cmd en Q.' },

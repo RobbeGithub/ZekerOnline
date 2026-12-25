@@ -11,7 +11,7 @@ const QUESTIONS: Question[] = [
   { text: 'Vraagt iemand om geld, een code, of om iets te bevestigen in itsme of uw bankapp?', strong: true },
   { text: 'Staat er een link in, of vraagt men een app te installeren?', strong: true },
   { text: 'Doet iemand zich voor als familie, met een nieuw nummer?', strong: true },
-  { text: 'Is er haast of dreiging? Bijvoorbeeld “vandaag nog” of “uw rekening wordt geblokkeerd”.', strong: false },
+  { text: 'Moet het snel gaan, of dreigt iemand met iets? Bijvoorbeeld “vandaag nog” of “uw rekening wordt geblokkeerd”.', strong: false },
   { text: 'Kwam het onverwacht, van iemand die u niet verwachtte?', strong: false },
 ];
 
@@ -50,7 +50,7 @@ export function QuestionList() {
               {strong ? 'Dit lijkt sterk op oplichting' : weak ? 'Wees voorzichtig' : 'Geen bekende alarmsignalen'}
             </h2>
             {strong && <p class="body">Antwoord niet, tik op niets en geef niets door.</p>}
-            {!strong && weak && <p class="body">Er is druk, of het kwam onverwacht. Doe niets meteen.</p>}
+            {!strong && weak && <p class="body">Iemand zet u onder druk, of u verwachtte dit bericht of telefoontje niet. Doe niets meteen.</p>}
             {!strong && !weak && (
               <p class="body">Dat betekent niet dat het echt is. Hebt u toch een vreemd gevoel? Vertrouw daarop, en vraag het aan iemand die u vertrouwt.</p>
             )}

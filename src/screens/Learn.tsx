@@ -201,7 +201,7 @@ function TopicScreen({ topic: t }: { topic: Topic }) {
         )}
         {(solved || p.learned[t.id]) && missions.length > 0 && (
           <section class="card">
-            <h2 class="h3">Maak het oplichters moeilijker</h2>
+            <h2 class="h3">Maak het oplichters moeilijk</h2>
             <p class="body">{missions.length === 1 ? 'Deze opdracht helpt daarbij:' : 'Deze opdrachten helpen daarbij:'}</p>
             <div class="choice-list">
               {missions.map((m) => (

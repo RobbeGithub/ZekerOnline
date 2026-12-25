@@ -6,6 +6,12 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.25.1
+
+- **All Dutch texts read again**, after Robbe found "blote foto's" (now "naaktfoto's"). 92 corrections: literal translations from English, words that should be written as one, and clumsy sentences.
+- Five missions have a clearer name: "Krijg een melding bij elke betaling", "Verlaag uw limieten", "Stel Facebook goed in", "Vraag uw gegevens op, of laat ze wissen" and "Wat staat er online over u?". Their ids stay, so links and progress keep working.
+- One word for the same thing: always "hang op" (not "haak in"), "ziekenfonds" (not "mutualiteit") and "alarmsignaal" (not "alarmteken").
+
 ## What's new in 0.25
 
 - **Put De Huisbewaarder on the home screen, like an app** (`#/startscherm`, `src/install.ts`, screen `Install`). No app shop needed.
@@ -256,7 +262,7 @@ Fixes from the first test round of 0.4 (6 findings):
 - **Mission features**: a question before the steps where guides differ (email provider, computer, browser, app); "I don't use this" for optional missions; iPhone/Android variants; copyable letters.
 - **Is dit oplichting?**: five yes/no questions and a cautious verdict. Never says "safe".
 - **Er ging iets mis**: six situations with numbered actions (Fraudstop 078 170 170, DOC STOP, police, Safeonweb, 1700).
-- **Voelt u zich bekeken?** (`#/bekeken`): a discreet page for people who fear a partner or relative is watching them. Not stored anywhere, with a "Snel weg" button.
+- **Houdt iemand u in de gaten?** (`#/bekeken`): a discreet page for people who fear a partner or relative is watching them. Not stored anywhere, with a "Snel weg" button.
 - **Over De Huisbewaarder**: the "we will never" promise, privacy, choice of iPhone/Android, reset.
 
 All guides are marked `checkedOn: null` until tested on real phones (see TESTING.md).

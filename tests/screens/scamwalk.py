@@ -120,7 +120,7 @@ with sync_playwright() as p:
         ctx2 = b.new_context(viewport={'width': w, 'height': 800}); ctx2.add_init_script(MOCK); rd = ctx2.new_page()
         rd.goto(BASE); rd.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", json.dumps(st))
         rd.wait_for_function('navigator.serviceWorker.controller', timeout=10000); rd.wait_for_timeout(600)
-        for h, musts in (('bericht/kbc', ['Echt is: kbc punt be', 'Vals is: kbc streepje beveiliging punt com']), ('telefoon/kbc', ['0 1 6, 4 3, 2 0, 0 0', 'Haak in'])):
+        for h, musts in (('bericht/kbc', ['Echt is: kbc punt be', 'Vals is: kbc streepje beveiliging punt com']), ('telefoon/kbc', ['0 1 6, 4 3, 2 0, 0 0', 'Hang op'])):
             rd.goto(BASE + '#/oplichting/' + h); rd.wait_for_selector('button.read-aloud'); rd.wait_for_timeout(100)
             rd.evaluate('window.__spoken = []'); rd.click('button.read-aloud'); rd.wait_for_timeout(1200)
             joined = ' | '.join(rd.evaluate('window.__spoken'))

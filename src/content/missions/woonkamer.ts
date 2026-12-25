@@ -6,7 +6,7 @@ import { fraudForm } from '../fraud-form';
 export const facebook: Mission = {
   id: 'facebook',
   room: 'woonkamer',
-  title: 'Zet Facebook goed in',
+  title: 'Stel Facebook goed in',
   minutes: 20,
   why: [
     'Op Facebook deelt u veel: foto’s, verjaardagen, wie uw familie is. Oplichters gebruiken dat om u of uw vrienden te bedriegen.',
@@ -61,7 +61,7 @@ export const facebook: Mission = {
       ],
     },
     {
-      title: 'Bezwaar tegen AI-training (mag)',
+      title: 'Bezwaar tegen AI-training (niet verplicht)',
       blocks: [
         { type: 'p', text: 'Meta, het bedrijf achter Facebook, gebruikt openbare berichten en foto’s van volwassenen in de EU om zijn AI te trainen. U mag daartegen bezwaar maken. Hebt u in de privacycontrole alles op ‘Vrienden’ gezet? Dan is er al veel minder openbaar.' },
         { type: 'path', items: ['Instellingen', 'Privacycentrum', 'Zoek: AI bij Meta', 'Bezwaar maken'] },
@@ -139,7 +139,7 @@ export const socialeMedia: Mission = {
       },
     },
     {
-      title: 'AI-training uitzetten (mag)',
+      title: 'AI-training uitzetten (niet verplicht)',
       blocks: [{ type: 'p', text: 'Sommige diensten gebruiken uw berichten om hun AI te trainen. U mag dat weigeren. Wilt u dit niet? Sla de stap over.' }],
       byChoice: {
         instagram: [{ type: 'p', text: 'Instagram is van Meta, net als Facebook. U maakt bezwaar via het Privacycentrum: ☰ › Privacycentrum › zoek ‘AI bij Meta’ › Bezwaar maken. Zit uw account in hetzelfde Accountcentrum als Facebook? Dan geldt één bezwaar voor beide.' }],
@@ -252,12 +252,12 @@ export const delen: Mission = {
       blocks: [
         { type: 'p', text: 'Op Facebook kunt u uw profiel bekijken zoals een vreemde het ziet:' },
         { type: 'path', items: ['Facebook', 'Tik op uw foto (uw profiel)', '··· naast ‘Profiel bewerken’', 'Weergeven als'] },
-        { type: 'p', text: 'Ziet een vreemde uw geboortedatum, telefoonnummer, adres of familie? Doe dan de privacycontrole in de opdracht ‘Zet Facebook goed in’.' },
+        { type: 'p', text: 'Ziet een vreemde uw geboortedatum, telefoonnummer, adres of familie? Doe dan de privacycontrole in de opdracht ‘Stel Facebook goed in’.' },
         { type: 'ok', text: 'een vreemde alleen uw naam en profielfoto ziet.' },
       ],
     },
   ],
-  doneTitle: 'U deelt bewuster',
+  doneTitle: 'U weet wat u beter niet deelt',
   doneText: ['Weet u niet of u iets online mag zetten? Vraag u af: vind ik het goed dat een vreemde dit ziet?'],
   checkedOn: null,
 };

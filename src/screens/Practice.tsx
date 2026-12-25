@@ -269,7 +269,7 @@ function Pause({ onNext }: { onNext: () => void }) {
       <ReadAloud />
       <p class="body">
         {again
-          ? `U hebt alle ${ROUND_SIZE} vragen gehad. Nu ${at.left === 1 ? 'komt de vraag terug die u miste' : `komen de ${at.left} vragen terug die u miste`}. ${at.left === 1 ? 'Is die juist' : 'Zijn die juist'}, dan krijgt u uw groene vinkje.`
+          ? `U hebt alle ${ROUND_SIZE} vragen gehad. Nu ${at.left === 1 ? 'komt de vraag terug die u fout had' : `komen de ${at.left} vragen terug die u fout had`}. ${at.left === 1 ? 'Is die juist' : 'Zijn die juist'}, dan krijgt u uw groene vinkje.`
           : 'De volgende vijf vragen zijn iets moeilijker. U mag ook even stoppen: De Huisbewaarder onthoudt waar u was.'}
       </p>
       <div class="actions">
@@ -305,7 +305,7 @@ function Finished() {
       {review.length > 0 && (
         <section class="card left">
           <h2 class="h3">Hier leest u er meer over</h2>
-          <p class="body">{review.length === 1 ? 'Dit onderwerp gaat over de vragen die u eerst miste.' : 'Deze onderwerpen gaan over de vragen die u eerst miste.'}</p>
+          <p class="body">{review.length === 1 ? 'Dit onderwerp gaat over de vragen die u eerst fout had.' : 'Deze onderwerpen gaan over de vragen die u eerst fout had.'}</p>
           <div class="choice-list">
             {review.map((t) => (
               <a key={t.id} class="choice" href={`#/oefenen/leren/${t.id}`}>

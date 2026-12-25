@@ -123,9 +123,9 @@ export const PRACTICE: PracticeQuestion[] = [
     ], 'Wie echt geld moet krijgen, gebruikt zijn eigen rekening.'),
   choose('schoenen', 1, 'webwinkel', { story: 'Op Facebook ziet u dure schoenen voor € 19. Een klok telt af: nog 5 minuten!' }, 'Wat doet u eerst?',
     'Ik zoek de naam van de winkel op', [
-      ['Ik koop snel, voor de klok op nul staat', 'De klok moet u doen haasten. Morgen begint ze gewoon opnieuw.'],
+      ['Ik koop snel, voordat de klok op nul staat', 'De klok moet u doen haasten. Morgen begint ze gewoon opnieuw.'],
       ['Ik betaal met een overschrijving, dat is veiliger', 'Na een overschrijving krijgt u uw geld moeilijk terug.'],
-    ], 'Een heel lage prijs en een klok die aftelt, zijn alarmtekens. Zoek de naam van de winkel samen met het woord ‘oplichting’.'),
+    ], 'Een heel lage prijs en een klok die aftelt, zijn alarmsignalen. Zoek de naam van de winkel samen met het woord ‘oplichting’.'),
   choose('knappe-arts', 1, 'liefde', { story: 'Een knappe arts in het buitenland stuurt u elke dag lieve berichten. Bellen met beeld wil hij niet: zijn camera is altijd stuk.' }, 'Wat valt u op?',
     'Ik kan niet zien wie hij echt is', [
       ['Niets, zijn camera is gewoon stuk', 'Een camera die altijd stuk is, is een bekende uitleg van oplichters.'],
@@ -140,7 +140,7 @@ export const PRACTICE: PracticeQuestion[] = [
   scam('mutualiteit-mail', 2, 'links', 'Mail van “CM”', 'Uw gegevens zijn te oud. Pas ze vandaag aan, anders stoppen uw terugbetalingen: cm-terugbetaling.com',
     'CM vraagt nooit via e-mail om uw gegevens aan te passen. Het echte adres is cm.be.'),
   scam('netflix-mail', 2, 'links', 'Mail van “Netflix”', 'Uw betaling is mislukt. Geef binnen 24 uur een nieuwe bankkaart op: netflix-betaling.com',
-    'Het echte adres is netflix.com, en de haast is een alarmteken. Open zelf de app van Netflix: daar ziet u of er iets mis is.'),
+    'Het echte adres is netflix.com, en de haast is een alarmsignaal. Open zelf de app van Netflix: daar ziet u of er iets mis is.'),
   scam('code-voorlezen', 2, 'codes', 'Oproep van “uw bank”', '“U krijgt nu een sms met een code. Lees ze even voor, dan houd ik de dief tegen.”',
     'Met die code laat u de dief juist binnen. Een bank vraagt nooit om een code voor te lezen.'),
   real('ebox-document', 2, 'links', 'Mail van My eBox', 'U hebt een nieuw document. U kunt het lezen in uw eBox.',
@@ -167,7 +167,7 @@ export const PRACTICE: PracticeQuestion[] = [
     'proximus-factuur.com', [
       ['telenet.be', 'Dit is het echte adres van Telenet.'],
       ['vlaanderen.be', 'Dit is het echte adres van de Vlaamse overheid.'],
-    ], 'Het echte adres van Proximus is proximus.be. Een extra woord met een streepje, zoals ‘-factuur’, is vaak een alarmteken.'),
+    ], 'Het echte adres van Proximus is proximus.be. Een extra woord met een streepje, zoals ‘-factuur’, is vaak een alarmsignaal.'),
   choose('zelf-typen', 2, 'links', { story: 'U wilt naar de website van uw bank, Belfius.' }, 'Wat is de veiligste manier?',
     'Ik typ zelf belfius.be in, of ik open de app', [
       ['Ik tik op een link in een mail van Belfius', 'Die mail kan vals zijn, ook als hij er echt uitziet.'],
@@ -187,7 +187,7 @@ export const PRACTICE: PracticeQuestion[] = [
     'Ik hang op en bel mijn kleinkind op zijn gewone nummer', [
       ['Ik betaal snel, want ik herken zijn stem', 'Een computer kan een stem namaken.'],
       ['Ik beloof te zwijgen, en denk er eerst over na', 'Zwijgen is precies wat de oplichter wil. Praat er meteen over met iemand.'],
-    ], 'Haast, een geheim en geld: drie alarmtekens samen. Een familiecodewoord helpt om zeker te zijn.'),
+    ], 'Haast, een geheim en geld: drie alarmsignalen samen. Een familiecodewoord helpt om zeker te zijn.'),
   choose('link-getikt', 2, 'links', { story: 'U tikte per ongeluk op een link in een vreemde sms. Er ging een pagina open. U vulde niets in en installeerde niets.' }, 'Wat doet u?',
     'Ik sluit de pagina', [
       ['Ik laat mijn gsm meteen helemaal wissen', 'Dat is niet nodig. U vulde niets in.'],
@@ -259,7 +259,7 @@ export const PRACTICE: PracticeQuestion[] = [
       ['Ik bevestig, want de vraag staat in de echte app', 'De app is echt. Maar iemand anders deed die aanvraag, en niet u.'],
       ['Ik wacht tot iemand belt met uitleg', 'Dat is precies wat een oplichter dan doet.'],
     ], 'Iemand probeert zich in uw naam aan te melden. Weiger, en bel daarna zelf uw bank.'),
-  choose('itsme-zelf', 3, 'codes', { story: 'U opent zelf de website van uw mutualiteit en meldt u aan met itsme. In de app staat: ‘Bevestig uw aanmelding’, met de naam van uw mutualiteit.' }, 'Wat doet u?',
+  choose('itsme-zelf', 3, 'codes', { story: 'U opent zelf de website van uw ziekenfonds en meldt zich aan met itsme. In de app staat: ‘Bevestig uw aanmelding’, met de naam van uw ziekenfonds.' }, 'Wat doet u?',
     'Ik kijk of de naam klopt, en bevestig dan', [
       ['Ik weiger, want itsme is gevaarlijk', 'Bent u zelf begonnen en klopt de naam? Dan is itsme net een goed slot.'],
       ['Ik bevestig meteen, zonder te lezen', 'Lees altijd eerst voor wie u bevestigt, en waarvoor.'],
@@ -274,22 +274,22 @@ export const PRACTICE: PracticeQuestion[] = [
       ['Ik betaal, want zijn uitleg klinkt logisch', 'Elke oplichter heeft een uitleg klaar voor een naam die niet klopt.'],
       ['Ik betaal eerst de helft', 'Ook die helft bent u dan kwijt.'],
     ], 'Uw bank waarschuwt niet voor niets. Klopt de naam niet, dan stopt u.'),
-  choose('mutualiteit-belt', 3, 'bank', { from: 'Oproep van “uw mutualiteit”', message: '“U krijgt nog € 180 terug. Ik heb alleen het nummer van uw bankkaart nodig.”' }, 'Wat doet u?',
-    'Ik geef niets, en bel zelf mijn mutualiteit', [
+  choose('mutualiteit-belt', 3, 'bank', { from: 'Oproep van “uw ziekenfonds”', message: '“U krijgt nog € 180 terug. Ik heb alleen het nummer van uw bankkaart nodig.”' }, 'Wat doet u?',
+    'Ik geef niets, en bel zelf mijn ziekenfonds', [
       ['Ik geef mijn kaartnummer, maar niet mijn pincode', 'Ook met uw kaartnummer alleen kunnen ze geld stelen.'],
       ['Ik vraag of ze later terugbelt', 'Dan belt dezelfde oplichter opnieuw. Bel liever zelf.'],
-    ], 'Uw mutualiteit kent uw rekeningnummer al. Om geld terug te krijgen, is uw bankkaart nooit nodig.'),
+    ], 'Uw ziekenfonds kent uw rekeningnummer al. Om geld terug te krijgen, is uw bankkaart nooit nodig.'),
   choose('vakantiehuis', 3, 'webwinkel', { story: 'U vindt online een prachtig vakantiehuis, veel goedkoper dan de rest. De eigenaar wil dat u vandaag alles overschrijft, buiten de website om.' }, 'Wat doet u?',
     'Ik betaal niet, en zoek een ander huis', [
       ['Ik betaal de helft als voorschot', 'Ook die helft bent u dan kwijt.'],
       ['Ik vraag eerst meer foto’s', 'Foto’s zijn makkelijk te stelen van een andere website.'],
-    ], 'Heel goedkoop, veel haast, en betalen buiten de website om: drie alarmtekens samen.'),
+    ], 'Heel goedkoop, veel haast, en betalen buiten de website om: drie alarmsignalen samen.'),
   choose('app-via-sms', 3, 'links', { from: 'Sms van “bpost”', message: 'Installeer onze nieuwe app om uw pakje te volgen. Tik hier.' }, 'U wilt die app wel. Wat doet u?',
     'Ik zoek ze zelf in de App Store of de Play Store', [
       ['Ik installeer ze via de link in de sms', 'Zo kan er een valse app op uw gsm komen, die meekijkt met alles wat u doet.'],
       ['Ik stuur de link door naar mijn dochter', 'Dan loopt zij ook gevaar. Toon haar liever uw scherm.'],
     ], 'Haal apps alleen uit de App Store of de Play Store, en zoek ze daar zelf op.'),
-  choose('naam-op-scherm', 3, 'bank', { story: 'Uw gsm rinkelt. Op het scherm staat ‘Mijn bank’, want u bewaarde dat nummer zelf in uw contacten.' }, 'Bent u nu zeker dat het uw bank is?',
+  choose('naam-op-scherm', 3, 'bank', { story: 'Uw gsm rinkelt. Op het scherm staat ‘Mijn bank’, want u bewaarde dat nummer zelf in uw contacten.' }, 'Weet u nu zeker dat het uw bank is?',
     'Nee, ook dat kan vals zijn', [
       ['Ja, want ik bewaarde dat nummer zelf', 'Oplichters kunnen het echte nummer nabootsen. Uw gsm toont dan de naam uit uw contacten.'],
       ['Ja, als de beller mijn naam en adres kent', 'Uw naam en adres zijn vaak al ergens gelekt.'],
@@ -305,7 +305,7 @@ export const PRACTICE: PracticeQuestion[] = [
     ], 'Bij het gratis pakket hoorde een abonnement. Zeg het op met een brief of een mail, en bewaar een kopie.'),
   choose('thuiswerk', 3, 'geldezel', { from: 'Bericht op Facebook', message: 'Thuis werken? U ontvangt geld en stuurt het door. 10% is voor u!' }, 'Is dat een gewone job?',
     'Nee, zo sturen dieven gestolen geld door', [
-      ['Ja, veel mensen werken vandaag thuis', 'Een echte firma heeft uw rekening niet nodig om geld door te sturen.'],
+      ['Ja, veel mensen werken tegenwoordig thuis', 'Een echte firma heeft uw rekening niet nodig om geld door te sturen.'],
       ['Ja, als er een contract bij zit', 'Een contract is snel nagemaakt. Het geld blijft gestolen.'],
     ], 'Wie geld van anderen doorstuurt, is een geldezel. Daarvoor kunt u gestraft worden, ook als u niet wist dat het geld gestolen was.'),
   choose('geheime-liefde', 3, 'liefde', { from: 'Iemand die u alleen online kent', message: 'Vertel nog niemand over ons. Je familie zou ons geluk niet begrijpen.' }, 'Waarom vraagt hij dat?',
@@ -353,7 +353,7 @@ export const PRACTICE: PracticeQuestion[] = [
   choose('zelfde-gesprek', 4, 'links', { story: 'U krijgt een sms over uw bankkaart. Hij staat in hetzelfde gesprek als de echte berichten van uw bank.' }, 'Is die sms dan zeker echt?',
     'Nee, oplichters kunnen dezelfde naam gebruiken', [
       ['Ja, want hij staat bij de echte berichten', 'Uw gsm zet alle berichten met dezelfde naam bij elkaar, ook valse.'],
-      ['Ja, als er geen schrijffouten in staan', 'Valse berichten zijn vandaag vaak foutloos geschreven.'],
+      ['Ja, als er geen schrijffouten in staan', 'Valse berichten zijn tegenwoordig vaak foutloos geschreven.'],
     ], 'Kijk naar wat er gevraagd wordt, en niet naar de naam erboven. Open zelf uw bankapp als u iets wilt nakijken.'),
   choose('minuut-wachten', 4, 'bank', { story: 'U hing op tijdens een verdacht telefoontje. Nu wilt u met uw vaste telefoon zelf uw bank bellen.' }, 'Waarom wacht u eerst een minuut?',
     'De oplichter kan nog aan de lijn zijn', [
@@ -379,7 +379,7 @@ export const PRACTICE: PracticeQuestion[] = [
     'Ik hang op en bel hem op zijn eigen nummer', [
       ['Ik betaal, want ik zie hem met mijn eigen ogen', 'Een computer kan een gezicht en een stem namaken.'],
       ['Ik vraag wanneer hij jarig is', 'Dat staat vaak op Facebook. Vraag liever naar uw familiecodewoord.'],
-    ], 'Een onbekend nummer, haast en geld blijven alarmtekens, ook met beeld erbij.'),
+    ], 'Een onbekend nummer, haast en geld blijven alarmsignalen, ook met beeld erbij.'),
   choose('winst-opnemen', 4, 'beleggen', { story: 'U belegde € 250 via een website. Volgens de website is dat nu € 1.900. Om het geld te krijgen, moet u eerst € 400 ‘belasting’ betalen.' }, 'Wat doet u?',
     'Ik betaal niets meer, en bel mijn bank', [
       ['Ik betaal de € 400, want ik krijg € 1.900 terug', 'Die winst bestaat niet. Het is alleen een getal op een scherm.'],
@@ -389,7 +389,7 @@ export const PRACTICE: PracticeQuestion[] = [
     'Er is geen ring en geen douane. Een cadeau waarvoor u eerst zelf moet betalen, is een bekende truc.'),
   real('groot-nieuws', 4, 'familie', 'WhatsApp, het gewone nummer van uw kleindochter', 'Bel je mij even als je tijd hebt? Ik heb groot nieuws!',
     'Een bekend nummer, en ze vraagt alleen een telefoontje. Als u belt, hoort u meteen of zij het echt is.'),
-  choose('foto-dreigen', 4, 'chantage', { story: 'U stuurde een blote foto naar iemand die u online leerde kennen. Nu dreigt die persoon: ‘Betaal € 500, of ik stuur ze naar uw familie.’' }, 'Wat doet u?',
+  choose('foto-dreigen', 4, 'chantage', { story: 'U stuurde een naaktfoto naar iemand die u online leerde kennen. Nu dreigt die persoon: ‘Betaal € 500, of ik stuur ze naar uw familie.’' }, 'Wat doet u?',
     'Ik betaal niet, bewaar de berichten en ga naar de politie', [
       ['Ik betaal één keer, dan is het voorbij', 'Wie betaalt, krijgt bijna altijd een nieuwe vraag.'],
       ['Ik wis alles, want ik schaam me', 'Dan bent u uw bewijs kwijt. U hebt niets misdaan.'],

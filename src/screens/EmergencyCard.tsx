@@ -64,7 +64,7 @@ export function EmergencyCard() {
               <dd class="small-dd">{NUMBERS.safeonweb.value}</dd>
             </div>
           </dl>
-          <p class="rules">Nooit een code, nooit geld, nooit een app. Twijfel? Haak in en bel zelf terug.</p>
+          <p class="rules">Nooit een code, nooit geld, nooit een app. Twijfel? Hang op en bel zelf terug.</p>
         </article>
 
         <div class="actions no-print">

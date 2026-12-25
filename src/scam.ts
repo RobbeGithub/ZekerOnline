@@ -240,7 +240,7 @@ function numberFinding(raw: string): Finding {
       kind: 'number-known',
       level: 'careful',
       title: known[0].bank ? `${raw} is de fraudelijn van ${owners}` : `${raw} is het nummer van ${owners}`,
-      text: 'Pas op: oplichters kunnen precies dit nummer op uw scherm laten verschijnen als ze u bellen. Haak in, wacht een minuut en bel het nummer dan zelf.',
+      text: 'Pas op: oplichters kunnen precies dit nummer op uw scherm laten verschijnen als ze u bellen. Hang op, wacht een minuut en bel het nummer dan zelf.',
     };
   }
   if (/^\+3290\d/.test(n)) {
@@ -427,7 +427,7 @@ export function analyse(input: string): Analysis {
         title: `${l.mail ? 'Het e-mailadres' : 'De link'} is een adres van ${official.name}: ${l.host}`,
         text: l.mail
           ? 'Dat bewijst nog niets: oplichters kunnen de afzender van een e-mail namaken.'
-          : 'Tik er toch niet op. Open de website of app liever zelf: dan bent u zeker waar u bent.',
+          : 'Tik er toch niet op. Open de website of app liever zelf: dan weet u zeker dat u op de juiste plek bent.',
       });
       continue;
     }

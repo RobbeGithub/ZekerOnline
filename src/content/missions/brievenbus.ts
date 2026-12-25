@@ -14,7 +14,7 @@ export const whatsapp: Mission = {
     'Met een eigen pincode erbij lukt dat niet meer, zelfs niet als ze de code van WhatsApp hebben.',
   ],
   changes: [
-    'Installeert u WhatsApp op een nieuwe gsm, dan vraagt WhatsApp uw eigen pincode. Af en toe vraagt WhatsApp ze ook zomaar, om te oefenen. Dat is normaal.',
+    'Installeert u WhatsApp op een nieuwe gsm, dan vraagt WhatsApp uw eigen pincode. Af en toe vraagt WhatsApp ze ook zomaar, zodat u ze niet vergeet. Dat is normaal.',
     'Oproepen via WhatsApp van nummers die niet in uw contacten staan, gaan niet meer over. U ziet ze wel in uw lijst met oproepen.',
     'Vreemden kunnen u niet meer zomaar in een groep zetten.',
   ],
@@ -38,10 +38,10 @@ export const whatsapp: Mission = {
       ],
     },
     {
-      title: 'Demp onbekende bellers',
+      title: 'Zet onbekende bellers op stil',
       blocks: [
         { type: 'p', text: 'Oplichters bellen vaak via WhatsApp met een buitenlands nummer. Met deze instelling gaat zo’n oproep niet meer over.' },
-        { type: 'p', text: 'Let op: ook een nieuwe dokter, een loodgieter of een bezorger die u via WhatsApp belt zonder in uw contacten te staan, gaat niet over. U ziet de oproep wel in uw lijst en kunt terugbellen. Bewaar nummers die u vertrouwt in uw contacten.' },
+        { type: 'p', text: 'Let op: belt een nieuwe dokter, een loodgieter of een bezorger u via WhatsApp, en staat die niet in uw contacten? Dan gaat uw gsm ook niet over. U ziet de oproep wel in uw lijst en kunt terugbellen. Bewaar nummers die u vertrouwt in uw contacten.' },
         { type: 'p', text: 'Ga terug naar de instellingen van WhatsApp. Vindt u de regel hieronder niet? Tik daar op het vergrootglas, en typ ‘bellers’.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Gesprekken', 'Houd onbekende bellers stil: aan'] }],
@@ -57,7 +57,7 @@ export const whatsapp: Mission = {
     {
       title: 'Kijk welke toestellen meelezen',
       blocks: [
-        { type: 'p', text: 'WhatsApp kan ook open staan op een computer of tablet. Wie daar zit, leest al uw berichten mee.' },
+        { type: 'p', text: 'WhatsApp kan ook openstaan op een computer of tablet. Wie daar zit, leest al uw berichten mee.' },
         { type: 'p', text: 'Ziet u een toestel dat u niet kent, of dat niet meer van u is? Tik erop en kies ‘Uitloggen’ (iPhone: ‘Meld af’). Staat er niets? Dan is het goed.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Gekoppelde apparaten'] }],
@@ -82,7 +82,7 @@ export const smsOproepen: Mission = {
     'Uw gsm kan veel verdachte berichten en oproepen zelf al apart zetten. En verkopers mogen u niet meer bellen als u dat vraagt.',
   ],
   changes: [
-    'Sms’en van mensen die niet in uw contacten staan, komen in een aparte lijst. U mist ze niet: u kijkt er zelf naar wanneer u wilt.',
+    'Sms’en van mensen die niet in uw contacten staan, komen in een aparte lijst. Ze zijn niet weg: u bekijkt ze wanneer u wilt.',
     'Verdachte oproepen krijgen een waarschuwing op het scherm.',
   ],
   needs: ['Uw gsm'],
@@ -155,10 +155,10 @@ export const smsOproepen: Mission = {
       ],
     },
   ],
-  doneTitle: 'Minder oplichters komen tot bij u',
+  doneTitle: 'Oplichters bereiken u nu minder makkelijk',
   doneText: [
     'Een sms met een link over een pakje, een boete of een premie? Tik er niet op. Kijk zelf in de app of op de website van de afzender.',
-    'Vraagt een beller geld, een code of een app, of heeft hij haast? Haak in en bel zelf terug, naar het nummer van wie hij zegt te zijn, dat u zelf opzoekt.',
+    'Vraagt een beller geld, een code of een app, of heeft hij haast? Hang op en bel zelf terug, naar het nummer van wie hij zegt te zijn, dat u zelf opzoekt.',
   ],
   checkedOn: null,
 };

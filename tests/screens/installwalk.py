@@ -56,13 +56,13 @@ with sync_playwright() as p:
             if answer=='dismissed' and ('niet gekomen' not in t or 'drie puntjes' not in t or s=='done'): bad(w,'after no',s)
             look('after-'+answer)
         # 4. The entry in the menu, and opened with the icon: then nothing is offered any more.
-        if 'Openen zoals een app' not in open_('#/over',st('android')): bad(w,'not in the menu')
+        if 'Openen als een app' not in open_('#/over',st('android')): bad(w,'not in the menu')
         look('menu')
         keep=pg; cdp=c.new_cdp_session(keep)
         for how in ["Object.defineProperty(navigator,'standalone',{get:()=>true})","const m=window.matchMedia.bind(window); window.matchMedia=q=>q.includes('display-mode: standalone')?{matches:true}:m(q)"]:
             pg=c.new_page(); pg.add_init_script(how); pg.goto(B)
             if 'Nee, bedankt' in open_('#/',st('android',1)) or pg.evaluate(saved).get('homeIcon')!='done': bad(w,'offered although opened with the icon')
-            if 'Openen zoals een app' in open_('#/over',st('android',1)): bad(w,'in the menu although opened with the icon')
+            if 'Openen als een app' in open_('#/over',st('android',1)): bad(w,'in the menu although opened with the icon')
             if 'Dat is al gebeurd' not in open_('#/startscherm',st('ios',1)): bad(w,'screen when opened with the icon')
             look('installed'); pg.close()
         pg=keep

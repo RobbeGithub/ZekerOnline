@@ -66,6 +66,7 @@ Robbe agreed to this on 23 December 2026, after 0.12 took too long.
 - No regex lookbehind anywhere (iOS 15 can't load the app). CI greps the build for it.
 - The service worker updates itself and reloads the page once (`src/main.tsx`). Tests wait for `navigator.serviceWorker.controller` first.
 - A button never has only a symbol: always add a word ("A+" didn't tell Robbe it was about text size).
+- Write Dutch, don't translate English (Robbe, 25 December 2026: "blote foto's" must be "naaktfoto's"). Read a new text once more only for this: would someone in Flanders say it like that? Slips found then: "zet goed in" (stel goed in), "vragen die u miste" (fout had), "een scherm zegt", "vraagt niets van u", "vandaag" for "tegenwoordig", and verbs split in two ("open gaat", "stuk gaan", "aan staat"). The words we chose: "hang op", "ziekenfonds", "alarmsignaal", "opdracht". The full list is `claude/taalcontrole.md` in the Project.
 - Missions are also printed. Write instructions that work on paper too: "kies: echt, of oplichting?" rather than "tik op wat u denkt".
 - Menu words change without notice (Google renamed the tab "Beveiliging" to "Beveiliging en inloggen"). Search for the word in all missions, not only in the one you're working on.
 - Facts change (bank numbers, menu paths, app names, dates). `TESTING.md` lists what still needs checking on real phones.

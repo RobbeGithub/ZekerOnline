@@ -5,7 +5,7 @@ import type { Mission } from '../types';
 export const bankMeldingen: Mission = {
   id: 'bank-meldingen',
   room: 'kluis',
-  title: 'Zie elke betaling meteen',
+  title: 'Krijg een melding bij elke betaling',
   minutes: 10,
   why: [
     'Met een melding bij elke betaling ziet u een vreemde betaling binnen de minuut, en niet pas weken later op uw rekeninguittreksel.',
@@ -91,11 +91,11 @@ export const bankMeldingen: Mission = {
 export const bankLimieten: Mission = {
   id: 'bank-limieten',
   room: 'kluis',
-  title: 'Zet uw limieten laag',
+  title: 'Verlaag uw limieten',
   minutes: 10,
   why: [
-    'Een limiet is het bedrag dat er per dag of per week van uw rekening kan vertrekken. Hoe lager, hoe minder een oplichter kan wegnemen.',
-    'Belgische banken zetten de standaardlimieten nu lager, en laten u wachten als u ze verhoogt. Dat wachten beschermt u.',
+    'Een limiet is het bedrag dat er per dag of per week van uw rekening kan gaan. Hoe lager, hoe minder een oplichter kan wegnemen.',
+    'Belgische banken zetten de standaardlimieten nu lager, en laten u wachten als u ze verhoogt. Die wachttijd beschermt u.',
   ],
   changes: [
     'Grote betalingen blijven mogelijk: u verhoogt de limiet even, en zet ze daarna terug.',
@@ -260,7 +260,7 @@ export const betaalapps: Mission = {
     },
   ],
   doneTitle: 'U betaalt veilig met uw gsm',
-  doneText: ['Geld ontvangen vraagt nooit iets van u. Vraagt iemand toch een code, link of scan? Stop.'],
+  doneText: ['Om geld te ontvangen, hoeft u nooit iets te doen. Vraagt iemand toch een code, of moet u op een link tikken of iets scannen? Stop.'],
   checkedOn: null,
 };
 

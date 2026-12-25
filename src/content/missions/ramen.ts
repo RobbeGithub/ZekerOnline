@@ -15,7 +15,7 @@ export const toestelKwijt: Mission = {
   ],
   changes: [
     'Uw gsm geeft zijn plaats door aan uw eigen account. Niet aan andere mensen.',
-    'Belangrijke instellingen veranderen vraagt voortaan uw vinger of gezicht, en soms een uur wachten als u niet thuis bent. Zo kan een dief ze niet veranderen.',
+    'Om belangrijke instellingen te veranderen, hebt u voortaan uw vinger of gezicht nodig. Bent u niet thuis, dan moet u soms een uur wachten. Zo kan een dief ze niet veranderen.',
   ],
   needs: ['Uw gsm', 'Het wachtwoord van uw Apple- of Google-account (opdracht ‘Controleer uw Apple- of Google-account’)', 'Uw wachtwoordboekje'],
   steps: [
@@ -48,7 +48,7 @@ export const toestelKwijt: Mission = {
         { type: 'p', text: 'Op een Android-gsm heet dit ‘Diefstalbeveiliging’. Het werkt vanaf Android 10.' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Alle services', 'Diefstalbeveiliging'] },
         { type: 'p', text: 'Zet er twee aan:' },
-        { type: 'list', items: ['‘Vergrendeling bij diefstaldetectie’: grist iemand uw gsm uit uw hand en loopt hij weg, dan gaat het scherm meteen op slot.', '‘Offline apparaatvergrendeling’: zet iemand uw gsm van het internet af, dan gaat hij op slot.'] },
+        { type: 'list', items: ['‘Vergrendeling bij diefstaldetectie’: rukt iemand uw gsm uit uw hand en loopt hij weg, dan gaat het scherm meteen op slot.', '‘Offline apparaatvergrendeling’: haalt iemand uw gsm van het internet, dan gaat hij op slot.'] },
         { type: 'tip', text: 'Vindt u het niet? Typ ‘Diefstalbeveiliging’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Beveiliging en privacy › Beveiliging van verloren apparaat.' },
         { type: 'ok', text: 'beide schakelaars aanstaan.' },
       ],
@@ -171,7 +171,7 @@ export const appsOpruimen: Mission = {
   doneTitle: 'Uw gsm is opgeruimd',
   doneText: [
     'Installeer nieuwe apps alleen uit de App Store of de Play Store, nooit via een link in een sms of mail.',
-    'Vraagt iemand aan de telefoon om een app te installeren? Haak in. Dat doet geen bank, geen politie en geen helpdesk.',
+    'Vraagt iemand aan de telefoon om een app te installeren? Hang op. Dat doet geen bank, geen politie en geen helpdesk.',
   ],
   checkedOn: null,
 };
@@ -185,7 +185,7 @@ export const computer: Mission = {
     'Een computer zonder updates heeft gaten die iedereen kent. Oplichters zoeken die gaten op.',
     'Windows 10 krijgt sinds 14 oktober 2025 geen gewone updates meer. In Europa krijgt u gratis extra beveiligingsupdates tot 12 oktober 2027, als u zich inschrijft en aangemeld bent met een Microsoft-account.',
   ],
-  changes: ['Uw computer werkt zichzelf bij, meestal ’s nachts of bij het afsluiten.', 'U ziet in één scherm of uw beveiliging in orde is.', 'Uw computer vraagt een pincode of wachtwoord bij het opstarten.'],
+  changes: ['Uw computer werkt zichzelf bij, meestal ’s nachts of bij het afsluiten.', 'U ziet op één scherm of uw beveiliging in orde is.', 'Uw computer vraagt een pincode of wachtwoord bij het opstarten.'],
   needs: ['Uw computer, aangesloten op het stopcontact', 'Ongeveer 20 minuten, en soms een herstart', 'Het wachtwoord van uw Microsoft- of Apple-account'],
   notUsed: 'Ik heb geen computer',
   choose: {
@@ -267,7 +267,7 @@ export const computer: Mission = {
       },
     },
     {
-      title: 'Een scherm zegt ‘Uw computer is besmet’?',
+      title: 'Staat er op uw scherm ‘Uw computer is besmet’?',
       blocks: [
         { type: 'p', text: 'Herken het. Een echte waarschuwing van uw computer verschijnt klein, in een hoekje, en toont nooit een telefoonnummer, sirenes of een stem. Een scherm dat alles bedekt en zegt ‘Bel Microsoft’ of ‘Bel Apple’ is een gewone website die u bang wil maken. Uw computer is niet besmet en niet geblokkeerd.' },
         { type: 'warn', text: 'Bel het nummer niet. Draai het geluid zacht als het lawaai u stoort.' },
@@ -279,7 +279,7 @@ export const computer: Mission = {
             type: 'list',
             ordered: true,
             items: [
-              'Houd de toets Esc (linksboven op het toetsenbord) 3 seconden ingedrukt. Zo verlaat u het volledige scherm. Ziet u nu bovenaan de browser, met het kruisje rechtsboven? Klik op het kruisje. Klaar.',
+              'Houd de toets Esc (linksboven op het toetsenbord) 3 seconden ingedrukt. Dan vult de pagina niet meer het hele scherm. Ziet u nu bovenaan de browser, met het kruisje rechtsboven? Klik op het kruisje. Klaar.',
               'Lukt dat niet? Druk tegelijk op Alt en F4. Dat sluit de browser.',
               'Lukt dat ook niet? Druk tegelijk op Ctrl, Shift en Esc. Taakbeheer opent. Klik op uw browser (Chrome of Edge), dan op ‘Taak beëindigen’.',
               'Werkt niets meer? Houd de aan-uitknop 10 seconden ingedrukt tot de computer uitgaat. Wacht even en zet hem weer aan.',
@@ -352,7 +352,7 @@ export const browser: Mission = {
           { type: 'path', items: ['··· rechtsboven (drie puntjes naast elkaar)', 'Help en feedback', 'Over Microsoft Edge'] },
           { type: 'p', text: 'Edge zoekt zelf naar een update. Staat er ‘Opnieuw starten’? Klik erop.' },
         ],
-        safari: [{ type: 'p', text: 'Safari werkt zich bij samen met uw iPhone of Mac. Hebt u de updates gedaan (opdracht ‘Houd uw gsm up-to-date’)? Dan is Safari ook bij. Ga naar de volgende stap.' }],
+        safari: [{ type: 'p', text: 'Safari werkt zich bij samen met uw iPhone of Mac. Hebt u de updates gedaan (opdracht ‘Houd uw gsm up-to-date’)? Dan is Safari ook bijgewerkt. Ga naar de volgende stap.' }],
         andere: [{ type: 'p', text: 'Zoek in het menu van uw browser naar ‘Help’ of ‘Over’. Daar ziet u of er een update is. Op een gsm werkt de browser zich bij via de App Store of de Play Store.' }],
       },
     },
@@ -414,7 +414,7 @@ export const browser: Mission = {
       },
     },
     {
-      title: 'Een extra hulp van Safeonweb (mag)',
+      title: 'Een extra hulp van Safeonweb (niet verplicht)',
       only: ['chrome', 'edge', 'andere'],
       blocks: [
         { type: 'p', text: 'Safeonweb, van de Belgische overheid, heeft een gratis extensie voor uw browser op de computer. Ze toont bij elke website een kleur:' },
@@ -479,7 +479,7 @@ export const wifi: Mission = {
     },
   ],
   doneTitle: 'Uw wifi is in orde',
-  doneText: ['Geef uw wifi-wachtwoord alleen aan mensen die bij u thuis komen. Voor bezoek is er het gastnetwerk.'],
+  doneText: ['Geef uw wifi-wachtwoord alleen aan wie bij u woont. Voor bezoek is er het gastnetwerk.'],
   checkedOn: null,
 };
 
@@ -514,7 +514,7 @@ export const slimmeToestellen: Mission = {
     {
       title: 'Een eigen wachtwoord',
       blocks: [
-        { type: 'p', text: 'Uw camera of deurbel hangt aan een account in de app, met een e-mailadres en wachtwoord. Wie dat account heeft, ziet uw beelden.' },
+        { type: 'p', text: 'Uw camera of deurbel is gekoppeld aan een account in de app, met een e-mailadres en wachtwoord. Wie dat account heeft, ziet uw beelden.' },
         { type: 'list', items: ['Gebruikt het account hetzelfde wachtwoord als uw e-mail of andere websites? Verander het, in de app bij ‘Account’ of ‘Profiel’.', 'Is er een tweede slot (‘tweestapsverificatie’)? Zet het aan, net zoals bij uw e-mail.', 'Staat er op het toestel zelf nog het wachtwoord uit de doos, zoals ‘admin’ of ‘1234’? Verander het.'] },
         { type: 'p', text: 'Schrijf het nieuwe wachtwoord meteen in uw wachtwoordboekje.' },
       ],
@@ -522,7 +522,7 @@ export const slimmeToestellen: Mission = {
     {
       title: 'Camera’s: wie kijkt mee?',
       blocks: [
-        { type: 'p', text: 'Zoek in de app naar ‘Delen’, ‘Gebruikers’ of ‘Gedeelde toegang’. U ziet wie uw beelden kan bekijken. Verwijder wie er niet meer bij hoort, bijvoorbeeld een vroegere partner of een oude installateur.' },
+        { type: 'p', text: 'Zoek in de app naar ‘Delen’, ‘Gebruikers’ of ‘Gedeelde toegang’. U ziet wie uw beelden kan bekijken. Verwijder wie er niet meer bij hoort, bijvoorbeeld een ex-partner of een vroegere installateur.' },
         { type: 'tip', text: 'Richt camera’s binnen niet op de slaapkamer of badkamer. En een camera die naar buiten kijkt, filmt best niet de straat of de tuin van de buren: dat mag in België niet zomaar.' },
         { type: 'ok', text: 'alleen mensen die u kent, de beelden kunnen zien.' },
       ],
@@ -603,7 +603,7 @@ export const toestelWeg: Mission = {
     },
     {
       title: 'Wis het toestel',
-      blocks: [{ type: 'p', text: 'Steek het oude toestel in de lader. Kijk goed of u het juiste toestel in uw handen hebt.' }],
+      blocks: [{ type: 'p', text: 'Leg het oude toestel aan de lader. Kijk goed of u het juiste toestel in uw handen hebt.' }],
       byChoice: {
         iphone: [
           { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Zet over of stel iPhone opnieuw in', 'Wis alle inhoud en instellingen'] },
@@ -643,10 +643,10 @@ export const toestelWeg: Mission = {
         { type: 'tip', text: 'Is het wissen gelukt? Dan is deze stap niet voor u. Ga verder.' },
       ],
       byChoice: {
-        iphone: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aan krijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
-        android: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aan krijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
+        iphone: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aankrijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
+        android: [{ type: 'list', items: ['Probeer eerst een andere lader. Soms is alleen de lader stuk.', 'Vraag in een gsm-winkel of ze het toestel nog aankrijgen, of het voor u kunnen vernietigen.', 'Lukt dat niet? Breng het naar het recyclagepark.'] }],
         windows: [{ type: 'p', text: 'Vraag een computerwinkel om de harde schijf eruit te halen. Op die schijf staan al uw bestanden. Houd ze thuis, of laat ze in de winkel stukmaken. De rest van de computer mag naar het recyclagepark.' }],
-        mac: [{ type: 'p', text: 'Vraag in een computerwinkel of ze de Mac nog aan krijgen, of de schijf kunnen vernietigen. Op die schijf staan al uw bestanden. De rest mag naar het recyclagepark.' }],
+        mac: [{ type: 'p', text: 'Vraag in een computerwinkel of ze de Mac nog aankrijgen, of de schijf kunnen vernietigen. Op die schijf staan al uw bestanden. De rest mag naar het recyclagepark.' }],
       },
     },
   ],

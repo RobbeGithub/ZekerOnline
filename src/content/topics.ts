@@ -78,7 +78,7 @@ export const TOPICS: Topic[] = [
       question: 'Wat doet u?',
       right: 'Ik open zelf de app van mijn bank',
       wrong: [
-        w('Ik tik op de link, want het is dringend', 'Haast is net het alarmteken. De link opent een valse website.'),
+        w('Ik tik op de link, want het is dringend', 'Haast is net het alarmsignaal. De link opent een valse website.'),
         w('Ik antwoord dat ik nu geen tijd heb', 'Antwoord niet. Dan weet de oplichter dat iemand zijn berichten leest.'),
       ],
       why: 'Is er echt iets met uw bankapp, dan ziet u het in de app zelf. De link in de sms hebt u daar niet voor nodig.',
@@ -152,7 +152,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'codes',
     title: 'Codes, itsme en QR-codes',
-    how: 'Een code, een ‘Ja’ in itsme of een QR-code is een sleutel van uw rekening of uw account. Oplichters hebben die sleutel nodig, en alleen u kunt ze geven. Daarom vragen ze ernaar, met een smoes.',
+    how: 'Een code, een ‘Ja’ in itsme of een QR-code is een sleutel tot uw rekening of uw account. Oplichters hebben die sleutel nodig, en alleen u kunt ze geven. Daarom vragen ze ernaar, met een smoes.',
     signs: [
       'Iemand vraagt u een code voor te lezen of door te sturen. Ook als het een vriend lijkt.',
       'itsme of uw bankapp vraagt iets, terwijl u nergens mee bezig bent.',
@@ -251,10 +251,10 @@ export const TOPICS: Topic[] = [
     todo: [
       'Stuur nooit geld naar iemand die u nog nooit in het echt zag.',
       'Praat erover met iemand die u vertrouwt.',
-      'Stuur geen blote foto’s, en geen foto van uw identiteitskaart.',
+      'Stuur geen naaktfoto’s, en geen foto van uw identiteitskaart.',
       `Stuurde u al geld? Bel Fraudstop: ${NUMBERS.fraudstop.value}. Bewaar de berichten, en ga naar de politie.`,
     ],
-    know: 'Voor de oplichter is dit zijn werk: hij weet precies wat hij moet schrijven. U hoeft u nergens voor te schamen.',
+    know: 'Voor de oplichter is dit zijn werk: hij weet precies wat hij moet schrijven. U hoeft zich nergens voor te schamen.',
     question: {
       story: 'Na drie maanden chatten wil uw online vriend u eindelijk bezoeken. Maar zijn portefeuille is net gestolen. Hij vraagt of u zijn ticket kunt voorschieten.',
       question: 'Wat doet u?',
@@ -390,7 +390,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'chantage',
     title: 'Dreigen met een foto of video',
-    how: 'Iemand dreigt om een blote foto of een video van u te verspreiden, als u niet betaalt. Soms stuurde u die foto zelf, aan iemand die u online leerde kennen. Soms bestaat er helemaal geen foto, en krijgen duizenden mensen dezelfde mail.',
+    how: 'Iemand dreigt om een naaktfoto of een video van u te verspreiden, als u niet betaalt. Soms stuurde u die foto zelf, aan iemand die u online leerde kennen. Soms bestaat er helemaal geen foto, en krijgen duizenden mensen dezelfde mail.',
     signs: [
       'U moet snel betalen, vaak met crypto.',
       'Een mail zegt dat u gefilmd bent met uw eigen camera. Dat is bijna altijd verzonnen.',

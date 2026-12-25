@@ -17,7 +17,7 @@ export const oudeAccounts: Mission = {
     {
       title: 'Maak een lijst',
       blocks: [
-        { type: 'p', text: 'Drie goede plaatsen om te zoeken. Schrijf elke website die u vindt op uw blad.' },
+        { type: 'p', text: 'Er zijn drie plaatsen waar u kunt zoeken. Schrijf elke website die u vindt op uw blad.' },
         {
           type: 'list',
           items: [
@@ -50,7 +50,7 @@ export const oudeAccounts: Mission = {
       blocks: [
         { type: 'path', items: ['Ga naar de website (typ het adres zelf)', 'Meld u aan', 'Zoek bij ‘Mijn account’, ‘Profiel’ of ‘Instellingen’', 'Account verwijderen (of: Account sluiten)'] },
         { type: 'p', text: 'De website vraagt soms uw wachtwoord, of stuurt een mail om te bevestigen. Dat is normaal: u vroeg er zelf om.' },
-        { type: 'tip', text: 'Vindt u het niet, of kent u het wachtwoord niet meer? Dan mag u het vragen met een brief. Die staat klaar bij ‘Laat uw gegevens zien of wissen’, ook op de Zolder.' },
+        { type: 'tip', text: 'Vindt u het niet, of kent u het wachtwoord niet meer? Dan mag u het vragen met een brief. Die staat klaar bij ‘Vraag uw gegevens op, of laat ze wissen’, ook op de Zolder.' },
         { type: 'ok', text: 'u een mail kreeg dat uw account verwijderd is. Streep het door op uw blad.' },
       ],
     },
@@ -123,10 +123,10 @@ Met vriendelijke groet,
 export const gdpr: Mission = {
   id: 'gdpr',
   room: 'zolder',
-  title: 'Laat uw gegevens zien of wissen',
+  title: 'Vraag uw gegevens op, of laat ze wissen',
   minutes: 10,
   why: [
-    'In Europa hebt u rechten over uw gegevens. U mag vragen wat een bedrijf over u weet, u mag vragen om alles te wissen, en u mag reclame weigeren.',
+    'In Europa hebt u rechten als het over uw gegevens gaat. U mag vragen wat een bedrijf over u weet, u mag vragen om alles te wissen, en u mag reclame weigeren.',
     'Een bedrijf moet binnen één maand antwoorden. Het is gratis.',
   ],
   changes: ['Niets, tot u een brief verstuurt. Hier staan drie brieven klaar die u kunt kopiëren en in een mail plakken.'],
@@ -136,14 +136,14 @@ export const gdpr: Mission = {
       title: 'Zoek het juiste adres',
       blocks: [
         { type: 'p', text: 'Elk bedrijf heeft een privacyverklaring op zijn website. Daar staat naar welk adres u zulke vragen stuurt.' },
-        { type: 'path', items: ['Ga naar de website van het bedrijf (typ het adres zelf)', 'Schuif helemaal naar onderaan', 'Tik op ‘Privacy’, ‘Privacybeleid’ of ‘Privacyverklaring’', 'Zoek een e-mailadres, vaak privacy@ of dpo@'] },
+        { type: 'path', items: ['Ga naar de website van het bedrijf (typ het adres zelf)', 'Schuif helemaal naar beneden', 'Tik op ‘Privacy’, ‘Privacybeleid’ of ‘Privacyverklaring’', 'Zoek een e-mailadres, vaak privacy@ of dpo@'] },
         { type: 'tip', text: 'Vindt u geen adres? Gebruik het gewone contactadres of contactformulier, en zet ‘AVG-verzoek’ in het onderwerp.' },
       ],
     },
     {
       title: 'Wat wilt u vragen?',
       blocks: [
-        { type: 'list', items: ['Wat weet u over mij? (inzage)', 'Wis alles over mij. (wissen)', 'Stop met reclame naar mij. (bezwaar)'] },
+        { type: 'list', items: ['Wat weet u over mij? (inzage)', 'Wis alles over mij. (wissen)', 'Stuur mij geen reclame meer. (bezwaar)'] },
         { type: 'p', text: 'Kies de brief die past, in de volgende stappen. Tik op ‘Kopieer deze brief’, open een nieuwe mail, en plak de tekst. Vul uw naam en e-mailadres in, onderaan.' },
         { type: 'tip', text: 'Bewaar uw verstuurde mail. Daarin staat de datum: zo weet u wanneer de maand om is.' },
       ],
@@ -179,7 +179,7 @@ export const gdpr: Mission = {
 export const zoekUzelf: Mission = {
   id: 'zoek-uzelf',
   room: 'zolder',
-  title: 'Wat vindt men over u online?',
+  title: 'Wat staat er online over u?',
   minutes: 15,
   why: [
     'Wat iedereen over u kan vinden, kunnen oplichters ook vinden. Ze gebruiken het om geloofwaardig te klinken: ‘Goedemiddag mevrouw Peeters, uit Mechelen…’.',
@@ -196,7 +196,7 @@ export const zoekUzelf: Mission = {
       ],
     },
     {
-      title: 'Vraag de website om te wissen',
+      title: 'Vraag de website om het te wissen',
       blocks: [
         { type: 'p', text: 'Staat er iets over u dat er niet hoort? Vraag de website eerst zelf om het te verwijderen. Gebruik de brief ‘Wis mijn gegevens’.' },
         { type: 'link', label: 'Naar de brieven', href: '#/missie/gdpr' },

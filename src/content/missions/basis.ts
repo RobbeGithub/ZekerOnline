@@ -74,7 +74,7 @@ export const noodkaart: Mission = {
   ],
   doneTitle: 'Uw noodkaart is klaar',
   doneText: [
-    'Belt er iemand over uw bank? Haak in en bel zelf uw bank, op het nummer dat nu in uw contacten staat.',
+    'Belt er iemand over uw bank? Hang op en bel zelf uw bank, op het nummer dat nu in uw contacten staat.',
     'Gaat er ooit iets mis? Tik onderaan op ‘Er ging iets mis’, of neem uw kaart erbij.',
   ],
   checkedOn: null,
@@ -97,7 +97,7 @@ export const oplichting: Mission = {
       blocks: [
         { type: 'p', text: 'Oplichters zetten u onder druk, zodat u niet rustig nadenkt. Ze zeggen bijvoorbeeld:' },
         { type: 'list', items: ['“Het moet vandaag nog, anders is uw geld weg.”', '“Uw rekening wordt binnen het uur geblokkeerd.”', '“Mama, ik zit in de problemen, ik heb nu geld nodig.”', '“Zeg dit tegen niemand, ook niet tegen uw bank.”'] },
-        { type: 'p', text: 'Een echte bank, de politie of uw familie geeft u altijd de tijd om in te haken en zelf terug te bellen.' },
+        { type: 'p', text: 'Een echte bank, de politie of uw familie geeft u altijd de tijd om op te hangen en zelf terug te bellen.' },
       ],
     },
     {
@@ -127,12 +127,12 @@ export const oplichting: Mission = {
       ],
     },
     {
-      title: 'Regel 5: stop, haak in, bel zelf terug',
+      title: 'Regel 5: stop, hang op, bel zelf terug',
       blocks: [
         { type: 'p', text: 'Wanneer? Iemand belt, sms’t, mailt of stuurt een WhatsApp, en:' },
         { type: 'list', items: ['vraagt geld, een code, uw gegevens of een app, of', 'zegt dat het dringend is, of dat u niemand iets mag vertellen.'] },
         { type: 'p', text: 'Ook als het nummer of de naam echt lijkt.' },
-        { type: 'p', text: 'Wat doet u? Haak in, of antwoord niet. Wacht een minuut, of gebruik een ander toestel: bij sommige vaste telefoons blijft de lijn even open.' },
+        { type: 'p', text: 'Wat doet u? Hang op, of antwoord niet. Wacht een minuut, of gebruik een ander toestel: bij sommige vaste telefoons blijft de lijn even open.' },
         { type: 'p', text: 'Wie belt u? Zelf degene die de beller zegt te zijn, op een nummer dat u zelf opzoekt:' },
         {
           type: 'list',
@@ -196,8 +196,8 @@ export const updates: Mission = {
   title: 'Houd uw gsm up-to-date',
   minutes: 15,
   why: [
-    'Elke maand worden er nieuwe gaten in gsm’s gevonden. Een update dicht die gaten, voor criminelen ze kunnen gebruiken.',
-    'Een gsm zonder updates is als een huis met een slot waarvan iedereen weet hoe het open gaat.',
+    'Elke maand worden er nieuwe gaten in de beveiliging van gsm’s ontdekt. Een update dicht die gaten, voordat criminelen ze kunnen gebruiken.',
+    'Een gsm zonder updates is als een huis met een slot waarvan iedereen weet hoe het opengaat.',
   ],
   changes: [
     'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
@@ -223,7 +223,7 @@ export const updates: Mission = {
     },
     {
       title: 'Zet automatische updates aan',
-      blocks: [{ type: 'tip', text: 'Uw gsm kan tijdens een update een paar minuten zwart zijn. Laat hem gerust liggen aan de lader.' }],
+      blocks: [{ type: 'tip', text: 'Tijdens een update kan het scherm een paar minuten zwart zijn. Laat hem gerust liggen aan de lader.' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update', 'Automatische updates'] },
         { type: 'p', text: 'Zet alle schakelaars aan. Aan is groen.' },
@@ -234,7 +234,7 @@ export const updates: Mission = {
       ],
     },
     {
-      title: 'Laat ook uw apps zelf bijwerken',
+      title: 'Laat ook uw apps automatisch bijwerken',
       blocks: [{ type: 'p', text: 'Ook apps, zoals WhatsApp en uw bankapp, krijgen beveiligingsupdates.' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'App Store', 'App-updates: aan'] },
@@ -257,7 +257,7 @@ export const updates: Mission = {
       ios: [
         { type: 'p', text: 'Zelf nakijken:' },
         { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Algemeen', 'Info', 'iOS-versie'] },
-        { type: 'p', text: 'Staat er iOS 27? Dan is uw iPhone helemaal bij. Kan uw iPhone niet naar de nieuwste versie, ook niet bij Software-update? Dan is hij aan het einde van zijn leven: begin aan een nieuwe te denken.' },
+        { type: 'p', text: 'Staat er iOS 27? Dan is uw iPhone helemaal bijgewerkt. Kan uw iPhone niet naar de nieuwste versie, ook niet bij Software-update? Dan krijgt hij binnenkort geen updates meer. Denk stilaan aan een nieuwe.' },
       ],
       android: [
         { type: 'p', text: 'Zelf nakijken: zoek de datum van de laatste beveiligingsupdate.' },
@@ -313,7 +313,7 @@ export const schermslot: Mission = {
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'] },
         { type: 'p', text: 'Typ uw code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
-        { type: 'ok', text: 'uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aan staat.' },
+        { type: 'ok', text: 'uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aanstaat.' },
       ],
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Type schermvergrendeling of Schermvergrendeling', 'Pincode'] },

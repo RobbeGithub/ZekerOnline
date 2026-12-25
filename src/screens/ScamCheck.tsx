@@ -259,7 +259,7 @@ function Call({ sender }: { sender: Sender }) {
         <li class="card">
           <span class="num" aria-hidden="true">1</span>
           <div class="action-body">
-            <strong class="action-title">Haak in. Dat mag altijd</strong>
+            <strong class="action-title">Hang op. Dat mag altijd</strong>
             <p class="body">U hoeft niets uit te leggen. Een echte medewerker vindt het niet erg.</p>
           </div>
         </li>
@@ -329,7 +329,7 @@ function Family({ how }: { how: How }) {
         <li class="card">
           <span class="num" aria-hidden="true">1</span>
           <div class="action-body">
-            <strong class="action-title">{how === 'bericht' ? 'Antwoord niet en betaal niets' : 'Haak in en betaal niets'}</strong>
+            <strong class="action-title">{how === 'bericht' ? 'Antwoord niet en betaal niets' : 'Hang op en betaal niets'}</strong>
             <p class="body">Ook niet als het dringend lijkt. Uw familie geeft u altijd de tijd om iets na te kijken.</p>
           </div>
         </li>
@@ -363,7 +363,7 @@ function SomeoneElse({ how }: { how: How }) {
       <p class="body">
         {how === 'bericht'
           ? 'Tik niet op een link en antwoord niet. Zoek zelf de website of het telefoonnummer van de afzender, bijvoorbeeld op een brief of factuur die u al had.'
-          : 'Haak in. Zoek zelf het nummer van het bedrijf, bijvoorbeeld op een brief of factuur die u al had, en bel dat nummer. Bij een andere bank staat het nummer op de achterkant van uw bankkaart.'}
+          : 'Hang op. Zoek zelf het nummer van het bedrijf, bijvoorbeeld op een brief of factuur die u al had, en bel dat nummer. Bij een andere bank staat het nummer op de achterkant van uw bankkaart.'}
       </p>
       {how === 'telefoon' && <CallRules bank />}
       <h2 class="h2">Wilt u weten hoe verdacht het is?</h2>

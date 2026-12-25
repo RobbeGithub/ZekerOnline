@@ -58,7 +58,7 @@ export function Transfer({ goId, goStep }: { goId?: string; goStep?: number }) {
           <li>Tik hieronder op ‘Toon de code’.</li>
           <li>Open op het andere toestel de camera en richt hem op de code.</li>
           <li>Tik op de link die in beeld verschijnt.</li>
-          <li>Kijk op het andere toestel na wat er overkomt, en tik op ‘Overzetten’.</li>
+          <li>Kijk op het andere toestel na wat er wordt overgezet, en tik op ‘Overzetten’.</li>
         </ol>
 
         <div class="note warn">

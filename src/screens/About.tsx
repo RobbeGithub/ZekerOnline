@@ -54,7 +54,7 @@ export function About() {
 
         {!openedAsApp() && (
           <section class="card">
-            <h2 class="h3">Openen zoals een app</h2>
+            <h2 class="h3">Openen als een app</h2>
             <p class="body">Met een eigen icoon opent u De Huisbewaarder met één tik.</p>
             <a class="btn secondary" href="#/startscherm">Zet op uw {(s.platform ?? detected) === 'ios' ? 'beginscherm' : 'startscherm'}</a>
           </section>

@@ -11,6 +11,7 @@ aangifte
 aanhalingstekens
 aanklagen
 aankoop
+aankrijgen
 aanmeld
 aanmelden
 aanmelding
@@ -67,6 +68,7 @@ afzenders
 agenda
 al
 alarmbellen
+alarmsignaal
 alarmsignalen
 alarmteken
 album
@@ -241,6 +243,7 @@ bijvoorbeeld
 bijwerkt
 binnen
 binnenkomen
+binnenkort
 binnenlandse
 binnenraakte
 blad
@@ -453,6 +456,7 @@ europese
 euros
 even
 eventueel
+ex-partner
 experts
 extra
 fabrikant
@@ -540,6 +544,7 @@ geheugenkaart
 geinstalleerd
 gekocht
 gekopieerde
+gekoppeld
 gekozen
 gekregen
 geld
@@ -633,6 +638,7 @@ handen
 handig
 handtas
 hang
+hangen
 hangt
 harde
 have
@@ -976,6 +982,8 @@ moment
 mooi
 myebox.be
 na
+naaktfoto
+naaktfotos
 naam
 naar
 naartoe
@@ -1067,6 +1075,7 @@ onmiddellijk
 ons
 onschuldig
 ontbreekt
+ontdekt
 ontgrendeld
 ontgrendelen
 onthoud
@@ -1087,6 +1096,8 @@ openbaar
 openbare
 opende
 openen
+opengaat
+openstaan
 openstaat
 opent
 operatie
@@ -1262,6 +1273,7 @@ rondje
 rood
 ruim
 ruimt
+rukt
 rustig
 s
 safe
@@ -1358,6 +1370,7 @@ sterk
 sterke
 sticker
 stil
+stilaan
 stoort
 stopcontact
 stoppen
@@ -1369,6 +1382,8 @@ straatnaam
 streep
 streepjes
 stuk
+stukgaan
+stukgaat
 stukmaken
 sturen
 stuur
@@ -1626,6 +1641,7 @@ vond
 vooraf
 vooral
 voorbeelden
+voordat
 voordeur
 voorgoed
 voorkeursservice

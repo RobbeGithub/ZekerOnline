@@ -173,7 +173,7 @@ export const wachtwoorden: Mission = {
       blocks: [{ type: 'p', text: 'Uw gsm kan uw wachtwoorden voor u invullen. Dat is een instelling. Kijk één keer of ze goed staat.' }],
       ios: [
         { type: 'path', items: ['Instellingen', 'Algemeen', 'Vul automatisch in en wachtwoorden', 'Vul wachtwoorden en passkeys automatisch in: aan'] },
-        { type: 'ok', text: 'de schakelaar aan staat.' },
+        { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
       android: [
         { type: 'p', text: 'Eén app vult uw wachtwoorden in. Dat moet de app zijn waarin u ze bewaart: Google, of op een Samsung misschien Samsung Pass. Anders toont uw gsm ze niet als u zich aanmeldt.' },
@@ -205,7 +205,7 @@ export const wachtwoorden: Mission = {
         { type: 'p', text: 'Zet nu wel een extra controle aan. Dan vraagt uw gsm eerst uw vinger, gezicht of code. Zo kan iemand die uw open gsm vastheeft, zich niet zomaar aanmelden als u.' },
         { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Tik rechtsonder op ‘Instellingen’', 'Schuif naar beneden', 'Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen: aan'] },
         { type: 'p', text: 'In de browser Chrome werkt die controle misschien nog niet.' },
-        { type: 'ok', text: 'de schakelaar aan staat.' },
+        { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
     },
     {
@@ -284,7 +284,7 @@ export const emailSlot: Mission = {
   why: [
     'Een wachtwoord alleen is niet meer genoeg. Wachtwoorden lekken uit bij gehackte websites, worden afgetroggeld met valse mails, of worden geraden.',
     'Met een tweede slot (‘verificatie in twee stappen’) heeft een oplichter ook uw gsm nodig. Zelfs als hij uw wachtwoord kent, komt hij niet binnen.',
-    'Het is zoals uw bankkaart: de kaart alleen is niet genoeg, u hebt ook uw pincode nodig.',
+    'Het is zoals met uw bankkaart: de kaart alleen is niet genoeg, u hebt ook uw pincode nodig.',
   ],
   changes: [
     'Op uw eigen gsm verandert er bijna niets. U blijft gewoon ingelogd.',
@@ -392,14 +392,14 @@ export const emailSlot: Mission = {
       byChoice: {
         gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Verificatie in 2 stappen', 'Back-upcodes'] }, { type: 'p', text: 'Tik daar op ‘Codes ophalen’ of iets dat daarop lijkt. U krijgt een lijst met codes.' }],
         outlook: [{ type: 'p', text: 'Microsoft toont bij het aanzetten soms een herstelcode. Schrijf die over. Staat ze er niet? Zoek op de beveiligingspagina naar ‘herstelcode’ en tik op ‘Een nieuwe code genereren’.' }],
-        icloud: [{ type: 'p', text: 'Bij Apple zijn uw reservesleutels: een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de missie ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
+        icloud: [{ type: 'p', text: 'Bij Apple zijn uw reservesleutels: een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de opdracht ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
         andere: [{ type: 'p', text: 'Krijgt u reservecodes of een herstelcode? Schrijf ze over.' }],
       },
     },
     {
       title: 'Kloppen uw herstelgegevens?',
       blocks: [
-        { type: 'p', text: 'Herstelgegevens zijn uw weg terug in uw account, als u ooit uw wachtwoord vergeet of uw gsm kwijt bent. Zonder herstelgegevens kunt u uw e-mail voorgoed kwijt raken, en daarmee de toegang tot veel andere accounts.' },
+        { type: 'p', text: 'Herstelgegevens zijn uw weg terug in uw account, als u ooit uw wachtwoord vergeet of uw gsm kwijt bent. Zonder herstelgegevens kunt u uw e-mail voorgoed kwijtraken, en daarmee de toegang tot veel andere accounts.' },
         { type: 'p', text: 'Er zijn twee soorten: een gsm-nummer, en een tweede e-mailadres. Kijk of ze kloppen:' },
         { type: 'list', items: ['Staat er een nummer of adres dat u niet meer gebruikt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. Zo zit u nooit zonder weg terug.', 'Staat er iets dat u niet kent? Verwijder het en verander uw wachtwoord.', 'Voegt u iets toe? Dan stuurt uw e-maildienst een code naar dat nummer of adres. Die typt u zelf in. Dat is in orde.'] },
         { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer samen met de reservecodes op papier genoeg.' },
@@ -533,7 +533,7 @@ export const gsmNummer: Mission = {
   minutes: 10,
   why: [
     'Uw gsm-nummer krijgt codes van uw bank, uw e-mail en WhatsApp. Daarom proberen oplichters soms uw nummer over te zetten naar hun eigen simkaart. Dat heet een ‘simswap’.',
-    'En een gestolen gsm met een simkaart zonder pincode kan in een andere gsm meteen uw sms-codes ontvangen.',
+    'Is uw gsm gestolen, en heeft uw simkaart geen pincode? Dan kan de dief de simkaart in een andere gsm steken, en daar uw sms-codes ontvangen.',
   ],
   changes: [
     'Start uw gsm opnieuw op, dan vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
@@ -604,7 +604,7 @@ export const hoofdaccount: Mission = {
   title: 'Controleer uw Apple- of Google-account',
   minutes: 15,
   why: [
-    'Uw gsm hangt aan een account: een Apple-account bij een iPhone, een Google-account bij een Android-gsm.',
+    'Uw gsm is gekoppeld aan een account: een Apple-account bij een iPhone, een Google-account bij een Android-gsm.',
     'Daarin zitten uw foto’s, contacten, back-ups en vaak ook uw wachtwoorden. Het is dus net zo belangrijk als uw e-mail.',
   ],
   changes: ['In uw dagelijks gebruik verandert er niets. U ziet wie en wat er toegang heeft, en u ruimt op wat niet klopt.'],

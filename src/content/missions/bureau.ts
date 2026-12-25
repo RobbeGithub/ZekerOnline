@@ -60,7 +60,7 @@ export const aiApps: Mission = {
         ],
         meta: [
           { type: 'p', text: 'Meta AI zit in WhatsApp, Facebook en Instagram. U kunt het niet helemaal uitzetten. U kunt wel bezwaar maken tegen het gebruik van uw openbare berichten voor training, via het Privacycentrum.' },
-          { type: 'link', label: 'Naar de opdracht ‘Zet Facebook goed in’', href: '#/missie/facebook' },
+          { type: 'link', label: 'Naar de opdracht ‘Stel Facebook goed in’', href: '#/missie/facebook' },
           { type: 'tip', text: 'Wat u zelf in een gesprek met Meta AI typt, kan Meta gebruiken. Typ er dus niets persoonlijks in.' },
         ],
         andere: [{ type: 'p', text: 'Zoek in de instellingen naar ‘training’, ‘gegevens’, ‘gegevensbeheer’ of ‘privacy’. Staat er iets als ‘Help ons verbeteren’ of ‘Verbeter het model’? Zet het uit.' }],
@@ -75,7 +75,7 @@ export const aiApps: Mission = {
         copilot: [{ type: 'path', drawn: { app: 'Copilot' }, items: ['Instellingen', 'Privacy', 'Geheugen of Personalisatie'] }],
         claude: [
           { type: 'path', items: ['Instellingen', 'Your Claude (of: Geheugen)', 'Open naast ‘Claude’s memory’'] },
-          { type: 'p', text: 'U ziet wat Claude over u onthoudt. Klopt iets niet, of wilt u het weg? Wis het daar. Wilt u helemaal geen geheugen? Zet ‘Generate memory from chats’ (geheugen uit gesprekken) uit.' },
+          { type: 'p', text: 'U ziet wat Claude over u onthoudt. Klopt iets niet, of wilt u het weg hebben? Wis het daar. Wilt u helemaal geen geheugen? Zet ‘Generate memory from chats’ (geheugen uit gesprekken) uit.' },
           { type: 'tip', text: 'Vindt u het niet? Zoek in Instellingen naar ‘geheugen’ of ‘memory’.' },
         ],
         mistral: [{ type: 'p', text: 'Zoek in de instellingen naar ‘Memories’, ‘Knowledge’ of ‘Geheugen’. Wis wat de app niet over u hoeft te weten.' }],
@@ -147,7 +147,7 @@ export const fotoCloud: Mission = {
       ],
     },
     {
-      title: 'Geen locatie bij het delen',
+      title: 'Deel uw foto’s zonder locatie',
       blocks: [{ type: 'p', text: 'Een foto kan bewaren waar hij genomen is: bijvoorbeeld bij u thuis. Wie de foto krijgt, kan dat soms zien.' }],
       ios: [
         { type: 'p', text: 'Tik bij het delen van een foto bovenaan op ‘Opties’ en zet ‘Locatie’ uit. Dat moet elke keer.' },
@@ -160,7 +160,7 @@ export const fotoCloud: Mission = {
     },
   ],
   doneTitle: 'Uw foto’s zijn privé',
-  doneText: ['Een foto van uw identiteitskaart nodig voor een formulier? Neem hem, gebruik hem, en verwijder hem meteen. Kijk ook in ‘Recent verwijderd’.', 'Zijn uw foto’s veilig bewaard als uw gsm stuk gaat? Dat regelt u in de opdracht ‘Maak een back-up van uw gsm’, in de Noodkit.'],
+  doneText: ['Een foto van uw identiteitskaart nodig voor een formulier? Neem hem, gebruik hem, en verwijder hem meteen. Kijk ook in ‘Recent verwijderd’.', 'Zijn uw foto’s veilig bewaard als uw gsm stukgaat? Dat regelt u in de opdracht ‘Maak een back-up van uw gsm’, in de Noodkit.'],
   checkedOn: null,
 };
 
@@ -217,7 +217,7 @@ export const locatie: Mission = {
       ],
     },
   ],
-  doneTitle: 'U weet wie weet waar u bent',
+  doneTitle: 'U kiest zelf wie weet waar u bent',
   doneText: ['Vraagt een app om uw locatie? Kies ‘Bij gebruik van app’, niet ‘Altijd’.'],
   checkedOn: null,
 };

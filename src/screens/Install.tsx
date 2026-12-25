@@ -65,14 +65,14 @@ export function Install() {
             <section class="card">
               <h2 class="h3">Apps haalt u toch alleen uit de winkel?</h2>
               <p class="body">
-                Ja, en dat blijft zo. De Huisbewaarder is geen gewone app, maar een website met een eigen icoon. Ze kan niet aan uw foto’s, uw contacten of
+                Ja, en dat blijft zo. De Huisbewaarder is geen gewone app, maar een website met een eigen icoon. Die kan niet aan uw foto’s, uw contacten of
                 uw andere apps.
               </p>
               <p class="body">Vraagt een website die u niet kent om iets te installeren? Doe het niet.</p>
             </section>
 
             <p class="muted small">
-              Wilt u het icoon later weg? Houd het ingedrukt, en kies om het te verwijderen.
+              Wilt u het icoon later weg hebben? Houd het ingedrukt, en kies om het te verwijderen.
               {ios && ' Op een iPhone is uw voortgang in De Huisbewaarder dan ook weg.'}
             </p>
           </>

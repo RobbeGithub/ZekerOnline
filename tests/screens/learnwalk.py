@@ -58,7 +58,7 @@ with sync_playwright() as p:
                 text = pg.inner_text('main')
                 for line in t['lines']:
                     if line not in text: bad(f'{t["id"]}: line missing: {line[:50]}')
-                need(f'Onderwerp {n + 1} van {len(T)}', t['id']); need('Maak het oplichters moeilijker', f'{t["id"]} before', False)
+                need(f'Onderwerp {n + 1} van {len(T)}', t['id']); need('Maak het oplichters moeilijk', f'{t["id"]} before', False)
                 need('Volgend onderwerp', f'{t["id"]} before', False)
                 if n in (0, 5, 11): shot(f'onderwerp{n + 1}')
                 pg.locator('.topic-question button.choice', has_text=t['wrong'][0]).first.click(); pg.wait_for_selector('.practice-result')

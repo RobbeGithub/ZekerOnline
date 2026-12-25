@@ -9,7 +9,7 @@ export const backup: Mission = {
   title: 'Maak een back-up van uw gsm',
   minutes: 15,
   why: [
-    'Een gsm kan stuk gaan, kwijtraken of gestolen worden. Zonder back-up zijn uw foto’s, contacten en berichten dan weg.',
+    'Een gsm kan stukgaan, kwijtraken of gestolen worden. Zonder back-up zijn uw foto’s, contacten en berichten dan weg.',
     'Met een back-up zet u alles terug op een nieuwe gsm.',
   ],
   changes: ['Uw gsm maakt vanzelf een kopie, meestal ’s nachts als hij oplaadt en op wifi zit.', 'Uw WhatsApp-gesprekken krijgen een eigen kopie.'],
@@ -32,7 +32,7 @@ export const backup: Mission = {
       ],
     },
     {
-      title: 'Zijn uw foto’s mee?',
+      title: 'Zitten uw foto’s in de back-up?',
       blocks: [{ type: 'p', text: 'Foto’s krijgen een aparte kopie. Kijk of dat aanstaat.' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'Foto’s', 'Synchroniseer deze iPhone: aan'] },
@@ -65,7 +65,7 @@ export const backup: Mission = {
     {
       title: 'Een computer? Ook een back-up',
       blocks: [
-        { type: 'p', text: 'Hebt u een computer met belangrijke bestanden, zoals foto’s of brieven? Zet ze ook op een externe schijf, en haal de schijf daarna los. Zo blijft de kopie veilig als de computer stuk gaat.' },
+        { type: 'p', text: 'Hebt u een computer met belangrijke bestanden, zoals foto’s of brieven? Zet ze ook op een externe schijf, en haal de schijf daarna los. Zo blijft de kopie veilig als de computer stukgaat.' },
         { type: 'tip', text: 'Probeer eens één bestand terug te zetten. Dan weet u dat het werkt.' },
         { type: 'p', text: 'Geen computer? Sla deze stap over.' },
       ],
@@ -216,7 +216,7 @@ export const verzekering: Mission = {
       ],
     },
     {
-      title: 'Is uw bank het niet eens?',
+      title: 'Gaat uw bank niet akkoord?',
       blocks: [
         { type: 'p', text: 'Weigert uw bank terug te betalen, en vindt u dat niet terecht? Dien eerst een klacht in bij de klachtendienst van uw bank, schriftelijk. Krijgt u na een maand geen goed antwoord? Dan kunt u gratis terecht bij Ombudsfin, de ombudsman voor banken.' },
         { type: 'link', label: 'Open ombudsfin.be', href: 'https://www.ombudsfin.be/nl/' },

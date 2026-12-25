@@ -147,7 +147,7 @@ export function StepFeedback(p: Props) {
       {status === 'failed' && (
         <div class="note warn" role="alert">
           <Icon name="alert" size={22} />
-          <span>Uw melding is niet verstuurd. Heeft u internet? Probeer het nog eens. Lukt het niet? Probeer later opnieuw: uw tekst blijft staan zolang deze stap open is.</span>
+          <span>Uw melding is niet verstuurd. Hebt u internet? Probeer het nog eens. Lukt het niet? Probeer later opnieuw: uw tekst blijft staan zolang deze stap open is.</span>
         </div>
       )}
 

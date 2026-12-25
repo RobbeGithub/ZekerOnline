@@ -61,7 +61,7 @@ export const itsme: Mission = {
       blocks: [{ type: 'warn', text: 'Niemand mag uw code kennen. Uw bank, de overheid, itsme en MyGov.be vragen er nooit naar. Schrijf ze liefst nergens op. Vergeet u ze, dan activeert u de app gewoon opnieuw.' }],
       byChoice: {
         itsme: [
-          { type: 'p', text: 'Uw itsme-code heeft 5 cijfers. Is ze hetzelfde als een andere code, of een makkelijke code zoals 12345 of uw geboortejaar? Verander ze:' },
+          { type: 'p', text: 'Uw itsme-code heeft 5 cijfers. Is het dezelfde als een andere code, of een makkelijke code zoals 12345 of uw geboortejaar? Verander ze:' },
           { type: 'path', items: ['Open itsme', 'Tik op uw profiel of het tandwiel', 'Beveiliging (of: Instellingen)', 'Mijn itsme-code wijzigen'] },
           { type: 'p', text: 'itsme vraagt eerst uw huidige code. Dat is in orde: u typt ze in uw eigen app.' },
         ],
@@ -90,20 +90,20 @@ export const itsme: Mission = {
       only: ['itsme', 'mygov', 'beide'],
       blocks: [
         { type: 'p', text: 'Vraagt de app om iets te bevestigen? Lees twee dingen: wat het is (aanmelden, ondertekenen, gegevens delen) en voor wie. Begon u er niet zelf mee, op dit moment? Tik dan op ‘Weigeren’.' },
-        { type: 'tip', text: 'Komt er een vraag in itsme terwijl u aan de telefoon bent? Dan toont itsme een extra waarschuwing. Neem die ernstig: haak in.' },
+        { type: 'tip', text: 'Komt er een vraag in itsme terwijl u aan de telefoon bent? Dan toont itsme een extra waarschuwing. Neem die ernstig: hang op.' },
         {
           type: 'example',
           from: 'Oproep van ‘de bank’',
           message: '“Om uw rekening te beveiligen, krijgt u zo meteen een vraag in itsme. Bevestig die alstublieft.”',
           answer: 'scam',
-          explain: 'U bevestigt dan iets voor de oplichter, bijvoorbeeld een aanmelding op zijn toestel. Haak in en bel uw bank zelf, met het nummer op de achterkant van uw kaart.',
+          explain: 'U bevestigt dan iets voor de oplichter, bijvoorbeeld een aanmelding op zijn toestel. Hang op en bel uw bank zelf, met het nummer op de achterkant van uw kaart.',
         },
         {
           type: 'example',
           from: 'Oproep van ‘de FOD Financiën’',
           message: '“Ik stuur u een QR-code via WhatsApp. Scan die met MyGov.be, dan kan ik uw terugbetaling vrijgeven.”',
           answer: 'scam',
-          explain: 'Wie u een QR-code stuurt om te scannen, wil zich in uw naam aanmelden. Een terugbetaling vraagt nooit iets van u.',
+          explain: 'Wie u een QR-code stuurt om te scannen, wil zich in uw naam aanmelden. Voor een terugbetaling hoeft u nooit iets te doen.',
         },
       ],
     },
@@ -115,18 +115,18 @@ export const itsme: Mission = {
         itsme: [
           { type: 'p', text: 'Blokkeer uw itsme meteen via de website van itsme. Dat kan op elke computer of gsm, ook die van iemand anders. U hebt uw gsm-nummer en uw identiteitskaart nodig.' },
           { type: 'link', label: 'Open de blokkeerpagina van itsme', href: 'https://my.itsme.be/nl/block' },
-          { type: 'p', text: 'Probeer niets nu: u blokkeert alleen als het echt moet. Het adres staat al op uw noodkaart.' },
+          { type: 'p', text: 'Doe dit nu niet: u blokkeert itsme alleen als het echt moet. Het adres staat al op uw noodkaart.' },
         ],
         mygov: [
           { type: 'p', text: 'MyGov.be is beveiligd met uw eigen pincode: zonder die code kan niemand de gegevens in de app lezen.' },
-          { type: 'p', text: 'Zet de app op uw verloren gsm toch uit. Op de website van MyGov.be beheert u uw geactiveerde apps. U meldt u daar aan met uw identiteitskaart en een kaartlezer, of met itsme.' },
+          { type: 'p', text: 'Zet de app op uw verloren gsm toch uit. Op de website van MyGov.be beheert u uw geactiveerde apps. U meldt zich daar aan met uw identiteitskaart en een kaartlezer, of met itsme.' },
           { type: 'link', label: 'Open mygov.be', href: 'https://mygov.be' },
           { type: 'tip', text: 'Lukt het niet? Gebruik het contactformulier op mygov.be. Wis uw gsm ook op afstand (opdracht ‘Bescherm uw gsm tegen verlies en diefstal’): dan verdwijnt de app mee.' },
         ],
         beide: [
           { type: 'p', text: 'Blokkeer eerst itsme, via de website van itsme. Dat kan op elke computer of gsm. U hebt uw gsm-nummer en uw identiteitskaart nodig.' },
           { type: 'link', label: 'Open de blokkeerpagina van itsme', href: 'https://my.itsme.be/nl/block' },
-          { type: 'p', text: 'Zet daarna MyGov.be uit op mygov.be, waar u uw geactiveerde apps beheert. U meldt u aan met uw identiteitskaart en een kaartlezer.' },
+          { type: 'p', text: 'Zet daarna MyGov.be uit op mygov.be, waar u uw geactiveerde apps beheert. U meldt zich aan met uw identiteitskaart en een kaartlezer.' },
           { type: 'link', label: 'Open mygov.be', href: 'https://mygov.be' },
         ],
       },
@@ -175,7 +175,7 @@ export const overheid: Mission = {
   title: 'Uw echte overheidspost: My eBox',
   minutes: 10,
   why: [
-    'Valse berichten over een terugbetaling van belastingen, een premie of een boete zijn heel gewoon. Ze zien er officieel uit.',
+    'Valse berichten over een terugbetaling van belastingen, een premie of een boete komen heel vaak voor. Ze zien er officieel uit.',
     'Als u weet waar echte overheidspost staat, herkent u de valse meteen.',
   ],
   changes: ['U krijgt een mail als er nieuwe overheidspost is, en u leest ze op de echte plek.'],
@@ -223,7 +223,7 @@ export const overheid: Mission = {
       ],
     },
   ],
-  doneTitle: 'U kent de echte weg',
+  doneTitle: 'U weet waar echte overheidspost staat',
   doneText: ['Vraagt een brief of bericht ‘van de overheid’ om te betalen, gegevens in te vullen of op een link te tikken? Log zelf in op My eBox, of bel de dienst op het nummer van hun echte website.'],
   checkedOn: null,
 };
