@@ -106,6 +106,8 @@ const CASES: [string, string][] = [
   ['mijn moeder helpen', 'screen:#/helpen'],
   ['hulp', 'screen:#/hulp'],
   ['huisbewaarder', 'screen:#/welkom'],
+  ['icoon op mijn startscherm', 'screen:#/startscherm'],
+  ['huisbewaarder installeren', 'screen:#/startscherm'],
   ['kast met papieren', 'mission:itsme'],
   ['Wachtwoord Vergéten', 'mission:email-wachtwoord'],
 ];

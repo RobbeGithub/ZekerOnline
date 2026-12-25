@@ -6,6 +6,7 @@ import './styles.css';
 import { registerSW } from 'virtual:pwa-register';
 import { App } from './app';
 import { followTextSize } from './textsize';
+import { watchInstall } from './install';
 
 // A phone keeps De Huisbewaarder saved so it works offline. When a new version is out, install it right away and
 // reload the page once, so nobody keeps an old version (an old version doesn't know new links, such as a
@@ -21,4 +22,5 @@ registerSW({
 });
 
 followTextSize();
+watchInstall();
 render(<App />, document.getElementById('app')!);

@@ -7,6 +7,7 @@ import { PLATFORM_NAMES, detectPlatform } from '../platform';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { TextSizeChoice } from '../components/TextSize';
+import { openedAsApp } from '../install';
 
 export function About() {
   const s = useAppState();
@@ -50,6 +51,14 @@ export function About() {
             Vraagt u iemand om hulp? Dan verstuurt u zelf een bericht, met uw eigen sms-app, WhatsApp of mail. U ziet vooraf wat erin staat: bij welke opdracht en stap u bent, of hoeveel opdrachten klaar zijn. Meer niet.
           </p>
         </section>
+
+        {!openedAsApp() && (
+          <section class="card">
+            <h2 class="h3">Openen zoals een app</h2>
+            <p class="body">Met een eigen icoon opent u De Huisbewaarder met één tik.</p>
+            <a class="btn secondary" href="#/startscherm">Zet op uw {(s.platform ?? detected) === 'ios' ? 'beginscherm' : 'startscherm'}</a>
+          </section>
+        )}
 
         <section class="card">
           <h2 class="h3">Grootte van de tekst</h2>

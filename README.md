@@ -6,6 +6,14 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.25
+
+- **Put De Huisbewaarder on the home screen, like an app** (`#/startscherm`, `src/install.ts`, screen `Install`). No app shop needed.
+  - In Chrome and Samsung Internet, one button shows the phone's own question. Everywhere else the screen gives the steps, with the words from Google's and Apple's own Dutch help pages.
+  - The home screen offers it once: on an Android phone after the first mission, on an iPhone before it, because an icon on an iPhone starts with an empty house. "Nee, bedankt" makes it go away for good. It stays in the menu until the app is opened with the icon.
+  - The screen explains why this is allowed although we teach people to get apps only from the shop: it's a website with its own icon.
+- Proper icons for Android and iPhone. Keeping the icon pressed on Android (Chrome) offers "Er ging iets mis", "Is dit oplichting?" and "Noodkaart".
+
 ## What's new in 0.24.1
 
 - **https://dehuisbewaarder.be/ is the address of the app.** Everything that was only there for the move from the old address is gone: the moving screen, the note about the new name, and the old name in the texts.

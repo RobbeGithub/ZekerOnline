@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
         ? viteSingleFile()
         : VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['icon.svg', 'THIRD-PARTY-NOTICES.txt'],
+            includeAssets: ['icon.svg', 'apple-touch-icon.png', 'THIRD-PARTY-NOTICES.txt'],
             // Calendar files go straight to the server; otherwise the phone would get the app instead of the file.
             workbox: { navigateFallbackDenylist: [/\/herinnering\//] },
             manifest: {
@@ -28,7 +28,18 @@ export default defineConfig(({ mode }) => {
               display: 'standalone',
               background_color: '#FAF7F2',
               theme_color: '#1F5AA6',
-              icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+              icons: [
+                { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+                { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+                { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+              ],
+              // Keep the icon pressed on an Android phone: straight to the three buttons at the bottom of the app.
+              shortcuts: [
+                { name: 'Er ging iets mis', url: './#/hulp', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] },
+                { name: 'Is dit oplichting?', url: './#/oplichting', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] },
+                { name: 'Noodkaart', url: './#/noodkaart', icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }] },
+              ],
             },
           }),
     ],

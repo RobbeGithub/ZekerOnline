@@ -11,6 +11,7 @@ import { Intro } from './screens/Intro';
 import { Search } from './screens/Search';
 import { Transfer } from './screens/Transfer';
 import { Receive } from './screens/Receive';
+import { Install } from './screens/Install';
 import { useAppState } from './storage';
 import { GlossaryProvider } from './components/Glossary';
 import { Glossary } from './screens/Glossary';
@@ -68,6 +69,8 @@ function Screen() {
       return <Checkup key={route.step ?? ''} step={route.step} />;
     case 'textsize':
       return <TextSizeScreen />;
+    case 'install':
+      return <Install />;
     case 'practice':
       return route.step === 'leren' ? <Learn key={route.topic ?? ''} id={route.topic} /> : <Practice key={route.step ?? ''} step={route.step} />;
     case 'askhelp':

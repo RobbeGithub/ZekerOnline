@@ -1,7 +1,9 @@
 import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
-import { isSettled, today, useAppState, type AppState } from '../storage';
+import { isSettled, today, update, useAppState, type AppState } from '../storage';
+import { offerIcon } from '../install';
+import { usePlatform } from '../platform';
 import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
 import { learnedCount, practiceStatus, testStatus } from '../practice';
@@ -40,6 +42,24 @@ export function Home() {
   const doneCount = MISSIONS.filter((m) => isSettled(s, m.id)).length;
   const check = checkupStatus(s, today());
   const open = s.checkup.todo.length;
+  const platform = usePlatform();
+  const iconCard = offerIcon(s, platform) && (
+    <section class="card">
+      <h2 class="h3">Zet De Huisbewaarder op uw {platform === 'ios' ? 'beginscherm' : 'startscherm'}</h2>
+      <p class="body">
+        Dan opent u de app met één tik.
+        {platform === 'ios' && ' Doe het best nu, voor uw eerste opdracht.'}
+      </p>
+      <div class="two-buttons">
+        <a class="btn secondary" href="#/startscherm">
+          Toon hoe
+        </a>
+        <button type="button" class="btn secondary" onClick={() => update((st) => ({ ...st, homeIcon: 'no' }))}>
+          Nee, bedankt
+        </button>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -69,6 +89,8 @@ export function Home() {
           <Icon name="search" size={24} strokeWidth={2.2} />
           <span>Waar zoekt u hulp bij?</span>
         </a>
+
+        {platform === 'ios' && iconCard}
 
         {(check === 'due' || check === 'busy') && (
           <section class="card next-step">
@@ -112,6 +134,8 @@ export function Home() {
             <a class="btn secondary" href="#/controle">Zet een herinnering</a>
           </section>
         ) : null}
+
+        {platform !== 'ios' && iconCard}
 
         <section class="house">
           <div class="row-between">

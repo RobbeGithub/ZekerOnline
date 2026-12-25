@@ -70,13 +70,15 @@ export interface AppState {
   textSize: TextSize;
   checkup: CheckupData;
   practice: PracticeData;
+  /** The icon on the home screen (install.ts): '' = never asked, 'no' = no thanks, 'done' = it's there. Stays on this device. */
+  homeIcon: '' | 'no' | 'done';
 }
 
 /** The app's first name. Never change it: everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} } };
+  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
 }
 
 /** Missions that became topics in the practice corner: who had finished one keeps the tick. */

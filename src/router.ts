@@ -19,6 +19,7 @@ export type Route =
   | { name: 'overview' }
   | { name: 'checkup'; step?: string }
   | { name: 'textsize' }
+  | { name: 'install' }
   | { name: 'practice'; step?: string; topic?: string }
   | { name: 'askhelp'; id?: string; step?: string }
   | { name: 'helping'; id?: string; step?: string; platform?: string; choice?: string }
@@ -63,6 +64,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'checkup', step: second };
     case 'tekst':
       return { name: 'textsize' };
+    case 'startscherm':
+      return { name: 'install' };
     case 'oefenen':
       // #/oefenen, #/oefenen/leren, #/oefenen/leren/bijlage, #/oefenen/vraag
       return { name: 'practice', step: second, topic: second === 'leren' ? third : undefined };

@@ -100,6 +100,18 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## On the home screen, like an app (version 0.25)
+
+Only works on https, so first the domain with "Enforce HTTPS".
+
+- [ ] Android, Chrome: after one finished mission, the home screen offers it. "Toon hoe" › "Zet op mijn startscherm" shows Chrome's own question. After "Installeren" there's a blue icon with a house, called "Huisbewaarder".
+- [ ] The app opens from the icon without an address bar, with the same progress as in Chrome. The offer and the entry in the menu are gone.
+- [ ] Keep the icon pressed: do "Er ging iets mis", "Is dit oplichting?" and "Noodkaart" appear, and do they open the right screen?
+- [ ] Android, Brave: is there a button, or are there steps? Which words does the menu use in Dutch? Does the icon appear? (Reports from 2026: Brave makes a shortcut that opens in Brave, not a separate app.)
+- [ ] Android, Samsung Internet: does the button appear?
+- [ ] iPhone: are the steps right in Safari of iOS 26 or later? Where is "Deel"? Does the icon start with an empty house, as the app says?
+- [ ] "Nee, bedankt": the offer stays away.
+
 ## New name and address (version 0.24.1)
 
 - [ ] https://dehuisbewaarder.be/ opens the app, with a lock or without a warning in the address bar. http://dehuisbewaarder.be/ and www.dehuisbewaarder.be go to the same address.
