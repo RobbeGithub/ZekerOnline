@@ -110,6 +110,9 @@ You only see it by itself on a phone that never opened the app. To look again: M
 - [ ] The back button of the phone goes one screen back.
 - [ ] "Lees voor" on the second and fourth screen: does it sound right?
 - [ ] Give it to someone who has never seen the app. Where do they stop, and what do they ask?
+- [ ] Open the nine rooms and read the text at the top. Does it fit what is in the room, and does it sound natural?
+- [ ] White buttons and lists have a blue edge now. Clear, or too much on screens with a long list (such as "Er ging iets mis")?
+- [ ] Home screen: three rooms next to each other, and no word cut in two?
 
 ## Dutch texts (version 0.25.1)
 

@@ -22,7 +22,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 
 ## Code map
 
-- `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms, glossary, search keywords. Types in `content/types.ts`.
+- `src/content/`: missions (one file per room in `missions/`), emergency situations, numbers, banks, rooms (with `why`, the text at the top of a room: update it when the room's missions change), glossary, search keywords. Types in `content/types.ts`.
 - `src/screens/`: one file per screen. `src/router.ts` has the hash routes (`#/missie/<id>`, `#/afdrukken/<id>`, `#/afdrukken/leren/<topic>`, `#/overzicht`, `#/zoeken`, `#/woorden`, `#/overzetten`, `#/ontvang/<payload>`, `#/hulp/<id>`, `#/oplichting/<bericht|telefoon|plakken|vragen>/<sender or group>`, `#/controle/<1-8|klaar>`, `#/tekst`, `#/oefenen/vraag`, `#/vraaghulp/<id>/<step>`, `#/helpen/<id>/<step>/<phone>/<choice>`, `#/noodkaart`, `#/over`, `#/welkom/<1-6>`, `#/uitleg`…).
 - `src/components/Blocks.tsx` renders mission blocks on screen; `src/screens/PrintMission.tsx` (`PaperBlock`) renders the same blocks for paper; `src/components/HelperBlocks.tsx` shows them on a helper's phone, without buttons that act on that phone. **A new block type needs all three.**
 - `src/storage.ts`: state in localStorage key `zekeronline:v1` (never rename it: everyone would lose their progress), merged with a base state on load. New fields need a default there. `src/transfer.ts` validates everything that travels by QR code: add new fields there if they should travel.
@@ -66,7 +66,7 @@ Robbe agreed to this on 23 December 2026, after 0.12 took too long.
 - The repository uses Git's SHA-256 object format. `git clone` works with git 2.43 or newer. `actions/checkout` doesn't, so the workflows check out with plain git commands.
 - No regex lookbehind anywhere (iOS 15 can't load the app). CI greps the build for it.
 - The service worker updates itself and reloads the page once (`src/main.tsx`). Tests wait for `navigator.serviceWorker.controller` first.
-- A button never has only a symbol: always add a word ("A+" didn't tell Robbe it was about text size). And it must stand out: a solid fill or a border in `--blue`, not a pale one (Robbe, 25 December 2026).
+- A button never has only a symbol: always add a word ("A+" didn't tell Robbe it was about text size). And it must stand out (Robbe, 25 December 2026). The rule in `styles.css`: a blue edge or fill means you can tap it, solid blue means chosen or the main button, and what you can only read has a pale edge (`--line`). `introwalk.py` measures this on every kind of screen.
 - Write Dutch, don't translate English (Robbe, 25 December 2026: "blote foto's" must be "naaktfoto's"). Read a new text once more only for this: would someone in Flanders say it like that? Slips found then: "zet goed in" (stel goed in), "vragen die u miste" (fout had), "een scherm zegt", "vraagt niets van u", "vandaag" for "tegenwoordig", and verbs split in two ("open gaat", "stuk gaan", "aan staat"). The words we chose: "hang op", "ziekenfonds", "alarmsignaal", "opdracht". The full list is `claude/taalcontrole.md` in the Project.
 - Missions are also printed. Write instructions that work on paper too: "kies: echt, of oplichting?" rather than "tik op wat u denkt".
 - Menu words change without notice (Google renamed the tab "Beveiliging" to "Beveiliging en inloggen"). Search for the word in all missions, not only in the one you're working on.

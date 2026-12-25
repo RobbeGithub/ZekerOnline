@@ -1,5 +1,6 @@
 """The introduction in six screens (#/welkom) and the longer explanation (#/uitleg): the first visit from start to finish,
 back, skip, text size, the buttons (always in view, solid, enough contrast), no motion when the phone asks for less, and read aloud.
+Also: the explanation on every room page, and on every kind of screen whether what you can tap stands out.
 Usage: python3 introwalk.py [width ...] [--shots]"""
 import json, os, re, sys
 from playwright.sync_api import sync_playwright
@@ -11,6 +12,7 @@ shots='--shots' in sys.argv; problems=0; errors=[]
 def bad(*a):
     global problems; problems+=1; print('PROBLEM',*a)
 TITLES=['Welkom bij De Huisbewaarder','Uw digitale huis','In kleine stappen','Hulp staat altijd onderaan','Dit doen we nooit','Welke gsm hebt u?']
+ROOMS=['voordeur','ramen','kluis','brievenbus','woonkamer','bureau','gemeentehuis','zolder','noodkit']
 saved="JSON.parse(localStorage.getItem('zekeronline:v1')||'{}')"
 # Every button on the screen: seen through nothing, and its edge or fill stands out from what is behind it (3:1 or more).
 BUTTONS="""()=>{
@@ -18,8 +20,9 @@ BUTTONS="""()=>{
  const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  const page=rgb(getComputedStyle(document.body).backgroundColor); const out=[];
- for(const el of document.querySelectorAll('.intro-nav .btn, .size-choice button')){
-  const s=getComputedStyle(el), bg=rgb(s.backgroundColor), name=el.textContent.trim();
+ for(const el of document.querySelectorAll('.btn, .size-choice button, a.choice, button.choice, .switch button, .switch-link, .suggestion, .icon-btn, .search-entry, a.number, .read-aloud')){
+  if(el.disabled||!el.getClientRects().length) continue;
+  const s=getComputedStyle(el), bg=rgb(s.backgroundColor), name=el.textContent.trim().slice(0,40);
   let o=1; for(let e=el;e;e=e.parentElement) o*=Number(getComputedStyle(e).opacity);
   if(o<1) out.push(name+': opacity '+o); if(bg[3]<1) out.push(name+': see-through');
   const edge=Math.max(ratio(bg,page), parseFloat(s.borderTopWidth)?ratio(rgb(s.borderTopColor),page):0);
@@ -92,6 +95,22 @@ with sync_playwright() as p:
             pg.click('text=Bekijk de kennismaking opnieuw'); pg.wait_for_function("location.hash==='#/welkom'"); pg.click('text=Overslaan'); pg.wait_for_timeout(150)
             if 'Klaar' not in text(): bad(w,'second look: no "Klaar"')
             c.close()
+        # Every other kind of screen: whatever can be tapped stands out. And every room says what it is for.
+        c=b.new_context(viewport={'width':w,'height':800}); pg=c.new_page(); pg.on('pageerror',lambda e: errors.append(str(e)))
+        pg.goto(B); pg.wait_for_function('navigator.serviceWorker.controller !== null'); pg.wait_for_timeout(700)
+        for size in ('normal','larger'):
+            pg.evaluate("s=>localStorage.setItem('zekeronline:v1',JSON.stringify({v:1,platform:'android',seenIntro:true,textSize:s,done:{noodkaart:'2026-12-20'},progress:{},choices:{},notNeeded:{},card:{bankId:'kbc',bankName:'',bankPhone:'',helperName:'',helperPhone:''}}))",size)
+            pg.goto(B+'#/'); pg.reload(); pg.wait_for_selector('.rooms')
+            for route in ['#/','#/zoeken','#/over','#/uitleg','#/tekst','#/hulp','#/hulp/link','#/noodkaart','#/oplichting','#/oplichting/bericht','#/oplichting/bericht/kbc','#/oplichting/vragen','#/oplichting/plakken','#/controle','#/controle/1','#/oefenen','#/oefenen/leren','#/oefenen/leren/link','#/oefenen/vraag','#/vraaghulp','#/helpen/schermslot/1/android','#/afdrukken/schermslot','#/overzicht','#/overzetten','#/startscherm','#/bekeken','#/missie/schermslot','#/missie/email-slot']+['#/kamer/'+r for r in ROOMS]:
+                pg.goto(B+route); pg.wait_for_timeout(150)
+                if not pg.locator('main').inner_text().strip(): bad(w,route,'empty screen')
+                for x in pg.evaluate(BUTTONS): bad(w,size,route,x)
+                if '/kamer/' in route:
+                    if len(pg.inner_text('.room-head + p.body'))<90: bad(w,route,'no explanation')
+                    o=pg.evaluate(JS)
+                    if o: bad(w,size,route,'overflow',o)
+                    if shots: pg.screenshot(path=f"/tmp/intro/r-{route.split('/')[-1]}-{w}-{size}.png",full_page=False)
+        c.close()
         print(w,'done')
     b.close()
 print('errors',errors); print('problems',problems)

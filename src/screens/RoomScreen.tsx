@@ -26,11 +26,9 @@ export function RoomScreen({ id }: { id: string }) {
         <BackLink href="#/" label="Uw huis" />
         <div class="room-head">
           <Icon name={room.icon} size={34} strokeWidth={1.6} />
-          <div>
-            <h1 class="h1">{room.name.replace('\u00ad', '')}</h1>
-            <div class="muted">{room.about}</div>
-          </div>
+          <h1 class="h1">{room.name.replace('\u00ad', '')}</h1>
         </div>
+        <p class="body">{room.why}</p>
         <span class={`chip big ${status}`}>{STATUS_LABEL[status]}</span>
 
         <div class="choice-list">

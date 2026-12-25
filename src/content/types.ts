@@ -19,8 +19,10 @@ export type IconName =
 export interface Room {
   id: RoomId;
   name: string;
-  /** One line under the room name: what lives in this room. */
+  /** What lives in this room, in a few words. Used by search. */
   about: string;
+  /** Shown at the top of the room: what this room stands for, why it matters, and what the person does here. Two or three short sentences. */
+  why: string;
   icon: IconName;
   /** Extra links shown at the bottom of the room screen. */
   extras?: { label: string; href: string }[];
