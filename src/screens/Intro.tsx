@@ -2,7 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { update, useAppState } from '../storage';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
-import type { IconName, Platform } from '../content/types';
+import type { IconName, Platform, RoomId } from '../content/types';
+import { ROOMS } from '../content/rooms';
 import { CaretakerHouse } from '../components/CaretakerHouse';
 import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
@@ -82,33 +83,44 @@ function Caretaker() {
   );
 }
 
-const PLACES: { icon: IconName; room: string; what: string }[] = [
-  { icon: 'door', room: 'Voordeur', what: 'uw e-mail' },
-  { icon: 'window', room: 'Ramen', what: 'uw gsm' },
-  { icon: 'safe', room: 'Kluis', what: 'uw bank' },
-  { icon: 'mailbox', room: 'Brievenbus', what: 'uw berichten' },
-];
+/** All nine rooms, in the order of the home screen, in a few words each: the room's own page says more. */
+const PLACES: Record<RoomId, string> = {
+  voordeur: 'uw e-mail',
+  ramen: 'gsm en computer',
+  kluis: 'uw bank',
+  brievenbus: 'uw berichten',
+  woonkamer: 'sociale media',
+  bureau: 'AI-apps en foto’s',
+  gemeentehuis: 'itsme en overheid',
+  zolder: 'oude accounts',
+  noodkit: 'als het misgaat',
+};
 
 function House() {
   return (
     <>
-      <Title>Uw huis is alles wat u online hebt</Title>
+      <Title>Uw digitale huis</Title>
+      <p class="body">Alles wat u online hebt, is samen één huis. Net als een echt huis heeft het kamers.</p>
       <div class="intro-house">
         <svg viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
           <polygon points="160,2 318,43 2,43" />
         </svg>
         <ul>
-          {PLACES.map((p, i) => (
-            <li key={p.room} data-read data-say={`${p.room}: ${p.what}.`}>
-              <Icon name={p.icon} size={30} />
-              <span>{p.room}</span>
-              <strong class={`appear later-${i + 1}`}>{p.what}</strong>
-            </li>
-          ))}
+          {ROOMS.map((r, i) => {
+            const name = r.id === 'brievenbus' ? 'Brievenbus' : r.name.replace('\u00ad', '');
+            return (
+              <li key={r.id} class="appear" style={{ animationDelay: `${0.3 + i * 0.25}s` }} data-read data-say={`${name}: ${PLACES[r.id]}.`}>
+                <Icon name={r.icon} size={24} />
+                <div>
+                  <span>{name}</span>
+                  <strong>{PLACES[r.id]}</strong>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
-      <p class="body">De voordeur is uw e-mail. Wie daar binnenraakt, kan vaak ook in de andere kamers.</p>
-      <p class="body">Er zijn negen kamers. Samen doen we ze één voor één op slot.</p>
+      <p class="body">De voordeur telt het meest: wie daar binnenraakt, raakt bijna overal binnen.</p>
     </>
   );
 }

@@ -10,7 +10,7 @@ widths=[int(a) for a in sys.argv[1:] if a.isdigit()] or [390,320,260]
 shots='--shots' in sys.argv; problems=0; errors=[]
 def bad(*a):
     global problems; problems+=1; print('PROBLEM',*a)
-TITLES=['Welkom bij De Huisbewaarder','Uw huis is alles wat u online hebt','In kleine stappen','Hulp staat altijd onderaan','Dit doen we nooit','Welke gsm hebt u?']
+TITLES=['Welkom bij De Huisbewaarder','Uw digitale huis','In kleine stappen','Hulp staat altijd onderaan','Dit doen we nooit','Welke gsm hebt u?']
 saved="JSON.parse(localStorage.getItem('zekeronline:v1')||'{}')"
 # Every button on the screen: seen through nothing, and its edge or fill stands out from what is behind it (3:1 or more).
 BUTTONS="""()=>{
@@ -58,7 +58,7 @@ with sync_playwright() as p:
                     if motion=='reduce' and size=='Gewoon':
                         pg.evaluate('window.__spoken=[]'); pg.click('button.read-aloud'); pg.wait_for_timeout(500); said=' | '.join(pg.evaluate('window.__spoken'))
                         if not said.startswith(t): bad(w,t,'reads something else first:',said[:60])
-                        if i==1 and 'Voordeur: uw e-mail' not in said: bad(w,'the rooms are not read',said)
+                        if i==1 and any(x not in said for x in ('Voordeur: uw e-mail','Kast met papieren: itsme en overheid','Noodkit: als het misgaat')): bad(w,'the rooms are not read',said)
                         if i==3 and 'Noodkaart' not in said: bad(w,'the three buttons are not read',said)
                         if any(x in said for x in ('Verder','Overslaan','Gewoon')): bad(w,t,'reads a button',said)
                     if i==5: break

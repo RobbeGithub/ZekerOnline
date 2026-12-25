@@ -8,7 +8,7 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 ## What's new in 0.26
 
-- **The introduction is now six short screens** (`#/welkom`, `#/welkom/2` … `6`) instead of one long page: what a huisbewaarder does, the house, small steps, help at the bottom of the screen, what we never do, and which phone you have. Every screen can be read aloud. Nothing moves on by itself, the drawings move once, and they stand still when the phone asks for less motion.
+- **The introduction is now six short screens** (`#/welkom`, `#/welkom/2` … `6`) instead of one long page: what a huisbewaarder does, the house with its nine rooms, small steps, help at the bottom of the screen, what we never do, and which phone you have. Every screen can be read aloud. Nothing moves on by itself, the drawings move once, and they stand still when the phone asks for less motion.
 - **The longer explanation has its own page**, "Hoe werkt De Huisbewaarder?" (`#/uitleg`): in the menu, in search, and for someone who helps. It now says that most tasks take 10 to 15 minutes (it said 5 to 15, but five of them take 20).
 - **Clearer buttons for the text size**, everywhere: one growing letter, a blue border, and solid blue for the chosen size.
 
