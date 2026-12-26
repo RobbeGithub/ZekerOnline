@@ -26,11 +26,18 @@ with sync_playwright() as p:
             if o: bad(w,'overflow',name,o)
             if '--shots' in sys.argv: pg.screenshot(path=f'/tmp/i-{name}-{w}.png',full_page=True)
         # 1. When is it offered on the home screen?
-        for name,state,want in [('android, nothing done',st('android'),False),('android, one done',st('android',1),True),('android, no thanks',st('android',1,homeIcon='no'),False),('android, has icon',st('android',1,homeIcon='done'),False),
+        for name,state,want in [('android, nothing done',st('android'),True),('android, one done',st('android',1),True),('android, no thanks',st('android',1,homeIcon='no'),False),('android, has icon',st('android',1,homeIcon='done'),False),
                                 ('iphone, nothing done',st('ios'),True),('iphone, one done',st('ios',1),False),('computer',st('other',2),False)]:
             t=open_('#/',state); got='Nee, bedankt' in t
             if got!=want: bad(w,'offer on the home screen:',name,got)
             if got: look('home-'+name.split(',')[0])
+        # Right after the introduction: above the next step. Once someone has started: below it.
+        for platform in ('android','ios'):
+            open_('#/welkom/6',st(platform).replace('"seenIntro": true','"seenIntro": false')); pg.locator('main button.primary, main a.primary').last.click(); pg.wait_for_selector('text=Uw volgende stap')
+            t=pg.inner_text('main')
+            if 'Nee, bedankt' not in t or t.lower().index('nee, bedankt')>t.lower().index('uw volgende stap'): bad(w,platform,'the icon is not offered first, right after the introduction')
+        t=open_('#/',st('android',1)).lower()
+        if t.index('nee, bedankt')<t.index('uw volgende stap'): bad(w,'the icon stands above the next step')
         open_('#/',st('android',1)); pg.click('text=Nee, bedankt'); pg.reload(); pg.wait_for_selector('h1')
         if 'Nee, bedankt' in pg.inner_text('main') or pg.evaluate(saved)['homeIcon']!='no': bad(w,'"Nee, bedankt" is forgotten')
         # 2. Without the browser's own question: steps per phone, also in the largest text.

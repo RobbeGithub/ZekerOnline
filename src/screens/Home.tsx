@@ -2,7 +2,7 @@ import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
 import { isSettled, today, update, useAppState, type AppState } from '../storage';
-import { offerIcon } from '../install';
+import { hasStarted, offerIcon } from '../install';
 import { usePlatform } from '../platform';
 import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
@@ -43,6 +43,8 @@ export function Home() {
   const check = checkupStatus(s, today());
   const open = s.checkup.todo.length;
   const platform = usePlatform();
+  // On top right after the introduction. Who has started already, sees the next step first.
+  const iconFirst = !hasStarted(s);
   const iconCard = offerIcon(s, platform) && (
     <section class="card">
       <h2 class="h3">Zet De Huisbewaarder op uw {platform === 'ios' ? 'beginscherm' : 'startscherm'}</h2>
@@ -90,7 +92,7 @@ export function Home() {
           <span>Waar zoekt u hulp bij?</span>
         </a>
 
-        {platform === 'ios' && iconCard}
+        {iconFirst && iconCard}
 
         {(check === 'due' || check === 'busy') && (
           <section class="card next-step">
@@ -135,7 +137,7 @@ export function Home() {
           </section>
         ) : null}
 
-        {platform !== 'ios' && iconCard}
+        {!iconFirst && iconCard}
 
         <section class="house">
           <div class="row-between">

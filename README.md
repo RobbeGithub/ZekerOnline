@@ -10,7 +10,8 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 - **"Is it really my bank calling?"** The apps of BNP Paribas Fortis, ING, KBC and CBC can show whether the bank is really calling at that moment. "Is dit oplichting?" › "Een telefoontje" › the bank now says how, during the call. Hanging up and calling yourself stays the first advice, for every bank. The words come from the banks' own sites (`callCheck` in `src/content/banks.ts`).
 - **"Krijg een melding bij elke betaling"** has a new step: look up that button now, so it's easy to find when someone calls. The topic about calls from "the bank" mentions it too.
-- **"Hoe werkt De Huisbewaarder?"** explains the icon on the home screen. Not shown to who already uses it.
+- **"Hoe werkt De Huisbewaarder?"** explains the icon on the home screen. Not shown to who already uses it. The home screen now offers it right after the introduction, also on Android (it was after the first mission).
+- **Corrected on a OnePlus:** the way to "Automatische invulservice" in "Laat uw gsm uw wachtwoorden onthouden" goes through a search for "wachtwoord", or else "invul". The line "Wachtwoorden en accounts" leads to another screen.
 - **"Proefversie" is gone** from the home screen, the missions and the menu. "Menu" › "Er kan iets fout zijn" now says that the app can contain mistakes, and that people use it at their own responsibility. Printed missions have one sentence about it.
 
 ## What's new in 0.28.2

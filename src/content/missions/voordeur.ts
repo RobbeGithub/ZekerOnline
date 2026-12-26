@@ -198,8 +198,9 @@ export const wachtwoorden: Mission = {
       ],
       android: [
         { type: 'p', text: 'Eén app vult uw wachtwoorden in. Dat moet de app zijn waarin u ze bewaart: Google, of op een Samsung misschien Samsung Pass. Anders toont uw gsm ze niet als u zich aanmeldt.' },
-        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoorden en accounts', 'Tik op ‘Wachtwoorden en accounts’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
-        { type: 'p', text: 'Staat daar de juiste app? Laat ze dan staan. Staat er een andere? Tik erop, en kies de app waarin u uw wachtwoorden bewaart.' },
+        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op de regel die begint met ‘Wachtwoorden,’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
+        { type: 'p', text: 'Vindt u die regel niet? Typ dan: invul.' },
+        { type: 'p', text: 'Staat bij ‘Automatische invulservice’ de juiste app? Laat ze dan staan. Staat er een andere? Tik erop, en kies de app waarin u uw wachtwoorden bewaart.' },
         { type: 'p', text: 'De woorden verschillen per merk. Op een Samsung kijkt u in Instellingen › Algemeen beheer. Zoek daar een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
         { type: 'tip', text: 'Staat er Microsoft Authenticator? Kies dan een andere app, want Authenticator vult geen wachtwoorden meer in. De codes in Authenticator blijven gewoon werken.' },
         { type: 'ok', text: 'daar de app staat waarin u uw wachtwoorden bewaart.' },
@@ -225,8 +226,9 @@ export const wachtwoorden: Mission = {
         { type: 'ok', text: 'uw eigen wachtwoordapp aanstaat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoorden en accounts', 'Tik op ‘Wachtwoorden en accounts’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
-        { type: 'p', text: 'Staat daar uw eigen wachtwoordapp? Laat ze dan staan. Staat er een andere app? Tik erop, en kies uw eigen app.' },
+        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op de regel die begint met ‘Wachtwoorden,’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
+        { type: 'p', text: 'Vindt u die regel niet? Typ dan: invul.' },
+        { type: 'p', text: 'Staat bij ‘Automatische invulservice’ uw eigen wachtwoordapp? Laat ze dan staan. Staat er een andere app? Tik erop, en kies uw eigen app.' },
         { type: 'tip', text: 'Vindt u die instelling niet? Open dan uw wachtwoordapp, en zoek in de instellingen van de app naar ‘Automatisch invullen’. Daar staat meestal een knop naar de juiste plaats.' },
         { type: 'ok', text: 'daar uw eigen wachtwoordapp staat.' },
       ],

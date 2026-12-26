@@ -5,7 +5,7 @@
  *   only when the person taps our button.
  * - Other browsers on Android, and every iPhone, have no such event: there we show the steps.
  * - iPhone: an icon on the home screen has its own storage, apart from Safari. What someone already did doesn't come
- *   along, so there we offer it before the first mission, and warn afterwards.
+ *   along, so there we only offer it before the first mission, and warn afterwards.
  * - Everywhere: call it "op uw startscherm zetten". We teach people to install apps only from the shop.
  */
 import { useEffect, useState } from 'preact/hooks';
@@ -90,8 +90,8 @@ export function hasStarted(s: AppState): boolean {
   );
 }
 
-/** The card on the home screen: on an iPhone before the first mission, on Android after it. Never again after "Nee, bedankt". */
+/** The card on the home screen, right after the introduction (Robbe, 26 December 2026). On an iPhone only before the first mission. Never again after "Nee, bedankt". */
 export function offerIcon(s: AppState, platform: Platform): boolean {
   if (s.homeIcon || platform === 'other' || openedAsApp()) return false;
-  return platform === 'ios' ? !hasStarted(s) : MISSIONS.some((m) => isSettled(s, m.id));
+  return platform === 'ios' ? !hasStarted(s) : true;
 }

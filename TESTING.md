@@ -107,8 +107,10 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] "Is dit oplichting?" › "Een telefoontje" › your own bank: if it's BNP Paribas Fortis, ING or KBC, is the button in your bank app where the app says, with the same name?
 - [ ] KBC or ING: open the button without a call. What does it say? Is it clear?
 - [ ] "Krijg een melding bij elke betaling", step 6: are the sentences clear for someone with another bank?
+- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 3, on another brand than OnePlus: does searching for "wachtwoord" show a line that starts with "Wachtwoorden,"? And "invul"?
 - [ ] "Menu" › "Er kan iets fout zijn": do you agree with the text?
 - [ ] In the browser, not with the icon: "Menu" › "Hoe werkt De Huisbewaarder?" › "Openen als een app".
+- [ ] A private tab in the browser: go through the introduction. Is "Zet De Huisbewaarder op uw startscherm" at the top of the home screen right after it?
 
 ## Ordinary web addresses (version 0.28.2)
 
