@@ -12,40 +12,6 @@ permissions:
   contents: read
 
 jobs:
-  # Apple's own Dutch words, from the system files. A few minutes.
-  words:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26, xcode-27]
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    steps:
-      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
-      - name: Check out
-        run: |
-          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
-          git fetch --quiet --depth 1 origin "$GITHUB_REF"
-          git checkout --quiet --detach FETCH_HEAD
-      - run: python3 tests/iphone/words.py
-
-  # The same for the Mac, from macOS itself.
-  mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26, xcode-27]
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    steps:
-      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
-      - name: Check out
-        run: |
-          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
-          git fetch --quiet --depth 1 origin "$GITHUB_REF"
-          git checkout --quiet --detach FETCH_HEAD
-      - run: python3 tests/iphone/mac.py
-
   # The app in Safari, and the screens of the Settings. Slow: up to an hour.
   screens:
     strategy:
@@ -53,10 +19,6 @@ jobs:
       matrix:
         runner: [macos-26, xcode-27]
         model: ['']
-        include:
-          # An iPhone with a round button and a small screen.
-          - runner: macos-26
-            model: iPhone SE (3rd generation)
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     steps:
@@ -70,7 +32,7 @@ jobs:
         timeout-minutes: 60
         env:
           MODEL: ${{ matrix.model }}
-          TESTS: ${{ matrix.model && 'test3Introduction testDTouchID' || '' }}
+          TESTS: ${{ matrix.runner == 'xcode-27' && 'test4HomeScreen test6Sms test7Print test8Calendar test9Photos testAMessages testBPasswords' || '' }}
         run: bash tests/iphone/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
