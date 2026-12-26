@@ -1,0 +1,30 @@
+name: Walk
+options:
+  bundleIdPrefix: be.dehuisbewaarder.test
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  GENERATE_INFOPLIST_FILE: YES
+  CODE_SIGNING_ALLOWED: NO
+  SWIFT_VERSION: "5.0"
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host]
+  Walk:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Walk]
+    dependencies:
+      - target: Host
+    settings:
+      TEST_TARGET_NAME: Host
+schemes:
+  Walk:
+    build:
+      targets:
+        Host: all
+        Walk: [test]
+    test:
+      targets: [Walk]

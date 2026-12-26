@@ -1,0 +1,55 @@
+name: iPhone (on demand)
+
+# Shows De Huisbewaarder in Safari on Apple's iPhone Simulator, and reads the Dutch words of the Settings.
+# Never part of a release: start it by hand (Actions > iPhone > Run workflow), or push to the branch iphone-test.
+# What it can and can't show: tests/iphone/README.md
+on:
+  workflow_dispatch:
+  push:
+    branches: [iphone-test]
+
+permissions:
+  contents: read
+
+jobs:
+  # Apple's own Dutch words, from the system files. A few minutes.
+  words:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - run: python3 tests/iphone/words.py
+
+  # The app in Safari, and the screens of the Settings. Slow: up to an hour.
+  screens:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Walk through the iPhone
+        timeout-minutes: 60
+        run: bash tests/iphone/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-${{ matrix.runner }}
+          path: tests/iphone/out
+          retention-days: 14

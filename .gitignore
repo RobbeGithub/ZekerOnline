@@ -12,3 +12,5 @@ tests/screens/*.png
 tests/screens/shots/
 tests/screens/results/
 __pycache__/
+tests/iphone/out/
+tests/iphone/Walk.xcodeproj/
