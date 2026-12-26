@@ -6,6 +6,14 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.26.1
+
+Corrections found on a real phone (OnePlus), the day after 0.26:
+
+- **The password list on Android now opens with its own icon.** Searching for "wachtwoordmanager" in Instellingen finds nothing on a OnePlus, and a web page can't open the phone's settings. So the missions now use Google's own small app: "Google Wachtwoordmanager" in the Play Store (maker Google LLC), called "Wachtwoorden" on the phone. It only opens the list that is already there. Without the app: search for "wachtwoord", or else "manager".
+- **No more buttons to passwords.google.com**: they opened a website in the browser instead of the list on the phone.
+- **On the home screen page**: what to choose when "Installeren" isn't possible ("Snelle link maken").
+
 ## What's new in 0.26
 
 - **The introduction is now six short screens** (`#/welkom`, `#/welkom/2` … `6`) instead of one long page: what a huisbewaarder does, the house with its nine rooms, small steps, help at the bottom of the screen, what we never do, and which phone you have. Every screen can be read aloud. Nothing moves on by itself, the drawings move once, and they stand still when the phone asks for less motion.
@@ -52,7 +60,7 @@ Corrections to "Laat uw gsm uw wachtwoorden onthouden", found on a real phone th
 ## What's new in 0.23
 
 - **New mission: "Laat uw gsm uw wachtwoorden onthouden"** (`wachtwoorden`, room Voordeur, in the first run right after the email password). How to live with a different password everywhere: where the phone keeps them, saving one, signing in, looking one up for a computer, letting the phone make a strong one, and what to write down so you never lock yourself out. It also explains the warning sign: a phone that doesn't fill in a password it knows may be looking at a false website.
-- **The way to Google Wachtwoordmanager is corrected** and drawn: search for "wachtwoordmanager" in Instellingen. The old path had a screen that isn't there. Checked on a real phone (OnePlus) and with Google's own page.
+- **The way to Google Wachtwoordmanager is corrected** and drawn: search for "wachtwoordmanager" in Instellingen. The old path had a screen that isn't there. (Wrong: only the search for "wachtwoord" had been tried on a phone. Corrected in 0.26.1.)
 - **"Geef uw e-mail een eigen wachtwoord" is shorter**: the explanation moved to the new mission.
 - **"Is uw e-mailadres gelekt?"** uses "Checken" in the Wachtwoordmanager; Google's web page is the second way.
 - 41 missions; 87 of the 182 menu paths are drawn.

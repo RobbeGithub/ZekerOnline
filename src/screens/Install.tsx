@@ -104,6 +104,7 @@ function StepsAndroid() {
         <li>Zoek een regel met ‘installeren’ of ‘startscherm’, bijvoorbeeld ‘Installeren en snelkoppeling maken’ of ‘Toevoegen aan startscherm’. Tik erop.</li>
         <li>Tik op ‘Installeren’ of ‘Toevoegen’.</li>
       </ol>
+      <p class="body">Lukt ‘Installeren’ niet? Kies dan de andere mogelijkheid, bijvoorbeeld ‘Snelle link maken’. Ook dan krijgt u een icoon.</p>
       <p class="muted small">Vindt u die regel niet? Open dehuisbewaarder.be dan in Chrome, en probeer het daar.</p>
     </section>
   );

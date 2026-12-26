@@ -1,4 +1,5 @@
 import type { Mission } from '../types';
+import { GOOGLE_PASSWORDS } from './voordeur';
 
 /** Zolder: forgotten accounts, GDPR letters, what the internet knows about you, advertising lists. */
 
@@ -32,7 +33,9 @@ export const oudeAccounts: Mission = {
         { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] },
       ],
       android: [
-        { type: 'link', label: 'Open uw wachtwoorden bij Google', href: 'https://passwords.google.com' },
+        { type: 'p', text: 'Open de app Wachtwoorden. Hebt u die nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },
+        ...GOOGLE_PASSWORDS,
+        { type: 'p', text: 'Zo vindt u de websites waar u inlogde met Google:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] },
       ],
     },

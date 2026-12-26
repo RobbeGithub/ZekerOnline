@@ -1,4 +1,4 @@
-import type { ChoiceOption, Mission } from '../types';
+import type { Block, ChoiceOption, Mission } from '../types';
 
 /** Voordeur: email, mobile number and the main Apple or Google account. Whoever has these can reset everything else. */
 
@@ -7,6 +7,15 @@ const MAIL_PROVIDERS: ChoiceOption[] = [
   { id: 'outlook', label: 'Outlook of Hotmail', hint: '@outlook.com, @hotmail.com, @live.be, @msn.com' },
   { id: 'icloud', label: 'iCloud', hint: '@icloud.com of @me.com' },
   { id: 'andere', label: 'Een ander adres', hint: 'Bijvoorbeeld @telenet.be, @proximus.be, @skynet.be' },
+];
+
+/**
+ * Android: Google's own small app that opens the password list on the phone itself. In the shop it's called "Google Wachtwoordmanager",
+ * under the icon "Wachtwoorden" (seen on a OnePlus, 26 December 2026). Not passwords.google.com: that opens a website in the browser.
+ */
+export const GOOGLE_PASSWORDS: Block[] = [
+  { type: 'link', label: 'Open Google Wachtwoordmanager in de Play Store', href: 'https://play.google.com/store/apps/details?id=com.google.android.apps.credentialmanager' },
+  { type: 'warn', text: 'Er bestaan namaak-apps. Kijk bij de maker: daar moet ‘Google LLC’ staan. Klopt dat? Tik dan op ‘Installeren’.' },
 ];
 
 export const emailWachtwoord: Mission = {
@@ -90,7 +99,8 @@ export const emailWachtwoord: Mission = {
       ],
       android: [
         { type: 'p', text: 'Zag u de vraag van uw gsm niet, of tikte u ze weg? Zet het wachtwoord er dan zelf in:' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Wachtwoord toevoegen'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op ‘Wachtwoordmanager’', 'Wachtwoord toevoegen'] },
+        { type: 'p', text: 'Staat ‘Wachtwoordmanager’ er niet bij? Typ dan: manager.' },
         { type: 'p', text: 'Vul de website, uw e-mailadres en het wachtwoord in. Tik dan op ‘Opslaan’.' },
         { type: 'ok', text: 'u het nieuwe wachtwoord terugvindt in uw gsm of in uw boekje.' },
       ],
@@ -131,19 +141,20 @@ export const wachtwoorden: Mission = {
   steps: [
     {
       title: 'Waar bewaart uw gsm uw wachtwoorden?',
-      blocks: [{ type: 'p', text: 'Uw gsm heeft een vaste plek voor uw wachtwoorden. Die zit er al in en is gratis. U hoeft niets te installeren. In deze stap kijkt u alleen.' }],
+      blocks: [{ type: 'p', text: 'Uw gsm heeft een vaste plek voor uw wachtwoorden. Die zit er al in en is gratis.' }],
       ios: [
-        { type: 'p', text: 'Op een iPhone is dat de app Wachtwoorden. Uw iPhone vraagt eerst uw gezicht, vinger of code.' },
+        { type: 'p', text: 'Op een iPhone is dat de app Wachtwoorden. In deze stap kijkt u alleen. Uw iPhone vraagt eerst uw gezicht, vinger of code.' },
         { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Alle'] },
         { type: 'p', text: 'Hebt u die app niet? Dan is uw iPhone ouder. Kijk dan in Instellingen › Wachtwoorden.' },
         { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
       ],
       android: [
-        { type: 'p', text: 'Op een Android-gsm is dat Google Wachtwoordmanager. Opent u een website in de lijst, dan vraagt uw gsm uw vinger, gezicht of code.' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’'] },
-        { type: 'p', text: 'Vindt uw gsm niets? Open uw wachtwoorden dan met deze knop:' },
-        { type: 'link', label: 'Open uw wachtwoorden bij Google', href: 'https://passwords.google.com' },
-        { type: 'tip', text: 'Zet de Wachtwoordmanager op uw startscherm, dan vindt u hem snel terug. Tik in de Wachtwoordmanager rechtsonder op ‘Instellingen’, schuif naar beneden, en tik op ‘Snelkoppeling toevoegen aan je startscherm’.' },
+        { type: 'p', text: 'Op een Android-gsm is dat Google Wachtwoordmanager. U vindt die het snelst met een kleine, gratis app van Google. De app is gewoon een kortere weg: uw wachtwoorden blijven waar ze zijn.' },
+        ...GOOGLE_PASSWORDS,
+        { type: 'p', text: 'Open daarna de app. Op uw gsm heet ze ‘Wachtwoorden’, en op het icoon staat een gekleurd sleuteltje. Opent u een website in de lijst, dan vraagt uw gsm uw vinger, gezicht of code.' },
+        { type: 'p', text: 'Wilt u die app niet? Dan gaat het ook via Instellingen. Begin in de volgende stappen dan telkens zo:' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op ‘Wachtwoordmanager’'] },
+        { type: 'p', text: 'Staat ‘Wachtwoordmanager’ er niet bij? Typ dan: manager.' },
         { type: 'p', text: 'Hebt u een Samsung? Dan staan uw wachtwoorden misschien in Samsung Pass. Dat is ook goed. U vindt het in de app Samsung Wallet: tik rechtsonder op ‘Menu’, en dan op ‘Samsung Pass’. Gebruik één van de twee, anders zoekt u later op twee plaatsen. In Samsung Pass zien de volgende stappen er anders uit.' },
         { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
       ],
@@ -163,7 +174,7 @@ export const wachtwoorden: Mission = {
       android: [
         { type: 'p', text: 'Uw gsm vraagt daarna of hij het wachtwoord mag bewaren. Tik op ‘Opslaan’.' },
         { type: 'p', text: 'Was u al aangemeld? Meld u dan niet af. Zet het wachtwoord er zelf in:' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Wachtwoord toevoegen'] },
+        { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Wachtwoord toevoegen'] },
         { type: 'p', text: 'Vul de website, uw e-mailadres of gebruikersnaam en het wachtwoord in. Tik dan op ‘Opslaan’.' },
         { type: 'ok', text: 'u de naam van de website terugvindt in de lijst.' },
       ],
@@ -203,7 +214,7 @@ export const wachtwoorden: Mission = {
       ],
       android: [
         { type: 'p', text: 'Zet nu wel een extra controle aan. Dan vraagt uw gsm eerst uw vinger, gezicht of code. Zo kan iemand die uw open gsm vastheeft, zich niet zomaar aanmelden als u.' },
-        { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Tik rechtsonder op ‘Instellingen’', 'Schuif naar beneden', 'Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen: aan'] },
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Tik rechtsonder op ‘Instellingen’', 'Schuif naar beneden', 'Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen: aan'] },
         { type: 'p', text: 'In de browser Chrome werkt die controle misschien nog niet.' },
         { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
@@ -233,7 +244,7 @@ export const wachtwoorden: Mission = {
         { type: 'ok', text: 'u het wachtwoord kunt lezen.' },
       ],
       android: [
-        { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Typ de naam van de website bij ‘Zoeken’', 'Tik op de website', 'Uw gsm vraagt uw vinger, gezicht of code', 'Tik op het oogje (‘Wachtwoord tonen’)'] },
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Typ de naam van de website bij ‘Zoeken’', 'Tik op de website', 'Uw gsm vraagt uw vinger, gezicht of code', 'Tik op het oogje (‘Wachtwoord tonen’)'] },
         { type: 'warn', text: 'Lees een wachtwoord nooit voor aan de telefoon, en stuur het niet door. Laat een computer van iemand anders uw wachtwoord niet bewaren.' },
         { type: 'ok', text: 'u het wachtwoord kunt lezen.' },
       ],
@@ -252,7 +263,7 @@ export const wachtwoorden: Mission = {
       android: [
         { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Tik op ‘Sterk wachtwoord voorstellen’, en dan op ‘Wachtwoord gebruiken’. Dat werkt in Chrome en in sommige apps.' },
         { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw gsm? Pas het aan:' },
-        { type: 'path', items: ['Open de Wachtwoordmanager, zoals in stap 1', 'Tik op de website', 'Bewerken', 'Typ het nieuwe wachtwoord', 'Opslaan'] },
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Tik op de website', 'Bewerken', 'Typ het nieuwe wachtwoord', 'Opslaan'] },
         { type: 'warn', text: 'Zo verandert u alleen wat uw gsm onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
       ],
     },
@@ -695,9 +706,9 @@ export const lekken: Mission = {
       blocks: [{ type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Dan zegt hij ook welke gelekt zijn, of welke u op meerdere plaatsen gebruikt. Vraagt uw gsm uw code, vinger of gezicht? Dat is in orde.' }],
       ios: [{ type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Beveiliging'] }],
       android: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoordmanager', 'Tik op ‘Wachtwoordmanager’', 'Tik onderaan op ‘Checken’'] },
-        { type: 'p', text: 'Vindt u het niet? Dan kan het ook met deze knop:' },
-        { type: 'link', label: 'Open de wachtwoordcheck van Google', href: 'https://passwords.google.com/checkup' },
+        { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Tik onderaan op ‘Checken’'] },
+        { type: 'p', text: 'Hebt u die app nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },
+        ...GOOGLE_PASSWORDS,
       ],
     },
     {

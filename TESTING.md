@@ -143,7 +143,12 @@ Only works on https, so first the domain with "Enforce HTTPS".
 ## Password manager (version 0.23)
 
 - [ ] "Laat uw gsm uw wachtwoorden onthouden": is every step clear for someone who never used it?
-- [ ] Samsung, Motorola or another brand: does searching for "wachtwoordmanager" in Instellingen find "Wachtwoordmanager"? (Confirmed on a OnePlus only)
+- [x] Android: Google's own app opens the same list as Instellingen. In the Play Store: "Google Wachtwoordmanager", under the icon: "Wachtwoorden" (OnePlus, 26 December 2026)
+- [ ] The same app on a Samsung, Motorola or another brand: is it also called "Wachtwoorden", and is the icon on the home screen by itself?
+- [x] OnePlus, searching in Instellingen: "wachtwoord" and "manager" find "Wachtwoordmanager"; "wachtwoordmanager" and "wachtwoordm" find nothing (26 December 2026)
+- [ ] Samsung, Motorola or another brand: does searching for "wachtwoord" in Instellingen find "Wachtwoordmanager"?
+- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 1: is it clear that the app is only a shorter way, and that nobody has to install it?
+- [ ] "Zet De Huisbewaarder op uw startscherm" in Brave or Chrome: is "Snelle link maken" the right word, and does the icon work?
 - [x] Android, open one saved password: the eye and the button "Bewerken" are there, and the phone asks for a finger or code first (OnePlus, 24 December 2026)
 - [x] Android: Wachtwoordmanager › Instellingen › scroll down › "Snelkoppeling toevoegen aan je startscherm" (OnePlus, 24 December 2026)
 - [x] Android, sign in somewhere: the account appears just above the keyboard, with a key next to it (OnePlus with Brave, 24 December 2026, after choosing Google as "Automatische invulservice")
@@ -228,7 +233,7 @@ These paths aren't drawn, because no source confirms every word. Write down the 
 - [x] Android: Instellingen › Toegankelijkheid › … ("Wat mag een app overnemen?"). Samsung: "Geïnstalleerde apps" (its manuals). OnePlus: Toegankelijkheid en gemak › Toegankelijkheid › Gedownloade apps (drawn since 0.19.1)
 - [x] OnePlus: "Systeem en updates" › "Software bijwerken" (0.20)
 - [ ] OnePlus: where under "Over apparaat" is the date of the security update? The drawing says Over de telefoon › Android-versie › Beveiligingspatch.
-- [x] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen"): confirmed on a OnePlus on 24 December 2026, and drawn since 0.23
+- [x] Android: the way to the Google Wachtwoordmanager ("Bewaar het nieuwe wachtwoord meteen"): drawn since 0.23, corrected in 0.26.1 (search for "wachtwoord")
 - [ ] Samsung: the pincode of the simkaart (see 0.17)
 - [ ] iPhone: the list of apps where you signed in with Apple. Where is it, and is it "Inloggen met Apple" or "Log in met Apple"? (two missions)
 

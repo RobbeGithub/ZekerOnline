@@ -542,6 +542,7 @@ geheimhouding
 geheugen
 geheugenkaart
 geinstalleerd
+gekleurd
 gekocht
 gekopieerde
 gekoppeld
@@ -695,6 +696,7 @@ hulppagina
 hun
 huur
 i
+icoon
 identiteit
 iedereen
 iemand
@@ -819,6 +821,7 @@ kopieren
 koppel
 kort
 korte
+kortere
 kost
 kosten
 krant
@@ -913,6 +916,7 @@ makkelijke
 makkelijker
 makkelijkste
 mama
+manager
 manier
 manieren
 map
@@ -1333,6 +1337,7 @@ snel
 snelkoppeling
 snelle
 sneller
+snelst
 sociaal
 sociale
 software
