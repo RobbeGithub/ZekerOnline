@@ -45,7 +45,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 ## Release procedure
 
 1. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`, then `npm run build` (generates the third-party notices, type-checks, builds).
-2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:sources`, `npm run check:menus`, `npm run check:glossary`. Read the whole output, not just the last line. New everyday words: review them, then `npm run check:glossary -- --accept`.
+2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:sources`, `npm run check:menus`, `npm run check:glossary`. Look at the exit code of each one, not just the last line (0.26.1 failed on GitHub that way). New everyday words: review them, then `npm run check:glossary -- --accept`.
 3. The full round of screen tests at 390, 320 and 260 px, once: `bash tests/screens/all.sh` (see "Testing without long waits"). Every line must say `ok`.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
 5. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.
