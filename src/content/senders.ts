@@ -78,7 +78,7 @@ export const SENDERS: Sender[] = [
   bank('argenta', 'Argenta', ['argenta.be'], 'argenta-controle.com', ['argenta']),
   bank('belfius', 'Belfius', ['belfius.be'], 'belfius-aanmelden.com', ['belfius']),
   bank('beobank', 'Beobank', ['beobank.be'], 'beobank-klanten.com', ['beobank']),
-  bank('bnp', 'BNP Paribas Fortis', ['bnpparibasfortis.be', 'bnpparibasfortis.com'], 'fortis-klantendienst.com', ['bnp', 'bnpparibas', 'fortis']),
+  bank('bnp', 'BNP Paribas Fortis', ['bnpparibasfortis.be', 'bnpparibasfortis.com'], 'fortis-klantendienst.com', ['bnp', 'bnpparibas', 'bnpfortis', 'fortis']),
   bank('cbc', 'CBC', ['cbc.be', 'cbcmail.be', 'mail-cbc.be'], 'cbc-controle.com', ['cbc']),
   bank('crelan', 'Crelan', ['crelan.be'], 'mijn-crelan.com', ['crelan', 'mycrelan']),
   bank('fintro', 'Fintro', ['fintro.be'], 'fintro-online.com', ['fintro']),

@@ -102,11 +102,16 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Ordinary web addresses (version 0.28.2)
+
+- [ ] "Is dit oplichting?" › paste the web addresses of a few shops, clubs and local services that you know. None of them should give "Dit lijkt sterk op oplichting".
+- [ ] Paste a real scam message, if you have one. Is it still recognised?
+
 ## Free mailboxes and leaked data (version 0.28.1)
 
-- [ ] "Is dit oplichting?" › paste a message: type "Microsoft: uw account is geblokkeerd. microsoft.hulp@live.com". Does it say that this isn't a known address of Microsoft?
-- [ ] The same with "Uw factuur van Telenet staat klaar. klantendienst@telenet.be". Is it clear that ordinary people have such an address too?
-- [ ] "Er ging iets mis" or a mission that links to fraud.safeonweb.be: does "Open het formulier" open in Dutch? (Claude can't open that site.)
+- [x] "Is dit oplichting?" › paste a message: type "Microsoft: uw account is geblokkeerd. microsoft.hulp@live.com". Does it say that this isn't a known address of Microsoft?
+- [x] The same with "Uw factuur van Telenet staat klaar. klantendienst@telenet.be". Is it clear that ordinary people have such an address too?
+- [x] "Er ging iets mis" or a mission that links to fraud.safeonweb.be: does "Open het formulier" open in Dutch? (Claude can't open that site.)
 - [ ] "Is uw e-mailadres gelekt?", last step, and "Vraag uw gegevens op, of laat ze wissen", last step: are the new sentences clear?
 
 ## Password apps and the Mac (version 0.28)

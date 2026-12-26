@@ -6,6 +6,16 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.28.2
+
+"Is dit oplichting?", paste box: fewer false alarms on ordinary web addresses. The check looked for the name of a sender anywhere in an address, so restaurant-michelangelo.be was "a false address of Helan".
+
+- **Ordinary words** that are also a sender (politie, Vlaanderen, boete, belastingen, tweedehands, Windows): tennisvlaanderen.be and lokalepolitie.be are no longer called a scam.
+- **Names that turn up in other words** (Helan, itsme, Engie…) must stand on their own or at the start.
+- **The same name in another country** (ing.nl, google.fr) gives "Wees voorzichtig" instead of "Dit lijkt sterk op oplichting".
+- **Stricter in two places:** a message that threatens, rushes and has an unknown link is now called a scam, and pages on core.windows.net are recognised as pages that anyone can make.
+- Measured on a public list of a million websites, 158,000 Dutch words and 469,000 known scam addresses. The lists aren't in the repository; the cases that matter are in `scripts/scam-check.ts`.
+
 ## What's new in 0.28.1
 
 Corrections after a check of addresses and numbers at the source (26 December 2026). No fraud number or address in the app turned out to be wrong, but:

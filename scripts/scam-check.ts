@@ -45,6 +45,41 @@ for (const g of SENDER_GROUPS) for (const id of g.senders) check(Boolean(SENDER_
 const NO_ADDRESS = ['bankdekremer'];
 for (const b of BANKS) check(SENDERS.some((s) => s.bankId === b.id) || OTHER_OFFICIAL.some((o) => o.name === b.name) !== NO_ADDRESS.includes(b.id), `bank ${b.id} has a known address`);
 
+/* Ordinary addresses with a sender's name in them by accident, or as an ordinary word. Never "dit lijkt sterk op oplichting" (0.28.2). */
+const ORDINARY = `restaurant-michelangelo.be pizzeriamichelangelo.be fortissimo.be tennisvlaanderen.be uitinvlaanderen.be wonenvlaanderen.be tv-vlaanderen.be
+  artsen-vlaanderen.be sport.vlaanderen lokalepolitie.be politieacademie.nl politie.nl politiek.be interpolis.nl kwaliteitsmerk.be klokkengieter.be argentaan.be
+  boetedoening.be bespaarbelastingen.be tweedehandsauto.be tweedehandskleding.be flevopost.nl webpost.be code-postal.be kettingmail.be introductie.be selfintroduction.com
+  windowscentral.com raamdecoratie-windows.be produitsmenagers.be thelancet.com my.gov.au google.fr google.nl ing.nl paypal.nl dhl.be dhl.de triodos.nl cbc.ca
+  cm-gemeente.be crn.com boost.be intro.be email.be positie.be lumineus.be enige.be vintedge.com`.split(/\s+/);
+for (const h of ORDINARY) {
+  check(analyse(h).level !== 'bad', `ordinary address ${h} is not called a scam`);
+  check(analyse(`Kijk eens op https://www.${h}/nl, dat vind ik mooi.`).level !== 'bad', `ordinary address ${h} in an ordinary message`);
+  texts.push(...analyse(h).findings.flatMap((f) => [f.title, f.text]));
+}
+// A club or a local service that names itself.
+for (const t of ['Tennis Vlaanderen: schrijf u in op https://www.tennisvlaanderen.be', 'De politie zoekt vrijwilligers: https://www.politieacademie.nl', 'Politie: open dag op zaterdag, zie lokalepolitie.be'])
+  check(analyse(t).level === 'bad' ? /^Politie:/.test(t) : true, `ordinary message: ${t}`);
+
+/* The usual imitations of each name must still be seen, also when only the address is pasted. */
+const PLAIN_WORDS = 'politie europol interpol vlaanderen boete verkeersboete verkeersboetes belastingen tweedehands windows messenger cm helan itsme engie luminus mygov minfin gmail fortis'.split(' ');
+for (const s of SENDERS.filter((x) => !x.common))
+  for (const w of s.words.map((x) => x.replace(/[ -]/g, ''))) {
+    const plainWord = PLAIN_WORDS.includes(w);
+    const alone = [`${w}-aanmelden.com`, `mijn-${w}.info`, `${w}.be.controle-online.com`, `veilig.${w}.controle-online.com`];
+    const stuck = w.length >= 5 ? [`${w}aanmelden.com`, `mijn${w}.info`, `my${w}login.com`] : [];
+    for (const h of alone) {
+      const r = analyse(h);
+      check(r.sender !== undefined && (r.level === 'bad' || plainWord), `imitation ${h} is seen, got ${r.level} ${r.sender?.id}`);
+      check(analyse(`${s.name.replace(/^de /, '')}: uw account wordt geblokkeerd. Bevestig binnen 24 uur via ${h}`).level === 'bad', `imitation ${h} in a message`);
+    }
+    for (const h of stuck) {
+      if (!plainWord) check(analyse(h).level === 'bad', `imitation ${h} is seen`);
+      check(analyse(`Uw account wordt geblokkeerd. Bevestig binnen 24 uur via https://${h}`).level === 'bad', `imitation ${h} in a message`);
+    }
+  }
+for (const h of ['pay.pal.com-help.info', 'pay-pal-login.com', 'be1fius.com', 'belfiuss.com', 'mybpostcolis.com', 'bnpfortisweb.com', 'netfIix.com', 'argentacontrole.com', 'app-ing-klant.com'])
+  check(analyse(h).level !== 'none' && analyse(h).findings.some((f) => f.kind === 'lookalike'), `imitation ${h} is seen`);
+
 /* 2. Messages */
 type Case = [text: string, level: Level, kinds: FindingKind[], sender?: string];
 const CASES: Case[] = [

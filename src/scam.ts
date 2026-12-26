@@ -61,7 +61,7 @@ const SHORTENERS = new Set(
 const PLATFORMS = [
   'sites.google.com', 'docs.google.com', 'forms.gle', 'drive.google.com', 'storage.googleapis.com', 'forms.office.com', '1drv.ms', 'onedrive.live.com',
   'sharepoint.com', 'web.app', 'firebaseapp.com', 'github.io', 'gitlab.io', 'vercel.app', 'netlify.app', 'pages.dev', 'workers.dev', 'r2.dev',
-  'weebly.com', 'wixsite.com', 'webflow.io', 'blogspot.com', 'wordpress.com', 'godaddysites.com', 'duckdns.org', 'ngrok.io', 'ngrok-free.app',
+  'core.windows.net', 'weebly.com', 'wixsite.com', 'webflow.io', 'blogspot.com', 'wordpress.com', 'godaddysites.com', 'duckdns.org', 'ngrok.io', 'ngrok-free.app',
   'myshopify.com', 'jotform.com', 'typeform.com', 'telegra.ph',
 ];
 
@@ -152,7 +152,22 @@ function nearly(a: string, b: string): boolean {
 }
 
 /** Real words and companies that are one letter away from a sender. */
-const NOT_A_TYPO = new Set('engine minted printed vented hinted helen melan luminous post epost google goggle argent telnet'.split(' '));
+const NOT_A_TYPO = new Set('engine minted printed vented hinted helen melan luminous post epost postal google goggle argent telnet corelan intro'.split(' '));
+
+/**
+ * Ordinary words that are also the name of a sender. Clubs, shops and local services use them too: tennisvlaanderen.be, lokalepolitie.be.
+ * They only count when they stand on their own (politie-dossier.com), and then only as "careful".
+ */
+const EVERYDAY = new Set('politie europol interpol vlaanderen boete verkeersboete verkeersboetes belastingen tweedehands windows messenger cm'.split(' '));
+
+/** Names that also turn up in other words and names: kwaliteitsmerk, klokkengieter, Michelangelo. Stuck to something else, they only count as "careful". */
+const SOFT = new Set('helan itsme engie luminus mygov minfin gmail fortis'.split(' '));
+
+/** Words with a sender's name in them by accident: argentaan, fortissimo, introduction. */
+const ACCIDENT = /argenta(?:an|ir|r)|fortissi|vintedge|fintro[dv]/g;
+
+/** "ing.nl", "google.fr": a company often owns its own name in other countries. Not said of .info, .xyz and so on. */
+const COUNTRY = new Set('be nl fr de lu com eu uk ie es it at ch pt dk se pl ca us co.uk com.au com.br com.tr'.split(' '));
 
 export function officialName(host: string): { name: string; sender?: Sender } | null {
   if (KNOWN_FALSE[host]) return null;
@@ -162,33 +177,91 @@ export function officialName(host: string): { name: string; sender?: Sender } | 
   return o ? { name: o.name } : null;
 }
 
-/** `sure`: the name itself is in the address. Not sure: one letter differs. */
-export function imitates(host: string, named: Sender[]): { sender: Sender; sure: boolean } | null {
-  if (KNOWN_FALSE[host]) return { sender: SENDER_BY_ID[KNOWN_FALSE[host]], sure: true };
-  const pieces = host.split(/[.-]/).filter(Boolean);
-  const joined = [...pieces, host.replace(/[.-]/g, '')];
-  const candidates = SENDERS.filter((s) => !s.common || named.includes(s));
-  // Longest word first: "kbcbrussels" before "kbc".
-  const words = candidates.flatMap((s) => s.words.map((w) => ({ s, w: w.replace(/[ -]/g, '') }))).sort((a, b) => b.w.length - a.w.length);
+/**
+ * How much an address looks like a sender's:
+ * - sure: the name itself is in it (belfius-aanmelden.com);
+ * - maybe: the name is in it, but it also turns up in ordinary addresses;
+ * - word: only an ordinary word such as "politie" is in it;
+ * - typo: one letter differs.
+ */
+export interface Likeness {
+  sender: Sender;
+  how: 'sure' | 'maybe' | 'word' | 'typo';
+}
+
+type Word = { s: Sender; w: string };
+
+/** The names of the senders, the longest first: "kbcbrussels" before "kbc". Everyday words such as "orange" only when the message names the sender. */
+const nameWords = (named: Sender[]): Word[] =>
+  SENDERS.filter((s) => !s.common || named.includes(s))
+    .flatMap((s) => s.words.map((w) => ({ s, w: w.replace(/[ -]/g, '') })))
+    .sort((a, b) => b.w.length - a.w.length);
+
+/** Is this name in one part of an address (the text between two dots)? */
+function nameIn(label: string, words: Word[]): Likeness | null {
+  const clean = label.replace(ACCIDENT, '_');
+  const pieces = clean.split('-').filter(Boolean);
+  const glued = clean.replace(/-/g, '');
+  let maybe: Likeness | null = null;
   for (const { s, w } of words) {
-    if (pieces.some((p) => p === w || unmask(p) === w)) return { sender: s, sure: true };
-    if (w.length >= 5 && joined.some((p) => p.includes(w) || unmask(p).includes(w))) return { sender: s, sure: true };
+    const alone = [...pieces, glued];
+    // Only longer names: "crn" is not "cm", and "gl5" is not "gls".
+    const disguised = w.length >= 5 && alone.some((p) => p !== w && unmask(p) === w);
+    if (disguised) return { sender: s, how: 'sure' };
+    if (alone.includes(w)) {
+      if (!EVERYDAY.has(w)) return { sender: s, how: 'sure' };
+      maybe ??= { sender: s, how: 'word' };
+      continue;
+    }
+    if (w.length < 5 || EVERYDAY.has(w)) continue;
+    // Stuck to other letters. Five letters turn up by accident too easily (webpost): only at the start, or after "mijn" or "my".
+    const start = alone.some((p) => [p, unmask(p)].some((x) => x.replace(/^(?:mijn|my)(?=...)/, '').startsWith(w) || x.startsWith(w)));
+    const inside = alone.some((p) => p.includes(w) || unmask(p).includes(w));
+    if (SOFT.has(w)) {
+      if (start) maybe ??= { sender: s, how: 'maybe' };
+    } else if (start || (inside && w.length > 5)) {
+      return { sender: s, how: 'sure' };
+    } else if (alone.some((p) => p.endsWith(w))) {
+      maybe ??= { sender: s, how: 'maybe' };
+    }
   }
+  return maybe;
+}
+
+export function imitates(host: string, named: Sender[]): Likeness | null {
+  if (KNOWN_FALSE[host]) return { sender: SENDER_BY_ID[KNOWN_FALSE[host]], how: 'sure' };
+  const words = nameWords(named);
+  // Without the ending: "flevopost.nl" isn't PostNL, and "sport.vlaanderen" has its own ending.
+  const parts = host.split('.');
+  const end = parts.length > 2 && TWO_PART.has(parts.slice(-2).join('.')) ? parts.slice(-2).join('.') : parts[parts.length - 1];
+  const labels = parts.slice(0, parts.length - end.split('.').length);
+  const main = labels[labels.length - 1] ?? '';
+
+  const own = COUNTRY.has(end) ? words.find(({ w }) => w === main) : undefined;
+  if (own) return { sender: own.s, how: EVERYDAY.has(own.w) ? 'word' : 'maybe' };
+
+  const found = labels.map((l) => nameIn(l, words)).filter((x): x is Likeness => x !== null);
+  const best = found.find((x) => x.how === 'sure') ?? found[0];
+  if (best) return best;
+  // "pay.pal.com-help.info": a name cut in two by a dot.
+  const cut = words.find(({ w }) => w.length > 5 && !EVERYDAY.has(w) && !SOFT.has(w) && labels.some((l, i) => i + 1 < labels.length && l + labels[i + 1] === w));
+  if (cut) return { sender: cut.s, how: 'sure' };
+
+  // One letter different. If the message doesn't name the sender, only for longer names that aren't also ordinary words: "intro" and "boost" are fine.
+  const pieces = labels.flatMap((l) => l.split('-'));
   for (const { s, w } of words) {
-    if (w.length >= 5 && pieces.some((p) => p.length >= 5 && !NOT_A_TYPO.has(p) && nearly(p, w))) return { sender: s, sure: false };
+    if (w.length < 5) continue;
+    if (!named.includes(s) && (w.length < 6 || EVERYDAY.has(w) || SOFT.has(w))) continue;
+    if (pieces.some((p) => p.length >= 5 && !NOT_A_TYPO.has(p) && nearly(p, w))) return { sender: s, how: 'typo' };
   }
   return null;
 }
 
-/**
- * "belfius.klantendienst@gmail.com" -> Belfius. Only names of five letters or more: "jan.vdk@gmail.com" is just Jan.
- * Short names must stand at the start ("michelangelo" has "helan" in it), and everyday words must stand on their own.
- */
+/** "belfius.klantendienst@gmail.com" -> Belfius. Only names of five letters or more: "jan.vdk@gmail.com" is just Jan. */
 function senderInMailbox(address: string): Sender | undefined {
-  const parts = plain(address.split('@')[0]).split(/[^a-z0-9]+/).filter(Boolean).map(unmask);
-  const all = [...parts, parts.join('')];
-  const fits = (s: Sender, w: string) => (s.common ? parts.includes(w) : all.some((p) => (w.length > 5 ? p.includes(w) : p.startsWith(w))));
-  return SENDERS.find((s) => s.words.map((w) => w.replace(/[ -]/g, '')).some((w) => w.length >= 5 && fits(s, w)));
+  const label = plain(address.split('@')[0]).replace(/[^a-z0-9]+/g, '-');
+  const words = nameWords(SENDERS).filter(({ s, w }) => w.length >= 5 && (!s.common || label.split('-').includes(w)));
+  return nameIn(label, words)?.sender;
 }
 
 /** Senders named in the text itself, outside the links, in order of appearance. */
@@ -407,6 +480,16 @@ export function analyse(input: string): Analysis {
   // Money alone isn't enough: an ordinary order confirmation names bpost and a payment too.
   const pushy = has('haste') || has('threat') || has('code') || has('gain') || has('app');
 
+  // The message presents itself as this sender: "KBC: …", "Van: bpost", "Uw itsme …". With an ordinary word only as a name in front: "Politie: …", not "De politie zoekt …".
+  const begin = plain(outside).trim();
+  const claims = `${begin.replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const upFront = (s: Sender) =>
+    s.words.some((w) =>
+      EVERYDAY.has(w)
+        ? new RegExp(`^(?:van:? |from:? |de )?${w}\\s*(?::|\\n|$)`).test(begin)
+        : new RegExp(`^(?:van |from |de |uw |hier )?${w.replace(/-/g, ' ')} `).test(claims),
+    );
+
   const findings: Finding[] = [];
   let sender: Sender | undefined;
 
@@ -464,12 +547,14 @@ export function analyse(input: string): Analysis {
     if (like) {
       sender = like.sender;
       const real = like.sender.show.join(' of ');
-      const sure = like.sure || named.includes(like.sender);
+      const said = named.includes(like.sender);
+      // "Politie" in both the message and the address says little: then the message must also present itself as the police, or push.
+      const bad = { sure: true, maybe: said || pushy, word: upFront(like.sender) || pushy, typo: said }[like.how];
       findings.push({
         kind: 'lookalike',
-        level: sure ? 'bad' : 'careful',
+        level: bad ? 'bad' : 'careful',
         title: `${l.mail ? 'Het e-mailadres' : 'De link'} is geen bekend adres van ${like.sender.name}`,
-        text: `In het bericht staat ${l.host}. Het lijkt erop, maar het echte adres is ${real}.`,
+        text: `In het bericht staat ${l.host}. ${bad || like.how === 'typo' ? `Het lijkt erop, maar het echte adres is ${real}.` : `Het adres dat wij kennen, is ${real}.`}`,
       });
       continue;
     }
@@ -480,12 +565,9 @@ export function analyse(input: string): Analysis {
     if (named.length) {
       const s = named[0];
       sender ??= s;
-      const claims = plain(outside).replace(/[^a-z0-9]+/g, ' ').trim();
-      // The message presents itself as this sender: "KBC: …", "Van: bpost", "Uw itsme …".
-      const upFront = s.words.some((w) => new RegExp(`^(?:van |from |de |uw |hier )?${w.replace(/-/g, ' ')} `).test(`${claims} `));
       findings.push({
         kind: 'mismatch',
-        level: upFront || pushy ? 'bad' : 'careful',
+        level: upFront(s) || pushy ? 'bad' : 'careful',
         title: `${l.mail ? 'Het e-mailadres' : 'De link'} is geen bekend adres van ${s.name}`,
         text: `Het bericht noemt ${s.name}, maar in het bericht staat het ${l.mail ? 'e-mailadres' : 'adres'} ${l.host}. Het echte adres is ${s.show.join(' of ')}.`,
       });
@@ -513,6 +595,7 @@ export function analyse(input: string): Analysis {
   const namesBank = named.some((s) => s.bankId || s.id === 'cardstop' || s.id === 'itsme');
   const combined =
     (blindLink && (has('money') || has('code') || has('data') || has('gain') || named.length > 0) && (has('haste') || has('threat') || has('gain'))) ||
+    (blindLink && has('haste') && has('threat')) ||
     (blindNumber && namesBank && (has('haste') || has('threat') || has('code'))) ||
     (has('blackmail') && (has('money') || has('haste') || has('threat')));
   const level: Level = findings.some((f) => f.level === 'bad') || combined || (has('app') && pressure && /anydesk|teamviewer|quicksupport|rustdesk/.test(plain(outside)))
