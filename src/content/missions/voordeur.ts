@@ -811,14 +811,15 @@ export const lekken: Mission = {
       ],
     },
     {
-      title: 'Een bedrijf schrijft: ‘Uw gegevens zijn gelekt’',
+      title: 'U krijgt een bericht: ‘Uw gegevens zijn gelekt’',
       blocks: [
-        { type: 'p', text: 'Zo’n bericht kan echt zijn: een bedrijf moet u verwittigen als een lek gevaarlijk is voor u. Maar oplichters sturen het ook. Tik dus niet op een link in het bericht. Open zelf de website van het bedrijf, en kijk of het lek daar ook staat.' },
+        { type: 'p', text: 'Zo’n bericht kan echt zijn: een bedrijf of een overheidsdienst moet u verwittigen als een lek gevaarlijk is voor u. Maar oplichters sturen het ook. Tik dus niet op een link in het bericht. Open zelf de website van het bedrijf of de dienst, en kijk of het lek daar ook staat.' },
+        { type: 'p', text: 'Gaat het om een overheidsdienst, bijvoorbeeld de belastingen? Die stuurt een brief, of een bericht in My eBox. Typ zelf myebox.be in om dat na te kijken.' },
         { type: 'p', text: 'Is het echt? Kijk wat er gelekt is:' },
         {
           type: 'list',
           items: [
-            'Uw wachtwoord: verander het bij dat bedrijf, en overal waar u het nog gebruikt.',
+            'Uw wachtwoord: verander het daar, en overal waar u het nog gebruikt.',
             'Uw bankkaart: bel Fraudstop, 078 170 170, en kijk uw betalingen na.',
             'Uw rekeningnummer: kijk een paar maanden lang of er geen vreemde betalingen op uw rekening staan.',
             'Een kopie van uw identiteitskaart: volg de stappen achter de knop hieronder.',

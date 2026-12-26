@@ -68,7 +68,15 @@ const PLATFORMS = [
 /** Links that open a chat with someone. */
 const CHATS = new Set(['wa.me', 't.me', 'm.me', 'chat.whatsapp.com', 'api.whatsapp.com']);
 
-const FREEMAIL = new Set('gmail.com outlook.com hotmail.com hotmail.be live.be yahoo.com icloud.com proton.me protonmail.com gmx.com mail.com telenet.be skynet.be'.split(' '));
+/** Mailboxes that anyone, or any customer, can have: the address says nothing about who writes. */
+const FREEMAIL = new Set(
+  'gmail.com googlemail.com outlook.com outlook.be hotmail.com hotmail.be hotmail.nl hotmail.fr live.com live.be live.nl live.fr msn.com yahoo.com yahoo.fr icloud.com me.com mac.com proton.me protonmail.com gmx.com mail.com telenet.be proximus.be skynet.be belgacom.net'.split(' '),
+);
+
+/** The company may use these itself too, so a message from there isn't false for that reason alone. Microsoft writes from microsoft.com, not from live.com. */
+const SHARED_MAIL = new Set(['telenet.be', 'proximus.be', 'icloud.com']);
+
+export const isFreemail = (host: string) => FREEMAIL.has(host);
 
 /** Country endings with two parts, for showing the part that counts. */
 const TWO_PART = new Set('co.uk org.uk com.au com.br co.nz co.za com.tr co.in com.cn co.jp com.mx com.pl com.ua'.split(' '));
@@ -170,6 +178,17 @@ export function imitates(host: string, named: Sender[]): { sender: Sender; sure:
     if (w.length >= 5 && pieces.some((p) => p.length >= 5 && !NOT_A_TYPO.has(p) && nearly(p, w))) return { sender: s, sure: false };
   }
   return null;
+}
+
+/**
+ * "belfius.klantendienst@gmail.com" -> Belfius. Only names of five letters or more: "jan.vdk@gmail.com" is just Jan.
+ * Short names must stand at the start ("michelangelo" has "helan" in it), and everyday words must stand on their own.
+ */
+function senderInMailbox(address: string): Sender | undefined {
+  const parts = plain(address.split('@')[0]).split(/[^a-z0-9]+/).filter(Boolean).map(unmask);
+  const all = [...parts, parts.join('')];
+  const fits = (s: Sender, w: string) => (s.common ? parts.includes(w) : all.some((p) => (w.length > 5 ? p.includes(w) : p.startsWith(w))));
+  return SENDERS.find((s) => s.words.map((w) => w.replace(/[ -]/g, '')).some((w) => w.length >= 5 && fits(s, w)));
 }
 
 /** Senders named in the text itself, outside the links, in order of appearance. */
@@ -398,11 +417,21 @@ export function analyse(input: string): Analysis {
       findings.push({ kind: 'hidden', level: 'bad', title: `De link verbergt waar hij naartoe gaat: ${main}`, text: 'Vooraan staat een bekend adres, maar alleen het stuk na het apenstaartje (@) telt.' });
       continue;
     }
-    // Telenet, Google and Microsoft also give their customers an address: that's not proof of a false message.
-    if (l.mail && FREEMAIL.has(l.host) && !named[0]?.sites.some((site) => under(l.host, site))) {
-      if (named.length) {
-        sender ??= named[0];
-        findings.push({ kind: 'freemail', level: 'bad', title: `Het e-mailadres is geen bekend adres van ${named[0].name}`, text: `${l.raw} is een gewoon privéadres. Iedereen kan zo’n adres maken.` });
+    if (l.mail && FREEMAIL.has(l.host)) {
+      const who = named[0] ?? senderInMailbox(l.raw);
+      if (who) {
+        sender ??= who;
+        findings.push(
+          SHARED_MAIL.has(l.host) && who.sites.includes(l.host)
+            ? { kind: 'freemail', level: pushy ? 'bad' : 'careful', title: `Ook gewone mensen hebben een e-mailadres dat eindigt op ${l.host}`, text: `Zo’n adres bewijst dus niet dat het bericht van ${who.name} komt.` }
+            : {
+                kind: 'freemail',
+                // Only the name in the address, no message: "wandelclub.vlaanderen@gmail.com" can be an ordinary club.
+                level: named.length || pushy ? 'bad' : 'careful',
+                title: `Het e-mailadres is geen bekend adres van ${who.name}`,
+                text: `${l.raw} is een gewoon privéadres. Iedereen kan zo’n adres maken.`,
+              },
+        );
       }
       continue;
     }

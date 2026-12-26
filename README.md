@@ -6,6 +6,15 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.28.1
+
+Corrections after a check of addresses and numbers at the source (26 December 2026). No fraud number or address in the app turned out to be wrong, but:
+
+- **"Is dit oplichting?", paste box: mailboxes that anyone can have.** A message from someone@live.com that claims to be Microsoft was called "een adres van Microsoft"; the same went for icloud.com (Apple), telenet.be (Telenet) and proximus.be (Proximus). Customers have such addresses too, so they no longer count as proof. The check now also sees a name inside the address itself (belfius.klantendienst@gmail.com).
+- **Fewer false alarms:** the mail addresses that KBC, CBC and Meta list themselves, and the websites of CPH and Europabank.
+- **"Vraag uw gegevens op, of laat ze wissen":** how to send a complaint to the GBA since its procedure changed in December 2026.
+- **"Is uw e-mailadres gelekt?", last step:** also for a leak at a government service, which writes by post or in My eBox.
+
 ## What's new in 0.28
 
 - **First where passwords live, then the email password.** "Laat uw gsm uw wachtwoorden onthouden" now comes before "Geef uw e-mail een eigen wachtwoord" in the first run, so the new password has a place to go.

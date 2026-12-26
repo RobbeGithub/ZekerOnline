@@ -62,7 +62,7 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | A company must tell people about a leak that is a high risk for them | commission.europa.eu (24 December 2026) |
 | Passkeys: "toegangssleutel" (Google), "wachtwoordsleutel" (Microsoft), and the warning about devices of others | support.google.com, microsoft.com (24 December 2026) |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin). All 13 match Febelfin's newer list, file of June 2026 (checked 24 December 2026) |
-| Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com, myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
+| Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** vinted.be, ing.com, live.com, office.com, google.com, google.be and youtube.com | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
 | The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
 | Solidaris and other health insurers: add their real address | Their own website |
 | Every app link in `src/content/banks.ts` (opens the right official app?) | Tap each link on an iPhone and an Android phone |
@@ -101,6 +101,13 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## Free mailboxes and leaked data (version 0.28.1)
+
+- [ ] "Is dit oplichting?" › paste a message: type "Microsoft: uw account is geblokkeerd. microsoft.hulp@live.com". Does it say that this isn't a known address of Microsoft?
+- [ ] The same with "Uw factuur van Telenet staat klaar. klantendienst@telenet.be". Is it clear that ordinary people have such an address too?
+- [ ] "Er ging iets mis" or a mission that links to fraud.safeonweb.be: does "Open het formulier" open in Dutch? (Claude can't open that site.)
+- [ ] "Is uw e-mailadres gelekt?", last step, and "Vraag uw gegevens op, of laat ze wissen", last step: are the new sentences clear?
 
 ## Password apps and the Mac (version 0.28)
 

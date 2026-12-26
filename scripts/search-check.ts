@@ -70,6 +70,8 @@ const CASES: [string, string][] = [
   ['ransomware', 'situation:overname'],
   ['bijlage geopend', 'situation:overname'],
   ['mijn gegevens zijn gelekt', 'mission:lekken'],
+  ['belastingen gehackt', 'mission:lekken'],
+  ['cyberaanval', 'mission:lekken'],
   ['anydesk', 'mission:apps-opruimen'],
   ['anydesk', 'situation:overname'],
   ['simkaart', 'mission:gsm-nummer'],

@@ -11,7 +11,7 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   'email-controle': ['gehackt', 'mail gehackt', 'iemand in mijn mail', 'meelezen', 'doorsturen', 'doorgestuurd', 'regels', 'filters', 'apparaten', 'aanmelding', 'vreemde aanmelding', 'gmail', 'outlook'],
   hoofdaccount: ['apple id', 'apple account', 'google account', 'icloud', 'nieuwe gsm', 'nieuwe telefoon', 'herstelcontact', 'wachtwoord apple', 'wachtwoord google'],
   'gsm-nummer': ['simkaart', 'sim', 'pincode sim', 'puk', 'pukcode', 'simswap', 'voicemail', 'provider', 'proximus', 'telenet', 'orange', 'base', 'geen bereik', 'nummer gekaapt'],
-  lekken: ['gelekt', 'datalek', 'lek', 'hack', 'have i been pwned', 'gestolen wachtwoord', 'wachtwoord gelekt', 'pwned', 'brief gegevens gelekt', 'bedrijf gehackt', 'gegevens gestolen bij bedrijf'],
+  lekken: ['gelekt', 'datalek', 'lek', 'hack', 'have i been pwned', 'gestolen wachtwoord', 'wachtwoord gelekt', 'pwned', 'brief gegevens gelekt', 'bedrijf gehackt', 'gegevens gestolen bij bedrijf', 'overheid gehackt', 'belastingen gehackt', 'fiscus gehackt', 'fod financien gehackt', 'cyberaanval'],
   updates: ['update', 'updates', 'bijwerken', 'software', 'oude gsm', 'beveiligingsupdate', 'patch', 'android versie', 'ios versie', 'nieuwe versie'],
   schermslot: ['schermcode', 'code gsm', 'vingerafdruk', 'gezicht', 'face id', 'touch id', 'ontgrendelen', 'vergrendelen', 'slot gsm', 'pincode gsm', 'meldingen verbergen', 'sms leesbaar op scherm', 'bericht op vergrendelscherm'],
   'toestel-kwijt': ['gsm kwijt', 'gsm gestolen', 'telefoon kwijt', 'telefoon gestolen', 'zoek mijn', 'find my', 'vind mijn apparaat', 'vind plek', 'diefstal', 'imei', 'verloren', 'tablet kwijt', 'smartphone kwijt'],

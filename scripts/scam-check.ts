@@ -4,7 +4,7 @@
  * 2. real and false messages get the right answer;
  * 3. nothing the check can say calls a message safe or real.
  */
-import { analyse, findLinks, findNumbers, imitates, mainPart, officialName, type FindingKind, type Level } from '../src/scam';
+import { analyse, findLinks, findNumbers, imitates, isFreemail, mainPart, officialName, type FindingKind, type Level } from '../src/scam';
 import { OTHER_OFFICIAL, SENDERS, SENDER_BY_ID, SENDER_GROUPS } from '../src/content/senders';
 import { BANKS } from '../src/content/banks';
 import { MISSIONS } from '../src/content/missions';
@@ -42,7 +42,7 @@ for (const s of SENDERS) {
 }
 for (const g of SENDER_GROUPS) for (const id of g.senders) check(Boolean(SENDER_BY_ID[id]), `group ${g.id}: sender ${id} exists`);
 // Banks whose web address we haven't seen at the source yet (TESTING.md). The others are in the tap list, or at least recognised.
-const NO_ADDRESS = ['bankdekremer', 'cph', 'europabank'];
+const NO_ADDRESS = ['bankdekremer'];
 for (const b of BANKS) check(SENDERS.some((s) => s.bankId === b.id) || OTHER_OFFICIAL.some((o) => o.name === b.name) !== NO_ADDRESS.includes(b.id), `bank ${b.id} has a known address`);
 
 /* 2. Messages */
@@ -93,7 +93,31 @@ const CASES: Case[] = [
   ['Er staat een nieuw document in uw eBox. Meld u aan op myebox.be.', 'careful', ['official'], 'ebox'],
   ['Meer info op https://financien.belgium.be/nl', 'careful', ['official'], 'belastingen'],
   ['https://www.sfpd.fgov.be/nl', 'careful', ['official']],
-  ['Van: klantendienst@telenet.be. Uw factuur van Telenet staat klaar.', 'careful', ['official'], 'telenet'],
+  ['Van: info@mail.telenet.be. Uw factuur van Telenet staat klaar.', 'careful', ['official'], 'telenet'],
+  // Addresses that the organisations list themselves (0.28.1): kbc.be, cbc.be and facebook.com/help/1634546593478660
+  ['Van: info@mail-kbc.be. KBC: er staat een document voor u klaar.', 'careful', ['official'], 'kbc'],
+  ['Van: info@kbcmail.be. KBC: er staat een document voor u klaar.', 'careful', ['official'], 'kbc'],
+  ['Van: info@cbcmail.be. CBC: er staat een document voor u klaar.', 'careful', ['official'], 'cbc'],
+  ['Van: security@global.metamail.com. Facebook: nieuwe aanmelding.', 'careful', ['official'], 'meta'],
+  ['Microsoft-account: nieuwe aanmelding. account-security-noreply@accountprotection.microsoft.com', 'careful', ['official'], 'microsoft'],
+  ['https://www.europabank.be/nl', 'careful', ['official']],
+  ['https://www.cph.be/', 'careful', ['official']],
+
+  // Mailboxes that anyone, or any customer, can have (0.28.1): never "an address of" the company
+  ['Van: microsoft.beveiliging@live.com. Uw Microsoft-account wordt geblokkeerd.', 'bad', ['freemail'], 'microsoft'],
+  ['Van: microsoft.beveiliging@live.com. Beste klant van Microsoft', 'bad', ['freemail'], 'microsoft'],
+  ['Van: apple.hulp@icloud.com. Uw Apple-account wordt geblokkeerd.', 'bad', ['freemail'], 'apple'],
+  ['Van: klantendienst@telenet.be. Uw factuur van Telenet staat klaar.', 'careful', ['freemail'], 'telenet'],
+  ['Van: klantendienst@telenet.be. Uw Telenet-abonnement wordt afgesloten. Betaal binnen 24 uur.', 'bad', ['freemail'], 'telenet'],
+  ['Van: facturen@proximus.be. Uw factuur van Proximus staat klaar.', 'careful', ['freemail'], 'proximus'],
+  // Only the address pasted
+  ['belfius.klantendienst@gmail.com', 'careful', ['freemail'], 'belfius'],
+  ['microsoftbeveiliging@live.com', 'careful', ['freemail'], 'microsoft'],
+  ['apple.support@icloud.com', 'careful', ['freemail'], 'apple'],
+  ['michelangelo@gmail.com', 'none', []],
+  ['jan.peeters@live.com', 'none', []],
+  ['jan.vdk@gmail.com', 'none', []],
+  ['Mail me gerust op an.janssens@proximus.be', 'none', []],
 
   // Ordinary messages that name a sender, a price or a number: careful at most
   ['Beste klant, we hebben uw betaling van € 49,95 ontvangen. Uw bestelling wordt morgen geleverd door bpost. Volg ze op https://www.coolblue.be/bestelling/123', 'careful', ['mismatch', 'signal'], 'bpost'],
@@ -136,6 +160,8 @@ for (const [text, level, kinds, sender] of CASES) {
   const r = analyse(text);
   const got = [...new Set(r.findings.map((f) => f.kind))];
   const ok = r.level === level && kinds.every((k) => got.includes(k)) && (kinds.length > 0 || got.length === 0) && (!sender || r.sender?.id === sender);
+  // A mailbox that anyone can have is never called an address of the company.
+  for (const l of findLinks(text)) if (l.mail && isFreemail(l.host)) check(!r.findings.some((f) => f.kind === 'official' && f.title.endsWith(l.host)), `${l.host} is a free mailbox, not an official sender`);
   check(ok, `${JSON.stringify(text.slice(0, 70))} want ${level} [${kinds}] ${sender ?? ''} got ${r.level} [${got}] ${r.sender?.id ?? ''}`);
   texts.push(...r.findings.flatMap((f) => [f.title, f.text]));
 }

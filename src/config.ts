@@ -1,7 +1,7 @@
 /**
  * Settings for the test phase. Change these here, not in the screens.
  */
-export const APP_VERSION = '0.28';
+export const APP_VERSION = '0.28.1';
 
 /** Show "Klopt deze stap niet met uw scherm?" under every step. Turn off after the pilot. */
 export const SHOW_FEEDBACK = true;

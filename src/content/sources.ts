@@ -25,7 +25,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'gsm-nummer': { from: ['Apple'], checked: '2026-12-23' },
-  lekken: { from: ['de Europese Commissie', 'Google', 'Apple'], checked: '2026-12-24' },
+  lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   schermslot: { from: ['Google', 'iCulture', 'iCreate'], checked: '2026-12-24' },
@@ -60,7 +60,7 @@ export const SOURCES: Record<string, MissionSource> = {
   eid: { from: ['de FOD Binnenlandse Zaken', 'de Vlaamse overheid'], checked: '2026-12-24' },
   // Zolder
   'oude-accounts': { from: ['Google'], checked: '2026-12-23' },
-  gdpr: { from: ['de Europese privacywet (AVG)'] },
+  gdpr: { from: ['de Gegevensbeschermingsautoriteit', 'de Europese privacywet (AVG)'], checked: '2026-12-26' },
   'zoek-uzelf': { from: ['Google', 'de Vlaamse overheid'], checked: '2026-12-21' },
   // Noodkit
   noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid'], checked: '2026-12-24' },

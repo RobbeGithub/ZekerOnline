@@ -170,7 +170,9 @@ export const gdpr: Mission = {
       title: 'Geen antwoord na een maand?',
       blocks: [
         { type: 'p', text: 'Stuur een herinnering, met uw eerste mail erbij. Blijft het stil, dan mag u een klacht indienen bij de Gegevensbeschermingsautoriteit (GBA). Dat is gratis.' },
-        { type: 'link', label: 'Open de website van de GBA', href: 'https://www.gegevensbeschermingsautoriteit.be' },
+        { type: 'p', text: 'Op de website van de GBA staat een klachtenformulier. Vul het in, zet uw handtekening en stuur het op via hun website. Lukt dat niet? Stuur het dan met de post naar: Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.' },
+        { type: 'link', label: 'Open de uitleg van de GBA', href: 'https://www.gegevensbeschermingsautoriteit.be/burger/acties/klacht-indienen' },
+        { type: 'tip', text: 'Het kan enkele maanden duren voor de GBA antwoordt.' },
       ],
     },
   ],

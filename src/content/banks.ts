@@ -10,7 +10,7 @@ import type { Platform } from './types';
  * Where the list says "Card Stop" outside opening hours, `outside` is left empty: the card then shows Fraudstop.
  *
  * Seven banks added on 24 December 2026, all from that June 2026 list: Bank de Kremer, Bank Van Breda, CPH, Deutsche Bank, Europabank,
- * MeDirect and Nagelmackers. For CPH and Nagelmackers the list gives the number of Fraudstop itself. Names and makers of the apps come from
+ * MeDirect and Nagelmackers. All except Bank de Kremer match the bank's own site (26 December 2026). For CPH and Nagelmackers the list gives the number of Fraudstop itself. Names and makers of the apps come from
  * the App Store pages, for Bank de Kremer from a list of apps. The apps of CPH and Europabank weren't found: they have no `app`.
  *
  * App links: Apple App Store pages and Google Play package names checked December 2026.

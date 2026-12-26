@@ -12,8 +12,13 @@
  *   minfin.fed.be, fin.belgium.be, myebox.be, vlaanderen.be, politie.be, police.be, cm.be, helan.be, proximus.be/.com,
  *   telenet.be, orange.be, base.be, fluvius.be, netflix.com, paypal.com, vinted.com, bancontact.com, payconiq.be/.com;
  * - in warnings by Safeonweb or another official source: argenta.be, justonweb.be, mypension.be, cardstop.be, engie.be;
- * - NOT yet checked at the source (well known, see TESTING.md): cbc.be, ing.be, luminus.be, vinted.be, keytradebank.com,
- *   myminfin.be, mygov.be, 2dehands.be, and the Microsoft, Apple, Google and Meta addresses.
+ * Checked 26 December 2026, on the organisation's own pages (myminfin.be on belgium.be, mygov.be on news.belgium.be): cbc.be, cbcmail.be,
+ *   mail-cbc.be, kbcmail.be, mail-kbc.be, mm.kbcam.be, ing.be, luminus.be, keytradebank.com, 2dehands.be, myminfin.be, mygov.be,
+ *   microsoft.com, apple.com, icloud.com, facebook.com, instagram.com, facebookmail.com, meta.com, fb.com, metamail.com.
+ * NOT yet checked at the source (well known; the list is claude/to-confirm.md in the Project): vinted.be, ing.com, live.com, office.com,
+ *   google.com, google.be, youtube.com.
+ * Luminus lets people pay on pay.pom.be, app.pom.be and confirm.pom.be. Left out on purpose: POM isn't Luminus, and the advice is harmless.
+ * Mailboxes of customers (telenet.be, proximus.be, icloud.com, live.com) are handled in src/scam.ts: they're never proof of the sender.
  */
 export interface Sender {
   id: string;
@@ -74,12 +79,13 @@ export const SENDERS: Sender[] = [
   bank('belfius', 'Belfius', ['belfius.be'], 'belfius-aanmelden.com', ['belfius']),
   bank('beobank', 'Beobank', ['beobank.be'], 'beobank-klanten.com', ['beobank']),
   bank('bnp', 'BNP Paribas Fortis', ['bnpparibasfortis.be', 'bnpparibasfortis.com'], 'fortis-klantendienst.com', ['bnp', 'bnpparibas', 'fortis']),
-  bank('cbc', 'CBC', ['cbc.be'], 'cbc-controle.com', ['cbc']),
+  bank('cbc', 'CBC', ['cbc.be', 'cbcmail.be', 'mail-cbc.be'], 'cbc-controle.com', ['cbc']),
   bank('crelan', 'Crelan', ['crelan.be'], 'mijn-crelan.com', ['crelan', 'mycrelan']),
   bank('fintro', 'Fintro', ['fintro.be'], 'fintro-online.com', ['fintro']),
   bank('hello', 'Hello bank!', ['hellobank.be'], 'hellobank-login.com', ['hellobank', 'hello bank']),
   bank('ing', 'ING', ['ing.be', 'ing.com'], 'ing-bevestigen.com', ['ing']),
-  bank('kbc', 'KBC', ['kbc.be', 'kbcbrussels.be'], 'kbc-beveiliging.com', ['kbc', 'kbcbrussels'], { show: ['kbc.be', 'kbcbrussels.be'] }),
+  // Mail addresses: kbc.be, "Hoe weet ik of een e-mail écht van KBC komt?"
+  bank('kbc', 'KBC', ['kbc.be', 'kbcbrussels.be', 'kbcmail.be', 'mail-kbc.be', 'mm.kbcam.be'], 'kbc-beveiliging.com', ['kbc', 'kbcbrussels'], { show: ['kbc.be', 'kbcbrussels.be'] }),
   bank('keytrade', 'Keytrade Bank', ['keytradebank.be', 'keytradebank.com'], 'keytrade-klant.com', ['keytrade', 'keytradebank']),
   // Source: triodos.be, "Wij vragen je nooit om via een link in een sms of e-mail in te loggen."
   bank('triodos', 'Triodos', ['triodos.be'], 'triodos-bank-online.com', ['triodos'], {
@@ -360,7 +366,7 @@ export const SENDERS: Sender[] = [
   {
     id: 'meta',
     name: 'Facebook of Instagram',
-    sites: ['facebook.com', 'instagram.com', 'facebookmail.com', 'meta.com'],
+    sites: ['facebook.com', 'instagram.com', 'facebookmail.com', 'meta.com', 'fb.com', 'metamail.com'],
     show: ['facebook.com', 'instagram.com'],
     fake: 'facebook-helpdesk.com',
     words: ['facebook', 'instagram', 'messenger'],
@@ -486,6 +492,9 @@ export const OTHER_OFFICIAL: { name: string; sites: string[] }[] = [
   { name: 'Deutsche Bank', sites: ['deutschebank.be'] },
   { name: 'MeDirect', sites: ['medirect.be'] },
   { name: 'Bank Van Breda', sites: ['bankvanbreda.be'] },
+  // On the banks' own pages, 26 December 2026.
+  { name: 'CPH', sites: ['cph.be'] },
+  { name: 'Europabank', sites: ['europabank.be'] },
   { name: 'de federale overheid', sites: ['belgium.be', 'fgov.be', 'fed.be'] },
 ];
 
