@@ -32,7 +32,8 @@ OURS = """Inloggen en beveiliging|Wachtwoord en beveiliging|Wijzig wachtwoord|Tw
 OURS_SET = set(OURS)
 # English words that are only part of a text, or that need their context
 PART = ['transfer or reset', 'fingerprint', 'iphone storage', 'sign in with apple', 'using apple account', 'icloud backup', 'back up this', 'turn passcode', 'set up face id', 'sharing my location', 'autofill & passwords',
-        'unknown caller', 'hide photo', 'hide ', 'shared albums', 'legacy contact', 'trusted phone', 'add to home screen', 'strong password', 'device management', 'recovery contact']
+        'unknown caller', 'hide photo', 'hide ', 'shared albums', 'legacy contact', 'trusted phone', 'add to home screen', 'strong password', 'device management', 'recovery contact',
+        'back up now', 'last backup', 'last successful backup', 'last back up', 'sign in requested', 'sign-in requested', 'signin requested', 'sign in to a', 'trying to sign in', 'add a finger', 'add finger', 'use strong', 'erase all content', 'manage filter', 'show preview']
 # Files to show completely
 WHOLE = ['IntelligentCallScreeningSettingsBundle.bundle']
 
@@ -73,6 +74,10 @@ for base, dirs, files in os.walk(root):
 print('@@ FILES', len(jobs), flush=True)
 
 found, exact, parts, whole, belgian, tables = {}, {}, {}, {}, {}, {}
+single = {}
+def exactly(*names):
+    """Every Dutch word that Apple uses for exactly this English text."""
+    return [(v, d, w) for n in names for (v, d), w in sorted(single.items(), key=lambda x: -len(x[1])) if v == n]
 with concurrent.futures.ThreadPoolExecutor(8) as pool:
     for n, rows in enumerate(pool.map(pairs, jobs)):
         for kind in {r[0] for r in rows}: tables[kind] = tables.get(kind, 0) + 1
@@ -80,6 +85,7 @@ with concurrent.futures.ThreadPoolExecutor(8) as pool:
             low = v.lower()
             if kind != 'nl': belgian.setdefault(v, set()).add(d)
             if low in WANT_LOW: found.setdefault(WANT_LOW[low], {}).setdefault(d, set()).add(where)
+            if len(v) < 20: single.setdefault((v, d), set()).add(where)
             if d in OURS_SET: exact.setdefault(d, set()).add(v)
             for q in PART:
                 if q in low: parts.setdefault(q, {}).setdefault((v, d), set()).add(where)
@@ -90,6 +96,7 @@ for k, ours in WANT.items():
     ok = 'same' if ours in hits else ('NONE' if not hits else 'DIFFERENT' if ours else 'info')
     print(f'@@ WORD {ok} | {k} | ours: {ours} | Apple: ' + ' ; '.join(f'{nl} ({len(w)}x, {sorted(w)[0].split("/")[-3 if "lproj" in sorted(w)[0] else -2]})' for nl, w in sorted(hits.items(), key=lambda x: -len(x[1]))[:4]))
 for d in OURS: print(f'@@ OURS {"yes" if d in exact else "NO "} | {d} | ' + ' ; '.join(sorted(exact.get(d, []))[:4]))
+for v, d, w in exactly('Display', 'About', 'Collections', 'Filters', 'Manage', 'Backup', 'Show More', 'More', 'Share', 'Auto-Lock', 'Never', 'Unknown Senders'): print(f'@@ EXACT {v} = {d} | {len(w)}x {sorted(w)[0][-110:]}')
 for q, pairs in parts.items():
     for (v, d), w in sorted(pairs.items(), key=lambda x: -len(x[1]))[:14]: print(f'@@ PART {q} | {v} = {d} | {len(w)}x {sorted(w)[0][-110:]}')
 for (v, d) in whole: print(f'@@ WHOLE {v} = {d}')
