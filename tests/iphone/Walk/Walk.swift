@@ -205,9 +205,12 @@ final class Walk: XCTestCase {
         let button = app.buttons["Afdrukken"].firstMatch
         for _ in 0..<4 where !button.isHittable { app.swipeUp(); sleep(1) }
         say("AFDRUKKEN knop: \(button.exists), te tikken: \(button.isHittable)")
+        // Our own page has words like "printer" too, so only what is new on the screen counts.
+        let before = words(app)
         if button.exists { button.tap() }
-        say("AFDRUKKEN venster van Apple: \(wait(app, ["Printer", "Geen printer", "Aantal", "Exemplaren", "Druk af"], seconds: 20))")
-        say("AFDRUKKEN gelezen: \(words(app).filter { ["printer", "druk af", "aantal", "exempla", "opties", "annuleer", "papier"].contains(where: $0.lowercased().contains) }.joined(separator: " · "))")
+        var new: [String] = []
+        for _ in 0..<20 where new.count < 3 { sleep(1); new = words(app).filter { !before.contains($0) } }
+        say("AFDRUKKEN nieuw op het scherm | \(new.joined(separator: " · "))")
         front("afdrukken", ["com.apple.mobilesafari", "com.apple.springboard", "com.apple.PrintKit.Print-Center"])
     }
 
@@ -216,11 +219,10 @@ final class Walk: XCTestCase {
         // The button comes after the eight questions.
         page("#/controle/1", app, expect: ["Vraag 1 van 8"])
         for n in 1...8 {
-            let yes = app.buttons["Ja"].firstMatch
-            for _ in 0..<5 where !yes.isHittable { app.swipeUp(); usleep(600_000) }
-            guard yes.exists else { say("CONTROLE vraag \(n): geen Ja"); break }
-            yes.tap()
-            sleep(1)
+            // An answer is a button that can be on or off, which the iPhone calls a switch.
+            var hit = press(app, ["Ja"])
+            for _ in 0..<5 where hit == nil { app.swipeUp(); sleep(1); hit = press(app, ["Ja"]) }
+            guard hit != nil else { say("CONTROLE vraag \(n): geen Ja"); break }
         }
         say("CONTROLE klaar: \(wait(app, ["Alles is nagekeken", "Controle klaar"]))")
         var hit = press(app, ["Zet in mijn agenda"])
@@ -235,12 +237,9 @@ final class Walk: XCTestCase {
     func test9Photos() {
         let app = open("com.apple.mobileslideshow")
         pastWelcome(app, "fotos")
-        say("VERZAMELINGEN getikt: \(press(app, ["Verzamelingen"]) ?? "NIET GEVONDEN")")
-        say("VERZAMELINGEN | \(all(app, scrolls: 10).joined(separator: " · "))")
-        _ = press(app, ["Bibliotheek"])
-        sleep(2)
         dump(app, "fotos bibliotheek")
-        let photo = app.images.allElementsBoundByIndex.first { $0.isHittable && $0.frame.width > 40 && $0.frame.width < 300 }
+        let small: (XCUIElement) -> Bool = { $0.isHittable && $0.frame.width > 40 && $0.frame.width < 300 && $0.frame.minY > 100 }
+        let photo = app.images.allElementsBoundByIndex.first(where: small) ?? app.cells.allElementsBoundByIndex.first(where: small)
         say("FOTO geopend: \(photo != nil)")
         photo?.tap()
         sleep(3)
@@ -248,6 +247,10 @@ final class Walk: XCTestCase {
         say("MEER getikt: \(press(app, ["Meer", "More", "ellipsis"]) ?? "NIET GEVONDEN")")
         sleep(2)
         dump(app, "foto meer")
+        let again = open("com.apple.mobileslideshow")
+        say("VERZAMELINGEN getikt: \(press(again, ["Verzamelingen"]) ?? "NIET GEVONDEN")")
+        say("VERZAMELINGEN | \(all(again, scrolls: 10).joined(separator: " · "))")
+        _ = press(again, ["Ga door"])
     }
 
     func testAMessages() {
@@ -341,12 +344,13 @@ final class Walk: XCTestCase {
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         XCUIDevice.shared.press(.home)
         sleep(4)
-        for _ in 0..<3 where !home.icons["Huisbewaarder"].firstMatch.exists { home.swipeLeft(); sleep(2) }
+        // The icon can be on the next page: it exists there, but can't be tapped yet.
+        for _ in 0..<3 where !home.icons["Huisbewaarder"].firstMatch.isHittable { home.swipeLeft(); sleep(2) }
         dump(home, "beginscherm")
         say("BEGINSCHERM | \(home.icons.allElementsBoundByIndex.map { $0.label }.joined(separator: " · "))")
         let icon = home.icons["Huisbewaarder"].firstMatch
         say("ICOON Huisbewaarder: \(icon.exists)")
-        if icon.exists {
+        if icon.exists, icon.isHittable {
             icon.tap()
             sleep(4)
             let own = XCUIApplication(bundleIdentifier: "com.apple.webapp")
