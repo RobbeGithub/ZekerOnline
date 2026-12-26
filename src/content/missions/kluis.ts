@@ -95,7 +95,7 @@ export const bankLimieten: Mission = {
   minutes: 10,
   why: [
     'Een limiet is het bedrag dat er per dag of per week van uw rekening kan gaan. Hoe lager, hoe minder een oplichter kan wegnemen.',
-    'Belgische banken zetten de standaardlimieten nu lager, en laten u wachten als u ze verhoogt. Die wachttijd beschermt u.',
+    'Belgische banken verlagen de standaardlimiet voor overschrijvingen, en laten u een paar uur wachten als u ze verhoogt. Die wachttijd beschermt u.',
   ],
   changes: [
     'Grote betalingen blijven mogelijk: u verhoogt de limiet even, en zet ze daarna terug.',
@@ -114,9 +114,9 @@ export const bankLimieten: Mission = {
     {
       title: 'Kies wat u echt nodig hebt',
       blocks: [
-        { type: 'p', text: 'Hoeveel betaalt u gewoonlijk per week? Denk aan huur, boodschappen en rekeningen. Kies een limiet net daarboven.' },
+        { type: 'p', text: 'Kijk eerst of de limiet per dag of per week geldt. Hoeveel betaalt u in die tijd hoogstens? Denk aan huur, boodschappen en rekeningen. Kies een limiet net daarboven.' },
         { type: 'p', text: 'Een limiet verlagen gaat meestal meteen. Uw bankapp vraagt dan uw code of vinger: dat is normaal.' },
-        { type: 'tip', text: 'Een wachttijd als u de limiet verhoogt, is een bescherming. Zo hebt u tijd om na te denken.' },
+        { type: 'tip', text: 'Verhoogt u later de limiet voor overschrijvingen? Dan geldt ze bij veel banken pas na minstens 4 uur. Dat is een bescherming: een oplichter kan zo niet meteen meer geld wegnemen.' },
         { type: 'ok', text: 'uw nieuwe limieten in de app staan.' },
       ],
     },
@@ -124,15 +124,15 @@ export const bankLimieten: Mission = {
       title: 'Stel uw kaart in',
       blocks: [
         { type: 'p', text: 'Zoek in uw bankapp naar de instellingen van uw kaart. Zet uit wat u niet gebruikt:' },
-        { type: 'list', items: ['betalen in het buitenland, als u niet reist', 'online betalen, als u nooit online koopt', 'een lagere limiet voor contactloos betalen'] },
+        { type: 'list', items: ['betalen in het buitenland, als u niet reist', 'online betalen, als u nooit online koopt', 'contactloos betalen, als u dat niet wilt'] },
       ],
     },
     {
       title: 'Zoek waar u uw kaart blokkeert',
       blocks: [
         { type: 'p', text: 'U blokkeert nu niets. U zoekt alleen op waar het kan, zodat u het in een noodgeval meteen vindt.' },
-        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op uw kaart (of op ‘Kaarten’)', 'Zoek ‘Blokkeren’, ‘Kaart tijdelijk vergrendelen’ of ‘Card Stop’'] },
-        { type: 'tip', text: 'Kan uw kaart ‘tijdelijk vergrendeld’ worden? Dan mag u het eens proberen en meteen weer ontgrendelen. Zo weet u hoe het werkt. ‘Definitief blokkeren’ probeert u niet: dan krijgt u een nieuwe kaart.' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op uw kaart (of op ‘Kaarten’)', 'Zoek ‘Blokkeren’, ‘Kaart tijdelijk blokkeren’ of ‘Card Stop’'] },
+        { type: 'tip', text: 'Kunt u uw kaart ‘tijdelijk blokkeren’? Dan mag u dat eens proberen, en ze meteen weer aanzetten. Zo weet u hoe het werkt. Definitief blokkeren, vervangen of ‘Card Stop’ probeert u niet: dan hebt u een nieuwe kaart nodig.' },
         { type: 'p', text: 'Vindt u het niet? Vraag het aan uw bank (in het kantoor of aan de klantendienst), in een digibank (bel 1700) of aan iemand die u vertrouwt.' },
       ],
     },
@@ -146,7 +146,7 @@ export const bankLimieten: Mission = {
     },
   ],
   doneTitle: 'Uw limieten beschermen u',
-  doneText: ['Moet u eens een groot bedrag betalen? Verhoog de limiet zelf, in uw bankapp, en zet ze daarna terug.'],
+  doneText: ['Moet u eens een groot bedrag betalen? Verhoog de limiet zelf, in uw bankapp, en doe dat een dag vooraf. Zet ze daarna terug.'],
   checkedOn: null,
 };
 

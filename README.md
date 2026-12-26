@@ -6,6 +6,17 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.27
+
+The six missions that had no source yet are checked against official pages (26 December 2026), and corrected:
+
+- **"Uw wifi thuis"**: the apps of Proximus, Telenet, Scarlet and Orange have their current names and menus. The password on the sticker is only good enough from 12 characters on; it was called "lang en willekeurig" for every modem. The rule "older than 7 years" is gone, because no source has it.
+- **"Slimme toestellen in huis"**: a security camera that films your front door, drive or garden must be declared in Belgium, with a link to aangiftecamera.be and the two exceptions. New: what to do when you think someone is watching.
+- **"Verlaag uw limieten"**: a higher limit for transfers often starts only after at least 4 hours, so raise it a day before a large payment. Look first whether your limit is per day or per week. "Tijdelijk blokkeren" is the word that banks use.
+- **"Stel Facebook goed in"**: "Aanmeldingswaarschuwingen", "Waar je bent aangemeld", "Afmelden", and the way to the objection against AI training.
+- **"Wat deelt u beter niet?"** and **"Maak een vaste plek voor uw reservesleutels"**: confirmed, with small additions.
+- Every mission now names at least one source. What is still open is shown in the app, as before.
+
 ## What's new in 0.26.1
 
 Corrections found on a real phone (OnePlus), the day after 0.26:

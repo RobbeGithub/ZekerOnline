@@ -112,7 +112,7 @@ export const herstel: Mission = {
       title: 'Kies één vaste plek thuis',
       blocks: [
         { type: 'p', text: 'Steek het boekje in een envelop. Schrijf erop: Noodkit. Leg de envelop bij uw andere belangrijke papieren, en bij uw papieren noodkaart.' },
-        { type: 'warn', text: 'Niet in uw portefeuille, uw handtas of uw auto. Daar kan het samen met uw gsm gestolen worden.' },
+        { type: 'warn', text: 'Niet in uw portefeuille, uw handtas of uw auto: daar kan het samen met uw gsm gestolen worden. En niet naast uw computer.' },
         { type: 'ok', text: 'het boekje in de envelop zit, en u weet waar de envelop ligt.' },
       ],
     },

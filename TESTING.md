@@ -100,6 +100,18 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## The six checked missions (version 0.27)
+
+The checklists for one hour with a borrowed iPhone and one hour with a borrowed Samsung are in the doc "Phone checks: iPhone and Samsung" (claude.ai, link in the project log).
+
+- [ ] Wifi: does the menu in the app of your own provider match? Is there a guest network, and what is it called?
+- [ ] Facebook, in Dutch: Instellingen › Accountcentrum › Wachtwoord en beveiliging › "Aanmeldingswaarschuwingen" and "Waar je bent aangemeld". Does everyone still have "Accountcentrum"?
+- [ ] Facebook: where are the "Herstelcodes" now? (The app says Tweestapsverificatie › Aanvullende methoden › Herstelcodes › Codes ophalen; not confirmed)
+- [ ] Facebook: Instellingen › Privacycentrum › the words "bezwaar te maken"
+- [ ] Facebook: your profile › the three dots › "Weergeven als" (only older guides found)
+- [ ] Your bank app: is it "Kaart tijdelijk blokkeren"? How long do you wait after raising a limit?
+- [ ] The text about cameras: is it clear who has to declare and who doesn't?
+
 ## The introduction (version 0.26)
 
 You only see it by itself on a phone that never opened the app. To look again: Menu, "Hoe werkt De Huisbewaarder?", "Bekijk de kennismaking opnieuw".

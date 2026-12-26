@@ -22,7 +22,7 @@ export const facebook: Mission = {
     {
       title: 'Open de instellingen',
       blocks: [
-        { type: 'path', items: ['Open de Facebook-app', 'Tik op ☰ (drie streepjes) of op uw foto: rechtsboven of rechtsonder', 'Tandwiel, of ‘Instellingen en privacy’', 'Instellingen'] },
+        { type: 'path', items: ['Open de Facebook-app', 'Tik op de drie streepjes ☰ (iPhone: rechtsonder, Android: rechtsboven)', 'Instellingen en privacy (soms: een tandwiel)', 'Instellingen'] },
         { type: 'p', text: 'Facebook verandert vaak zijn menu’s. Vindt u een knop niet? Tik op het vergrootglas bovenaan de instellingen en typ de naam die hier staat.' },
       ],
     },
@@ -42,7 +42,8 @@ export const facebook: Mission = {
     {
       title: 'Zet het tweede slot aan',
       blocks: [
-        { type: 'path', items: ['Instellingen', 'Accountcentrum', 'Wachtwoord en beveiliging', 'Tweestapsverificatie', 'Tik op uw Facebook-account'] },
+        { type: 'path', items: ['Instellingen', 'Accountcentrum (soms: ‘Meer bekijken in Accountcentrum’)', 'Wachtwoord en beveiliging', 'Tweestapsverificatie', 'Tik op uw Facebook-account'] },
+        { type: 'p', text: 'Ziet u ‘Accountcentrum’ niet? Kies dan meteen ‘Wachtwoord en beveiliging’.' },
         { type: 'p', text: 'Facebook vraagt eerst uw wachtwoord. Dat is in orde: u hebt het menu zelf geopend.' },
         { type: 'p', text: 'Kies hoe u wilt bevestigen. Het eenvoudigst is ‘Sms of WhatsApp’: Facebook stuurt dan een code naar uw gsm als iemand op een nieuw toestel inlogt. Gebruikt u al Microsoft Authenticator of Google Authenticator? Kies dan ‘Authenticatie-app’.' },
         { type: 'p', text: 'Facebook stuurt meteen een code om te testen. Typ die zelf in, op dit scherm.' },
@@ -55,8 +56,8 @@ export const facebook: Mission = {
     {
       title: 'Krijg een melding bij een nieuwe aanmelding',
       blocks: [
-        { type: 'path', items: ['Accountcentrum', 'Wachtwoord en beveiliging', 'Inlogmeldingen', 'Tik op uw account', 'Meldingen en e-mail: aan'] },
-        { type: 'p', text: 'Kijk daarna ook bij ‘Waar je bent ingelogd’ (in hetzelfde menu). Kent u een toestel niet? Tik erop en kies ‘Uitloggen’.' },
+        { type: 'path', items: ['Accountcentrum', 'Wachtwoord en beveiliging', 'Aanmeldingswaarschuwingen', 'Tik op uw account', 'Zet de meldingen en e-mail aan'] },
+        { type: 'p', text: 'Kijk daarna ook bij ‘Waar je bent aangemeld’ (in hetzelfde menu). Kent u een toestel niet? Tik erop en kies ‘Afmelden’.' },
         { type: 'tip', text: 'Krijgt u ooit zo’n melding terwijl u het niet zelf was? Verander dan meteen uw wachtwoord, via de app zelf.' },
       ],
     },
@@ -64,8 +65,9 @@ export const facebook: Mission = {
       title: 'Bezwaar tegen AI-training (niet verplicht)',
       blocks: [
         { type: 'p', text: 'Meta, het bedrijf achter Facebook, gebruikt openbare berichten en foto’s van volwassenen in de EU om zijn AI te trainen. U mag daartegen bezwaar maken. Hebt u in de privacycontrole alles op ‘Vrienden’ gezet? Dan is er al veel minder openbaar.' },
-        { type: 'path', items: ['Instellingen', 'Privacycentrum', 'Zoek: AI bij Meta', 'Bezwaar maken'] },
-        { type: 'p', text: 'Vul het formulier in. U hoeft geen reden te geven. U krijgt een mail als het verwerkt is.' },
+        { type: 'path', items: ['Instellingen', 'Privacycentrum', 'Tik in de tekst op ‘bezwaar te maken’'] },
+        { type: 'p', text: 'Vindt u die woorden niet? Zoek in het Privacycentrum naar ‘AI’.' },
+        { type: 'p', text: 'Vul uw e-mailadres in en verstuur het formulier. Een reden hoeft niet. Is uw Instagram aan uw Facebook gekoppeld? Dan geldt het voor beide.' },
         { type: 'tip', text: 'Een bezwaar geldt voor de toekomst. Wat al gebruikt is, blijft gebruikt. Wilt u dit niet? Sla de stap over.' },
       ],
     },
@@ -142,7 +144,7 @@ export const socialeMedia: Mission = {
       title: 'AI-training uitzetten (niet verplicht)',
       blocks: [{ type: 'p', text: 'Sommige diensten gebruiken uw berichten om hun AI te trainen. U mag dat weigeren. Wilt u dit niet? Sla de stap over.' }],
       byChoice: {
-        instagram: [{ type: 'p', text: 'Instagram is van Meta, net als Facebook. U maakt bezwaar via het Privacycentrum: ☰ › Privacycentrum › zoek ‘AI bij Meta’ › Bezwaar maken. Zit uw account in hetzelfde Accountcentrum als Facebook? Dan geldt één bezwaar voor beide.' }],
+        instagram: [{ type: 'p', text: 'Instagram is van Meta, net als Facebook. U maakt bezwaar via het Privacycentrum: ☰ › Privacycentrum › tik in de tekst op ‘bezwaar te maken’. Vindt u die woorden niet? Zoek er naar ‘AI’. Zit uw account in hetzelfde Accountcentrum als Facebook? Dan geldt één bezwaar voor beide.' }],
         tiktok: [{ type: 'p', text: 'TikTok heeft hier geen aparte schakelaar voor. Uw account privé zetten, zoals in de eerste stap, helpt het meest.' }],
         linkedin: [
           { type: 'path', drawn: { app: 'LinkedIn' }, items: ['Instellingen', 'Gegevensprivacy', 'Gegevens voor verbetering van generatieve AI: uit'] },
@@ -229,7 +231,7 @@ export const delen: Mission = {
             'Uw volledige geboortedatum samen met uw adres.',
             '‘Twee weken op reis!’ terwijl u nog weg bent. Deel uw foto’s liever als u terug bent.',
             'Foto’s waarop sleutels, tickets, een huisnummer, een nummerplaat of een bankkaart staan.',
-            'Foto’s of de school van uw kleinkinderen, zonder toestemming van hun ouders.',
+            'Foto’s of de school van uw kleinkinderen, zonder toestemming van hun ouders. Vraag het ook aan het kind zelf.',
           ],
         },
       ],
@@ -251,7 +253,7 @@ export const delen: Mission = {
       title: 'Kijk wat vreemden van u zien',
       blocks: [
         { type: 'p', text: 'Op Facebook kunt u uw profiel bekijken zoals een vreemde het ziet:' },
-        { type: 'path', items: ['Facebook', 'Tik op uw foto (uw profiel)', '··· naast ‘Profiel bewerken’', 'Weergeven als'] },
+        { type: 'path', items: ['Open de Facebook-app', 'Tik op uw foto (uw profiel)', 'Tik op de drie puntjes ··· (bij ‘Profiel bewerken’)', 'Weergeven als'] },
         { type: 'p', text: 'Ziet een vreemde uw geboortedatum, telefoonnummer, adres of familie? Doe dan de privacycontrole in de opdracht ‘Stel Facebook goed in’.' },
         { type: 'ok', text: 'een vreemde alleen uw naam en profielfoto ziet.' },
       ],

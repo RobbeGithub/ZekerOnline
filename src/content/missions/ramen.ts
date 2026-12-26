@@ -448,16 +448,25 @@ export const wifi: Mission = {
       blocks: [
         { type: 'p', text: 'Kreeg u de modem van uw provider, zoals Proximus, Telenet, Orange, Scarlet of DIGI? Dan doet die meestal zelf de updates. U hoeft niets te doen.' },
         { type: 'p', text: 'Kocht u zelf een router, bijvoorbeeld een extra toestel voor betere wifi? Kijk in de app van de router of hij zichzelf bijwerkt. Zoek naar ‘firmware’ of ‘update’.' },
-        { type: 'tip', text: 'Is uw eigen router meer dan 7 jaar oud? Dan krijgt hij waarschijnlijk geen updates meer. Vervang hem, of vraag uw provider om een recente modem.' },
+        { type: 'tip', text: 'Krijgt uw eigen router geen updates meer? Vervang hem dan, of vraag uw provider om een recente modem.' },
       ],
     },
     {
       title: 'Is uw wifi-wachtwoord sterk?',
       blocks: [
-        { type: 'p', text: 'Het wachtwoord op de sticker van de modem is meestal goed: lang en willekeurig. Hebt u dat nooit veranderd? Dan is het in orde. Ga naar de volgende stap.' },
-        { type: 'p', text: 'Koos u ooit zelf een kort of makkelijk wachtwoord, zoals uw straatnaam? Of kennen veel mensen het? Verander het dan in de app of op de website van uw provider.' },
-        { type: 'path', items: ['Open de app van uw provider (Proximus: MyProximus, Telenet: Telenet-app, Orange: My Orange)', 'Zoek ‘Wifi’, ‘Thuisnetwerk’ of ‘Modem’', 'Wifi-wachtwoord wijzigen'] },
-        { type: 'warn', text: 'Na het veranderen zijn al uw toestellen thuis even zonder wifi. Doe het dus als u tijd hebt. Schrijf het nieuwe wachtwoord in uw boekje, en geef het in op elk toestel.' },
+        { type: 'p', text: 'Het wachtwoord op de sticker van uw modem is willekeurig, en dus moeilijk te raden. Hebt u het nooit veranderd, en heeft het minstens 12 tekens? Dan is het in orde. Ga naar de volgende stap.' },
+        { type: 'p', text: 'Is het korter? Koos u ooit zelf een makkelijk wachtwoord, zoals uw straatnaam? Of kennen veel mensen het? Verander het dan in de app van uw provider. Neem minstens 12 tekens.' },
+        {
+          type: 'list',
+          items: [
+            'Proximus, in de Proximus-app: Internet › Mijn wifi beheren. Neem hoogstens 15 tekens.',
+            'Telenet, in de app MyTelenet: Wifi-netwerk › Beheren › Netwerkinstellingen.',
+            'Scarlet, in de app MyScarlet: Producten › wifi-netwerk.',
+            'Orange: in de app My Livebox Cable.',
+            'Een andere provider? Zoek in de app naar ‘Wifi’ of ‘Modem’. Vindt u het niet? Vraag het aan de klantendienst van uw provider.',
+          ],
+        },
+        { type: 'warn', text: 'Na het veranderen zijn al uw toestellen thuis even zonder wifi, ook uw tv, uw printer en uw wifi-versterkers. Doe het dus als u tijd hebt. Schrijf het nieuwe wachtwoord in uw boekje, en geef het in op elk toestel.' },
         { type: 'ok', text: 'uw gsm weer verbonden is met de wifi, met het nieuwe wachtwoord.' },
       ],
     },
@@ -465,7 +474,7 @@ export const wifi: Mission = {
       title: 'Een gastnetwerk voor bezoek',
       blocks: [
         { type: 'p', text: 'Veel modems hebben een apart wifi-netwerk voor gasten. Geef bezoekers dat wachtwoord, niet uw eigen. Zo kunnen hun toestellen niet bij die van u.' },
-        { type: 'p', text: 'U zet het aan in dezelfde app van uw provider. Zoek naar ‘Gastnetwerk’ of ‘Wifi voor gasten’.' },
+        { type: 'p', text: 'Zoek in de app van uw provider naar ‘Gastnetwerk’ of ‘Wifi voor gasten’. Niet elke modem heeft het. Vindt u het niet? Geef uw wachtwoord dan alleen aan mensen die u vertrouwt.' },
         { type: 'tip', text: 'Ook slimme toestellen, zoals een tv of camera, kunnen op het gastnetwerk. Dan kunnen ze niet bij uw gsm of computer.' },
       ],
     },
@@ -473,13 +482,13 @@ export const wifi: Mission = {
       title: 'Wifi buitenshuis',
       blocks: [
         { type: 'p', text: 'Op café, in het station of in een hotel: kies alleen het netwerk met de naam die het personeel u geeft. Oplichters maken soms een netwerk met een gelijkaardige naam.' },
-        { type: 'p', text: 'Opent er bij het verbinden een pagina die om uw e-mailadres, uw wachtwoord of uw bankkaart vraagt? Vul niets in en verbreek de verbinding.' },
+        { type: 'p', text: 'Opent er bij het verbinden een pagina die vraagt om het wachtwoord van uw e-mail, of om uw bankkaart? Vul niets in en verbreek de verbinding.' },
         { type: 'tip', text: 'Bankzaken onderweg? Zet de wifi even uit en gebruik uw mobiele data. Dat is veiliger.' },
       ],
     },
   ],
   doneTitle: 'Uw wifi is in orde',
-  doneText: ['Geef uw wifi-wachtwoord alleen aan wie bij u woont. Voor bezoek is er het gastnetwerk.'],
+  doneText: ['Geef uw wifi-wachtwoord niet aan iedereen. Voor bezoek is er het gastnetwerk, als uw modem dat heeft.'],
   checkedOn: null,
 };
 
@@ -506,7 +515,7 @@ export const slimmeToestellen: Mission = {
       title: 'Zet de updates aan',
       blocks: [
         { type: 'p', text: 'Open de app van het toestel op uw gsm. Tik op het toestel, en zoek naar ‘Instellingen’ en dan ‘Firmware’, ‘Software-update’ of ‘Apparaat bijwerken’.' },
-        { type: 'p', text: 'Staat er een update klaar? Installeer ze. Is er een schakelaar ‘Automatisch bijwerken’? Zet die aan.' },
+        { type: 'p', text: 'Staat er een update klaar? Installeer ze. Is er een schakelaar ‘Automatisch bijwerken’? Zet die aan. Is die er niet? Kijk dan zelf af en toe, bijvoorbeeld elke maand.' },
         { type: 'p', text: 'Een slimme tv: kijk in het menu van de tv bij Instellingen › Ondersteuning of Systeem › Software-update.' },
         { type: 'ok', text: 'het toestel zegt dat het up-to-date is.' },
       ],
@@ -515,7 +524,7 @@ export const slimmeToestellen: Mission = {
       title: 'Een eigen wachtwoord',
       blocks: [
         { type: 'p', text: 'Uw camera of deurbel is gekoppeld aan een account in de app, met een e-mailadres en wachtwoord. Wie dat account heeft, ziet uw beelden.' },
-        { type: 'list', items: ['Gebruikt het account hetzelfde wachtwoord als uw e-mail of andere websites? Verander het, in de app bij ‘Account’ of ‘Profiel’.', 'Is er een tweede slot (‘tweestapsverificatie’)? Zet het aan, net zoals bij uw e-mail.', 'Staat er op het toestel zelf nog het wachtwoord uit de doos, zoals ‘admin’ of ‘1234’? Verander het.'] },
+        { type: 'list', items: ['Gebruikt het account hetzelfde wachtwoord als uw e-mail of andere websites? Verander het, in de app bij ‘Account’ of ‘Profiel’.', 'Is er een tweede slot (‘tweestapsverificatie’)? Zet het aan, net zoals bij uw e-mail.', 'Staat er op het toestel zelf nog het wachtwoord uit de doos, zoals ‘admin’ of ‘1234’? Verander het. Neem een lang wachtwoord, en voor elk toestel een ander.'] },
         { type: 'p', text: 'Schrijf het nieuwe wachtwoord meteen in uw wachtwoordboekje.' },
       ],
     },
@@ -523,13 +532,16 @@ export const slimmeToestellen: Mission = {
       title: 'Camera’s: wie kijkt mee?',
       blocks: [
         { type: 'p', text: 'Zoek in de app naar ‘Delen’, ‘Gebruikers’ of ‘Gedeelde toegang’. U ziet wie uw beelden kan bekijken. Verwijder wie er niet meer bij hoort, bijvoorbeeld een ex-partner of een vroegere installateur.' },
-        { type: 'tip', text: 'Richt camera’s binnen niet op de slaapkamer of badkamer. En een camera die naar buiten kijkt, filmt best niet de straat of de tuin van de buren: dat mag in België niet zomaar.' },
+        { type: 'tip', text: 'Richt camera’s binnen niet op de slaapkamer of badkamer.' },
+        { type: 'p', text: 'Filmt een bewakingscamera uw voordeur, oprit of tuin? Dan mag ze niet gericht zijn op de straat of op de buren. In België moet u zo’n camera ook aangeven, dat elk jaar bevestigen, een bordje hangen aan de ingang, en een register bijhouden. Hoe dat moet, leest u op besafe.be.' },
+        { type: 'link', label: 'Geef uw camera aan bij de overheid', href: 'https://www.aangiftecamera.be' },
+        { type: 'p', text: 'Een camera die alleen binnen in uw woning filmt, hoeft u niet aan te geven. Een deurbel ook niet, als ze alleen toont wie er aanbelt en geen beelden bewaart.' },
         { type: 'ok', text: 'alleen mensen die u kent, de beelden kunnen zien.' },
       ],
     },
   ],
   doneTitle: 'Uw slimme toestellen zijn nagekeken',
-  doneText: ['Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Koopt u een nieuw slim toestel? Zet bij de installatie meteen de updates aan en geef het account een eigen wachtwoord.'],
+  doneText: ['Denkt u dat er iemand meekijkt? Trek de stekker van het toestel uit, en verander het wachtwoord van uw account in de app.', 'Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Koopt u een nieuw slim toestel? Zet bij de installatie meteen de updates aan en geef het account een eigen wachtwoord.'],
   checkedOn: null,
 };
 
