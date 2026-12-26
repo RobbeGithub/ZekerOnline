@@ -14,7 +14,7 @@ import { isSettled, type AppState } from './storage';
 
 /** The steps that apply to this person's choice. */
 export function stepsFor(mission: Mission, choice: string | undefined): Step[] {
-  return mission.steps.filter((st) => !st.only || (choice !== undefined && st.only.includes(choice)));
+  return mission.steps.filter((st) => (!st.only || (choice !== undefined && st.only.includes(choice))) && !(choice !== undefined && st.notFor?.includes(choice)));
 }
 
 const PLATFORM_WORDS: Record<Platform, string> = { ios: 'iphone', android: 'android', other: 'computer' };

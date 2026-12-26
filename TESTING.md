@@ -102,6 +102,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Password apps and the Mac (version 0.28)
+
+- [ ] The list of tasks: does "Laat uw gsm uw wachtwoorden onthouden" come right before "Geef uw e-mail een eigen wachtwoord"?
+- [ ] "Laat uw gsm uw wachtwoorden onthouden": is the question clear, "Wat gebruikt u nu voor uw wachtwoorden?" And the button "Ik blijf mijn boekje gebruiken"?
+- [ ] Choose "Een aparte wachtwoordapp" and follow the six steps with a real app (Bitwarden, Keeper, 1Password…). Do you find the main password, the second lock and "Automatisch invullen"?
+- [ ] iPhone with such an app: Instellingen › Algemeen › 'Vul automatisch in' en wachtwoorden. Is there a list of apps under the switch?
+- [ ] "Geef uw e-mail een eigen wachtwoord", step 3, on Android: does the app Wachtwoorden offer to replace the old password? Is the website of the email easy to find in the list?
+- [ ] A Mac: Systeeminstellingen › Privacy en beveiliging › FileVault. Does it ask how to unlock the disk, or does it show a herstelsleutel by itself?
+
 ## The six checked missions (version 0.27)
 
 The checklists for a borrowed iPhone and a borrowed Samsung are in the doc "Phone checks: iPhone and Samsung" (claude.ai, link in the project log). Since 0.27.1 the iPhone list is much shorter: `tests/iphone/` checks the words.
@@ -379,8 +388,8 @@ Tick a box with the date when the mission works on that kind of phone. The first
 
 | # first run | Room | Mission (`id`) | Choices | Phone-specific steps | iPhone | Samsung | Other Android |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 6 | Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
-| 7 | Voordeur | Laat uw gsm uw wachtwoorden onthouden (`wachtwoorden`) |  | yes | | | |
+| 6 | Voordeur | Laat uw gsm uw wachtwoorden onthouden (`wachtwoorden`) | Mijn gsm of nog niets, Een aparte wachtwoordapp | yes | | | |
+| 7 | Voordeur | Geef uw e-mail een eigen wachtwoord (`email-wachtwoord`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 | 8 | Voordeur | Zet een tweede slot op uw e-mail (`email-slot`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres | yes | | | |
 |  | Voordeur | Kijk wie er in uw e-mail kan (`email-controle`) | Gmail, Outlook of Hotmail, iCloud, Een ander adres |  | | | |
 |  | Voordeur | Controleer uw Apple- of Google-account (`hoofdaccount`) |  | yes | | | |

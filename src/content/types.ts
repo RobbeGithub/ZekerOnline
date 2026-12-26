@@ -74,6 +74,8 @@ export interface Step {
   android?: Block[];
   /** Only show this step for these choices (see Mission.choose). */
   only?: string[];
+  /** Show this step for every choice except these, also while nothing is chosen yet (old links, a step begun before the question existed). */
+  notFor?: string[];
   /** Extra blocks per choice, shown after `blocks`. */
   byChoice?: Record<string, Block[]>;
 }

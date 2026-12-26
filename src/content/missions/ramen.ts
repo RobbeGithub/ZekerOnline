@@ -226,8 +226,8 @@ export const computer: Mission = {
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Algemeen', 'Software-update'] },
           { type: 'p', text: 'Installeer wat er klaarstaat. Klik daarna op het rondje met de ‘i’ naast ‘Automatische updates’ en zet alles aan.' },
-          { type: 'p', text: 'Staat er ‘Uw Mac is up-to-date’, maar is uw macOS al jaren oud? Dan krijgt uw Mac waarschijnlijk geen nieuwe versie meer. Hij is dan nog bruikbaar, maar doe uw bankzaken liever op uw gsm.' },
-          { type: 'ok', text: 'u ‘Uw Mac is up-to-date’ ziet en de automatische updates aanstaan.' },
+          { type: 'p', text: 'Staat er ‘Je Mac is up-to-date’, maar is uw macOS al jaren oud? Dan krijgt uw Mac waarschijnlijk geen nieuwe versie meer. Hij is dan nog bruikbaar, maar doe uw bankzaken liever op uw gsm.' },
+          { type: 'ok', text: 'u ‘Je Mac is up-to-date’ ziet en de automatische updates aanstaan.' },
         ],
       },
     },
@@ -244,7 +244,7 @@ export const computer: Mission = {
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Netwerk', 'Firewall'] },
           { type: 'p', text: 'Zet de firewall aan. Uw Mac vraagt misschien uw wachtwoord: dat is het wachtwoord waarmee u op uw Mac inlogt.' },
-          { type: 'ok', text: 'er ‘Firewall: aan’ staat.' },
+          { type: 'ok', text: 'de firewall aanstaat.' },
         ],
       },
     },
@@ -261,8 +261,8 @@ export const computer: Mission = {
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Privacy en beveiliging', 'Schuif naar FileVault'] },
-          { type: 'p', text: 'Zet FileVault aan. Uw Mac vraagt hoe u hem kunt ontgrendelen als u uw wachtwoord vergeet. Kies ‘Mijn iCloud-account toestaan’, of noteer de herstelsleutel in uw wachtwoordboekje.' },
-          { type: 'path', items: ['Systeeminstellingen', 'Vergrendelscherm', 'Vraag om wachtwoord na sluimerstand: onmiddellijk'] },
+          { type: 'p', text: 'Zet FileVault aan, als het nog uitstaat. Vraagt uw Mac hoe u uw schijf wilt ontgrendelen? Kies dan ‘Mijn schijf mag worden ontgrendeld door mijn iCloud-account’. Toont uw Mac een herstelsleutel? Schrijf die in uw wachtwoordboekje.' },
+          { type: 'path', items: ['Systeeminstellingen', 'Toegangsscherm', 'Vraag om wachtwoord na activering sluimerstand of uitschakelen scherm: Onmiddellijk'] },
         ],
       },
     },
@@ -407,7 +407,7 @@ export const browser: Mission = {
         safari: [
           { type: 'p', text: 'Op een iPhone:' },
           { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Safari', 'Meld frauduleuze websites: aan'] },
-          { type: 'p', text: 'Op een Mac: Safari › Instellingen › Beveiliging › Waarschuw bij bezoek aan frauduleuze website.' },
+          { type: 'p', text: 'Op een Mac: Safari › Instellingen › Beveiliging › Waarschuw bij bezoeken van frauduleuze website.' },
           { type: 'ok', text: 'de schakelaar aanstaat.' },
         ],
         andere: [{ type: 'p', text: 'Zoek in de instellingen naar ‘beveiliging’, ‘phishing’ of ‘misleidende websites’ en zet de waarschuwing aan.' }],
@@ -641,9 +641,9 @@ export const toestelWeg: Mission = {
           { type: 'ok', text: 'de computer opnieuw start en vraagt in welk land u woont, zoals bij een nieuwe computer.' },
         ],
         mac: [
-          { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Algemeen', 'Zet over of stel opnieuw in', 'Wis alle inhoud en instellingen'] },
+          { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Algemeen', 'Zet over of stel opnieuw in', 'Wis alle content en instellingen (oudere macOS: ‘Wis alle inhoud en instellingen’)'] },
           { type: 'p', text: 'De Wisassistent opent. Hij vraagt het wachtwoord van uw Mac, en misschien dat van uw Apple-account. Dat is in orde.' },
-          { type: 'p', text: 'Ziet u ‘Wis alle inhoud en instellingen’ niet? Dan is uw Mac waarschijnlijk van vóór 2018. Laat hem wissen in een computerwinkel, of vraag hulp in een digibank: bel gratis 1700.' },
+          { type: 'p', text: 'Ziet u die laatste keuze niet? Dan is uw Mac waarschijnlijk van vóór 2018. Laat hem wissen in een computerwinkel, of vraag hulp in een digibank: bel gratis 1700.' },
           { type: 'ok', text: 'er ‘Hallo’ op het scherm staat, zoals bij een nieuwe Mac.' },
         ],
       },

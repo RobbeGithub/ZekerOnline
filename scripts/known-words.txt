@@ -235,6 +235,7 @@ bewijst
 bewijzen
 bezig
 bezoek
+bezoeken
 bezoekers
 bezorger
 bezwaar
@@ -332,6 +333,7 @@ daarmee
 daarna
 daarnaast
 daarom
+daaronder
 daarop
 daarover
 daartegen
@@ -399,6 +401,7 @@ drie
 dringend
 druk
 drukke
+drukken
 drukt
 duidelijk
 duidelijke
@@ -435,6 +438,7 @@ elk
 elkaar
 elke
 en
+ene
 energieleverancier
 engels
 enkel
@@ -1406,6 +1410,7 @@ stort
 storten
 straat
 straatnaam
+straks
 streep
 streepjes
 stuk
@@ -1673,6 +1678,7 @@ vooral
 voorbeelden
 voordat
 voordeur
+voorgesteld
 voorgoed
 voorkeursservice
 voorkomen

@@ -24,7 +24,7 @@ const ALLOW = new Set(
   smartthings smartscreen myminfin tax-on-web my pension pop imap pin gba payconiq bancontact store play app-store
   whatsapp-groep whatsapp-gesprekken paypal-app iphone-opslag ai-trading ai-modellen facebook-account google-foto
   icloud.com gmail.com outlook.com mygov.be my.itsme.be haveibeenpwned.com bel-me-niet-meer.be bpost
-  defender pro one pass corporation llc pwned`.split(/\s+/).filter(Boolean),
+  defender pro one pass corporation llc pwned bitwarden keeper 1password`.split(/\s+/).filter(Boolean),
 );
 
 // Run from the project folder (npm run check:glossary).

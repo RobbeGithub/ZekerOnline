@@ -20,7 +20,7 @@ export interface MissionSource {
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
   'email-wachtwoord': { from: ['Google', 'Apple'], checked: '2026-12-24' },
-  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate'], checked: '2026-12-24' },
+  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate', 'Bitwarden', 'Keeper', '1Password'], checked: '2026-12-26' },
   'email-slot': { from: ['Google', 'Apple'], checked: '2026-12-24' },
   'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
@@ -31,7 +31,7 @@ export const SOURCES: Record<string, MissionSource> = {
   schermslot: { from: ['Google', 'iCulture', 'iCreate'], checked: '2026-12-24' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-23' },
-  computer: { from: ['Microsoft'], checked: '2026-12-21' },
+  computer: { from: ['Microsoft', 'Apple'], checked: '2026-12-21' },
   browser: { from: ['Apple', 'Safeonweb'], checked: '2026-12-23' },
   wifi: { from: ['Safeonweb', 'Proximus', 'CallMePower'], checked: '2026-12-26' },
   'slimme-toestellen': { from: ['Safeonweb', 'Besafe (de federale overheid)'], checked: '2026-12-26' },

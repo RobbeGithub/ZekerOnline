@@ -2,7 +2,7 @@ import type { Room } from './types';
 
 export const ROOMS: Room[] = [
   { id: 'voordeur', name: 'Voordeur', about: 'E-mail, gsm-nummer en uw hoofdaccount',
-    why: 'De voordeur is uw e-mail: wie daar binnenraakt, raakt bijna overal binnen. Hier krijgt uw e-mail een eigen wachtwoord en een tweede slot. U beschermt ook uw gsm-nummer.',
+    why: 'De voordeur is uw e-mail: wie daar binnenraakt, raakt bijna overal binnen. Hier kiest u een goede plek voor uw wachtwoorden, en krijgt uw e-mail een eigen wachtwoord en een tweede slot. U beschermt ook uw gsm-nummer.',
     icon: 'door' },
   { id: 'ramen', name: 'Ramen', about: 'Gsm, tablet, computer',
     why: 'Uw gsm, uw computer en uw wifi zijn de ramen van uw huis. Hier doet u ze goed dicht: met een slot, met de nieuwste updates, en zonder apps die u niet kent.',

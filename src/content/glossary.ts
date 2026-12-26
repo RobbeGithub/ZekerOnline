@@ -93,7 +93,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'digibank', term: 'Digibank', match: ['digibank', 'digibanken'], text: 'Een plek in uw buurt waar u gratis hulp krijgt met uw gsm of computer. Bel 1700 om er een te vinden.' },
   { id: 'fsma', term: 'FSMA', match: ['fsma'], text: 'De Belgische toezichthouder op beleggingen. Op haar website staat een lijst met waarschuwingen voor valse beleggingsbedrijven.', topic: 'beleggen' },
   { id: 'crypto', term: 'Crypto', match: ['crypto', 'bitcoin', 'cryptomunt'], text: 'Digitaal geld, zoals bitcoin, buiten de gewone banken. De waarde gaat sterk op en neer, en oplichters gebruiken het graag.', topic: 'beleggen' },
-  { id: 'herstelzin', term: 'Herstelzin', match: ['herstelzin'], text: 'Een reeks van 12 of 24 woorden die toegang geeft tot crypto. Wie die woorden heeft, heeft het geld.', topic: 'beleggen' },
+  { id: 'herstelzin', term: 'Herstelzin', match: ['herstelzin'], text: 'Een reeks van 12 of 24 woorden om binnen te raken bij crypto, of bij sommige wachtwoordapps. Wie die woorden heeft, heeft het geld of de wachtwoorden.', topic: 'beleggen' },
   { id: 'tele-onthaal', term: 'Tele-Onthaal', match: ['tele-onthaal'], text: 'Een telefoonlijn waar iemand naar u luistert. U hoeft uw naam niet te zeggen. Het nummer is 106, dag en nacht.', topic: 'chantage' },
   { id: 'geldezel', term: 'Geldezel', match: ['geldezel', 'geldezels'], text: 'Iemand die zijn rekening of bankkaart laat gebruiken om gestolen geld door te sturen. Dat kan gestraft worden, ook als men niet wist dat het geld gestolen was.', topic: 'geldezel' },
   { id: 'kbo', term: 'KBO', match: ['kbo'], text: 'De lijst van de overheid met alle Belgische bedrijven. Iedereen kan er gratis een bedrijf in opzoeken, op naam of op nummer.', topic: 'webwinkel' },
@@ -130,5 +130,6 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'gba', term: 'Gegevensbeschermingsautoriteit (GBA)', match: ['gegevensbeschermingsautoriteit'], text: 'De Belgische dienst die toeziet op de privacywet. U kunt er gratis een klacht indienen.', mission: 'gdpr' },
   { id: 'externe-schijf', term: 'Externe schijf', match: ['externe schijf'], text: 'Een los kastje of een USB-stick die u aan uw computer koppelt om bestanden op te bewaren, als extra kopie.', mission: 'back-up' },
   { id: 'bladwijzer', term: 'Bladwijzer', match: ['bladwijzer', 'bladwijzers'], text: 'Een opgeslagen website in uw browser. Zo opent u de echte website met één tik, zonder het adres te typen.', mission: 'overheid' },
-  { id: 'wachtwoordmanager', term: 'Wachtwoordmanager', match: ['wachtwoordmanager', 'wachtwoorden-app', 'samsung pass'], text: 'Het deel van uw gsm dat uw wachtwoorden veilig bewaart, achter uw code, vinger of gezicht.', mission: 'wachtwoorden' },
+  { id: 'hoofdwachtwoord', term: 'Hoofdwachtwoord', match: ['hoofdwachtwoord', 'accountwachtwoord'], text: 'Het ene wachtwoord waarmee u een wachtwoordapp opent. Wie het kent, kan aan al uw andere wachtwoorden.', mission: 'wachtwoorden' },
+  { id: 'wachtwoordmanager', term: 'Wachtwoordmanager', match: ['wachtwoordmanager', 'wachtwoordapp', 'wachtwoordapps', 'wachtwoorden-app', 'samsung pass'], text: 'Een app die uw wachtwoorden veilig bewaart, achter uw code, vinger, gezicht of hoofdwachtwoord. In uw gsm zit er al een.', mission: 'wachtwoorden' },
 ];

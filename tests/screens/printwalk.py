@@ -28,7 +28,7 @@ with sync_playwright() as p:
             for opt in opts:
                 pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", state('android', {m['id']: opt} if opt else {}))
                 pg.goto(BASE + f"#/afdrukken/{m['id']}"); pg.reload(); pg.wait_for_selector('article.paper', timeout=8000)
-                steps = [st for st in m['steps'] if not st.get('only') or (opt in st['only'])]
+                steps = [st for st in m['steps'] if (not st.get('only') or opt in st['only']) and opt not in (st.get('notFor') or [])]
                 text = pg.inner_text('article.paper')
                 for i, st in enumerate(steps):
                     if f"Stap {i+1} van {len(steps)}" not in text: problems.append((m['id'], opt, 'missing step', i+1))

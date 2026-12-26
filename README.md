@@ -6,6 +6,15 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.28
+
+- **First where passwords live, then the email password.** "Laat uw gsm uw wachtwoorden onthouden" now comes before "Geef uw e-mail een eigen wachtwoord" in the first run, so the new password has a place to go.
+- **People who already use a password app keep it.** The mission starts with a question: "Mijn gsm, of nog niets" (the eight steps as before) or "Een aparte wachtwoordapp", such as Bitwarden, Keeper or 1Password. That second route has six short steps: keep the app, let it fill in passwords, what it means when nothing is filled in, a strong main password, a second lock, and what to write in the booklet. Who stays with a booklet skips the mission, as before.
+- **"Geef uw e-mail een eigen wachtwoord"** is one step shorter. On Android it starts from the app Wachtwoorden. New: change the old password that is already in the list, and for Gmail and iCloud also the one in the booklet, because it's the password of the Google or Apple account.
+- **"Is uw e-mailadres gelekt?"** and **"Ruim oude accounts op"** also fit someone with a password app of their own.
+- **Mac words corrected**, compared with Apple's own Dutch words in macOS 26 and 27 (`tests/iphone/mac.py`): "Toegangsscherm", "Vraag om wachtwoord na activering sluimerstand of uitschakelen scherm", "Mijn schijf mag worden ontgrendeld door mijn iCloud-account", "Waarschuw bij bezoeken van frauduleuze website", "Je Mac is up-to-date", and "Wis alle content en instellingen" (new in macOS 27).
+- For whoever writes missions: a step can have `notFor` (every choice except these, also while nothing is chosen), next to `only`.
+
 ## What's new in 0.27.1
 
 iPhone words corrected. They were compared with Apple's own Dutch words in the system files of iOS 26.5 and 27.2 (see `tests/iphone/`):

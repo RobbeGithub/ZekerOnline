@@ -73,7 +73,7 @@ with sync_playwright() as p:
             for size in ('normal', 'larger'):
                 for m in MISSIONS:
                     for c in [o['id'] for o in m['choose']['options']] if m.get('choose') else [None]:
-                        steps = [s for s in m['steps'] if not s.get('only') or c in s['only']]
+                        steps = [s for s in m['steps'] if (not s.get('only') or c in s['only']) and c not in (s.get('notFor') or [])]
                         for i, s in enumerate(steps):
                             for platform in ('ios', 'android'):
                                 blocks = s['blocks'] + (s.get('byChoice') or {}).get(c, []) + s.get(platform, [])

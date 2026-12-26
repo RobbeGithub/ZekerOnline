@@ -110,7 +110,7 @@ with sync_playwright() as p:
             for m in MISSIONS if not QUICK else MISSIONS[::6]:
                 choices = [o['id'] for o in m['choose']['options']] if m.get('choose') else [None]
                 for c in choices:
-                    steps = [s for s in m['steps'] if not s.get('only') or c in s['only']]
+                    steps = [s for s in m['steps'] if (not s.get('only') or c in s['only']) and c not in (s.get('notFor') or [])]
                     for i in range(len(steps)):
                         for pf in (['iphone', 'android'] if steps[i].get('ios') or steps[i].get('android') else ['computer']):
                             go(f"#/helpen/{m['id']}/{i + 1}/{pf}" + (f'/{c}' if c else '')); n += 1

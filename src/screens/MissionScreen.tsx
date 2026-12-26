@@ -257,7 +257,7 @@ function StepView(props: {
       <h1 class="h1">{step.title}</h1>
       <ReadAloud />
 
-      {choiceLabel && (step.only || (choice && step.byChoice?.[choice]?.length)) && (
+      {choiceLabel && (step.only || step.notFor || (choice && step.byChoice?.[choice]?.length)) && (
         <div class="switch">
           <span class="muted small">Uitleg voor: {choiceLabel}</span>
           <button type="button" onClick={onChangeChoice}>Andere keuze</button>

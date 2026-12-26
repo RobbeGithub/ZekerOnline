@@ -29,6 +29,23 @@ jobs:
           git checkout --quiet --detach FETCH_HEAD
       - run: python3 tests/iphone/words.py
 
+  # The same for the Mac, from macOS itself.
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - run: python3 tests/iphone/mac.py
+
   # The app in Safari, and the screens of the Settings. Slow: up to an hour.
   screens:
     strategy:

@@ -22,7 +22,7 @@ export const oudeAccounts: Mission = {
         {
           type: 'list',
           items: [
-            'De wachtwoorden die uw gsm bewaart: daar staat bij elke website een naam.',
+            'De wachtwoorden die uw gsm of uw wachtwoordapp bewaart: daar staat bij elke website een naam.',
             'Uw e-mail: zoek naar ‘welkom’, ‘bevestig uw account’, ‘uw bestelling’ of ‘nieuwsbrief’.',
             'Websites waar u inlogde met ‘Inloggen met Google’, ‘met Apple’ of ‘met Facebook’.',
           ],
@@ -33,7 +33,7 @@ export const oudeAccounts: Mission = {
         { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Log in met Apple'] },
       ],
       android: [
-        { type: 'p', text: 'Open de app Wachtwoorden. Hebt u die nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },
+        { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Open dan de app Wachtwoorden. Hebt u die nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },
         ...GOOGLE_PASSWORDS,
         { type: 'p', text: 'Zo vindt u de websites waar u inlogde met Google:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] },
