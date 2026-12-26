@@ -7,4 +7,6 @@ A job on GitHub's Macs (free for public repositories) that starts Apple's iPhone
 
 Results are the lines with `@@` in the log of the job. The screenshots are in the run on GitHub, under "Artifacts", for 14 days.
 
+Not reliable yet: the last step of `test4HomeScreen` (adding the icon). It worked twice on iOS 26.5 and stopped at a different point in other runs, because the form comes up slowly. On iOS 27.2 it got as far as the button "Voeg toe".
+
 What it can't show: Meldingen, Telefoon, Mobiel netwerk, Toegangscode, Software-update, iPhone-opslag, everything under an Apple account, and other apps such as WhatsApp. A word in the system files proves that Apple uses it, not on which screen it is. For that, a real iPhone stays the best check.
