@@ -35,7 +35,7 @@ PART = ['transfer or reset', 'fingerprint', 'iphone storage', 'sign in with appl
         'unknown caller', 'hide photo', 'hide ', 'shared albums', 'legacy contact', 'trusted phone', 'add to home screen', 'strong password', 'device management', 'recovery contact',
         'back up now', 'last backup', 'last successful backup', 'last back up', 'sign in requested', 'sign-in requested', 'signin requested', 'sign in to a', 'trying to sign in', 'add a finger', 'add finger', 'use strong', 'erase all content', 'manage filter', 'show preview']
 # Files to show completely
-WHOLE = ['IntelligentCallScreeningSettingsBundle.bundle']
+WHOLE = ['IntelligentCallScreeningSettingsBundle.bundle', 'NotificationsSettings.bundle', 'TouchID', 'PasscodeAndBiometrics', 'BiometricKitUI']
 
 def plain(s): return s.replace('\u00ad', '').replace('\u00a0', ' ').replace('\u202f', ' ').replace('\u2011', '-').strip()
 

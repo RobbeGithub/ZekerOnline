@@ -52,6 +52,11 @@ jobs:
       fail-fast: false
       matrix:
         runner: [macos-26, xcode-27]
+        model: ['']
+        include:
+          # An iPhone with a round button and a small screen.
+          - runner: macos-26
+            model: iPhone SE (3rd generation)
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     steps:
@@ -63,10 +68,13 @@ jobs:
           git checkout --quiet --detach FETCH_HEAD
       - name: Walk through the iPhone
         timeout-minutes: 60
+        env:
+          MODEL: ${{ matrix.model }}
+          TESTS: ${{ matrix.model && 'test3Introduction testDTouchID' || '' }}
         run: bash tests/iphone/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-${{ matrix.runner }}
+          name: iphone-${{ matrix.runner }}${{ matrix.model && '-klein' || '' }}
           path: tests/iphone/out
           retention-days: 14
