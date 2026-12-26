@@ -6,6 +6,15 @@ Live test version: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.27.1
+
+iPhone words corrected. They were compared with Apple's own Dutch words in the system files of iOS 26.5 and 27.2 (see `tests/iphone/`):
+
+- **Wrong until now:** "Log in met Apple", "Back-up in iCloud" with "Maak een back-up van deze iPhone", "Maak nu back-up" and "Laatste geslaagde back-up", "Zet code aan", "Configureer Face ID", "Stop delen van mijn locatie", "VPN- en apparaatbeheer", "'Vul automatisch in' en wachtwoorden", "Toon voorvertoningen", "Verzamelingen" (Foto's), and the question on your other Apple devices when you sign in.
+- **New names in iOS 27**, with the old name next to it: "Over" (was "Info") and "Wis alle content en instellingen" (was "Wis alle inhoud en instellingen").
+- **Calls from unknown numbers:** the step now says which choice to take ("Houd stil").
+- **On the home screen (iPhone):** "Ziet u dat niet? Tik dan eerst op 'Toon meer'."
+
 ## What's new in 0.27
 
 The six missions that had no source yet are checked against official pages (26 December 2026), and corrected:

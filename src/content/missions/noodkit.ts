@@ -19,9 +19,9 @@ export const backup: Mission = {
       title: 'Zet de back-up aan',
       blocks: [],
       ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'iCloud-reservekopie', 'Maak reservekopie van deze iPhone: aan'] },
-        { type: 'p', text: 'Tik daarna op ‘Maak nu reservekopie’. De eerste keer kan dat een uur duren. Laat uw gsm aan de lader en op wifi.' },
-        { type: 'ok', text: 'er onder de knop ‘Laatste reservekopie: vandaag’ staat.' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'iCloud', 'Back-up in iCloud', 'Maak een back-up van deze iPhone: aan'] },
+        { type: 'p', text: 'Tik daarna op ‘Maak nu back-up’. De eerste keer kan dat een uur duren. Laat uw gsm aan de lader en op wifi.' },
+        { type: 'ok', text: 'er bij ‘Laatste geslaagde back-up’ de dag van vandaag staat.' },
       ],
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Back-up beheren (soms: ‘Back-up’)'] },

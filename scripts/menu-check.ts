@@ -26,7 +26,7 @@ same(['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › 
   'other|Instellingen > Beveiliging en privacy > Apparaatontgrendeling > Schermvergrendeling > Pincode',
 ]);
 same(['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-out voor scherm'], ['samsung|Instellingen > Display > Time-out scherm', 'other|Instellingen > Scherm > Time-out voor scherm']);
-same(['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'], ['|Instellingen > Face ID en toegangscode / Touch ID en toegangscode > Zet toegangscode aan']);
+same(['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'], ['|Instellingen > Face ID en toegangscode / Touch ID en toegangscode > Zet code aan']);
 same(['Instellingen', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'], ['|Instellingen > Apparaatontgrendeling > *Schermvergrendeling > Vergrendelen na time-out > Onmiddellijk']);
 
 same(['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'], [
@@ -35,7 +35,7 @@ same(['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (a
 ]);
 same(['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'], ['|Instellingen > Mobiel netwerk > Simpincode > Simpincode[aan]']);
 same(['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'], ['|Instellingen > Apps > Alle apps{Soms: ‘Alle apps bekijken’}']);
-same(['Instellingen', 'Algemeen', 'Info', 'iOS-versie'], ['|Instellingen > Algemeen > Info > iOS-versie[kijk]'], { look: true });
+same(['Instellingen', 'Algemeen', 'Over (oudere iOS: ‘Info’)', 'iOS-versie'], ['|Instellingen > Algemeen > Over{Oudere iOS: ‘Info’} > iOS-versie[kijk]'], { look: true });
 same(['Instellingen', 'A (Samsung) of B', 'C of D', 'E of F'], ['samsung|Instellingen > A > C > E[kijk] / F[kijk]', 'other|Instellingen > B > D > E[kijk] / F[kijk]'], { look: true });
 same(['Instellingen', 'Privacycontrole'], ['|Privacycontrole'], { app: 'Facebook' });
 check(drawMenu(['Instellingen', 'Privacycontrole'], { app: 'Facebook' })[0].screens[0].title === 'Instellingen van Facebook', 'an app: starts in its own settings');
@@ -100,7 +100,7 @@ for (const { where, path } of drawn) {
       check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
         check(text.toLowerCase().includes(t.label.toLowerCase()), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || ['Zet toegangscode aan', 'Zet over of stel iPhone opnieuw in'].includes(t.label) || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
+        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || ['Zet code aan', 'Zet over of stel iPhone opnieuw in'].includes(t.label) || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
       }
     }
   }

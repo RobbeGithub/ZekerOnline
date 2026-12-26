@@ -256,7 +256,7 @@ export const updates: Mission = {
       ],
       ios: [
         { type: 'p', text: 'Zelf nakijken:' },
-        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Algemeen', 'Info', 'iOS-versie'] },
+        { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Algemeen', 'Over (oudere iOS: ‘Info’)', 'iOS-versie'] },
         { type: 'p', text: 'Staat er iOS 27? Dan is uw iPhone helemaal bijgewerkt. Kan uw iPhone niet naar de nieuwste versie, ook niet bij Software-update? Dan krijgt hij binnenkort geen updates meer. Denk stilaan aan een nieuwe.' },
       ],
       android: [
@@ -311,9 +311,9 @@ export const schermslot: Mission = {
       title: 'Zet het slot aan',
       blocks: [{ type: 'p', text: 'Hebt u al een slot met een code van minstens 6 cijfers? Dan is deze stap klaar.' }],
       ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet toegangscode aan'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'] },
         { type: 'p', text: 'Typ uw code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
-        { type: 'ok', text: 'uw iPhone bovenaan ‘Zet toegangscode uit’ toont. Dat betekent dat ze aanstaat.' },
+        { type: 'ok', text: 'uw iPhone ‘Zet code uit’ toont. Dat betekent dat ze aanstaat.' },
       ],
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Type schermvergrendeling of Schermvergrendeling', 'Pincode'] },
@@ -330,7 +330,7 @@ export const schermslot: Mission = {
       ],
       ios: [
         { type: 'p', text: 'iPhone met Face ID (geen ronde knop onderaan):' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode', 'Stel Face ID in'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode', 'Configureer Face ID'] },
         { type: 'p', text: 'iPhone met een ronde knop onderaan (Touch ID):' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Touch ID en toegangscode', 'Voeg een vingerafdruk toe'] },
         { type: 'tip', text: 'Bij Touch ID: voeg uw twee duimen toe, of de vinger waarmee u uw gsm meestal vasthoudt.' },
@@ -350,6 +350,7 @@ export const schermslot: Mission = {
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Beeldscherm en helderheid', 'Automatisch slot'] },
         { type: 'p', text: 'Kies 1 of 2 minuten. Een iPhone gaat meteen op slot zodra het scherm uitgaat.' },
+        { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘automatisch slot’.' },
       ],
       android: [
         { type: 'p', text: 'Op een Android-gsm zijn er twee instellingen: wanneer het scherm donker wordt, en wanneer de gsm daarna op slot gaat.' },
@@ -369,7 +370,7 @@ export const schermslot: Mission = {
         { type: 'p', text: 'Met deze instelling ziet u wel dat er een bericht is. De tekst verschijnt pas als u uw gsm opent.' },
       ],
       ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Toon voorvertoning'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Toon voorvertoningen'] },
         { type: 'p', text: 'Kies ‘Indien ontgrendeld’.' },
       ],
       android: [

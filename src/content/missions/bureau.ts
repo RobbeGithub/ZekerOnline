@@ -125,7 +125,7 @@ export const fotoCloud: Mission = {
       ios: [
         { type: 'p', text: 'Op een iPhone staat het album ‘Verborgen’ achter uw gezicht of vinger.' },
         { type: 'path', items: ['Open de foto', '··· rechtsboven', 'Verberg'] },
-        { type: 'p', text: 'U vindt hem terug in Foto’s › Collecties › Verborgen.' },
+        { type: 'p', text: 'U vindt hem terug in Foto’s › Verzamelingen › Verborgen.' },
       ],
       android: [
         { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger. De eerste keer stelt u hem in:' },
@@ -138,7 +138,7 @@ export const fotoCloud: Mission = {
     {
       title: 'Bekijk uw gedeelde albums',
       blocks: [{ type: 'p', text: 'Stop met delen wat niet meer nodig is, of verwijder mensen die er niet meer bij horen. Uw eigen foto’s blijven op uw gsm.' }],
-      ios: [{ type: 'path', items: ['Foto’s', 'Schuif naar ‘Gedeelde albums’', 'Tik op een album', 'Tik op de mensen bovenaan om iemand te verwijderen'] }],
+      ios: [{ type: 'path', items: ['Foto’s', 'Tik onderaan op ‘Verzamelingen’', 'Schuif naar ‘Gedeelde albums’', 'Tik op een album', 'Tik op de mensen bovenaan om iemand te verwijderen'] }],
       android: [
         { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Albums'] },
         { type: 'p', text: 'Open een album dat u deelt. Tik op de drie puntjes ⋮, en dan op ‘Delen’. Zet ‘Link delen’ uit. Wilt u iemand uit het album halen? Tik naast die naam op ⋮ › ‘Persoon verwijderen’.' },
@@ -179,7 +179,7 @@ export const locatie: Mission = {
       title: 'Met wie deelt u uw locatie?',
       blocks: [{ type: 'p', text: 'Kijk met wie u uw locatie deelt. Stop het delen met wie dat niet meer nodig heeft. Die persoon krijgt daar geen bericht van.' }],
       ios: [
-        { type: 'path', items: ['Open de app Zoek mijn', 'Personen (onderaan)', 'Tik op een naam', 'Stop met delen van mijn locatie'] },
+        { type: 'path', items: ['Open de app Zoek mijn', 'Personen (onderaan)', 'Tik op een naam', 'Stop delen van mijn locatie'] },
         { type: 'p', text: 'Kijk ook in WhatsApp: gesprekken waarin u ‘Live locatie’ deelt, staan in Instellingen › Privacy › Live locatie.' },
       ],
       android: [

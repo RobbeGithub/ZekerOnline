@@ -118,7 +118,7 @@ function StepsIphone() {
       <ol class="bullets numbered">
         <li>Open dehuisbewaarder.be in Safari.</li>
         <li>Tik op de deelknop: een vierkantje met een pijl naar boven. Ziet u die niet? Tik dan eerst op de menuknop van Safari, en daarna op ‘Deel’.</li>
-        <li>Schuif naar beneden, en tik op ‘Zet op beginscherm’.</li>
+        <li>Schuif naar beneden, en tik op ‘Zet op beginscherm’. Ziet u dat niet? Tik dan eerst op ‘Toon meer’.</li>
         <li>Zet ‘Open als webapp’ aan, als u dat ziet.</li>
         <li>Tik op ‘Voeg toe’.</li>
       </ol>

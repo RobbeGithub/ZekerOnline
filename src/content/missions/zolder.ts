@@ -30,7 +30,7 @@ export const oudeAccounts: Mission = {
       ],
       ios: [
         { type: 'path', items: ['Open de app Wachtwoorden', 'Alle'] },
-        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] },
+        { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Log in met Apple'] },
       ],
       android: [
         { type: 'p', text: 'Open de app Wachtwoorden. Hebt u die nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },

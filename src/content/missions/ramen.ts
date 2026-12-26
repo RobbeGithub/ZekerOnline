@@ -139,9 +139,9 @@ export const appsOpruimen: Mission = {
       blocks: [{ type: 'p', text: 'Een echte app komt uit de App Store of de Play Store. Een app via een link in een sms of mail is bijna altijd gevaarlijk.' }],
       ios: [
         { type: 'p', text: 'Een iPhone installeert alleen apps uit de App Store. Oplichters vragen daarom soms om een ‘profiel’ te installeren. Kijk of er een staat:' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'VPN en apparaatbeheer'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'VPN- en apparaatbeheer'] },
         { type: 'p', text: 'Hier hoort niets te staan, behalve misschien iets van uw werk of school. Staat er iets dat u niet kent? Tik erop en kies ‘Verwijder profiel’.' },
-        { type: 'ok', text: 'er bij ‘VPN en apparaatbeheer’ niets onbekends staat.' },
+        { type: 'ok', text: 'er bij ‘VPN- en apparaatbeheer’ niets onbekends staat.' },
       ],
       android: [
         { type: 'p', text: 'Kijk eerst of Play Protect aanstaat. Dat controleert uw apps op gevaar:' },
@@ -618,7 +618,7 @@ export const toestelWeg: Mission = {
       blocks: [{ type: 'p', text: 'Leg het oude toestel aan de lader. Kijk goed of u het juiste toestel in uw handen hebt.' }],
       byChoice: {
         iphone: [
-          { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Zet over of stel iPhone opnieuw in', 'Wis alle inhoud en instellingen'] },
+          { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Zet over of stel iPhone opnieuw in', 'Wis alle content en instellingen (oudere iOS: ‘Wis alle inhoud en instellingen’)'] },
           { type: 'p', text: 'Op een iPad staat er ‘iPad’ in plaats van ‘iPhone’.' },
           { type: 'p', text: 'Het toestel vraagt uw schermcode, en misschien het wachtwoord van uw Apple-account. Dat is in orde: zo weet Apple dat u de eigenaar bent, en gaat ‘Zoek mijn’ uit.' },
           { type: 'warn', text: 'Ziet u ook ‘Herstel alle instellingen’? Kies dat niet. Dan blijven uw foto’s en apps staan.' },

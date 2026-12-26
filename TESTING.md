@@ -104,7 +104,7 @@ The interview guide in the project has more questions and a note sheet you can r
 
 ## The six checked missions (version 0.27)
 
-The checklists for one hour with a borrowed iPhone and one hour with a borrowed Samsung are in the doc "Phone checks: iPhone and Samsung" (claude.ai, link in the project log).
+The checklists for a borrowed iPhone and a borrowed Samsung are in the doc "Phone checks: iPhone and Samsung" (claude.ai, link in the project log). Since 0.27.1 the iPhone list is much shorter: `tests/iphone/` checks the words.
 
 - [ ] Wifi: does the menu in the app of your own provider match? Is there a guest network, and what is it called?
 - [ ] Facebook, in Dutch: Instellingen › Accountcentrum › Wachtwoord en beveiliging › "Aanmeldingswaarschuwingen" and "Waar je bent aangemeld". Does everyone still have "Accountcentrum"?

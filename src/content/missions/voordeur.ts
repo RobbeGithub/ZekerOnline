@@ -183,7 +183,7 @@ export const wachtwoorden: Mission = {
       title: 'Kijk welke app uw wachtwoorden invult',
       blocks: [{ type: 'p', text: 'Uw gsm kan uw wachtwoorden voor u invullen. Dat is een instelling. Kijk één keer of ze goed staat.' }],
       ios: [
-        { type: 'path', items: ['Instellingen', 'Algemeen', 'Vul automatisch in en wachtwoorden', 'Vul wachtwoorden en passkeys automatisch in: aan'] },
+        { type: 'path', items: ['Instellingen', 'Algemeen', '‘Vul automatisch in’ en wachtwoorden', 'Vul wachtwoorden en passkeys automatisch in: aan'] },
         { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
       android: [
@@ -381,7 +381,7 @@ export const emailSlot: Mission = {
       byChoice: {
         gmail: [{ type: 'p', text: 'Uw gsm toont ‘Probeer je in te loggen?’, met het toestel en de plaats. Soms toont het scherm waar u inlogt een getal: tik dan op uw gsm op datzelfde getal.' }],
         outlook: [{ type: 'p', text: 'Uw gsm toont ‘Aanmelding goedkeuren?’. Het scherm waar u inlogt toont een getal van twee cijfers. Typ dat getal in de app op uw gsm. Zo weet Microsoft zeker dat de persoon die inlogt en de persoon met de gsm dezelfde zijn.' }],
-        icloud: [{ type: 'p', text: 'Uw andere Apple-toestellen tonen ‘Inloggen met Apple-account?’ en daarna een code van 6 cijfers. Die typt u zelf over op het nieuwe toestel.' }],
+        icloud: [{ type: 'p', text: 'Uw andere Apple-toestellen tonen ‘Inloggen met Apple Account gevraagd’ en daarna een code van 6 cijfers. Die typt u zelf over op het nieuwe toestel.' }],
         andere: [{ type: 'p', text: 'U krijgt een code per sms. Die typt u zelf over op de pagina waar u inlogt.' }],
       },
     },
@@ -503,7 +503,7 @@ export const emailControle: Mission = {
       byChoice: {
         gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] }],
         outlook: [{ type: 'link', label: 'Open de apps met toegang', href: 'https://account.live.com/consent/Manage' }],
-        icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Inloggen met Apple'] }],
+        icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Log in met Apple'] }],
         andere: [{ type: 'p', text: 'Niet elke e-maildienst toont dit. Vindt u het niet? Ga dan verder.' }],
       },
     },

@@ -580,6 +580,7 @@ geregeld
 gerekend
 gericht
 gerust
+geslaagde
 gesprek
 gesprekken
 gestart
@@ -1631,6 +1632,7 @@ verwerkt
 verwijderd
 verwijderen
 verwittigen
+verzamelingen
 verzekeraar
 verzekering
 verzekeringen
