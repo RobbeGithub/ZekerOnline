@@ -37,7 +37,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'slimme-toestellen': { from: ['Safeonweb', 'Besafe (de federale overheid)'], checked: '2026-12-26' },
   'toestel-weg': { from: ['Apple', 'Microsoft', 'Google', 'Motorola'], checked: '2026-12-24' },
   // Kluis
-  'bank-meldingen': { from: ['Wikifin', 'Google', 'Samsung'], checked: '2026-12-24' },
+  'bank-meldingen': { from: ['Wikifin', 'BNP Paribas Fortis', 'ING', 'KBC', 'CBC', 'Google', 'Samsung'], checked: '2026-12-24' },
   'bank-limieten': { from: ['Febelfin', 'BNP Paribas Fortis', 'Belfius', 'KBC', 'ING', 'Argenta'], checked: '2026-12-26' },
   naamcheck: { from: ['Febelfin', 'KBC', 'Test Aankoop'], checked: '2026-12-24' },
   betaalapps: { from: ['Bancontact'], checked: '2026-12-22' },

@@ -312,7 +312,7 @@ function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string;
 
         <PaperTermList terms={terms} />
 
-        <PaperFooter beta={mission.checkedOn === null} sources={sourceLines(mission.id)} />
+        <PaperFooter instructions sources={sourceLines(mission.id)} />
       </article>
     </PaperTerms.Provider>
   );
@@ -336,7 +336,7 @@ export function PaperTermList({ terms }: { terms: GlossaryEntry[] }) {
   );
 }
 
-export function PaperFooter({ beta, sources = [] }: { beta?: boolean; sources?: string[] }) {
+export function PaperFooter({ instructions, sources = [] }: { instructions?: boolean; sources?: string[] }) {
   return (
     <footer class="paper-foot">
       <p>
@@ -345,7 +345,7 @@ export function PaperFooter({ beta, sources = [] }: { beta?: boolean; sources?: 
       <p>
         Fraude met uw bank of kaart: bel <strong>{NUMBERS.fraudstop.value}</strong> (Fraudstop), dag en nacht.
       </p>
-      {beta && <p>Proefversie: deze uitleg is nog niet op elk toestel getest. Ziet uw scherm er anders uit, kijk dan in de app.</p>}
+      {instructions && <p>Apps en toestellen veranderen. De uitleg kan dus verouderd zijn, of een fout bevatten. Ziet uw scherm er anders uit? Kijk dan in de app.</p>}
       {sources.length > 0 && <p class="paper-small">{sources.join(' ')}</p>}
       <p class="paper-small">De Huisbewaarder · {appAddress()}</p>
     </footer>

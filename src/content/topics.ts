@@ -130,8 +130,9 @@ export const TOPICS: Topic[] = [
       'Wacht een minuut, of neem een andere telefoon. Soms blijft de oplichter nog even aan de lijn.',
       'Bel zelf uw bank, op het nummer op uw noodkaart of op de achterkant van uw bankkaart.',
     ],
-    know: 'Een ‘veilige rekening’ bestaat niet. En niemand van uw bank komt ooit een kaart ophalen.',
+    know: 'Een ‘veilige rekening’ bestaat niet. En niemand van uw bank komt ooit een kaart ophalen. BNP Paribas Fortis, ING en KBC tonen in hun app of ze u echt bellen.',
     links: [
+      { label: 'Belt uw bank? Kijk hoe u het nakijkt', href: '#/oplichting/telefoon/banken' },
       { label: 'Bekijk uw noodkaart', href: '#/noodkaart' },
       { label: 'Gaf u al iets? Wat nu?', href: '#/hulp/geld' },
     ],

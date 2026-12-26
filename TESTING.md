@@ -102,6 +102,14 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Is the bank really calling? (version 0.29)
+
+- [ ] "Is dit oplichting?" › "Een telefoontje" › your own bank: if it's BNP Paribas Fortis, ING or KBC, is the button in your bank app where the app says, with the same name?
+- [ ] KBC or ING: open the button without a call. What does it say? Is it clear?
+- [ ] "Krijg een melding bij elke betaling", step 6: are the sentences clear for someone with another bank?
+- [ ] "Menu" › "Er kan iets fout zijn": do you agree with the text?
+- [ ] In the browser, not with the icon: "Menu" › "Hoe werkt De Huisbewaarder?" › "Openen als een app".
+
 ## Ordinary web addresses (version 0.28.2)
 
 - [ ] "Is dit oplichting?" › paste the web addresses of a few shops, clubs and local services that you know. None of them should give "Dit lijkt sterk op oplichting".

@@ -115,6 +115,7 @@ bankcodes
 banken
 bankfraude
 bankgegevens
+banking
 bankkaart
 bankkaartcode
 bankkantoor
@@ -242,6 +243,7 @@ bezorger
 bezwaar
 bibliotheek
 biedt
+bien
 bij
 bijgewerkt
 bijhouden
@@ -302,8 +304,10 @@ camera
 camerabeelden
 cameras
 cent
+cest
 chat
 chats
+check
 child
 cijfers
 code
@@ -313,6 +317,7 @@ collecties
 computer
 computerwinkel
 connecties
+contact
 contactadres
 contacten
 contactformulier
@@ -324,6 +329,7 @@ controle
 controleer
 controleert
 controleren
+conversation
 criminelen
 cyber
 daar
@@ -419,6 +425,7 @@ e-mail
 e-mailadres
 e-mailadressen
 e-maildienst
+easy
 echt
 echte
 editie
@@ -497,6 +504,7 @@ focus
 folders
 forceer
 formulier
+fortis
 foto
 foto-app
 fotolocaties
@@ -1022,6 +1030,7 @@ nadat
 nadenkt
 nagemaakt
 nakijken
+nakijkt
 namaak-app
 namaak-apps
 namaken
@@ -1192,6 +1201,7 @@ pakje
 pakket
 papier
 papieren
+paribas
 parkeerapp
 parkeerautomaat
 parkeert
@@ -1338,6 +1348,7 @@ service
 services
 sessies
 sharing
+si
 sinds
 sirene
 sirenes
@@ -1586,6 +1597,7 @@ verhoog
 verhoogt
 verhuurder
 verifieren
+verifiez
 verjaardag
 verjaardagen
 verkeersboete
@@ -1691,6 +1703,7 @@ voorstellen
 voorstelt
 voortaan
 vorige
+votre
 vraag
 vraagt
 vragen

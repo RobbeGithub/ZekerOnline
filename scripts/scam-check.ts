@@ -40,6 +40,10 @@ for (const s of SENDERS) {
   check(SENDER_GROUPS.some((g) => g.senders.includes(s.id)) || s.id === 'itsme', `${s.id}: can be chosen in a group`);
   texts.push(s.never ?? '', s.call ?? '', s.open);
 }
+for (const b of BANKS.filter((x) => x.callCheck)) {
+  check(Boolean(b.app) && SENDERS.some((s) => s.bankId === b.id), `${b.id}: the check of a call needs an app and a call screen`);
+  texts.push(b.callCheck!.ready, ...b.callCheck!.steps);
+}
 for (const g of SENDER_GROUPS) for (const id of g.senders) check(Boolean(SENDER_BY_ID[id]), `group ${g.id}: sender ${id} exists`);
 // Banks whose web address we haven't seen at the source yet (TESTING.md). The others are in the tap list, or at least recognised.
 const NO_ADDRESS = ['bankdekremer'];

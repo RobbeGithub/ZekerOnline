@@ -120,13 +120,25 @@ export function About() {
         </section>
 
         <section class="card">
+          <h2 class="h3">Er kan iets fout zijn</h2>
+          <p class="body">
+            De Huisbewaarder is met zorg gemaakt. Toch kan er iets verkeerd of verouderd zijn, want apps en toestellen veranderen vaak. Weet u niet zeker of iets
+            klopt? Vraag het na bij uw bank, bij de maker van de app, of aan iemand die u vertrouwt.
+          </p>
+          <p class="body">
+            U gebruikt De Huisbewaarder op eigen verantwoordelijkheid. De maker is niet aansprakelijk voor schade door een fout in de app, of door het gebruik
+            ervan, voor zover de wet dat toelaat.
+          </p>
+        </section>
+
+        <section class="card">
           <h2 class="h3">Licenties</h2>
           <p class="body">© 2026 Robbe Sterckx. De code valt onder de EUPL-1.2, de teksten onder CC BY-SA 4.0: u mag ze hergebruiken als u De Huisbewaarder vermeldt en uw aanpassingen op dezelfde manier deelt.</p>
           <p class="body">Namen en logo’s van banken, apps en diensten zijn van hun eigenaars. De Huisbewaarder is niet met hen verbonden.</p>
           <a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">Open-sourceonderdelen en hun licenties</a>
         </section>
 
-        <p class="beta-note">Versie {APP_VERSION}, proefversie. De uitleg is nog niet door experts nagekeken.</p>
+        <p class="beta-note">Versie {APP_VERSION}</p>
       </main>
       <BottomNav />
     </>

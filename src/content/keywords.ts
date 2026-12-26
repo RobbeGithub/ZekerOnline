@@ -21,7 +21,7 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   browser: ['chrome', 'edge', 'safari', 'firefox', 'internet', 'meldingen', 'pop-up', 'popup', 'reclame op scherm', 'extensie', 'safeonweb', 'valse website'],
   wifi: ['wifi', 'wi-fi', 'modem', 'router', 'internet thuis', 'wifi wachtwoord', 'gastnetwerk', 'proximus', 'telenet', 'openbare wifi', 'hotel wifi'],
   'slimme-toestellen': ['camera', 'deurbel', 'babyfoon', 'slimme tv', 'tv', 'speaker', 'alexa', 'google home', 'thermostaat', 'zonnepanelen', 'ring', 'smart home'],
-  'bank-meldingen': ['bankapp', 'bank app', 'meldingen bank', 'melding betaling', 'kbc', 'belfius', 'ing', 'bnp', 'fortis', 'argenta', 'crelan', 'vingerafdruk bank', 'domiciliëring', 'domiciliëringen', 'automatische betaling', 'onbekend bedrijf haalt geld af'],
+  'bank-meldingen': ['bankapp', 'bank app', 'meldingen bank', 'melding betaling', 'kbc', 'belfius', 'ing', 'bnp', 'fortis', 'argenta', 'crelan', 'vingerafdruk bank', 'domiciliëring', 'domiciliëringen', 'automatische betaling', 'onbekend bedrijf haalt geld af', 'check je gesprek', 'belt mijn bank echt', 'controleer of de bank belt'],
   'bank-limieten': ['limiet', 'limieten', 'kaart blokkeren', 'kaartlimiet', 'betaallimiet', 'buitenland', 'bankkaart', 'kaart vergrendelen'],
   naamcheck: ['overschrijving', 'overschrijven', 'naam klopt niet', 'naamcontrole', 'iban', 'rekeningnummer', 'rekeningnummer veranderd', 'factuur', 'verification of payee'],
   betaalapps: ['payconiq', 'bancontact', 'bancontact pay', 'wero', 'paypal', 'online winkelen', 'webshop', 'webwinkel', 'qr code', 'qr', 'parkeren', 'betalen gsm'],
@@ -96,7 +96,7 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/helpen', label: 'Iemand anders helpen met De Huisbewaarder', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
   { href: '#/startscherm', label: 'De Huisbewaarder op uw startscherm zetten', keywords: ['installeren', 'app installeren', 'icoon', 'startscherm', 'beginscherm', 'snelkoppeling', 'app downloaden', 'huisbewaarder installeren'] },
   { href: '#/uitleg', label: 'Hoe werkt De Huisbewaarder?', keywords: ['uitleg', 'hoe werkt', 'hoe werkt deze app', 'help', 'huisbewaarder', 'begin', 'kennismaking', 'welkom'] },
-  { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
+  { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['aansprakelijk', 'aansprakelijkheid', 'verantwoordelijk', 'fout in de app', 'privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];
 
 /** Shown before the person types, and when nothing is found. */

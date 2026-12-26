@@ -1,6 +1,6 @@
 import { useRef, useState } from 'preact/hooks';
 import { NUMBERS } from '../content/numbers';
-import { bankById, toTel } from '../content/banks';
+import { bankById, toTel, type Bank } from '../content/banks';
 import { GROUP_BY_ID, SENDERS, SENDER_BY_ID, SENDER_GROUPS, type Sender } from '../content/senders';
 import { useAppState } from '../storage';
 import { Icon } from '../components/Icon';
@@ -248,6 +248,25 @@ function CallRules({ bank }: { bank: boolean }) {
   );
 }
 
+/** The bank's own app can show whether it's really the bank. An extra: hanging up and calling yourself stays the first advice. */
+function CallCheck({ bank }: { bank: Bank }) {
+  if (!bank.callCheck) return null;
+  return (
+    <section class="card">
+      <h2 class="h3">Nog aan de lijn? Kijk het na in uw bankapp</h2>
+      <p class="body">De app van {bank.name} toont of er op dit moment echt iemand van {bank.name} met u belt.</p>
+      <ol class="bullets numbered">
+        <li>Blijf aan de lijn, en open zelf de app {bank.app}.</li>
+        {bank.callCheck.steps.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+        <li>Bevestigt de app niet dat het {bank.name} is? Hang dan meteen op.</li>
+      </ol>
+      <p class="body">Bevestigt de app het wel? Geef dan toch nooit een code of uw pincode.</p>
+    </section>
+  );
+}
+
 function Call({ sender }: { sender: Sender }) {
   const bank = bankById(sender.bankId);
   const group = groupOf(sender);
@@ -296,6 +315,7 @@ function Call({ sender }: { sender: Sender }) {
           </div>
         </li>
       </ol>
+      {bank && <CallCheck bank={bank} />}
       <div class="note warn">
         <Icon name="alert" size={22} />
         <span>

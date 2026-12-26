@@ -62,6 +62,8 @@ const CASES: [string, string][] = [
   ['oude gsm verkopen', 'mission:toestel-weg'],
   ['computer wegdoen', 'mission:toestel-weg'],
   ['domiciliëring', 'mission:bank-meldingen'],
+  ['check je gesprek', 'mission:bank-meldingen'],
+  ['aansprakelijkheid', 'screen:#/over'],
   ['nieuwsbrief uitschrijven', 'mission:zoek-uzelf'],
   ['passkey', 'word:passkey'],
   ['toegangssleutel', 'word:passkey'],

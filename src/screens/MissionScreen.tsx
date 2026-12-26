@@ -156,9 +156,6 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
         </ul>
       </section>
 
-      {mission.checkedOn === null && (
-        <p class="beta-note">Proefversie: deze uitleg is nog niet op elk toestel getest.</p>
-      )}
       <Sources lines={sourceLines(mission.id)} />
 
       <div class="actions">

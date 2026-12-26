@@ -1,4 +1,5 @@
 import type { Mission } from '../types';
+import { BANKS } from '../banks';
 
 /** Kluis: bank, payments, investments. Belgian context: Fraudstop 078 170 170, name check on transfers, Wero. */
 
@@ -6,12 +7,12 @@ export const bankMeldingen: Mission = {
   id: 'bank-meldingen',
   room: 'kluis',
   title: 'Krijg een melding bij elke betaling',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Met een melding bij elke betaling ziet u een vreemde betaling binnen de minuut, en niet pas weken later op uw rekeninguittreksel.',
     'Hoe sneller u belt, hoe groter de kans dat het geld nog tegengehouden kan worden.',
   ],
-  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U weet welke bedrijven zelf geld van uw rekening mogen halen.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.'],
+  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U weet welke bedrijven zelf geld van uw rekening mogen halen.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.', 'U weet hoe u nakijkt of het echt uw bank is die belt.'],
   needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren'],
   steps: [
     {
@@ -68,6 +69,17 @@ export const bankMeldingen: Mission = {
         },
         { type: 'tip', text: 'Hebt u een abonnement bij dat bedrijf? Zeg het dan ook daar op. Alleen de domiciliëring stoppen is niet genoeg.' },
         { type: 'ok', text: 'u elk bedrijf in de lijst kent.' },
+      ],
+    },
+    {
+      title: 'Belt uw bank echt? Zoek de knop in uw bankapp',
+      blocks: [
+        { type: 'p', text: 'Oplichters bellen vaak in naam van een bank. Soms staat zelfs het echte nummer van de bank op uw scherm. Bij enkele banken kijkt u in de app na of de bank u op dat moment echt belt.' },
+        { type: 'p', text: 'Zoek die knop nu al op. Dan vindt u ze meteen als er ooit iemand belt.' },
+        { type: 'list', items: BANKS.flatMap((b) => (b.callCheck ? [`${b.name}: ${b.callCheck.ready}`] : [])) },
+        { type: 'p', text: 'Hebt u een andere bank, of vindt u de knop niet? Hang op als er iemand van ‘de bank’ belt, en bel zelf het nummer op uw noodkaart. Dat is altijd goed, bij elke bank.' },
+        { type: 'warn', text: 'Bevestigt de app dat het uw bank is? Geef dan toch nooit een code of uw pincode. Uw bank vraagt die niet aan de telefoon.' },
+        { type: 'ok', text: 'u weet waar de knop staat, of weet dat u ophangt en zelf belt.' },
       ],
     },
     {

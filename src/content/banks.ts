@@ -34,6 +34,17 @@ export interface Bank {
   maker?: string;
   iosUrl?: string;
   androidId?: string;
+  /**
+   * The app can show whether the bank is really calling at that moment. Only from the bank's own site, with the words of the button.
+   * Checked 26 December 2026: bnpparibasfortis.be ("Vishing"), ing.be ("Belt ING?"), kbc.be ("Check je gesprek"), cbc.be ("Vérifiez votre conversation").
+   * Not found at Belfius, Hello bank! and Fintro. At Keytrade Bank it only works when you call the bank yourself through the app.
+   */
+  callCheck?: {
+    /** During the call, after "open zelf de app": one action per line. */
+    steps: string[];
+    /** Beforehand: where the button is. Follows the name of the bank and a colon. */
+    ready: string;
+  };
 }
 
 export const BANKS: Bank[] = [
@@ -42,16 +53,32 @@ export const BANKS: Bank[] = [
   { id: 'vanbreda', name: 'Bank Van Breda', fraud: '03 245 00 11', app: 'VanBredaOnline', maker: 'Bank J. Van Breda en Co NV', iosUrl: 'https://apps.apple.com/be/app/id1029442542' },
   { id: 'belfius', name: 'Belfius', fraud: '02 222 46 00', app: 'Belfius Mobile', maker: 'Belfius Bank', iosUrl: 'https://apps.apple.com/be/app/id572835707', androidId: 'be.belfius.directmobile.android' },
   { id: 'beobank', name: 'Beobank', fraud: '02 622 20 00', outsideFraudstop: true, app: 'Beobank Mobile', maker: 'Beobank' },
-  { id: 'bnp', name: 'BNP Paribas Fortis', fraud: '02 762 60 00', outside: '02 433 43 80', app: 'Easy Banking App', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id516502006', androidId: 'com.bnpp.easybanking' },
-  { id: 'cbc', name: 'CBC', fraud: '016 43 20 00', app: 'CBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458081756' },
+  { id: 'bnp', name: 'BNP Paribas Fortis', fraud: '02 762 60 00', outside: '02 433 43 80', app: 'Easy Banking App', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id516502006', androidId: 'com.bnpp.easybanking',
+    callCheck: {
+      steps: ['Tik op ‘Controleer of BNP Paribas Fortis u belt’.'],
+      ready: 'Easy Banking App toont de knop ‘Controleer of BNP Paribas Fortis u belt’ alleen tijdens een oproep. Kijk nu wel na of de bank uw juiste gsm-nummer heeft: Instellingen › Persoonlijke gegevens › Contact.',
+    } },
+  { id: 'cbc', name: 'CBC', fraud: '016 43 20 00', app: 'CBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458081756',
+    callCheck: {
+      steps: ['Tik op het aanmeldscherm op ‘Vérifiez votre conversation’ (soms: ‘Vérifiez si c’est bien CBC’).'],
+      ready: 'op het aanmeldscherm van CBC Mobile staat ‘Vérifiez votre conversation’ (soms: ‘Vérifiez si c’est bien CBC’).',
+    } },
   { id: 'cph', name: 'CPH', fraud: '078 170 170' },
   { id: 'crelan', name: 'Crelan', fraud: '02 555 92 00', app: 'Crelan Mobile', maker: 'Crelan', iosUrl: 'https://apps.apple.com/be/app/id893189359', androidId: 'be.crelan.channels.mobile.android.store' },
   { id: 'deutsche', name: 'Deutsche Bank', fraud: '02 551 99 98', app: 'MyBank Belgium', maker: 'Deutsche Bank AG', iosUrl: 'https://apps.apple.com/be/app/id1082668633' },
   { id: 'europabank', name: 'Europabank', fraud: '09 224 76 90', outside: '09 224 74 07' },
   { id: 'fintro', name: 'Fintro', fraud: '02 433 43 80', note: 'Tijdens de kantooruren kunt u ook uw eigen Fintro-kantoor bellen.', app: 'Fintro Easy Banking', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id544288649' },
   { id: 'hello', name: 'Hello bank!', fraud: '02 433 41 41', outside: '02 433 43 80', app: 'Hello bank! Belgium', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id642897716' },
-  { id: 'ing', name: 'ING', fraud: '02 464 60 60', outsideFraudstop: true, app: 'ING Banking', maker: 'ING Belgium', iosUrl: 'https://apps.apple.com/be/app/id1364967778' },
-  { id: 'kbc', name: 'KBC', fraud: '016 43 20 00', app: 'KBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458066754' },
+  { id: 'ing', name: 'ING', fraud: '02 464 60 60', outsideFraudstop: true, app: 'ING Banking', maker: 'ING Belgium', iosUrl: 'https://apps.apple.com/be/app/id1364967778',
+    callCheck: {
+      steps: ['Tik op het aanmeldscherm op ‘Belt ING? Check je gesprek’.', 'Vul uw eigen telefoonnummer in: het nummer waarop u gebeld wordt.'],
+      ready: 'op het aanmeldscherm van ING Banking staat ‘Belt ING? Check je gesprek’. Tijdens een oproep vult u daar uw eigen telefoonnummer in, waarop u gebeld wordt.',
+    } },
+  { id: 'kbc', name: 'KBC', fraud: '016 43 20 00', app: 'KBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458066754',
+    callCheck: {
+      steps: ['Tik op het aanmeldscherm op ‘Check je gesprek’.'],
+      ready: 'op het aanmeldscherm van KBC Mobile staat ‘Check je gesprek’.',
+    } },
   { id: 'keytrade', name: 'Keytrade Bank', fraud: '02 679 90 00', app: 'Keytrade Bank', maker: 'Keytrade Bank' },
   { id: 'medirect', name: 'MeDirect', fraud: '02 887 20 05', outside: '02 887 20 04', app: 'MeDirect', maker: 'MeDirect Bank', iosUrl: 'https://apps.apple.com/be/app/id1444845440' },
   { id: 'nagelmackers', name: 'Nagelmackers', fraud: '078 170 170', app: 'Nagelmackers', maker: 'Bank Nagelmackers NV', iosUrl: 'https://apps.apple.com/be/app/id885804394' },

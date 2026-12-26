@@ -194,9 +194,6 @@ export function Home() {
           </a>
         </section>
 
-        <p class="beta-note">
-          Proefversie. De uitleg is nog niet op elk toestel getest. Klopt een stap niet met wat u op uw scherm ziet? Vraag het aan iemand die u vertrouwt.
-        </p>
       </main>
       <BottomNav />
     </>

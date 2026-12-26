@@ -104,6 +104,6 @@ export interface Mission {
   doneTitle: string;
   /** How daily life works afterwards. */
   doneText: string[];
-  /** Date the guide was last checked on real phones, or null if not yet tested. */
+  /** Date the guide was last checked on real phones, or null if not yet tested. Not shown in the app (Robbe, 26 December 2026). */
   checkedOn: string | null;
 }

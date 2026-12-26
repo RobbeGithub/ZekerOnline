@@ -1,8 +1,12 @@
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { ReadAloud } from '../components/ReadAloud';
+import { openedAsApp } from '../install';
+import { usePlatform } from '../platform';
 
 /** The longer explanation (#/uitleg): everything the six screens of the introduction leave out. In the menu, in search, and for a helper. */
 export function HowItWorks() {
+  const ios = usePlatform() === 'ios';
+  const screenName = ios ? 'beginscherm' : 'startscherm';
   return (
     <>
       <main class="screen with-nav">
@@ -19,7 +23,7 @@ export function HowItWorks() {
           <ul class="bullets">
             <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, de kluis is uw bank, en de noodkit helpt als er iets misgaat.</li>
             <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
-            <li>Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</li>
+            <li>Op het eerste scherm staat altijd één volgende stap. Begin gewoon daar.</li>
             <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
           </ul>
         </section>
@@ -27,7 +31,7 @@ export function HowItWorks() {
         <section class="card">
           <h2 class="h3">Zoekt u iets, of lukt iets niet?</h2>
           <ul class="bullets">
-            <li>Tik bovenaan het startscherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
+            <li>Tik bovenaan het eerste scherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
             <li>Lukt een stap niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
             <li>Liever op papier? Elke opdracht kunt u afdrukken.</li>
           </ul>
@@ -41,6 +45,17 @@ export function HowItWorks() {
             <li><strong>Noodkaart:</strong> de belangrijkste nummers, om af te drukken.</li>
           </ul>
         </section>
+
+        {!openedAsApp() && (
+          <section class="card">
+            <h2 class="h3">Openen als een app</h2>
+            <p class="body">
+              U kunt De Huisbewaarder op het {screenName} van uw gsm zetten. Dan staat er een icoon, zoals bij een gewone app, en opent u De Huisbewaarder met één tik.
+            </p>
+            {ios && <p class="body">Doe het best voor uw eerste opdracht: op een iPhone begint het icoon met een leeg huis.</p>}
+            <a class="btn secondary" href="#/startscherm">Toon hoe</a>
+          </section>
+        )}
 
         <section class="card">
           <h2 class="h3">Oefenen en nakijken</h2>
