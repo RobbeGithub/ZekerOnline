@@ -32,6 +32,11 @@ final class Walk: XCTestCase {
             let label = e.label.trimmingCharacters(in: .whitespacesAndNewlines)
             var text = label
             if e.elementType == .switch { text = label + " [schakelaar: \(e.value ?? "?")]" }
+            // What is typed in a field is its value, not its label: the text of a message that is ready to send.
+            if e.elementType == .textView || e.elementType == .textField, let v = e.value as? String, !v.isEmpty, v != label {
+                let typed = "\(label) [tekst: \(v)]"
+                if !out.contains(typed) { out.append(typed) }
+            }
             let types: [XCUIElement.ElementType] = [.staticText, .button, .cell, .switch, .link, .navigationBar, .searchField, .textField, .secureTextField, .tab, .menuItem]
             if !label.isEmpty, types.contains(e.elementType), !out.contains(text) { out.append(text) }
             e.children.forEach(go)
@@ -196,14 +201,28 @@ final class Walk: XCTestCase {
         page("#/afdrukken/schermslot", app, expect: ["Afdrukken"])
         app.swipeUp()
         app.swipeDown()
-        say("AFDRUKKEN getikt: \(press(app, ["Afdrukken"]) ?? "NIET GEVONDEN")")
-        sleep(6)
-        front("afdrukken", ["com.apple.mobilesafari", "com.apple.springboard"])
+        // The button, not the title: both are called "Afdrukken".
+        let button = app.buttons["Afdrukken"].firstMatch
+        for _ in 0..<4 where !button.isHittable { app.swipeUp(); sleep(1) }
+        say("AFDRUKKEN knop: \(button.exists), te tikken: \(button.isHittable)")
+        if button.exists { button.tap() }
+        say("AFDRUKKEN venster van Apple: \(wait(app, ["Printer", "Geen printer", "Aantal", "Exemplaren", "Druk af"], seconds: 20))")
+        say("AFDRUKKEN gelezen: \(words(app).filter { ["printer", "druk af", "aantal", "exempla", "opties", "annuleer", "papier"].contains(where: $0.lowercased().contains) }.joined(separator: " · "))")
+        front("afdrukken", ["com.apple.mobilesafari", "com.apple.springboard", "com.apple.PrintKit.Print-Center"])
     }
 
     func test8Calendar() {
         let app = safari()
-        page("#/controle/klaar", app, expect: ["agenda", "controle"])
+        // The button comes after the eight questions.
+        page("#/controle/1", app, expect: ["Vraag 1 van 8"])
+        for n in 1...8 {
+            let yes = app.buttons["Ja"].firstMatch
+            for _ in 0..<5 where !yes.isHittable { app.swipeUp(); usleep(600_000) }
+            guard yes.exists else { say("CONTROLE vraag \(n): geen Ja"); break }
+            yes.tap()
+            sleep(1)
+        }
+        say("CONTROLE klaar: \(wait(app, ["Alles is nagekeken", "Controle klaar"]))")
         var hit = press(app, ["Zet in mijn agenda"])
         for _ in 0..<5 where hit == nil { app.swipeUp(); sleep(1); hit = press(app, ["Zet in mijn agenda"]) }
         say("AGENDA getikt: \(hit ?? "NIET GEVONDEN")")
@@ -220,6 +239,7 @@ final class Walk: XCTestCase {
         say("VERZAMELINGEN | \(all(app, scrolls: 10).joined(separator: " · "))")
         _ = press(app, ["Bibliotheek"])
         sleep(2)
+        dump(app, "fotos bibliotheek")
         let photo = app.images.allElementsBoundByIndex.first { $0.isHittable && $0.frame.width > 40 && $0.frame.width < 300 }
         say("FOTO geopend: \(photo != nil)")
         photo?.tap()
@@ -233,6 +253,8 @@ final class Walk: XCTestCase {
     func testAMessages() {
         let app = open("com.apple.MobileSMS")
         pastWelcome(app, "berichten")
+        // A message that isn't sent yet covers the list.
+        if press(app, ["Annuleer"]) != nil { _ = press(app, ["Verwijder bericht", "Verwijder", "Verwijder concept"]); sleep(1); dump(app, "berichten lijst") }
         say("FILTERS getikt: \(press(app, ["Filters", "Filter", "Meer"]) ?? "NIET GEVONDEN")")
         dump(app, "berichten filters")
         say("BEHEER getikt: \(press(app, ["Beheer filteren", "Beheer filters"]) ?? "NIET GEVONDEN")")
@@ -243,7 +265,10 @@ final class Walk: XCTestCase {
     func testBPasswords() {
         let app = open("com.apple.Passwords")
         pastWelcome(app, "wachtwoorden")
-        sleep(5)
+        say("ONTGRENDEL getikt: \(press(app, ["Ontgrendel"]) ?? "niet nodig")")
+        sleep(6)
+        front("wachtwoorden na ontgrendelen", ["com.apple.Passwords", "com.apple.springboard"])
+        pastWelcome(app, "wachtwoorden daarna")
         dump(app, "wachtwoorden eerste scherm")
     }
 
@@ -314,7 +339,10 @@ final class Walk: XCTestCase {
         say("KNOP Voeg toe: \(add != nil)")
         sleep(5)
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        shot("beginscherm")
+        XCUIDevice.shared.press(.home)
+        sleep(4)
+        for _ in 0..<3 where !home.icons["Huisbewaarder"].firstMatch.exists { home.swipeLeft(); sleep(2) }
+        dump(home, "beginscherm")
         say("BEGINSCHERM | \(home.icons.allElementsBoundByIndex.map { $0.label }.joined(separator: " · "))")
         let icon = home.icons["Huisbewaarder"].firstMatch
         say("ICOON Huisbewaarder: \(icon.exists)")
