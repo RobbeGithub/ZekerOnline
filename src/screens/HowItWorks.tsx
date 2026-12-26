@@ -14,14 +14,14 @@ export function HowItWorks() {
         <h1 class="h1">Hoe werkt <span class="keep">De Huis­bewaarder?</span></h1>
         <ReadAloud />
         <p class="body">
-          Een huisbewaarder kijkt of alle deuren en ramen dicht zijn. De Huisbewaarder doet dat samen met u, voor uw gsm, uw e-mail, uw bank en uw
-          andere accounts. Zonder moeilijke woorden, in kleine stappen. U hoeft niets van computers te kennen.
+          Een huisbewaarder zorgt voor een huis. Hij houdt dieven buiten, en helpt als er iets misgaat. De Huisbewaarder doet dat samen met u, voor
+          alles wat u online hebt: van uw foto’s tot uw geld. Zonder moeilijke woorden, in kleine stappen. U hoeft niets van computers te kennen.
         </p>
 
         <section class="card">
           <h2 class="h3">Uw huis</h2>
           <ul class="bullets">
-            <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, de kluis is uw bank, en de noodkit helpt als er iets misgaat.</li>
+            <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, in de kluis zit uw geld, en de noodkit helpt als er iets misgaat.</li>
             <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
             <li>Op het eerste scherm staat altijd één volgende stap. Begin gewoon daar.</li>
             <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>

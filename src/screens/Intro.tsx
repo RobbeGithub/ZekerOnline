@@ -73,8 +73,8 @@ function Caretaker() {
     <>
       <CaretakerHouse />
       <Title>Welkom bij <span class="keep">De Huis­bewaarder</span></Title>
-      <p class="body">Een huisbewaarder zorgt voor een huis. Hij kijkt of alle ramen en deuren op slot zijn.</p>
-      <p class="body">Deze app doet dat samen met u, voor uw gsm, uw e-mail en uw bank.</p>
+      <p class="body">Een huisbewaarder zorgt voor een huis. Hij houdt dieven buiten, en helpt als er iets misgaat.</p>
+      <p class="body">Deze app doet dat samen met u, voor alles wat u online hebt.</p>
       <section class="intro-size">
         <h2 class="h3">Hoe groot wilt u de tekst?</h2>
         <TextSizeChoice />
@@ -87,7 +87,7 @@ function Caretaker() {
 const PLACES: Record<RoomId, string> = {
   voordeur: 'uw e-mail',
   ramen: 'gsm en computer',
-  kluis: 'uw bank',
+  kluis: 'uw geld',
   brievenbus: 'uw berichten',
   woonkamer: 'sociale media',
   bureau: 'AI-apps en foto’s',
