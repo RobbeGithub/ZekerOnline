@@ -150,12 +150,18 @@ final class Walk: XCTestCase {
             dump(app, "deel: \(hit ?? "NIET GEVONDEN " + names.joined(separator: "/"))")
         }
         if press(app, ["Zet op beginscherm"]) == nil { app.swipeUp(); sleep(1); _ = press(app, ["Zet op beginscherm"]) }
+        // The form is loaded once the name of the app is in it. Tapping "Voeg toe" earlier does nothing.
+        let name = app.textFields.firstMatch
+        _ = name.waitForExistence(timeout: 20)
+        sleep(4)
         dump(app, "zet op beginscherm")
+        say("FORMULIER naam: \(name.exists ? "\(name.value ?? "")" : "geen veld")")
         let add = press(app, ["Voeg toe"])
         say("KNOP Voeg toe: \(add != nil)")
-        sleep(2)
+        sleep(5)
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         shot("beginscherm")
+        say("BEGINSCHERM | \(home.icons.allElementsBoundByIndex.map { $0.label }.joined(separator: " · "))")
         let icon = home.icons["Huisbewaarder"].firstMatch
         say("ICOON Huisbewaarder: \(icon.exists)")
         if icon.exists {
