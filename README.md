@@ -15,7 +15,7 @@ The six missions that had no source yet are checked against official pages (26 D
 - **"Verlaag uw limieten"**: a higher limit for transfers often starts only after at least 4 hours, so raise it a day before a large payment. Look first whether your limit is per day or per week. "Tijdelijk blokkeren" is the word that banks use.
 - **"Stel Facebook goed in"**: "Aanmeldingswaarschuwingen", "Waar je bent aangemeld", "Afmelden", and the way to the objection against AI training.
 - **"Wat deelt u beter niet?"** and **"Maak een vaste plek voor uw reservesleutels"**: confirmed, with small additions.
-- Every mission now names at least one source. What is still open is shown in the app, as before.
+- Every mission now names at least one source. The app no longer lists what isn't confirmed yet ("Nog niet nagekeken: …"), on screen or on paper. That list is now kept outside the app, in the project notes.
 
 ## What's new in 0.26.1
 

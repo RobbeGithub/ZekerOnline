@@ -1,5 +1,7 @@
 # Testing De Huisbewaarder
 
+Menu words and facts that still have to be confirmed are kept in one list: `claude/to-confirm.md` in the Project "safeHOME". Is something in the lists below about a word or a fact? Then that document is right, not this one.
+
 Four kinds of testing, in this order. The first two matter most: a wrong guide can confuse or lock out the very people this app is for.
 
 ## 1. Get the app on a phone

@@ -44,7 +44,7 @@ Every mission can be printed (`src/screens/PrintMission.tsx`). Write instruction
 
 ## Sources
 
-Every mission has an entry in `src/content/sources.ts`: which sources were really used, the day it was last compared with them, and what isn't checked yet. The app shows it on the first screen of the mission and on paper. Changed or checked a mission? Change the entry too. Never name a source you didn't use, and never move the date without checking. `npm run check:sources` fails on a mission without an entry, and names the checks that are more than six months old.
+Every mission has an entry in `src/content/sources.ts`: which sources were really used, and the day it was last compared with them. What isn't confirmed yet doesn't go in the app, but in the project document `claude/to-confirm.md`. The app shows the sources and the day on the first screen of the mission and on paper. Changed or checked a mission? Change the entry too. Never name a source you didn't use, and never move the date without checking. `npm run check:sources` fails on a mission without an entry, and names the checks that are more than six months old.
 
 ## Search
 
