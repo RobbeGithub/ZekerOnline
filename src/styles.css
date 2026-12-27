@@ -454,14 +454,16 @@ html { overflow-wrap: break-word; }
   .paper-step { padding-top: 9pt; }
   .paper-section, .paper-step, .paper-part { gap: 6pt; }
   /* The overview fits on one page: two columns, smaller type */
-  .paper-overview { font-size: 11pt; gap: 7pt; }
+  .paper-overview { font-size: 11pt; gap: 5pt; }
+  .paper-overview .paper-head { padding-bottom: 5pt; }
+  .paper-overview .paper-head > * + * { margin-top: 2pt; }
   .paper-overview .paper-title { font-size: 17pt; }
   .paper-qr { width: 27mm; }
   .paper-code { font-size: 12pt; }
   .paper-overview .paper-rooms { display: block; column-count: 2; column-gap: 9mm; }
-  .paper-overview .paper-room { break-inside: avoid; page-break-inside: avoid; margin-bottom: 7pt; gap: 2pt; }
+  .paper-overview .paper-room { break-inside: avoid; page-break-inside: avoid; margin-bottom: 5pt; gap: 1.5pt; }
   .paper-overview .paper-room .paper-h2 { font-size: 12.5pt; }
-  .paper-overview .paper-missions { font-size: 10.5pt; gap: 1.5pt !important; }
+  .paper-overview .paper-missions { font-size: 10.5pt; gap: 1pt !important; }
   .paper-overview .paper-foot { font-size: 9.5pt; }
 }
 

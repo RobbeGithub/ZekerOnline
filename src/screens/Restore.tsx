@@ -2,6 +2,7 @@ import { useRef, useState } from 'preact/hooks';
 import { codeLength, hasCard, readCode, restore, type ReadResult } from '../backup';
 import { longDate } from '../checkup';
 import { MISSIONS } from '../content/missions';
+import { openedAsApp } from '../install';
 import { TOPICS } from '../content/topics';
 import { update, useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
@@ -75,6 +76,12 @@ export function Restore({ code }: { code?: string }) {
             </ul>
             <p class="body">Wat u op dit toestel al deed, blijft staan.{!hasCard(s) && ' Uw noodkaart zit niet in de code. Die vult u daarna opnieuw in.'}</p>
           </section>
+          {code && !openedAsApp() && (
+            <div class="note tip">
+              <Icon name="info" size={22} />
+              <span>Opent u De Huisbewaarder meestal met een icoon, of in een andere browser? Typ de code dan daar over.</span>
+            </div>
+          )}
           <button
             type="button"
             class="btn primary"

@@ -56,16 +56,16 @@ with sync_playwright() as p:
                 if '--shots' in sys.argv: open(f'/tmp/b-overview-{name}.pdf','wb').write(data)
         # 2. Another device: the link of the QR code. Shows what comes back, saves only after a tap.
         C=device(); C.evaluate('localStorage.clear()'); C.goto(url); C.reload(); C.wait_for_selector('h1'); C.wait_for_timeout(200); t=clean(C.inner_text('main'))
-        for x in ['Is dit uw voortgang?','6 van 41','1 van 13','Uw noodkaart zit niet in de code']:
+        for x in ['Is dit uw voortgang?','6 van 41','1 van 13','Uw noodkaart zit niet in de code','Typ de code dan daar over']:
             if x not in t: bad(w,'after the QR code: miss',x)
         if (C.evaluate(saved) or {}).get('done'): bad(w,'saved without a tap')
         look(C,'check'); C.click('button:has-text("Zet mijn vinkjes terug")'); C.wait_for_timeout(200)
         s=C.evaluate(saved)
         if sorted(s['done'])!=sorted(set(DONE)-{'noodkaart'}) or list(s['notNeeded'])!=['facebook'] or list(s['practice']['learned'])!=['links'] or s['card']!=NOCARD: bad(w,'put back',s)
         if 'Vul die nu opnieuw in' not in clean(C.inner_text('main')): bad(w,'nothing about the emergency card')
-        look(C,'back'); C.click('text=Naar uw huis'); C.wait_for_selector('text=Uw volgende stap')
+        look(C,'back'); C.click('text=Naar uw huis'); C.wait_for_selector('.house')
         t=clean(C.inner_text('main'))
-        if 'Maak uw noodkaart' not in t or '5 van 41' not in t: bad(w,'home after putting back')
+        if 'Maak uw noodkaart' not in t or '5 van 41' not in t: bad(w,'home after putting back',t[:300])
         if 'Al eerder begonnen?' in t: bad(w,'"Al eerder begonnen?" although there is progress')
         # 3. By hand: from the home screen of an empty house, with mistakes first.
         t=open_(A,'#/',st())
@@ -78,7 +78,8 @@ with sync_playwright() as p:
             if A.input_value('textarea')!=typed: bad(w,'what was typed is gone')
             look(A,'mistake')
         A.fill('textarea',code.lower().replace(' ','-')); A.click('button:has-text("Kijk de code na")'); A.wait_for_timeout(150)
-        if 'Is dit uw voortgang?' not in clean(A.inner_text('main')): bad(w,'typed by hand')
+        t=clean(A.inner_text('main'))
+        if 'Is dit uw voortgang?' not in t or 'Typ de code dan daar over' in t: bad(w,'typed by hand')
         A.click('text=Niet terugzetten'); A.wait_for_timeout(200)
         if A.evaluate(saved)['done']: bad(w,'saved after "Niet terugzetten"')
         # 4. iPhone: from Safari to the icon, with copy and paste. In the largest text too.
