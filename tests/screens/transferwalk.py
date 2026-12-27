@@ -1,4 +1,4 @@
-import json, cv2, numpy as np
+import json, cv2, numpy as np, zxingcpp  # OpenCV's own QR reader fails on about one code in twenty
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
 done={m:'2026-12-20' for m in ['noodkaart','herstel','oplichting','updates','schermslot','email-wachtwoord','email-slot','bank-meldingen','bank-limieten','bank-nooit']}
@@ -19,7 +19,7 @@ with sync_playwright() as p:
         if w==320: A.screenshot(path='v8_transfer.png', full_page=True)
         png=A.locator('.qr').screenshot()
         img=cv2.imdecode(np.frombuffer(png,np.uint8),cv2.IMREAD_COLOR)
-        url,pts,_=cv2.QRCodeDetector().detectAndDecode(img)
+        found=zxingcpp.read_barcodes(img); url=found[0].text if found else ''
         if not url.startswith('http://localhost:4173/#/ontvang/'): problems+=1; print(w,'QR not decoded',repr(url[:60])); continue
         print(w,'QR ok, url length',len(url))
         B=b.new_context(viewport={'width':w,'height':850}, device_scale_factor=2).new_page()
