@@ -27,6 +27,19 @@ jobs:
           git fetch --quiet --depth 1 origin "$GITHUB_REF"
           git checkout --quiet --detach FETCH_HEAD
       - shell: bash
-        run: python tests/windows/pak.py
-      - shell: bash
         run: python tests/windows/words.py
+
+  # Edge and Chrome. A minute.
+  browsers:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        shell: bash
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - shell: bash
+        run: pip install --quiet brotli && python tests/windows/pak.py

@@ -15,10 +15,9 @@ def pak(path):
             try: raw = zlib.decompressobj(31).decompress(raw)
             except zlib.error: continue
         elif raw[:2] == b'\x1e\x9b':
-            try:
-                import brotli
-                raw = brotli.decompress(raw[8:])
-            except Exception: continue
+            import brotli  # pip install brotli
+            try: raw = brotli.decompress(raw[8:])
+            except brotli.error: continue
         try: out[rid] = raw.decode('utf8')
         except UnicodeDecodeError: pass
     base = 12 + 6 * (count + 1)
