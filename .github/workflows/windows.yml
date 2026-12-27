@@ -1,0 +1,30 @@
+name: Windows words (on demand)
+
+# Looks up Microsoft's own Dutch words in Windows and Edge, for the steps in De Huisbewaarder.
+# Never part of a release: start it by hand (Actions > Windows words > Run workflow), or push to the branch windows-test.
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-test]
+
+permissions:
+  contents: read
+
+jobs:
+  words:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-11-arm, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        shell: bash
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - shell: bash
+        run: python tests/windows/words.py
