@@ -1,22 +1,19 @@
-"""Looks up Microsoft's own Dutch words in Windows itself, for the Windows and Edge steps in De Huisbewaarder. Runs on Windows only.
+"""Looks up Microsoft's own Dutch words in Windows itself, for the Windows steps in De Huisbewaarder. Runs on Windows only. Edge and Chrome: pak.py.
 First installs Dutch as a language. Results: the lines with @@ in the job's log."""
 import ctypes, glob, os, platform, re, subprocess, sys, tempfile
 import xml.etree.ElementTree as ET
-sys.path.insert(0, os.path.dirname(__file__))
-import pak
 
 sys.stdout.reconfigure(encoding='utf8')
 WIN = os.environ.get('SystemRoot', r'C:\Windows')
 # English word in Windows -> what De Huisbewaarder says
 WANT = {
     'Settings': 'Instellingen', 'System': 'Systeem', 'About': 'Info', 'Edition': 'Editie', 'Windows Update': 'Windows Update', 'Update & Security': 'Bijwerken en beveiliging', 'Check for updates': 'Naar updates zoeken',
-    'Enroll now': 'Nu inschrijven', 'Extended Security Updates': 'Uitgebreide beveiligingsupdates', "You're up to date": 'U bent up-to-date', 'Windows Security': 'Windows-beveiliging', 'Accounts': 'Accounts',
+    'Enroll now': 'Nu inschrijven', 'Extended Security Updates': 'Uitgebreide beveiligingsupdates', "You're up to date": 'Uw pc is bijgewerkt', 'Windows Security': 'Windows-beveiliging', 'Accounts': 'Accounts',
     'Sign-in options': 'Aanmeldingsopties', 'Privacy & security': 'Privacy en beveiliging', 'Device encryption': 'Apparaatversleuteling', 'BitLocker': 'BitLocker', 'Task Manager': 'Taakbeheer', 'End task': 'Taak beëindigen',
     'Recovery': 'Systeemherstel', 'Reset this PC': 'Pc opnieuw instellen', 'Reset PC': 'Pc opnieuw instellen', 'Remove everything': 'Alles verwijderen', 'Local reinstall': 'Lokaal opnieuw installeren', 'Change settings': 'Instellingen wijzigen',
     'Clean data': 'Gegevens opschonen', 'Clean data?': 'Gegevens opschonen', 'Clean the drive': '', 'PIN (Windows Hello)': '', 'Restart now': '', 'Backup': '', 'Windows Backup': '',
 }
 PART = ['up to date', 'extended security', 'enroll', 'remove everything', 'local reinstall', 'clean data', 'reset this pc', 'device encryption', 'sign-in options', 'end task', 'no action needed', 'recovery key']
-EDGE = [*pak.BROWSER, 'Privacy', 'Cookies and data stored', 'Send notifications', 'Always use secure connections', 'Remove from Microsoft Edge']
 
 
 def run(*cmd, t=900):
@@ -25,7 +22,7 @@ def run(*cmd, t=900):
     return (r.stdout + r.stderr).strip()
 
 
-def plain(s): return re.sub(r'\s+', ' ', s.replace('\u00a0', ' ').replace('\u200b', '').replace('&', '&')).strip()
+def plain(s): return re.sub(r'\s+', ' ', s.replace('\u00a0', ' ').replace('\u200b', '')).strip()
 
 
 found, parts = {}, {}
@@ -115,9 +112,3 @@ for k, ours in WANT.items():
     print(f'@@ WORD {ok} | {k} | ours: {ours} | Windows: ' + ' ; '.join(f'{nl} ({len(w)}x, {sorted(w)[0]})' for nl, w in sorted(hits.items(), key=lambda x: -len(x[1]))[:6]))
 for q, p in parts.items():
     for (e, n), w in sorted(p.items(), key=lambda x: -len(x[1]))[:14]: print(f'@@ PART {q} | {e} = {n} | {sorted(w)[0]}')
-
-for name, pattern in (('EDGE', r'C:\Program Files (x86)\Microsoft\Edge\Application\*\Locales'), ('CHROME', r'C:\Program Files\Google\Chrome\Application\*\Locales')):
-    for folder in sorted(glob.glob(pattern))[-1:]:
-        print('@@', name, folder)
-        try: pak.look(folder, EDGE, name)
-        except (Exception, SystemExit) as e: print('@@', name, type(e).__name__, e)

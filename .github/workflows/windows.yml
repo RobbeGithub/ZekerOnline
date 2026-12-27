@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [windows-11-arm, windows-2025]
+        runner: [windows-11-arm]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
@@ -26,5 +26,7 @@ jobs:
           git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
           git fetch --quiet --depth 1 origin "$GITHUB_REF"
           git checkout --quiet --detach FETCH_HEAD
+      - shell: bash
+        run: python tests/windows/pak.py
       - shell: bash
         run: python tests/windows/words.py
