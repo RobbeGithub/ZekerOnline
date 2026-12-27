@@ -159,7 +159,7 @@ export const PRACTICE: PracticeQuestion[] = [
       ['Ik vraag de koper om een andere link', 'Een andere link van dezelfde oplichter is even vals.'],
     ], 'Om geld te krijgen, vult u nooit de gegevens van uw bankkaart in.'),
   choose('veilige-rekening', 2, 'bank', { from: 'Oproep, het nummer van uw bank op het scherm', message: '“Er wordt nu geld van uw rekening gehaald! Zet uw spaargeld snel over naar een veilige rekening.”' }, 'Wat doet u?',
-    'Ik hang op en bel zelf het nummer op mijn bankkaart', [
+    'Ik hang op en bel zelf het nummer op mijn noodkaart', [
       ['Ik zet het geld over, want het nummer klopt', 'Oplichters kunnen het echte nummer van uw bank op uw scherm laten verschijnen.'],
       ['Ik blijf aan de lijn en vraag om bewijs', 'Een oplichter heeft altijd een antwoord klaar. Hoe langer u luistert, hoe moeilijker het wordt.'],
     ], 'Een ‘veilige rekening’ bestaat niet. Uw bank vraagt nooit om uw geld over te zetten.'),
@@ -250,10 +250,10 @@ export const PRACTICE: PracticeQuestion[] = [
       ['belfius-aanmelden.com', 'Het woord ‘aanmelden’ hoort er niet bij.'],
     ], 'Kijk altijd naar het einde van een adres. Daar moet belfius.be staan.'),
   choose('chatbot-nummer', 3, 'chatbot', { story: 'U vraagt aan een chatbot het telefoonnummer van uw bank. U krijgt meteen een nummer.' }, 'Belt u dat nummer?',
-    'Nee, ik neem het nummer op mijn bankkaart', [
+    'Nee, ik neem het nummer op mijn noodkaart', [
       ['Ja, want een computer vergist zich niet', 'Een chatbot kan een fout nummer geven, en klinkt dan even zeker.'],
       ['Ja, en ik vraag of het echt de bank is', 'Een oplichter zegt gewoon ja.'],
-    ], 'Een nummer van een chatbot kan oud of fout zijn. Het juiste staat op uw bankkaart en op uw noodkaart.'),
+    ], 'Een nummer van een chatbot kan oud of fout zijn. Het juiste staat op uw noodkaart, en op de website van uw bank als u die zelf opent.'),
   choose('itsme-onverwacht', 3, 'codes', { from: 'Vraag in uw app itsme', message: 'Bevestig uw aanmelding bij uw bank.', story: 'U bent op dat moment nergens mee bezig.' }, 'Wat doet u?',
     'Ik weiger', [
       ['Ik bevestig, want de vraag staat in de echte app', 'De app is echt. Maar iemand anders deed die aanvraag, en niet u.'],
@@ -364,7 +364,7 @@ export const PRACTICE: PracticeQuestion[] = [
     'Niets', [
       ['Dat hij echt van de bank is', 'Zulke gegevens lekken vaak, en oplichters kopen ze.'],
       ['Dat hij mij wil helpen', 'Hij gebruikt uw gegevens juist om uw vertrouwen te winnen.'],
-    ], 'Gegevens over u zijn vaak ergens gelekt. Hang op, en bel zelf het nummer op uw bankkaart.'),
+    ], 'Gegevens over u zijn vaak ergens gelekt. Hang op, en bel zelf het nummer op uw noodkaart.'),
   choose('code-ongevraagd', 4, 'codes', { from: 'Sms', message: 'Uw code is 482 913. Deel deze code met niemand.', story: 'U vroeg geen code aan.' }, 'Wat betekent dat, en wat doet u?',
     'Iemand probeert misschien in mijn account te komen. Ik geef de code aan niemand', [
       ['Niets. Ik antwoord met ‘STOP’', 'Antwoorden helpt niet. Misschien kent iemand uw wachtwoord al.'],

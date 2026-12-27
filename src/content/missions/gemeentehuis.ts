@@ -96,7 +96,7 @@ export const itsme: Mission = {
           from: 'Oproep van ‘de bank’',
           message: '“Om uw rekening te beveiligen, krijgt u zo meteen een vraag in itsme. Bevestig die alstublieft.”',
           answer: 'scam',
-          explain: 'U bevestigt dan iets voor de oplichter, bijvoorbeeld een aanmelding op zijn toestel. Hang op en bel uw bank zelf, met het nummer op de achterkant van uw kaart.',
+          explain: 'U bevestigt dan iets voor de oplichter, bijvoorbeeld een aanmelding op zijn toestel. Hang op en bel uw bank zelf, met het nummer op uw noodkaart.',
         },
         {
           type: 'example',

@@ -24,7 +24,7 @@ The main purpose of De Huisbewaarder is securing people's assets. Ask this about
 
 - Every "dit", "deze", "het" or "ze" has its subject on the same screen. End screens show the mission title, but don't lean on it.
 - Never "Twijfelt u?" on its own: say what the doubt is about ("Vraagt een beller geld, een code of een app?").
-- Every "bel terug" says which number and where to find it (back of the bank card, contacts, the real website, 101).
+- Every "bel terug" says which number and where to find it (the noodkaart, contacts, the real website, 101). **Never send people to their bank card for a number** (Robbe, 27 December 2026): most cards don't have it, and someone could type the card number or the CVC code instead.
 - Difficult words get a plain explanation in `src/content/glossary.ts`. They are then underlined automatically, the first time per screen, in every mission. `npm run check:glossary` fails when a mission uses:
   - an abbreviation, brand-like word or word with digits that has no explanation (or isn't in its `ALLOW` list of names everyone knows);
   - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.

@@ -54,7 +54,7 @@ export function BankNumberInfo({ bank }: { bank: Bank }) {
             : 'Dag en nacht bereikbaar.'}
         {bank.note ? ` ${bank.note}` : ''}
         <br />
-        Kijk of dit nummer ook op de achterkant van uw bankkaart of op de website van uw bank staat. Staat er een ander nummer? Gebruik dat, en laat het ons weten.
+        Kijk of dit nummer ook op de website van uw bank staat. Typ het adres van die website zelf in. Staat er een ander nummer? Gebruik dat, en laat het ons weten.
       </span>
     </div>
   );
@@ -92,8 +92,8 @@ export function CardForm() {
         <>
           <TextField label="Naam van uw bank" type="text" value={s.card.bankName} onInput={(v) => setCard('bankName', v)} />
           <TextField
-            label="Fraudenummer van uw bank"
-            hint="Staat op de achterkant van uw bankkaart of op de website van uw bank. Typ het adres van de website zelf in."
+            label="Telefoonnummer van uw bank"
+            hint="Dat vindt u op de website van uw bank. Typ het adres van die website zelf in."
             type="tel"
             value={s.card.bankPhone}
             onInput={(v) => setCard('bankPhone', v)}

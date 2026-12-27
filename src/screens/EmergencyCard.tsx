@@ -32,8 +32,8 @@ export function EmergencyCard() {
             </div>
             {(bankName || bankPhone) && (
               <div>
-                <dt>Mijn bank{bankName ? `: ${bankName}` : ''} (fraudelijn)</dt>
-                {bankPhone ? <dd>{bankPhone}</dd> : <dd class="small-dd">Nummer: zie achterkant van uw bankkaart</dd>}
+                <dt>Mijn bank{bankName ? `: ${bankName}` : ''}{bank && ' (fraudelijn)'}</dt>
+                {bankPhone ? <dd>{bankPhone}</dd> : <dd class="small-dd">Nummer nog niet ingevuld</dd>}
                 {bank?.outside && <dd class="small-dd">Buiten de kantooruren: {bank.outside}</dd>}
                 {bank?.outsideFraudstop && <dd class="small-dd">Buiten de kantooruren: Fraudstop</dd>}
               </div>

@@ -102,6 +102,12 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## No number from the bank card (version 0.29.3)
+
+- [ ] "Maak uw noodkaart", step 2: choose "Een andere bank". Is it clear what to fill in, and where to find the number?
+- [ ] The emergency card with another bank and no number: it says "Nummer nog niet ingevuld".
+- [ ] Does any text still send you to your bank card for a phone number? There should be none.
+
 ## Outlook without sms, and Samsung (version 0.29.2)
 
 With an Outlook or Hotmail account, "Zet een tweede slot op uw e-mail":

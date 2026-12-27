@@ -124,7 +124,7 @@ export function Receive({ payload }: { payload?: string }) {
                 {d.card.bankId === OTHER_BANK && (
                   <li>
                     Uw bank: {d.card.bankName || '(geen naam)'}
-                    {d.card.bankPhone && <>. Nummer <strong>{d.card.bankPhone}</strong>: kijk na of dit het nummer op uw bankkaart is.</>}
+                    {d.card.bankPhone && <>. Nummer <strong>{d.card.bankPhone}</strong>: kijk na of dit het echte nummer van uw bank is.</>}
                   </li>
                 )}
                 {(d.card.helperName || d.card.helperPhone) && (

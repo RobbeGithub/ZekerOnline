@@ -128,7 +128,7 @@ export const TOPICS: Topic[] = [
     todo: [
       'Hang op. Dat mag altijd.',
       'Wacht een minuut, of neem een andere telefoon. Soms blijft de oplichter nog even aan de lijn.',
-      'Bel zelf uw bank, op het nummer op uw noodkaart of op de achterkant van uw bankkaart.',
+      'Bel zelf uw bank, op het nummer op uw noodkaart.',
     ],
     know: 'Een ‘veilige rekening’ bestaat niet. En niemand van uw bank komt ooit een kaart ophalen. BNP Paribas Fortis, ING en KBC tonen in hun app of ze u echt bellen.',
     links: [

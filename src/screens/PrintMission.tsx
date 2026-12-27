@@ -448,7 +448,7 @@ function PaperBlock({ block, exampleNumber, s }: { block: Block; exampleNumber: 
       const bank = bankById(s.card.bankId);
       const rows: [string, string][] = [
         ['Mijn bank', bank?.name ?? s.card.bankName],
-        ['Fraudenummer van mijn bank', bank?.fraud ?? s.card.bankPhone],
+        [bank ? 'Fraudenummer van mijn bank' : 'Telefoonnummer van mijn bank', bank?.fraud ?? s.card.bankPhone],
         ['Iemand die ik vertrouw', s.card.helperName],
         ['Telefoonnummer van die persoon', s.card.helperPhone],
       ];
@@ -548,9 +548,9 @@ function paperContacts(s: AppState): [string, string][] {
     list.push([`${bank.name} fraudelijn`, bank.fraud]);
     if (bank.outside) list.push([`${bank.name} fraudelijn buiten de kantooruren`, bank.outside]);
   } else if (s.card.bankPhone.trim()) {
-    list.push([`${s.card.bankName.trim() || 'Mijn bank'} fraudelijn`, s.card.bankPhone.trim()]);
+    list.push([s.card.bankName.trim() || 'Mijn bank', s.card.bankPhone.trim()]);
   } else {
-    list.push(['Fraudelijn van mijn bank', '']);
+    list.push(['Mijn bank', '']);
   }
   list.push([s.card.helperName.trim() || 'Iemand die ik vertrouw', s.card.helperPhone.trim()]);
   list.push(['DOC STOP (identiteitskaart kwijt)', NUMBERS.docstop.value]);

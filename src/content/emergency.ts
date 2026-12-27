@@ -88,7 +88,7 @@ export const SITUATIONS: Situation[] = [
       { ...fraudstop, text: `Gaf u ook een code, uw bankkaart of uw bankgegevens? Bel meteen Fraudstop: ${NUMBERS.fraudstop.value}` },
       { text: 'Stuurde u de foto zelf? Stuur niets meer, en bewaar de berichten', note: 'Maak schermafbeeldingen van het gesprek, het profiel en het telefoonnummer. Dat is uw bewijs. Blokkeer die persoon daarna.' },
       { text: 'Doe aangifte bij de politie', note: 'Met die foto kan iemand zich voordoen als u. Bewaar het nummer van uw aangifte. Krijgt u later een rekening voor iets dat u niet kocht? Dan toont u daarmee dat iemand uw kaart misbruikt. Vraag ook of u beter een nieuwe kaart neemt.' },
-      { text: 'Verwittig uw bank', note: 'Vraag om extra op te letten. Gebruik het nummer op uw bankkaart, of ga naar uw kantoor.' },
+      { text: 'Verwittig uw bank', note: 'Vraag om extra op te letten. Gebruik het nummer op uw noodkaart, of ga naar uw kantoor.' },
       {
         // nbb.be and vlaanderen.be, 24 December 2026: free, with itsme or an eID card reader.
         text: 'Kijk of er een lening op uw naam staat',

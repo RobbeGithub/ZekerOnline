@@ -18,7 +18,7 @@ export const noodkaart: Mission = {
     'De echte nummers staan in uw contacten. Belt er ooit iemand ‘namens de bank’, dan belt u zelf terug naar het nummer dat u nu bewaart.',
     'U hebt een kaart op papier, die ook werkt als uw gsm kwijt of stuk is.',
   ],
-  needs: ['Uw gsm', 'Uw bankkaart, om het nummer na te kijken', 'Het telefoonnummer van iemand die u vertrouwt'],
+  needs: ['Uw gsm', 'Het telefoonnummer van iemand die u vertrouwt'],
   steps: [
     {
       title: 'Deze nummers staan al op uw kaart',
@@ -32,7 +32,7 @@ export const noodkaart: Mission = {
       title: 'Kies uw bank',
       blocks: [
         { type: 'p', text: 'Kies uw bank in de lijst. De Huisbewaarder vult dan het echte fraudenummer van uw bank in.' },
-        { type: 'p', text: 'Staat uw bank er niet bij? Kies ‘Een andere bank’ en typ het nummer van de achterkant van uw bankkaart over.' },
+        { type: 'p', text: 'Staat uw bank er niet bij? Kies ‘Een andere bank’ en vul het telefoonnummer van uw bank in.' },
         { type: 'card-form' },
         { type: 'tip', text: 'Wat u hier invult, blijft op uw gsm. De Huisbewaarder stuurt het nergens naartoe. U kunt het later altijd aanpassen.' },
       ],
@@ -137,7 +137,7 @@ export const oplichting: Mission = {
         {
           type: 'list',
           items: [
-            'uw bank: het nummer op de achterkant van uw bankkaart, of op uw noodkaart;',
+            'uw bank: het nummer op uw noodkaart, of op de website van uw bank, die u zelf opent;',
             'een familielid: het nummer dat al in uw contacten staat, niet het ‘nieuwe nummer’;',
             'een bedrijf of de overheid: het nummer op hun echte website, die u zelf opent;',
             'de politie: 101.',

@@ -6,6 +6,12 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.3
+
+- **The app no longer sends anyone to their bank card for a phone number.** Most cards don't have one, and someone could type the card number or the CVC code instead. "Kies uw bank" now says: "Kies 'Een andere bank' en vul het telefoonnummer van uw bank in."
+- The same advice stood in the golden rule, the practice questions, the topic about calls from "de bank", "Is dit oplichting?", "Er ging iets mis", the word list and the emergency card. They now point to the emergency card, or to the bank's website that people open themselves.
+- For another bank, the field is called "Telefoonnummer van uw bank" (was "Fraudenummer"), also on paper.
+
 ## What's new in 0.29.2
 
 - **Outlook and Hotmail, "Zet een tweede slot op uw e-mail":** no more codes by sms, because Microsoft is phasing them out for personal accounts (support.microsoft.com, no date given). The step now says to use Microsoft Authenticator, or else a second email address, and to add one of those when the codes came by sms until now. The recovery details ask for a second address instead of only a phone number. A new herstelcode makes the old one useless; the app says so now.

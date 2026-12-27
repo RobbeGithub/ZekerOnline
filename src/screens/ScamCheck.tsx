@@ -383,7 +383,7 @@ function SomeoneElse({ how }: { how: How }) {
       <p class="body">
         {how === 'bericht'
           ? 'Tik niet op een link en antwoord niet. Zoek zelf de website of het telefoonnummer van de afzender, bijvoorbeeld op een brief of factuur die u al had.'
-          : 'Hang op. Zoek zelf het nummer van het bedrijf, bijvoorbeeld op een brief of factuur die u al had, en bel dat nummer. Bij een andere bank staat het nummer op de achterkant van uw bankkaart.'}
+          : 'Hang op. Zoek zelf het nummer van het bedrijf, bijvoorbeeld op een brief of factuur die u al had, en bel dat nummer. Is het een bank? Dan vindt u het nummer ook op de website van die bank. Typ het adres zelf in.'}
       </p>
       {how === 'telefoon' && <CallRules bank />}
       <h2 class="h2">Wilt u weten hoe verdacht het is?</h2>
