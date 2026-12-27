@@ -1,7 +1,7 @@
 """The code on the printed overview (backup.ts): the sheet, its QR code, typing and pasting the code, mistakes, and taking progress
 from Safari to the icon on an iPhone. Usage: python3 backupwalk.py [width ...] [--shots]"""
 import json, os, sys
-import cv2, numpy as np
+import cv2, numpy as np, zxingcpp
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__)); B='http://localhost:4173/'
 JS=open(os.path.join(HERE,'overflow_js.txt')).read()
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         if 'Peeters' in clean(A.inner_text('.paper')) : bad(w,'name on the sheet')
         look(A,'overview')
         img=cv2.imdecode(np.frombuffer(A.locator('.paper-qr').screenshot(),np.uint8),cv2.IMREAD_COLOR)
-        url,_,_=cv2.QRCodeDetector().detectAndDecode(cv2.copyMakeBorder(img,40,40,40,40,cv2.BORDER_CONSTANT,value=(255,255,255)))
+        found=zxingcpp.read_barcodes(cv2.copyMakeBorder(img,40,40,40,40,cv2.BORDER_CONSTANT,value=(255,255,255))); url=found[0].text if found else ''
         if url!=B+'#/terug/'+code.replace(' ',''): bad(w,'QR code',repr(url)); continue
         # On paper: one page, whatever is in the house, and the QR code can still be read.
         if w==widths[0]:

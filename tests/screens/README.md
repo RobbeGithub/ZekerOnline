@@ -5,7 +5,7 @@ Playwright (Python) walk-throughs of the built app at phone widths. They catch t
 ## Set up once
 
 ```
-pip install playwright pypdf opencv-python-headless --break-system-packages
+pip install playwright pypdf opencv-python-headless zxing-cpp --break-system-packages
 python3 -m playwright install chromium
 ```
 
@@ -30,7 +30,7 @@ npm run test:missions               # writes missions.json, practice.json and to
 cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py
-python3 transferwalk.py             # QR code is decoded with OpenCV
+python3 transferwalk.py             # QR code is decoded with ZXing
 python3 backupwalk.py               # the code on the printed overview: QR code, typing, pasting, one A4 page
 python3 installwalk.py 390           # the icon on the home screen, with Chrome's own check whether the app can be installed; --shots
 python3 introwalk.py 390             # the introduction in six screens: first visit, back, skip, text size, solid buttons, no motion; --shots
