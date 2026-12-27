@@ -1,8 +1,12 @@
+import { useMemo } from 'preact/hooks';
+import { renderSVG } from 'uqr';
+import { hasTicks, inGroups, makeCode } from '../backup';
+import { CopyCode } from '../components/CopyCode';
 import { ROOMS } from '../content/rooms';
 import { MISSIONS, nextMission } from '../content/missions';
 import { TOPICS } from '../content/topics';
 import { learnedCount, practiceStatus } from '../practice';
-import { isSettled, useAppState } from '../storage';
+import { isSettled, today, useAppState } from '../storage';
 import { appAddress, shortDate, todayShort } from '../format';
 import { longDate } from '../checkup';
 import { NUMBERS } from '../content/numbers';
@@ -17,6 +21,9 @@ export function Overview() {
   const s = useAppState();
   const next = nextMission(s);
   const doneCount = MISSIONS.filter((m) => isSettled(s, m.id)).length;
+  // The code that brings the ticks back, as a QR code and to type over. Only when there is something to bring back.
+  const code = hasTicks(s) ? makeCode(s, today()) : '';
+  const qr = useMemo(() => code && renderSVG(`${location.origin}${location.pathname}#/terug/${code}`, { ecc: 'M', border: 1, whiteColor: '#ffffff', blackColor: '#000000' }), [code]);
   const iosHomeScreen = (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
   return (
@@ -35,6 +42,20 @@ export function Overview() {
         <p class="muted">
           Wilt u de stappen van één opdracht op papier? Open die opdracht en tik op ‘Liever op papier? Druk de stappen af’.
         </p>
+        {code && (
+          <section class="card">
+            <h2 class="h3">Bewaar het blad: er staat een code op</h2>
+            <p class="body">
+              Raakt u uw voortgang kwijt, of krijgt u een nieuwe gsm? Dan zet u met die code al uw vinkjes terug. Geen printer? Schrijf de code over in uw
+              wachtwoordboekje.
+            </p>
+            <CopyCode />
+          </section>
+        )}
+        <a class="handoff-link" href="#/terug">
+          <Icon name="arrowRight" size={20} />
+          Hebt u al een code? Haal uw voortgang terug
+        </a>
         <a class="handoff-link" href="#/vraaghulp">
           <Icon name="person" size={20} />
           Woont die persoon niet bij u? Vraag hulp met een bericht
@@ -44,6 +65,7 @@ export function Overview() {
 
       <article class="paper paper-overview" aria-label="Voorbeeld van het afgedrukte blad">
         <header class="paper-head">
+          {qr && <div class="paper-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
           <div class="paper-brand">De Huisbewaarder</div>
           <h1 class="paper-title">Mijn digitale huis</h1>
           <div class="paper-meta">
@@ -60,6 +82,12 @@ export function Overview() {
           {next && (
             <div class="paper-meta">
               Volgende stap: <strong>{next.title}</strong>
+            </div>
+          )}
+          {code && (
+            <div class="paper-meta">
+              Voortgang kwijt? Scan de vierkante code met uw gsm, of zoek in De Huisbewaarder naar ‘voortgang kwijt’ en typ over:{' '}
+              <strong class="paper-code">{inGroups(code)}</strong>
             </div>
           )}
         </header>
@@ -110,7 +138,7 @@ export function Overview() {
             Hulp nodig? Bel gratis <strong>{NUMBERS.digibank.value}</strong> en vraag naar een digibank. Fraude met uw bank of kaart: Fraudstop{' '}
             <strong>{NUMBERS.fraudstop.value}</strong>, dag en nacht.
           </p>
-          <p class="paper-small">Dit blad bevat geen wachtwoorden of codes. De Huisbewaarder · {appAddress()}</p>
+          <p class="paper-small">{code ? 'Dit blad bevat geen wachtwoorden. In de code zitten alleen uw vinkjes.' : 'Dit blad bevat geen wachtwoorden of codes.'} De Huisbewaarder · {appAddress()}</p>
         </footer>
       </article>
     </main>

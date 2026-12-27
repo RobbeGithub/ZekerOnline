@@ -173,6 +173,11 @@ function Result() {
           </>
         )}
         <Reminder date={nextCheckup(s, today())} />
+        <section class="card">
+          <h2 class="h3">Druk uw overzicht opnieuw af</h2>
+          <p class="body">Op dat blad staat een code om uw voortgang terug te halen. Op een blad van vorig jaar ontbreekt wat u daarna deed.</p>
+          <a class="btn secondary" href="#/overzicht">Toon mijn overzicht</a>
+        </section>
         <a class="btn secondary" href="#/">Terug naar uw huis</a>
       </main>
       <BottomNav />

@@ -25,6 +25,7 @@ export function HowItWorks() {
             <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
             <li>Op het eerste scherm staat altijd één volgende stap. Begin gewoon daar.</li>
             <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
+            <li>Druk af en toe uw overzicht af. Daarop staat een code om uw voortgang terug te halen, als u ze kwijtraakt.</li>
           </ul>
         </section>
 

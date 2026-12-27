@@ -4,8 +4,8 @@
  * - Chrome and Samsung Internet hand us an event (beforeinstallprompt). We keep it, and show the phone's own question
  *   only when the person taps our button.
  * - Other browsers on Android, and every iPhone, have no such event: there we show the steps.
- * - iPhone: an icon on the home screen has its own storage, apart from Safari. What someone already did doesn't come
- *   along, so there we only offer it before the first mission, and warn afterwards.
+ * - iPhone: an icon on the home screen has its own storage, apart from Safari. Who has started already can take the ticks
+ *   along with the code of backup.ts: copy it in Safari, paste it in the icon.
  * - Everywhere: call it "op uw startscherm zetten". We teach people to install apps only from the shop.
  */
 import { useEffect, useState } from 'preact/hooks';
@@ -90,8 +90,8 @@ export function hasStarted(s: AppState): boolean {
   );
 }
 
-/** The card on the home screen, right after the introduction (Robbe, 26 December 2026). On an iPhone only before the first mission. Never again after "Nee, bedankt". */
+/** The card on the home screen, right after the introduction (Robbe, 26 December 2026). Never again after "Nee, bedankt". */
 export function offerIcon(s: AppState, platform: Platform): boolean {
   if (s.homeIcon || platform === 'other' || openedAsApp()) return false;
-  return platform === 'ios' ? !hasStarted(s) : true;
+  return true;
 }

@@ -53,13 +53,16 @@ export function About() {
             Vraagt u iemand om hulp? Dan verstuurt u zelf een bericht, met uw eigen sms-app, WhatsApp of mail. U ziet vooraf wat erin staat: bij welke opdracht en stap u bent, of hoeveel opdrachten klaar zijn. Meer niet.
           </p>
           <p class="body">
-            Verwijdert u in uw browser de cookies of de sitegegevens? Dan zijn uw voortgang en uw noodkaart ook weg. Druk uw noodkaart daarom af.
+            Verwijdert u in uw browser de cookies of de sitegegevens? Dan zijn uw voortgang en uw noodkaart ook weg. Druk daarom uw noodkaart
+            af, en ook uw overzicht: daarop staat een code om uw voortgang terug te halen.
           </p>
           {(s.platform ?? detected) === 'ios' && !openedAsApp() && (
             <p class="body">
               Op een iPhone kan Safari ze ook vanzelf wissen, als u De Huisbewaarder een week niet opent. Met het icoon op uw beginscherm gebeurt dat niet.
             </p>
           )}
+          <a class="btn secondary" href="#/overzicht">Toon mijn overzicht</a>
+          <a class="btn secondary" href="#/terug">Haal uw voortgang terug</a>
         </section>
 
         {!openedAsApp() && (

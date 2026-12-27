@@ -96,7 +96,8 @@ export const SCREENS: ScreenEntry[] = [
   { href: '#/helpen', label: 'Iemand anders helpen met De Huisbewaarder', keywords: ['iemand helpen', 'helpen', 'moeder helpen', 'vader helpen', 'ouders helpen', 'mama helpen', 'oma helpen', 'opa helpen', 'mantelzorger', 'helper'] },
   { href: '#/startscherm', label: 'De Huisbewaarder op uw startscherm zetten', keywords: ['installeren', 'app installeren', 'icoon', 'startscherm', 'beginscherm', 'snelkoppeling', 'app downloaden', 'huisbewaarder installeren'] },
   { href: '#/uitleg', label: 'Hoe werkt De Huisbewaarder?', keywords: ['uitleg', 'hoe werkt', 'hoe werkt deze app', 'help', 'huisbewaarder', 'begin', 'kennismaking', 'welkom'] },
-  { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['cookies verwijderd', 'cookies gewist', 'voortgang kwijt', 'mijn voortgang is weg', 'vinkjes weg', 'aansprakelijk', 'aansprakelijkheid', 'verantwoordelijk', 'fout in de app', 'privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
+  { href: '#/terug', label: 'Haal uw voortgang terug, met de code van uw overzicht', keywords: ['voortgang kwijt', 'mijn voortgang is weg', 'vinkjes weg', 'vinkjes kwijt', 'alles is leeg', 'leeg huis', 'cookies verwijderd', 'cookies gewist', 'code van het overzicht', 'nieuwe gsm voortgang', 'reservekopie voortgang', 'opnieuw beginnen'] },
+  { href: '#/over', label: 'Over De Huisbewaarder: privacy en alles wissen', keywords: ['aansprakelijk', 'aansprakelijkheid', 'verantwoordelijk', 'fout in de app', 'privacy', 'wissen', 'alles wissen', 'gegevens', 'instellingen', 'iphone of android', 'versie'] },
 ];
 
 /** Shown before the person types, and when nothing is found. */

@@ -1,7 +1,7 @@
 {
   "name": "huisbewaarder",
   "private": true,
-  "version": "0.29.1",
+  "version": "0.30.0",
   "description": "De Huisbewaarder: a step-by-step digital safety companion for people who are not tech-savvy (Dutch, Belgium).",
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "check:search": "esbuild scripts/search-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/search-check.cjs && node node_modules/.cache/search-check.cjs",
     "check:transfer": "esbuild scripts/transfer-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/transfer-check.cjs && node node_modules/.cache/transfer-check.cjs",
+    "check:backup": "esbuild scripts/backup-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/backup-check.cjs && node node_modules/.cache/backup-check.cjs",
     "check:scam": "esbuild scripts/scam-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/scam-check.cjs && node node_modules/.cache/scam-check.cjs",
     "check:checkup": "esbuild scripts/checkup-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/checkup-check.cjs && node node_modules/.cache/checkup-check.cjs",
     "check:helper": "esbuild scripts/helper-check.ts --bundle --platform=node --log-level=warning --outfile=node_modules/.cache/helper-check.cjs && node node_modules/.cache/helper-check.cjs",

@@ -6,6 +6,18 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.30
+
+**Progress on paper.** The printed overview (`#/overzicht`) has a code that brings the ticks back: as a QR code, and as 24 letters and digits to type over.
+
+- For who lost everything (deleted cookies, Safari after a week, a lost phone), and to take progress from Safari to the icon on an iPhone, where a link always opens in Safari: copy the code there, paste it here.
+- **In the code:** which missions are done or not needed, the topics learned, the tick of the test, the last check-up and the day it was made. **Not in it:** the emergency card, names, numbers. So a false code could only change ticks, and the code may work for years. The date of each tick, the step someone was on and choices like the email provider are lost.
+- Without an emergency card on the device, "Maak uw noodkaart" becomes the next task again.
+- `#/terug` ("Haal uw voortgang terug") reads the code; it's offered on the home screen of an empty house, in the menu, in search and on the overview. It shows what comes back and saves only after a tap. What someone did on this device stays.
+- A wrong letter gives a message, not the wrong ticks (a check number in the code).
+- **Codes on paper must keep working:** `src/backup.ts` has fixed lists of missions and topics. Only add at the end, with a line in `VERSIONS`. `npm run check:backup` guards it, with two codes that must always work.
+- An iPhone user who had started in Safari is offered the icon again, now that the ticks can come along.
+
 ## What's new in 0.29.1
 
 - **The first screen of the introduction** says what a huisbewaarder does (keeps thieves out, helps when something goes wrong), and that the app does so "voor alles wat u online hebt". It only named phone, email and "bank". The explanation page says the same.
@@ -267,6 +279,7 @@ Released together with 0.15.
 - **Read along on another device** ("Lees deze stap op een tablet of tweede gsm" under every step, `#/overzetten/naar/<mission>/<step>`): the same QR code, which also opens that step on the tablet. This solves the "instructions and settings on the same screen" problem.
 - Safety: a code works for 30 minutes; bank numbers always come from our own list (only the bank's id travels, except for "Een andere bank"); every field is checked and limited; the receiving screen warns that ZekerOnline never sends such a code by message; the data is removed from the address bar and history entry right away.
 - Known limit: on iPhone and iPad, a home-screen icon has its own storage, separate from Safari; the receiving screen says so.
+- `npm run check:backup` (the code on the printed overview: round trips, typing mistakes, old codes), also in CI.
 - `npm run check:transfer` (round trip, expiry, hostile links, merging), also in CI. QR library: `uqr` (MIT).
 
 ## What's new in 0.7

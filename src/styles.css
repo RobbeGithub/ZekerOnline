@@ -428,6 +428,16 @@ html { overflow-wrap: break-word; }
 .paper-missions li { display: flex; gap: 8px; align-items: flex-start; }
 .paper-status { color: #444; font-size: 0.92em; }
 
+/* 0.30: the code with someone's ticks (backup.ts) */
+.backup-code { margin: 0; font-size: calc(22px * var(--ts)); font-weight: 700; line-height: 1.5; letter-spacing: 0.04em; word-spacing: 0.2em; }
+.backup-input { font-size: calc(22px * var(--ts)); letter-spacing: 0.04em; text-transform: uppercase; }
+.paper-qr { float: right; width: 92px; margin: 0 0 6px 12px; }
+.paper-qr svg { display: block; width: 100%; height: auto; }
+.paper-overview .paper-head { display: block; }
+.paper-overview .paper-head > * + * { margin-top: 4px; }
+.paper-overview .paper-head::after { content: ''; display: block; clear: both; }
+.paper-code { display: inline-block; font-size: 1.15em; letter-spacing: 0.04em; word-spacing: 0.15em; color: #000; }
+
 @page { margin: 14mm 14mm 16mm; }
 @media print {
   .print-screen { max-width: none; padding: 0; gap: 0; }
@@ -446,6 +456,8 @@ html { overflow-wrap: break-word; }
   /* The overview fits on one page: two columns, smaller type */
   .paper-overview { font-size: 11pt; gap: 7pt; }
   .paper-overview .paper-title { font-size: 17pt; }
+  .paper-qr { width: 27mm; }
+  .paper-code { font-size: 12pt; }
   .paper-overview .paper-rooms { display: block; column-count: 2; column-gap: 9mm; }
   .paper-overview .paper-room { break-inside: avoid; page-break-inside: avoid; margin-bottom: 7pt; gap: 2pt; }
   .paper-overview .paper-room .paper-h2 { font-size: 12.5pt; }

@@ -102,6 +102,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Progress on paper (version 0.30)
+
+- [ ] Home screen › "Overzicht van alle opdrachten" › "Afdrukken". One page? Is the code large enough to read?
+- [ ] Scan the QR code on the paper with your phone's camera. Does it open "Is dit uw voortgang?" with the right number?
+- [ ] A private tab: "Al eerder begonnen? Haal uw voortgang terug" (at the bottom of the home screen). Type the 24 letters over from the paper. How long does it take, and is it clear?
+- [ ] Type one letter wrong. Is the message clear?
+- [ ] After putting it back: are your ticks there, and is "Maak uw noodkaart" the next step?
+- [ ] iPhone, in Safari, after one finished task: "Zet De Huisbewaarder op uw beginscherm" › copy the code, add the icon, open it, and paste the code. Do the ticks come along?
+
 ## Keeping progress (version 0.29.1)
 
 - [ ] The first screen of the introduction ("Menu" › "Hoe werkt De Huisbewaarder?" › "Bekijk de kennismaking opnieuw"): is the new text right?

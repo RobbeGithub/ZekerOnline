@@ -14,6 +14,7 @@ export type Route =
   | { name: 'words'; id?: string }
   | { name: 'transfer'; goId?: string; goStep?: number }
   | { name: 'receive'; payload?: string }
+  | { name: 'restore'; code?: string }
   | { name: 'card' }
   | { name: 'print'; id: string }
   | { name: 'printtopics'; topic?: string }
@@ -55,6 +56,9 @@ export function parseRoute(hash: string): Route {
       return second === 'naar' && third ? { name: 'transfer', goId: third, goStep: Number(fourth) || 0 } : { name: 'transfer' };
     case 'ontvang':
       return { name: 'receive', payload: second };
+    case 'terug':
+      // #/terug, #/terug/<code>: the QR code on the printed overview (see backup.ts)
+      return { name: 'restore', code: second };
     case 'afdrukken':
       // #/afdrukken/leren, #/afdrukken/leren/bijlage
       if (second === 'leren') return { name: 'printtopics', topic: third };

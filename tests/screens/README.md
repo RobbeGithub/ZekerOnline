@@ -31,6 +31,7 @@ cd tests/screens
 python3 walk.py 390                 # every mission, every choice, both platforms; also 320 and 260
 python3 searchwalk.py
 python3 transferwalk.py             # QR code is decoded with OpenCV
+python3 backupwalk.py               # the code on the printed overview: QR code, typing, pasting, one A4 page
 python3 installwalk.py 390           # the icon on the home screen, with Chrome's own check whether the app can be installed; --shots
 python3 introwalk.py 390             # the introduction in six screens: first visit, back, skip, text size, solid buttons, no motion; --shots
 python3 scamwalk.py                 # "Is dit oplichting?"; --shots saves screenshots in shots/, --quick skips most senders

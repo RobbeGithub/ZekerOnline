@@ -35,6 +35,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 - `src/checkup.ts` + `src/content/checkup.ts`: the yearly check-up. "Ja" must always mean "still in order". `scripts/reminders.mjs` makes the calendar files at build time (`public/herinnering/`, not in git).
 - `src/helper.ts`: asking for help (screens `AskHelp`, `Helping`). The helper's screen may never write to the state: it runs on someone else's phone.
 - `src/practice.ts`: the practice corner, in two parts with a green tick each. "Leren": 13 topics in `src/content/topics.ts` (screen `Learn`; on paper `PrintTopics`, `#/afdrukken/leren`). "Oefenen": the questions in `src/content/practice.ts` (screen `Practice`). The rules for a new topic or question are at the top of the content files. Every question belongs to a topic. Keep the number of questions per level a multiple of five.
+- `src/backup.ts`: the code on the printed overview that brings the ticks back (`#/terug`, screen `Restore`). Paper lasts for years: `MISSION_ORDER` and `TOPIC_ORDER` may only grow at the end. **A new mission or topic: add its id there, and a line in `VERSIONS`.** `check:backup` fails when you forget.
 - `src/content/moved.ts`: missions that became a topic. Moving another one? Add it there: old links, QR codes and finished missions keep working.
 - `src/content/sources.ts`: per mission where the explanation comes from, and when it was last checked. It's shown in the app, so it must be true: update it whenever you check or change a mission.
 - **What isn't confirmed yet never shows in the app** (Robbe, 26 December 2026). It's in `claude/to-confirm.md` in the Project: the one list of menu words and facts that still need a real phone or an official source. Add to it whenever you write something you couldn't confirm, and take a line out as soon as it's confirmed or corrected.
@@ -47,7 +48,7 @@ Notes for Claude, so a new session can pick up where the last one stopped. Read 
 ## Release procedure
 
 1. Bump `APP_VERSION` in `src/config.ts` and `version` in `package.json`, then `npm run build` (generates the third-party notices, type-checks, builds).
-2. `npm run check:search`, `npm run check:transfer`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:sources`, `npm run check:menus`, `npm run check:glossary`. Look at the exit code of each one, not just the last line (0.26.1 failed on GitHub that way). New everyday words: review them, then `npm run check:glossary -- --accept`.
+2. `npm run check:search`, `npm run check:transfer`, `npm run check:backup`, `npm run check:scam`, `npm run check:checkup`, `npm run check:helper`, `npm run check:practice`, `npm run check:sources`, `npm run check:menus`, `npm run check:glossary`. Look at the exit code of each one, not just the last line (0.26.1 failed on GitHub that way). New everyday words: review them, then `npm run check:glossary -- --accept`.
 3. The full round of screen tests at 390, 320 and 260 px, once: `bash tests/screens/all.sh` (see "Testing without long waits"). Every line must say `ok`.
 4. Look at new screens yourself (screenshots, PDFs for printouts), on a narrow phone width.
 5. Add "What's new in <version>" to `README.md` and a checklist for the new feature to `TESTING.md`.

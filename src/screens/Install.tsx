@@ -3,6 +3,7 @@ import { ask, hasStarted, openedAsApp, useCanAsk } from '../install';
 import { useAppState } from '../storage';
 import { usePlatform } from '../platform';
 import { BackLink, BottomNav } from '../components/BottomNav';
+import { CopyCode } from '../components/CopyCode';
 import { Icon } from '../components/Icon';
 
 /** "Zet De Huisbewaarder op uw startscherm" (#/startscherm). See install.ts. */
@@ -38,23 +39,17 @@ export function Install() {
             <p class="body">Dan opent u De Huisbewaarder met één tik op een icoon, zoals een gewone app. Het is gratis.</p>
 
             {ios && hasStarted(s) && (
-              <div class="note warn">
-                <Icon name="alert" size={22} />
-                <span>
-                  U bent hier al begonnen. Op een iPhone begint het icoon met een leeg huis: uw voortgang en uw noodkaart komen niet mee.
-                </span>
-              </div>
-            )}
-            {ios && hasStarted(s) && (
               <section class="card">
-                <h2 class="h3">Wat doet u dan het best?</h2>
-                <p class="body">
-                  <strong>Deed u nog maar weinig opdrachten?</strong> Begin opnieuw met het icoon. Safari kan uw voortgang wissen als u De Huisbewaarder een
-                  week niet opent. Bij het icoon gebeurt dat niet.
-                </p>
-                <p class="body">
-                  <strong>Deed u er al veel?</strong> Blijf De Huisbewaarder dan in Safari gebruiken, minstens één keer per week. Druk ook uw noodkaart af.
-                </p>
+                <h2 class="h3">Neem eerst uw voortgang mee</h2>
+                <p class="body">U bent hier al begonnen. Op een iPhone begint het icoon met een leeg huis. Zo komen uw vinkjes mee:</p>
+                <CopyCode />
+                <ol class="bullets numbered">
+                  <li>Tik op ‘Kopieer de code’.</li>
+                  <li>Zet het icoon op uw beginscherm, zoals hieronder staat, en open het.</li>
+                  <li>Sla de kennismaking over, en schuif naar beneden. Tik op ‘Al eerder begonnen? Haal uw voortgang terug’.</li>
+                  <li>Tik op ‘Plak de code’.</li>
+                </ol>
+                <p class="body">Uw noodkaart komt niet mee. Die vult u daar opnieuw in.</p>
               </section>
             )}
 

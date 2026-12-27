@@ -27,7 +27,7 @@ with sync_playwright() as p:
             if '--shots' in sys.argv: pg.screenshot(path=f'/tmp/i-{name}-{w}.png',full_page=True)
         # 1. When is it offered on the home screen?
         for name,state,want in [('android, nothing done',st('android'),True),('android, one done',st('android',1),True),('android, no thanks',st('android',1,homeIcon='no'),False),('android, has icon',st('android',1,homeIcon='done'),False),
-                                ('iphone, nothing done',st('ios'),True),('iphone, one done',st('ios',1),False),('computer',st('other',2),False)]:
+                                ('iphone, nothing done',st('ios'),True),('iphone, one done',st('ios',1),True),('computer',st('other',2),False)]:
             t=open_('#/',state); got='Nee, bedankt' in t
             if got!=want: bad(w,'offer on the home screen:',name,got)
             if got: look('home-'+name.split(',')[0])
@@ -49,7 +49,7 @@ with sync_playwright() as p:
                 if 'U bent hier al begonnen' in t: bad(w,'warning without a reason',platform)
                 look(f'steps-{platform}-{size}')
         t=open_('#/startscherm',st('ios',1))
-        for x in ['U bent hier al begonnen','Begin opnieuw met het icoon','minstens één keer per week']:
+        for x in ['U bent hier al begonnen','Neem eerst uw voortgang mee','Plak de code']:
             if x not in t: bad(w,'iPhone, started already: miss',x)
         look('steps-ios-started')
         # 3. With the browser's own question: only after a tap; yes and no.

@@ -12,6 +12,7 @@ import { HowItWorks } from './screens/HowItWorks';
 import { Search } from './screens/Search';
 import { Transfer } from './screens/Transfer';
 import { Receive } from './screens/Receive';
+import { Restore } from './screens/Restore';
 import { Install } from './screens/Install';
 import { useAppState } from './storage';
 import { GlossaryProvider } from './components/Glossary';
@@ -60,6 +61,8 @@ function Screen() {
       return <Transfer key={`${route.goId}-${route.goStep}`} goId={route.goId} goStep={route.goStep} />;
     case 'receive':
       return <Receive key={route.payload ?? ''} payload={route.payload} />;
+    case 'restore':
+      return <Restore key={route.code ?? ''} code={route.code} />;
     case 'print':
       return <PrintMission key={route.id} id={route.id} />;
     case 'printtopics':

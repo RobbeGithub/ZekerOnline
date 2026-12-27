@@ -50,7 +50,7 @@ export function Home() {
       <h2 class="h3">Zet De Huisbewaarder op uw {platform === 'ios' ? 'beginscherm' : 'startscherm'}</h2>
       <p class="body">
         Dan opent u de app met één tik.
-        {platform === 'ios' && ' Uw voortgang blijft zo ook beter bewaard. Doe het best nu, voor uw eerste opdracht.'}
+        {platform === 'ios' && (hasStarted(s) ? ' Uw voortgang blijft zo ook beter bewaard. Uw vinkjes kunnen mee.' : ' Uw voortgang blijft zo ook beter bewaard. Doe het best nu, voor uw eerste opdracht.')}
       </p>
       <div class="two-buttons">
         <a class="btn secondary" href="#/startscherm">
@@ -182,6 +182,12 @@ export function Home() {
             </span>
             <span class={`chip ${practiceStatus(s)}`}>{STATUS_LABEL[practiceStatus(s)]}</span>
           </a>
+          {!hasStarted(s) && (
+            <a class="handoff-link" href="#/terug">
+              <Icon name="clock" size={20} />
+              Al eerder begonnen? Haal uw voortgang terug
+            </a>
+          )}
           <a class="handoff-link" href="#/overzicht">
             <Icon name="printer" size={20} />
             Overzicht van alle opdrachten
