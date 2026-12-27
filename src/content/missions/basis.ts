@@ -218,7 +218,7 @@ export const updates: Mission = {
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Software-update (Samsung) of Systeem › Software-updates (andere merken)', 'Downloaden en installeren, of Controleren op updates'] },
         { type: 'p', text: 'Is er een update? Tik op ‘Nu installeren’ of ‘Installeren’. Uw gsm haalt de update binnen en start daarna opnieuw op. Leg hem zolang aan de lader.' },
-        { type: 'p', text: 'Vindt u de pagina niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update. Soms heet ze ‘Systeemupdate’. Op een OnePlus staat ze onder ‘Systeem en updates’ › ‘Software bijwerken’.' },
+        { type: 'p', text: 'Vindt u de pagina niet? Tik bovenaan in Instellingen op het vergrootglas en typ: update. Soms heet ze ‘Systeemupdates’. Op een OnePlus staat ze onder ‘Systeem en updates’ › ‘Software bijwerken’.' },
         { type: 'ok', text: 'er staat dat uw software up-to-date is.' },
       ],
     },
@@ -371,7 +371,7 @@ export const schermslot: Mission = {
         { type: 'p', text: 'Samsung:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Biometrische gegevens', 'Vingerafdrukken of Gezichtsherkenning'] },
         { type: 'p', text: 'Andere merken:' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Apparaatontgrendeling', 'Ontgrendelen via gezicht en vingerafdruk (soms: ‘Ontgrendelen via gezichtsherkenning en met vingerafdruk’)'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Apparaatontgrendeling', 'Ontgrendelen via gezichtsherkenning en met vingerafdruk (soms: ‘Ontgrendelen via gezicht en vingerafdruk’)'] },
         { type: 'p', text: 'Uw gsm vraagt eerst uw code. Leg daarna uw vinger een paar keer op de sensor, zoals uw gsm toont.' },
         { type: 'tip', text: 'Kies liever uw vingerafdruk dan uw gezicht. Op veel Android-gsm’s gebruikt gezichtsherkenning alleen de gewone camera en is ze minder veilig. Voeg uw twee duimen toe.' },
       ],
@@ -385,14 +385,21 @@ export const schermslot: Mission = {
         { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘automatisch slot’.' },
       ],
       android: [
-        { type: 'p', text: 'Uw gsm gaat op slot als het scherm vanzelf donker wordt. U kiest zelf na hoeveel tijd dat gebeurt.' },
+        { type: 'p', text: 'Uw gsm gaat op slot kort nadat het scherm vanzelf donker wordt. U kiest zelf na hoeveel tijd het scherm donker wordt.' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-out voor scherm'] },
         { type: 'p', text: 'Op een OnePlus:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Weergave en helderheid', 'Automatisch scherm uitschakelen'] },
         { type: 'p', text: 'Kies 1 of 2 minuten. Is het korter, dan wordt het scherm donker terwijl u nog leest. Is het langer, dan blijft uw gsm te lang open.' },
-        { type: 'p', text: 'Probeer het meteen: leg uw gsm neer, wacht tot het scherm donker wordt, en druk kort op de knop aan de zijkant.' },
+        { type: 'p', text: 'Probeer het meteen. Leg uw gsm neer en wacht tot het scherm donker wordt. Tel dan nog tot tien, en druk kort op de knop aan de zijkant.' },
         { type: 'ok', text: 'uw gsm dan uw code, vinger of gezicht vraagt.' },
-        { type: 'p', text: 'Vraagt uw gsm niets? Zoek in Instellingen naar ‘vergrendelen’, en kies bij het automatisch vergrendelen ‘Onmiddellijk’.' },
+        { type: 'p', text: 'Vraagt uw gsm niets? Dan wacht hij te lang voordat hij op slot gaat. Zet dat op ‘Onmiddellijk’ of ‘5 seconden’:' },
+        {
+          type: 'list',
+          items: [
+            'Samsung: Instellingen › Vergrendelscherm en AOD › Instellingen veilige vergrendeling › Automatisch vergrendelen wanneer scherm uitgaat.',
+            'Andere merken: Instellingen › Beveiliging en privacy › Apparaatontgrendeling › het tandwiel naast ‘Schermvergrendeling’ › Vergrendelen na time-out voor scherm.',
+          ],
+        },
       ],
     },
     {

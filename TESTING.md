@@ -108,7 +108,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] The same step on a Samsung: is "Automatisch downloaden via wifi" on the page "Software-update"?
 - [ ] The same step on another brand (Pixel, Xiaomi, Motorola): do the four numbered lines lead to the switch?
 - [ ] Step 4 on a OnePlus: "Over apparaat" › "Versie" › "Android-beveiligingsupdate".
-- [ ] "Zet een slot op uw gsm", step 4: does the phone ask for the code after the screen goes dark by itself?
+- [ ] "Zet een slot op uw gsm", step 4: wait until the screen goes dark, count to ten, press the side button. Does the phone ask for the code? Try it on a Samsung too.
 - [ ] "Maak uw noodkaart", step 2: do the bank list and the fields stand out as something you can tap?
 - [ ] On a computer, "Ruim uw internetbrowser op" with Chrome: "Geoptimaliseerde beveiliging" under Beveiliging.
 
