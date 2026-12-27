@@ -37,7 +37,10 @@ export interface Bank {
   /**
    * The app can show whether the bank is really calling at that moment. Only from the bank's own site, with the words of the button.
    * Checked 26 December 2026: bnpparibasfortis.be ("Vishing"), ing.be ("Belt ING?"), kbc.be ("Check je gesprek"), cbc.be ("Vérifiez votre conversation").
-   * Not found at Belfius, Hello bank! and Fintro. At Keytrade Bank it only works when you call the bank yourself through the app.
+   * BNP Paribas Fortis seen again on 27 December 2026: same button.
+   * Belfius has no such check: its help page says you can only be sure when you call an official number yourself (27 December 2026).
+   * Not found at Hello bank! (only "a notification in your app", without steps), Fintro, Argenta, Crelan and Beobank.
+   * At Keytrade Bank it only works when you call the bank yourself through the app.
    */
   callCheck?: {
     /** During the call, after "open zelf de app": one action per line. */

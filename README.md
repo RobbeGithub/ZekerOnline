@@ -6,6 +6,17 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.4
+
+From Robbe's test round on a OnePlus (27 December 2026), and from Microsoft's and Google's own files:
+
+- **"Houd uw gsm up-to-date":** the step about automatic updates was far too short. It now has a path for Samsung and for OnePlus, a numbered way to find the switch on other brands, what happens from then on, and when it worked. It no longer says that a phone without the switch "does it by itself": Google says that most updates come by themselves. The step for a new update says what to tap. On an iPhone: "Installeer automatisch" (support.apple.com/nl-nl/128058).
+- **The date of the security update** on a OnePlus: "Over apparaat" › "Versie" › "Android-beveiligingsupdate". The old path didn't work there.
+- **"Zet een slot op uw gsm":** the step about locking quickly only sets the screen timer now ("Weergave en helderheid" › "Automatisch scherm uitschakelen" on a OnePlus), with a small test at the end. The second setting that Samsung has is one line, for phones that don't ask for a code.
+- **Chrome:** "Geoptimaliseerde beveiliging" (the app said "Verbeterde bescherming"). **Windows 11:** "Uw pc is bijgewerkt" (was "U bent up-to-date"). The other Windows and Chrome words match.
+- **Blue edges** on the bank list and on every field where you can type.
+- **New: `tests/windows/`** looks up Microsoft's own Dutch words in Windows 11, and Chrome's, on GitHub's Windows machines.
+
 ## What's new in 0.29.3
 
 - **The app no longer sends anyone to their bank card for a phone number.** Most cards don't have one, and someone could type the card number or the CVC code instead. "Kies uw bank" now says: "Kies 'Een andere bank' en vul het telefoonnummer van uw bank in."

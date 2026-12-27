@@ -160,7 +160,8 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
       out.push({ kind: 'corner', title, tap });
       // What opens: the panel with the person's own name, a short menu, or the settings.
       const gear = tap[0].note ? `Instellingen van ${opened}` : `Instellingen voor ${title}`;
-      title = { photo: 'Google', dots: `Het menu van ${opened}`, gear }[tap[0].icon];
+      // Without an app, the dots belong to the screen itself: "Software bijwerken" on a OnePlus.
+      title = { photo: 'Google', dots: opened ? `Het menu van ${opened}` : 'Het kleine menu', gear }[tap[0].icon];
       return;
     }
     if (tap[0].bottom) {

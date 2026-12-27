@@ -33,9 +33,9 @@ same(['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-ou
 same(['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'], ['|Instellingen > Face ID en toegangscode / Touch ID en toegangscode > Zet code aan']);
 same(['Instellingen', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'], ['|Instellingen > Apparaatontgrendeling > *Schermvergrendeling > Vergrendelen na time-out > Onmiddellijk']);
 
-same(['Instellingen', 'Software-update (Samsung) of Systeem › Systeemupdate (andere merken)', 'Downloaden en installeren, of Controleren op updates'], [
+same(['Instellingen', 'Software-update (Samsung) of Systeem › Software-updates (andere merken)', 'Downloaden en installeren, of Controleren op updates'], [
   'samsung|Instellingen > Software-update > Downloaden en installeren',
-  'other|Instellingen > Systeem > Systeemupdate > Controleren op updates',
+  'other|Instellingen > Systeem > Software-updates > Controleren op updates',
 ]);
 same(['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'], ['|Instellingen > Mobiel netwerk > Simpincode > Simpincode[aan]']);
 same(['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'], ['|Instellingen > Apps > Alle apps{Soms: ‘Alle apps bekijken’}']);
@@ -62,6 +62,7 @@ const app = (items: string[], want: string, names: string) => {
   check(titles(drawMenu(items)[0]) === names, `${items.join(' > ')}: screens ${titles(drawMenu(items)[0])}`);
 };
 app(['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Instellingen'], '|WhatsApp > corner:De drie puntjes > Instellingen', 'Uw startscherm > WhatsApp > Het menu van WhatsApp');
+app(['Instellingen', 'Systeem en updates', 'Software bijwerken', 'Tik rechtsboven op de drie puntjes ⋮', 'Automatisch bijwerken'], '|Instellingen > Systeem en updates > Software bijwerken > corner:De drie puntjes > Automatisch bijwerken', 'Uw startscherm > Instellingen > Systeem en updates > Software bijwerken > Het kleine menu');
 app(['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Staat er rechtsboven een tandwiel? Tik erop', 'Privacy'], '|WhatsApp > bottom:Jij{Oudere versie: ‘Instellingen’} > corner:Een tandwiel{Staat er geen tandwiel? Dan bent u er al.} > Privacy', 'Uw startscherm > WhatsApp > Jij > Instellingen van WhatsApp');
 app(['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen', 'Wachtwoord'], '|Gmail > corner:Uw foto of letter > Je Google-account beheren{Soms: ‘Google-account’} > tabs:Beveiliging en inloggen > Wachtwoord', 'Uw startscherm > Gmail > Google > Je Google-account beheren > Beveiliging en inloggen');
 app(['Instellingen van WhatsApp', 'Account', 'Verificatie in twee stappen', 'Inschakelen (iPhone: ‘Schakel in’)'], '|Account > Verificatie in twee stappen > Inschakelen{iPhone: ‘Schakel in’}', 'Instellingen van WhatsApp > Account > Verificatie in twee stappen');
@@ -69,6 +70,7 @@ same(['Instellingen', 'Toegankelijkheid (soms eerst: ‘Toegankelijkheid en gema
   'samsung|Instellingen > Toegankelijkheid{Soms eerst: ‘Toegankelijkheid en gemak’} > Geïnstalleerde apps',
   'other|Instellingen > Toegankelijkheid{Soms eerst: ‘Toegankelijkheid en gemak’} > Gedownloade apps',
 ]);
+same(['Instellingen', 'Over apparaat', 'Schuif naar ‘Versie’', 'Android-beveiligingsupdate'], ['|Instellingen > Over apparaat > Versie > Android-beveiligingsupdate']);
 same(['Instellingen', 'Telefoon info (Samsung) of Over de telefoon (soms: ‘Over apparaat’)', 'Android-versie'], ['samsung|Instellingen > Telefoon info > Android-versie', 'other|Instellingen > Over de telefoon{Soms: ‘Over apparaat’} > Android-versie']);
 app(['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tik rechtsboven op het tandwiel', 'Apps scannen met Play Protect: aan'], '|Play Store > corner:Uw foto of letter > Play Protect > corner:Het tandwiel > Apps scannen met Play Protect[aan]', 'Uw startscherm > Play Store > Google > Play Protect > Instellingen voor Play Protect');
 app(['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'], '|Google Foto’s > bottom:Collecties > Vergrendeld > Vergrendelde map instellen', 'Uw startscherm > Google Foto’s > Collecties > Vergrendeld');

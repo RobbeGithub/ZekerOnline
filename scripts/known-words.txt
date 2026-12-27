@@ -208,6 +208,7 @@ betaalverzoeken
 betalen
 betaling
 betalingen
+betaprogramma
 betekent
 beter
 betere
@@ -251,6 +252,7 @@ bijna
 bijvoorbeeld
 bijwerkt
 binnen
+binnenhalen
 binnenkomen
 binnenkort
 binnenlandse
@@ -512,6 +514,7 @@ fotos
 found
 fout
 foute
+fouten
 fraud.safeonweb.be
 fraude
 fraudedienst
@@ -589,6 +592,7 @@ genoeg
 genoemd
 genomen
 geopend
+geoptimaliseerde
 geraadpleegd
 geraden
 geregeld
@@ -1076,6 +1080,7 @@ notificaties
 notitie
 november
 nu
+numeriek
 nummer
 nummerplaat
 nummers
@@ -1213,6 +1218,7 @@ partner
 pas
 paspoort
 past
+pc
 peeters
 pen
 pensioendienst
@@ -1281,6 +1287,7 @@ reacties
 recent
 recente
 rechten
+rechts
 rechtsboven
 rechtsonder
 reclame
@@ -1362,6 +1369,7 @@ sla
 slaapkamer
 slaat
 slachtoffer
+slapen
 slecht
 slechte
 sleutel-icoon
@@ -1482,8 +1490,10 @@ terugkrijgt
 terugvindt
 terugvragen
 terwijl
+test
 testament
 testen
+testversies
 thermostaat
 thuis
 ticket
@@ -1690,6 +1700,7 @@ vol
 volg
 volgen
 volgende
+volgens
 volgorde
 volgt
 volledige

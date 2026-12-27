@@ -102,6 +102,16 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Automatic updates, and locking the phone (version 0.29.4)
+
+- [ ] "Houd uw gsm up-to-date", step 2, on a OnePlus: does the path end at the switch "Automatisch bijwerken 's nachts"? Is the step long enough now, and not too long?
+- [ ] The same step on a Samsung: is "Automatisch downloaden via wifi" on the page "Software-update"?
+- [ ] The same step on another brand (Pixel, Xiaomi, Motorola): do the four numbered lines lead to the switch?
+- [ ] Step 4 on a OnePlus: "Over apparaat" › "Versie" › "Android-beveiligingsupdate".
+- [ ] "Zet een slot op uw gsm", step 4: does the phone ask for the code after the screen goes dark by itself?
+- [ ] "Maak uw noodkaart", step 2: do the bank list and the fields stand out as something you can tap?
+- [ ] On a computer, "Ruim uw internetbrowser op" with Chrome: "Geoptimaliseerde beveiliging" under Beveiliging.
+
 ## No number from the bank card (version 0.29.3)
 
 - [ ] "Maak uw noodkaart", step 2: choose "Een andere bank". Is it clear what to fill in, and where to find the number?

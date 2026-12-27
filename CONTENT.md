@@ -20,6 +20,8 @@ The main purpose of De Huisbewaarder is securing people's assets. Ask this about
 3. **The path, one tap per line** (`path` block). Use the exact button names; menus that differ per brand get "zoek in Instellingen naar …".
 4. **What success looks like** (`ok` block, shown as "Gelukt als: …").
 
+These four parts are the minimum. "Op dezelfde pagina staat vaak …, zet het aan" isn't a step (Robbe, 27 December 2026: "way too concise"): people need to know which page, which word, and what they should see. A setting that sits somewhere else on each brand gets a path per brand that we know (Samsung, OnePlus), and a numbered way to look for it on the others.
+
 ## Words
 
 - Every "dit", "deze", "het" or "ze" has its subject on the same screen. End screens show the mission title, but don't lean on it.

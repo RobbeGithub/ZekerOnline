@@ -78,10 +78,10 @@ export function SystemCheck() {
       tone = 'warn';
       text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is oud: gsm’s met deze versie krijgen geen beveiligingsupdates meer.`;
     } else {
-      text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is recent genoeg, maar het zegt niet alles: kijk in de volgende stap naar de datum van de laatste beveiligingsupdate.`;
+      text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is recent genoeg, maar het zegt niet alles: kijk hieronder naar de datum van de laatste beveiligingsupdate.`;
     }
   } else {
-    text = 'We kunnen de versie van uw gsm hier niet lezen. Dat is niet erg: in de volgende stap kijkt u het zelf na.';
+    text = 'We kunnen de versie van uw gsm hier niet lezen. Dat is niet erg: hieronder kijkt u het zelf na.';
   }
 
   return (

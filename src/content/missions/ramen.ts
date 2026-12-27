@@ -49,7 +49,7 @@ export const toestelKwijt: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Alle services', 'Diefstalbeveiliging'] },
         { type: 'p', text: 'Zet er twee aan:' },
         { type: 'list', items: ['‘Vergrendeling bij diefstaldetectie’: rukt iemand uw gsm uit uw hand en loopt hij weg, dan gaat het scherm meteen op slot.', '‘Offline apparaatvergrendeling’: haalt iemand uw gsm van het internet, dan gaat hij op slot.'] },
-        { type: 'tip', text: 'Vindt u het niet? Typ ‘Diefstalbeveiliging’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Beveiliging en privacy › Beveiliging van verloren apparaat.' },
+        { type: 'tip', text: 'Vindt u het niet? Typ ‘Diefstalbeveiliging’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Beveiliging en privacy › Beveiliging van verloren apparaat, op een OnePlus onder Beveiliging en privacy › Apparaatontgrendeling.' },
         { type: 'ok', text: 'beide schakelaars aanstaan.' },
       ],
     },
@@ -224,7 +224,7 @@ export const computer: Mission = {
           { type: 'p', text: 'Windows 10? Zoek op hetzelfde scherm naar ‘Nu inschrijven’ bij ‘Uitgebreide beveiligingsupdates’ en volg de stappen. In België is dat gratis.' },
           { type: 'warn', text: 'Voor die gratis updates moet u met een Microsoft-account op uw computer aangemeld zijn, en u moet zich minstens eens om de 60 dagen aanmelden. Anders stoppen de updates. Gebruikt u uw computer zelden? Zet hem dan eens per maand aan.' },
           { type: 'tip', text: 'Kan uw computer naar Windows 11? Dan ziet u dat ook in Windows Update. Overstappen is gratis. Vraag hulp aan iemand die u vertrouwt, of in de winkel.' },
-          { type: 'ok', text: 'u ‘U bent up-to-date’ ziet, en bij Windows 10 ‘U bent ingeschreven voor uitgebreide beveiligingsupdates’.' },
+          { type: 'ok', text: 'er ‘Uw pc is bijgewerkt’ staat. Windows 10 zegt het soms anders, en toont ook dat u ingeschreven bent voor de extra beveiligingsupdates.' },
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Algemeen', 'Software-update'] },
@@ -399,9 +399,9 @@ export const browser: Mission = {
       blocks: [],
       byChoice: {
         chrome: [
-          { type: 'path', items: ['⋮', 'Instellingen', 'Privacy en beveiliging', 'Beveiliging', 'Verbeterde bescherming'] },
+          { type: 'path', items: ['⋮', 'Instellingen', 'Privacy en beveiliging', 'Beveiliging', 'Geoptimaliseerde beveiliging'] },
           { type: 'p', text: 'Chrome waarschuwt dan sneller voor valse en gevaarlijke websites. Op een Android-gsm vindt u het via Chrome › ⋮ › Instellingen › Privacy en beveiliging › Safe Browsing.' },
-          { type: 'ok', text: 'het bolletje bij ‘Verbeterde bescherming’ gekozen is.' },
+          { type: 'ok', text: 'het bolletje bij ‘Geoptimaliseerde beveiliging’ gekozen is.' },
         ],
         edge: [
           { type: 'path', items: ['···', 'Instellingen', 'Privacy, zoeken en services', 'Beveiliging', 'Microsoft Defender SmartScreen: aan'] },
