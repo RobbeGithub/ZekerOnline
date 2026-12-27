@@ -19,23 +19,23 @@ export interface MissionSource {
 
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
-  'email-wachtwoord': { from: ['Google', 'Apple'], checked: '2026-12-24' },
+  'email-wachtwoord': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate', 'Bitwarden', 'Keeper', '1Password'], checked: '2026-12-26' },
-  'email-slot': { from: ['Google', 'Apple'], checked: '2026-12-24' },
-  'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23' },
+  'email-slot': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
+  'email-controle': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'gsm-nummer': { from: ['Apple', 'het forum van Samsung'], checked: '2026-12-26' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  schermslot: { from: ['Google', 'Apple', 'iCulture', 'iCreate'], checked: '2026-12-26' },
+  schermslot: { from: ['Google', 'Apple', 'Samsung', 'iCulture', 'iCreate'], checked: '2026-12-27' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-23' },
+  'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
   computer: { from: ['Microsoft', 'Apple'], checked: '2026-12-21' },
   browser: { from: ['Apple', 'Safeonweb'], checked: '2026-12-23' },
   wifi: { from: ['Safeonweb', 'Proximus', 'CallMePower'], checked: '2026-12-26' },
   'slimme-toestellen': { from: ['Safeonweb', 'Besafe (de federale overheid)'], checked: '2026-12-26' },
-  'toestel-weg': { from: ['Apple', 'Microsoft', 'Google', 'Motorola'], checked: '2026-12-24' },
+  'toestel-weg': { from: ['Apple', 'Microsoft', 'Google', 'Samsung', 'Motorola'], checked: '2026-12-27' },
   // Kluis
   'bank-meldingen': { from: ['Wikifin', 'BNP Paribas Fortis', 'ING', 'KBC', 'CBC', 'Google', 'Samsung'], checked: '2026-12-24' },
   'bank-limieten': { from: ['Febelfin', 'BNP Paribas Fortis', 'Belfius', 'KBC', 'ING', 'Argenta'], checked: '2026-12-26' },

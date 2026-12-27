@@ -102,6 +102,20 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Outlook without sms, and Samsung (version 0.29.2)
+
+With an Outlook or Hotmail account, "Zet een tweede slot op uw e-mail":
+
+- [ ] Step 1: are "Beheren hoe ik me aanmeld", "Aanvullende beveiliging" and "Verificatie in twee stappen" on Microsoft's page, with these names?
+- [ ] Step 4: what does Microsoft ask, and does it still offer a phone number? Does it show a QR code when everything happens on one phone?
+- [ ] Step 7: is there a part "Herstelcode" with "Een nieuwe code genereren"?
+- [ ] Step 8: what is the button called to add a second email address?
+
+On a Samsung:
+
+- [ ] "Zet een slot op uw gsm", step 2: "Vergrendelscherm en AOD" › "Schermvergrendeling en biometrie" › "Pincode"?
+- [ ] "Ruim apps op die u niet kent", step 4: is "Automatisch blokkeren" there, and was it on already? Does the search for "onbekende apps" still find something when it's on?
+
 ## Keeping progress (version 0.29.1)
 
 - [ ] The first screen of the introduction ("Menu" › "Hoe werkt De Huisbewaarder?" › "Bekijk de kennismaking opnieuw"): is the new text right?

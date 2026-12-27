@@ -33,9 +33,9 @@ export const CHECK_QUESTIONS: CheckQuestion[] = [
   },
   {
     id: 'nummer',
-    question: 'Staat uw juiste gsm-nummer nog bij uw e-mail?',
-    text: 'Vergeet u ooit uw wachtwoord, dan krijgt u een code op dat nummer. Hebt u een nieuw nummer? Dan moet u het ook bij uw e-mail aanpassen.',
-    fix: 'Kijk uw gsm-nummer na bij uw e-mail',
+    question: 'Kloppen de herstelgegevens van uw e-mail nog?',
+    text: 'Dat zijn uw gsm-nummer en een tweede e-mailadres. Vergeet u ooit uw wachtwoord, dan krijgt u daar een code. Hebt u een nieuw nummer of adres? Dan moet u het ook bij uw e-mail aanpassen.',
+    fix: 'Kijk de herstelgegevens van uw e-mail na',
     mission: 'email-slot',
     step: 'Kloppen uw herstelgegevens?',
   },

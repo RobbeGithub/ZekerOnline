@@ -25,6 +25,10 @@ same(['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › 
   'samsung|Instellingen > Vergrendelscherm > Type schermvergrendeling > Pincode',
   'other|Instellingen > Beveiliging en privacy > Apparaatontgrendeling > Schermvergrendeling > Pincode',
 ]);
+same(['Instellingen', 'Vergrendelscherm en AOD (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Schermvergrendeling en biometrie (Samsung) of Schermvergrendeling', 'Pincode'], [
+  'samsung|Instellingen > Vergrendelscherm en AOD > Schermvergrendeling en biometrie > Pincode',
+  'other|Instellingen > Beveiliging en privacy > Apparaatontgrendeling > Schermvergrendeling > Pincode',
+]);
 same(['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-out voor scherm'], ['samsung|Instellingen > Display > Time-out scherm', 'other|Instellingen > Scherm > Time-out voor scherm']);
 same(['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'], ['|Instellingen > Face ID en toegangscode / Touch ID en toegangscode > Zet code aan']);
 same(['Instellingen', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'], ['|Instellingen > Apparaatontgrendeling > *Schermvergrendeling > Vergrendelen na time-out > Onmiddellijk']);

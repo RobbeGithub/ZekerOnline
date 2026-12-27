@@ -364,6 +364,9 @@ export const wachtwoorden: Mission = {
   checkedOn: null,
 };
 
+/** Not for Outlook: Microsoft is phasing out codes by sms, so there a phone number isn't enough. */
+const TWEEDE_ADRES: Block = { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer samen met de reservecodes op papier genoeg.' };
+
 export const emailSlot: Mission = {
   id: 'email-slot',
   room: 'voordeur',
@@ -393,7 +396,9 @@ export const emailSlot: Mission = {
         outlook: [
           { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
           { type: 'p', text: 'Meld u aan met uw Outlook- of Hotmail-adres en uw wachtwoord. Krijgt u een code om te controleren dat u het bent? Typ die zelf in op de pagina.' },
-          { type: 'p', text: 'Zoek op de pagina ‘Verificatie in twee stappen’. Soms staat het onder ‘Geavanceerde beveiligingsopties’ of ‘Aanvullende beveiliging’. Laat de pagina open: u hebt ze zo nodig.' },
+          { type: 'p', text: 'Zoek op die pagina deze regels. De woorden kunnen een beetje verschillen:' },
+          { type: 'path', items: ['Beveiliging', 'Beheren hoe ik me aanmeld', 'Verificatie in twee stappen (bij ‘Aanvullende beveiliging’)'] },
+          { type: 'p', text: 'Verander nog niets, en laat de pagina open: u hebt ze zo nodig.' },
         ],
         icloud: [
           { type: 'path', drawn: { look: true }, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] },
@@ -410,7 +415,7 @@ export const emailSlot: Mission = {
       only: ['outlook'],
       blocks: [
         { type: 'p', text: 'Microsoft werkt het best met een gratis app op uw gsm: Microsoft Authenticator. Daarmee bevestigt u een aanmelding met één tik, in plaats van een code over te typen.' },
-        { type: 'p', text: 'Vindt u dat te ingewikkeld? Dat mag. Sla deze stap dan over en kies in de volgende stap voor een sms. Ook dat is een goed tweede slot.' },
+        { type: 'p', text: 'Vindt u dat te ingewikkeld? Dat mag. Sla deze en de volgende stap dan over. Microsoft kan de code ook naar een tweede e-mailadres van uzelf sturen.' },
         { type: 'warn', text: 'Er bestaan namaak-apps. Kijk bij de maker: daar moet ‘Microsoft Corporation’ staan.' },
       ],
       ios: [
@@ -439,8 +444,10 @@ export const emailSlot: Mission = {
           { type: 'p', text: 'Daarna gebruikt Google meestal een melding op uw gsm: ‘Probeer je in te loggen?’ Dat werkt via de Gmail- of Google-app die al op uw gsm staat. U hoeft geen extra app te installeren.' },
         ],
         outlook: [
-          { type: 'p', text: 'Ga terug naar de pagina van Microsoft. Tik bij ‘Verificatie in twee stappen’ op ‘Inschakelen’ of ‘Beheren’ en volg de stappen.' },
-          { type: 'p', text: 'Kies hoe u bevestigt: met de app Microsoft Authenticator (aangeraden), of met een sms naar uw gsm-nummer.' },
+          { type: 'p', text: 'Ga terug naar de pagina van Microsoft. Tik bij ‘Verificatie in twee stappen’ op ‘Inschakelen’ en volg de stappen.' },
+          { type: 'p', text: 'Vraagt Microsoft hoe u wilt bevestigen? Kies de app Microsoft Authenticator. Gebruikt u die app niet? Kies dan een tweede e-mailadres van uzelf.' },
+          { type: 'warn', text: 'Kies geen sms, ook als die keuze er nog staat. Microsoft stopt stap voor stap met codes via sms. Kreeg u uw codes tot nu toe via sms? Voeg dan nu de app of een tweede e-mailadres toe, zodat u later niet buitengesloten raakt.' },
+          { type: 'tip', text: 'Toont Microsoft een vierkante code om te scannen? Dat lukt niet met de gsm waarop u ze ziet. Open de pagina dan op een computer of tablet. Tik in de app op + › Persoonlijk account › ‘Een QR-code scannen’.' },
         ],
         icloud: [
           { type: 'p', text: 'Staat het nog uit? Tik op ‘Twee-factor-authenticatie’ › ‘Ga door’ en volg de stappen. Apple vraagt een telefoonnummer en stuurt een code: typ die zelf in.' },
@@ -457,7 +464,7 @@ export const emailSlot: Mission = {
       ],
       byChoice: {
         gmail: [{ type: 'p', text: 'Uw gsm toont ‘Probeer je in te loggen?’, met het toestel en de plaats. Soms toont het scherm waar u inlogt een getal: tik dan op uw gsm op datzelfde getal.' }],
-        outlook: [{ type: 'p', text: 'Uw gsm toont ‘Aanmelding goedkeuren?’. Het scherm waar u inlogt toont een getal van twee cijfers. Typ dat getal in de app op uw gsm. Zo weet Microsoft zeker dat de persoon die inlogt en de persoon met de gsm dezelfde zijn.' }],
+        outlook: [{ type: 'p', text: 'Uw gsm toont ‘Aanmelding goedkeuren?’. Het scherm waar u inlogt toont een getal van twee cijfers. Typ dat getal in de app op uw gsm. Zo weet Microsoft zeker dat de persoon die inlogt en de persoon met de gsm dezelfde zijn.' }, { type: 'p', text: 'Koos u een tweede e-mailadres in plaats van de app? Dan krijgt u daar een code. Die typt u zelf over op de pagina waar u inlogt.' }],
         icloud: [{ type: 'p', text: 'Uw andere Apple-toestellen tonen ‘Inloggen met Apple Account gevraagd’ en daarna een code van 6 cijfers. Die typt u zelf over op het nieuwe toestel.' }],
         andere: [{ type: 'p', text: 'U krijgt een code per sms. Die typt u zelf over op de pagina waar u inlogt.' }],
       },
@@ -465,7 +472,7 @@ export const emailSlot: Mission = {
     {
       title: 'Vraagt uw gsm om een ‘toegangssleutel’ te maken?',
       blocks: [
-        { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Een ander woord is passkey. Daarmee meldt u zich aan met uw vinger, uw gezicht of uw schermcode, zonder wachtwoord.' },
+        { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Andere woorden zijn ‘passkey’ en, bij Microsoft, ‘wachtwoordsleutel’. Daarmee meldt u zich aan met uw vinger, uw gezicht of uw schermcode, zonder wachtwoord.' },
         { type: 'p', text: 'Mag u ja zeggen? Ja, op uw eigen gsm. Een toegangssleutel werkt niet op een valse website. Zo kan een oplichter hem niet van u afnemen.' },
         { type: 'warn', text: 'Maak er geen op een toestel van iemand anders, of op een toestel waarvan iemand anders de code kent. Wie dat toestel kan openen, kan dan ook in uw account.' },
         { type: 'tip', text: 'Het hoeft niet. Krijgt u de vraag niet, of wilt u het liever niet? Ga dan gewoon verder.' },
@@ -479,7 +486,11 @@ export const emailSlot: Mission = {
       ],
       byChoice: {
         gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Verificatie in 2 stappen', 'Back-upcodes'] }, { type: 'p', text: 'Tik daar op ‘Codes ophalen’ of iets dat daarop lijkt. U krijgt een lijst met codes.' }],
-        outlook: [{ type: 'p', text: 'Microsoft toont bij het aanzetten soms een herstelcode. Schrijf die over. Staat ze er niet? Zoek op de beveiligingspagina naar ‘herstelcode’ en tik op ‘Een nieuwe code genereren’.' }],
+        outlook: [
+          { type: 'p', text: 'Bij Microsoft is dat één lange herstelcode. Kreeg u ze te zien bij het aanzetten? Schrijf ze over. Zo niet, dan maakt u er een:' },
+          { type: 'path', items: ['Beheren hoe ik me aanmeld', 'Schuif naar beneden tot ‘Herstelcode’', 'Een nieuwe code genereren'] },
+          { type: 'p', text: 'Schrijf er de datum bij. Maakt u later een nieuwe? Dan werkt de oude niet meer, en mag dat papier weg.' },
+        ],
         icloud: [{ type: 'p', text: 'Bij Apple zijn uw reservesleutels: een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de opdracht ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
         andere: [{ type: 'p', text: 'Krijgt u reservecodes of een herstelcode? Schrijf ze over.' }],
       },
@@ -490,16 +501,17 @@ export const emailSlot: Mission = {
         { type: 'p', text: 'Herstelgegevens zijn uw weg terug in uw account, als u ooit uw wachtwoord vergeet of uw gsm kwijt bent. Zonder herstelgegevens kunt u uw e-mail voorgoed kwijtraken, en daarmee de toegang tot veel andere accounts.' },
         { type: 'p', text: 'Er zijn twee soorten: een gsm-nummer, en een tweede e-mailadres. Kijk of ze kloppen:' },
         { type: 'list', items: ['Staat er een nummer of adres dat u niet meer gebruikt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. Zo zit u nooit zonder weg terug.', 'Staat er iets dat u niet kent? Verwijder het en verander uw wachtwoord.', 'Voegt u iets toe? Dan stuurt uw e-maildienst een code naar dat nummer of adres. Die typt u zelf in. Dat is in orde.'] },
-        { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer samen met de reservecodes op papier genoeg.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] }],
+        gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] }, TWEEDE_ADRES],
         outlook: [
           { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
-          { type: 'p', text: 'Zoek op de pagina naar ‘Aanmeldingsmethoden’, ‘Beveiligingsgegevens’ of ‘Beheren hoe ik me aanmeld’. Daar ziet u de lijst met nummers en adressen.' },
+          { type: 'path', items: ['Beveiliging', 'Beheren hoe ik me aanmeld'] },
+          { type: 'p', text: 'Daar ziet u alles waarmee Microsoft kan nakijken of u het bent. Staat er alleen een gsm-nummer? Voeg dan zeker een tweede e-mailadres toe, want Microsoft stopt stap voor stap met codes via sms. Dat doet u met ‘Een nieuwe manier toevoegen’.' },
+          { type: 'tip', text: 'Dat tweede adres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u er geen? Maak dan een gratis adres bij Gmail, en bewaar het wachtwoord goed.' },
         ],
-        icloud: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] }, { type: 'p', text: 'Onder de lijst met uw toestellen ziet u uw vertrouwde telefoonnummers. Kloppen ze nog?' }],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw e-maildienst naar ‘herstel’, ‘beveiliging’ of ‘contactgegevens’.' }],
+        icloud: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] }, { type: 'p', text: 'Onder de lijst met uw toestellen ziet u uw vertrouwde telefoonnummers. Kloppen ze nog?' }, TWEEDE_ADRES],
+        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw e-maildienst naar ‘herstel’, ‘beveiliging’ of ‘contactgegevens’.' }, TWEEDE_ADRES],
       },
     },
   ],

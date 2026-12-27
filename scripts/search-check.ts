@@ -116,6 +116,8 @@ const CASES: [string, string][] = [
   ['hoe werkt deze app', 'screen:#/uitleg'],
   ['mijn voortgang is weg', 'screen:#/over'],
   ['cookies verwijderd', 'screen:#/over'],
+  ['automatisch blokkeren', 'mission:apps-opruimen'],
+  ['geen sms van microsoft', 'mission:email-slot'],
   ['icoon op mijn startscherm', 'screen:#/startscherm'],
   ['huisbewaarder installeren', 'screen:#/startscherm'],
   ['kast met papieren', 'mission:itsme'],

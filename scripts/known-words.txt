@@ -523,6 +523,7 @@ gaan
 gaandeweg
 gaat
 gaf
+galaxy
 gasten
 gaten
 geactiveerde
@@ -954,6 +955,7 @@ map
 maria
 markeer
 marketplace
+maximale
 me
 mechelen
 medewerker
@@ -1305,6 +1307,7 @@ reservesleutel
 reservesleutels
 resetten
 rest
+restricties
 resultaat
 reviews
 richt
@@ -1521,6 +1524,7 @@ tv
 twijfel
 twijfelt
 typ
+type
 typen
 typt
 u
@@ -1668,6 +1672,7 @@ verzonnen
 via
 video
 vier
+vierkante
 vierkantje
 vijf
 vinden

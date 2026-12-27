@@ -146,7 +146,10 @@ export const appsOpruimen: Mission = {
       android: [
         { type: 'p', text: 'Kijk eerst of Play Protect aanstaat. Dat controleert uw apps op gevaar:' },
         { type: 'path', drawn: true, items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Play Protect', 'Tik rechtsboven op het tandwiel', 'Apps scannen met Play Protect: aan'] },
-        { type: 'p', text: 'Kijk daarna of er apps zijn die zelf andere apps mogen installeren. Zoek de instelling zo:' },
+        { type: 'p', text: 'Hebt u een Samsung? Zet dan ook ‘Automatisch blokkeren’ aan. Dat houdt apps tegen die niet uit de Play Store of de Galaxy Store komen:' },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Automatisch blokkeren', 'Automatisch blokkeren: aan'] },
+        { type: 'p', text: 'Op een nieuwe Samsung staat het vaak al aan. Staat het er niet bij? Ga dan gewoon verder. Ziet u ook ‘Maximale restricties’? Laat dat uit, want daarmee werken sommige gewone dingen niet meer, zoals gedeelde albums.' },
+        { type: 'p', text: 'Kijk daarna, op elke Android-gsm, of er apps zijn die zelf andere apps mogen installeren. Zoek de instelling zo:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: onbekende apps', 'Tik op ‘Onbekende apps installeren’'] },
         { type: 'p', text: 'Vindt uw gsm niets? Op een OnePlus, en soms op een Oppo of realme, heet het anders. Zoek dan zo:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: installatiebronnen', 'Tik op ‘Installatiebronnen’'] },
@@ -626,7 +629,8 @@ export const toestelWeg: Mission = {
         ],
         android: [
           { type: 'p', text: 'Samsung:' },
-          { type: 'path', items: ['Instellingen', 'Algemeen beheer', 'Resetten', 'Fabrieksgegevens herstellen', 'Schuif naar beneden en tik op ‘Resetten’', 'Alles verwijderen'] },
+          { type: 'path', items: ['Instellingen', 'Algemeen beheer', 'Resetten', 'Fabrieksgegevens resetten (soms: ‘Fabrieksgegevens herstellen’)', 'Schuif naar beneden en tik op ‘Resetten’', 'Alles verwijderen'] },
+          { type: 'p', text: 'Vraagt uw Samsung het wachtwoord van uw Samsung-account? Dat is in orde.' },
           { type: 'p', text: 'Andere merken:' },
           { type: 'path', items: ['Instellingen', 'Systeem', 'Opties voor resetten', 'Alle gegevens wissen (fabrieksinstellingen terugzetten)'] },
           { type: 'p', text: 'Vindt u het niet? Typ ‘wissen’ of ‘resetten’ in het zoekvak van Instellingen. Het toestel vraagt uw schermcode. Dat is in orde.' },

@@ -6,6 +6,13 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.2
+
+- **Outlook and Hotmail, "Zet een tweede slot op uw e-mail":** no more codes by sms, because Microsoft is phasing them out for personal accounts (support.microsoft.com, no date given). The step now says to use Microsoft Authenticator, or else a second email address, and to add one of those when the codes came by sms until now. The recovery details ask for a second address instead of only a phone number. A new herstelcode makes the old one useless; the app says so now.
+- **The yearly check-up** asks about the recovery details of the email (number and second address), not only about the phone number.
+- **Samsung,** from Samsung's own Belgian and Dutch pages: "Vergrendelscherm en AOD" › "Schermvergrendeling en biometrie", and "Fabrieksgegevens resetten", with the older names next to them. New in "Ruim apps op die u niet kent": "Automatisch blokkeren", which stops apps from outside the shops.
+- Microsoft's Dutch help pages are partly machine-translated, so the button names in a Microsoft account still need a look in a real account.
+
 ## What's new in 0.29.1
 
 - **The first screen of the introduction** says what a huisbewaarder does (keeps thieves out, helps when something goes wrong), and that the app does so "voor alles wat u online hebt". It only named phone, email and "bank". The explanation page says the same.

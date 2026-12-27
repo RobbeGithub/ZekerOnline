@@ -316,7 +316,8 @@ export const schermslot: Mission = {
         { type: 'ok', text: 'uw iPhone ‘Zet code uit’ toont. Dat betekent dat ze aanstaat.' },
       ],
       android: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Type schermvergrendeling of Schermvergrendeling', 'Pincode'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm en AOD (Samsung) of Beveiliging en privacy › Apparaatontgrendeling', 'Schermvergrendeling en biometrie (Samsung) of Schermvergrendeling', 'Pincode'] },
+        { type: 'p', text: 'Op een oudere Samsung staat er ‘Vergrendelscherm’, en daarna ‘Type schermvergrendeling’.' },
         { type: 'p', text: 'Typ uw code twee keer en tik op ‘Bevestigen’ of ‘OK’.' },
         { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘schermvergrendeling’.' },
       ],
@@ -357,7 +358,7 @@ export const schermslot: Mission = {
         { type: 'p', text: '1. Scherm donker na 1 of 2 minuten:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Display of Scherm', 'Time-out scherm (Samsung) of Time-out voor scherm'] },
         { type: 'p', text: '2. Meteen op slot als het scherm donker wordt. Samsung:' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm', 'Instellingen veilige vergrendeling', 'Automatisch vergrendelen wanneer scherm uitgaat: Onmiddellijk'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Vergrendelscherm en AOD (soms: ‘Vergrendelscherm’)', 'Instellingen veilige vergrendeling', 'Automatisch vergrendelen wanneer scherm uitgaat: Onmiddellijk'] },
         { type: 'p', text: 'Andere merken:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Apparaatontgrendeling', 'Het tandwiel naast ‘Schermvergrendeling’', 'Vergrendelen na time-out: Onmiddellijk'] },
         { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘vergrendelen’.' },
