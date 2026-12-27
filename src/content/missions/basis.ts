@@ -348,7 +348,7 @@ export const schermslot: Mission = {
       title: 'Laat uw gsm snel op slot gaan',
       blocks: [{ type: 'p', text: 'Uw gsm moet vanzelf op slot gaan als u hem even laat liggen, bijvoorbeeld op café of in de wachtzaal.' }],
       ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Beeldscherm en helderheid', 'Automatisch slot'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Weergave (oudere iOS: ‘Beeldscherm en helderheid’)', 'Automatisch slot'] },
         { type: 'p', text: 'Kies 1 of 2 minuten. Een iPhone gaat meteen op slot zodra het scherm uitgaat.' },
         { type: 'p', text: 'Vindt u het niet? Zoek in Instellingen naar ‘automatisch slot’.' },
       ],

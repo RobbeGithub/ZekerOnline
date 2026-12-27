@@ -296,7 +296,7 @@ export const wachtwoorden: Mission = {
         { type: 'p', text: 'Maakt u ergens een nieuw account, of verandert u een wachtwoord? Dan kan uw gsm een sterk wachtwoord maken. U hoeft het niet te onthouden.' },
       ],
       ios: [
-        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor. Tik op ‘Gebruik sterk wachtwoord’.' },
+        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor. Tik op de knop om dat sterke wachtwoord te gebruiken.' },
         { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw iPhone? Pas het aan:' },
         { type: 'path', items: ['Open de app Wachtwoorden', 'Alle', 'Tik op de website', 'Wijzig', 'Typ het nieuwe wachtwoord', 'Gereed'] },
         { type: 'warn', text: 'Zo verandert u alleen wat uw iPhone onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
@@ -648,7 +648,9 @@ export const gsmNummer: Mission = {
         { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Meer beveiligingsinstellingen (Samsung)', 'SIM-vergrendeling instellen', 'Simkaart vergrendelen'] },
+        { type: 'p', text: 'Samsung:' },
+        { type: 'path', items: ['Instellingen', 'Beveiliging en privacy', 'Meer beveiligingsinstellingen (soms: ‘Andere beveiligingsinstellingen’)', 'Vergrendeling simkaart instellen'] },
+        { type: 'p', text: 'Zet daar het slot van uw simkaart aan.' },
         { type: 'p', text: 'Andere merken: zoek in Instellingen naar ‘SIM-vergrendeling’ of ‘simkaartvergrendeling’.' },
       ],
     },

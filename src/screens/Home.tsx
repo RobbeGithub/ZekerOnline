@@ -50,7 +50,7 @@ export function Home() {
       <h2 class="h3">Zet De Huisbewaarder op uw {platform === 'ios' ? 'beginscherm' : 'startscherm'}</h2>
       <p class="body">
         Dan opent u de app met één tik.
-        {platform === 'ios' && ' Doe het best nu, voor uw eerste opdracht.'}
+        {platform === 'ios' && ' Uw voortgang blijft zo ook beter bewaard. Doe het best nu, voor uw eerste opdracht.'}
       </p>
       <div class="two-buttons">
         <a class="btn secondary" href="#/startscherm">

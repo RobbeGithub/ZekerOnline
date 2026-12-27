@@ -114,6 +114,8 @@ const CASES: [string, string][] = [
   ['hulp', 'screen:#/hulp'],
   ['huisbewaarder', 'screen:#/uitleg'],
   ['hoe werkt deze app', 'screen:#/uitleg'],
+  ['mijn voortgang is weg', 'screen:#/over'],
+  ['cookies verwijderd', 'screen:#/over'],
   ['icoon op mijn startscherm', 'screen:#/startscherm'],
   ['huisbewaarder installeren', 'screen:#/startscherm'],
   ['kast met papieren', 'mission:itsme'],

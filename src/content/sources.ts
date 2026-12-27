@@ -24,11 +24,11 @@ export const SOURCES: Record<string, MissionSource> = {
   'email-slot': { from: ['Google', 'Apple'], checked: '2026-12-24' },
   'email-controle': { from: ['Google', 'Apple'], checked: '2026-12-23' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  'gsm-nummer': { from: ['Apple'], checked: '2026-12-23' },
+  'gsm-nummer': { from: ['Apple', 'het forum van Samsung'], checked: '2026-12-26' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  schermslot: { from: ['Google', 'iCulture', 'iCreate'], checked: '2026-12-24' },
+  schermslot: { from: ['Google', 'Apple', 'iCulture', 'iCreate'], checked: '2026-12-26' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-23' },
   computer: { from: ['Microsoft', 'Apple'], checked: '2026-12-21' },

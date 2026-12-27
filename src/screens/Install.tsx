@@ -41,10 +41,21 @@ export function Install() {
               <div class="note warn">
                 <Icon name="alert" size={22} />
                 <span>
-                  U bent hier al begonnen. Op een iPhone begint het icoon met een leeg huis: uw voortgang en uw noodkaart komen niet mee. Wilt u ze
-                  houden? Blijf De Huisbewaarder dan hier in uw browser gebruiken.
+                  U bent hier al begonnen. Op een iPhone begint het icoon met een leeg huis: uw voortgang en uw noodkaart komen niet mee.
                 </span>
               </div>
+            )}
+            {ios && hasStarted(s) && (
+              <section class="card">
+                <h2 class="h3">Wat doet u dan het best?</h2>
+                <p class="body">
+                  <strong>Deed u nog maar weinig opdrachten?</strong> Begin opnieuw met het icoon. Safari kan uw voortgang wissen als u De Huisbewaarder een
+                  week niet opent. Bij het icoon gebeurt dat niet.
+                </p>
+                <p class="body">
+                  <strong>Deed u er al veel?</strong> Blijf De Huisbewaarder dan in Safari gebruiken, minstens één keer per week. Druk ook uw noodkaart af.
+                </p>
+              </section>
             )}
 
             {canAsk && !ios ? (
@@ -122,7 +133,7 @@ function StepsIphone() {
         <li>Zet ‘Open als webapp’ aan, als u dat ziet.</li>
         <li>Tik op ‘Voeg toe’.</li>
       </ol>
-      <p class="body">Gebruik daarna altijd het icoon, en niet meer Safari. Anders staat uw voortgang op twee plaatsen.</p>
+      <p class="body">Gebruik daarna altijd het icoon, en niet meer Safari. Anders staat uw voortgang op twee plaatsen. En Safari kan uw voortgang wissen als u een week niet langskomt.</p>
     </section>
   );
 }

@@ -102,6 +102,14 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Keeping progress (version 0.29.1)
+
+- [ ] The first screen of the introduction ("Menu" › "Hoe werkt De Huisbewaarder?" › "Bekijk de kennismaking opnieuw"): is the new text right?
+- [ ] "Menu" › "Uw gegevens": is it clear that deleting cookies also deletes the progress and the emergency card?
+- [ ] iPhone, in Safari, after one finished task: "Menu" › "Zet op uw beginscherm". Is it clear what to do?
+- [ ] Samsung: "Bescherm uw gsm-nummer", step 2. Is it "Vergrendeling simkaart instellen", and what is the switch behind it called?
+- [ ] iPhone with iOS 27: is "Automatisch slot" under "Weergave"?
+
 ## Is the bank really calling? (version 0.29)
 
 - [ ] "Is dit oplichting?" › "Een telefoontje" › your own bank: if it's BNP Paribas Fortis, ING or KBC, is the button in your bank app where the app says, with the same name?
@@ -294,7 +302,7 @@ Compare each drawing with a real phone, word for word. These are the least certa
 
 - [ ] Google account (Android): Instellingen › Google › your own name › Google-account (corrected in 0.19). Is "Beveiliging en inloggen" a tab in a row at the top, as drawn, or a line in a list?
 - [ ] Samsung: is it "Telefoon info" › "Software-informatie", or another word? ("Krijgt uw gsm nog beveiligingsupdates?")
-- [ ] Samsung: the path to the pincode of the simkaart. It isn't drawn, because the sources don't agree: "SIM-vergrendeling instellen", "Vergrendeling SIM-kaart instellen" or "Beveiliging SIM-kaart"?
+- [ ] Samsung: the path to the pincode of the simkaart. It isn't drawn, because no official page has the words. See "Keeping progress (version 0.29.1)".
 - [ ] Not Samsung: "Rechtenbeheer" under Beveiliging en privacy › Privacy?
 - [ ] iPhone: Apps › Telefoon › "Screen onbekende bellers": which choice keeps the phone silent, and what is it called? The step doesn't say yet.
 - [ ] Facebook, LinkedIn, ChatGPT, Copilot: does the drawing start at the screen you are on after the step before?

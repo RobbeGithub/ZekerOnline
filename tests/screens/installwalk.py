@@ -48,7 +48,9 @@ with sync_playwright() as p:
                     if x not in t: bad(w,'steps for',platform,'miss',x)
                 if 'U bent hier al begonnen' in t: bad(w,'warning without a reason',platform)
                 look(f'steps-{platform}-{size}')
-        if 'U bent hier al begonnen' not in open_('#/startscherm',st('ios',1)): bad(w,'iPhone: no warning about the empty house')
+        t=open_('#/startscherm',st('ios',1))
+        for x in ['U bent hier al begonnen','Begin opnieuw met het icoon','minstens één keer per week']:
+            if x not in t: bad(w,'iPhone, started already: miss',x)
         look('steps-ios-started')
         # 3. With the browser's own question: only after a tap; yes and no.
         for answer in ('accepted','dismissed'):
@@ -62,6 +64,24 @@ with sync_playwright() as p:
             if answer=='accepted' and ('Gelukt als' not in t or s!='done'): bad(w,'after yes',s)
             if answer=='dismissed' and ('niet gekomen' not in t or 'drie puntjes' not in t or s=='done'): bad(w,'after no',s)
             look('after-'+answer)
+        # Losing progress: everyone reads about cookies, only an iPhone in Safari about the seven days.
+        for platform in ('ios','android'):
+            t=open_('#/over',st(platform))
+            if 'de cookies of de sitegegevens' not in t: bad(w,'menu: nothing about cookies',platform)
+            if ('kan Safari' in t)!=(platform=='ios'): bad(w,'menu: Safari',platform)
+            look('data-'+platform)
+        # Asking the browser to keep the data (keep.ts): once there is something to keep, and never in Firefox.
+        for name,ua,done,want in [('nothing yet',None,0,0),('started',None,1,1),('Firefox','Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0',1,0)]:
+            c2=b.new_context(viewport={'width':w,'height':844},**({'user_agent':ua} if ua else {})); q=c2.new_page(); q.on('pageerror',lambda e: errors.append(str(e)))
+            q.add_init_script("window.keep=0; StorageManager.prototype.persisted=()=>Promise.resolve(false); StorageManager.prototype.persist=()=>{window.keep++; return Promise.resolve(true)}")
+            q.goto(B); q.wait_for_function('navigator.serviceWorker.controller !== null'); q.wait_for_timeout(700)
+            q.evaluate("s=>localStorage.setItem('zekeronline:v1',s)",st('android',done)); q.reload(); q.wait_for_selector('h1'); q.wait_for_timeout(300)
+            got=q.evaluate('window.keep')
+            if got!=want: bad(w,'asked the browser to keep the data',name,got)
+            if name=='nothing yet':
+                q.goto(B+'#/missie/schermslot'); q.wait_for_selector('main button.primary, main a.primary'); q.locator('main button.primary, main a.primary').last.click(); q.wait_for_timeout(400)
+                if q.evaluate('window.keep')!=1: bad(w,'not asked after starting the first mission',q.evaluate('window.keep'))
+            c2.close()
         # 4. The entry in the menu, and opened with the icon: then nothing is offered any more.
         if 'Openen als een app' not in open_('#/over',st('android')): bad(w,'not in the menu')
         look('menu')

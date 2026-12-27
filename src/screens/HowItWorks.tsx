@@ -52,7 +52,12 @@ export function HowItWorks() {
             <p class="body">
               U kunt De Huisbewaarder op het {screenName} van uw gsm zetten. Dan staat er een icoon, zoals bij een gewone app, en opent u De Huisbewaarder met één tik.
             </p>
-            {ios && <p class="body">Doe het best voor uw eerste opdracht: op een iPhone begint het icoon met een leeg huis.</p>}
+            {ios && (
+              <p class="body">
+                Doe het best voor uw eerste opdracht: op een iPhone begint het icoon met een leeg huis. Daarna blijft uw voortgang er beter bewaard:
+                Safari kan alles wissen als u een week niet langskomt.
+              </p>
+            )}
             <a class="btn secondary" href="#/startscherm">Toon hoe</a>
           </section>
         )}

@@ -6,6 +6,15 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.1
+
+- **The first screen of the introduction** says what a huisbewaarder does (keeps thieves out, helps when something goes wrong), and that the app does so "voor alles wat u online hebt". It only named phone, email and "bank". The explanation page says the same.
+- **Progress can get lost, and the app says so now.** Everything is in the browser's own storage. Deleting "Cookies en andere sitegegevens" clears it, and Safari on an iPhone clears it by itself after seven days of use without a visit (webkit.org/blog/10218). An icon on the home screen doesn't have that limit.
+  - "Menu" › "Uw gegevens" says both. The advice for iPhone users who had started already was wrong: it told them to stay in Safari. Now: start again with the icon after a few tasks, or else open the app every week.
+  - The app asks the browser to keep the data (`src/keep.ts`, `navigator.storage.persist`), once there is something to keep. Not in Firefox, because that shows a question.
+- **Menu words corrected:** the pincode of the simkaart on a Samsung ("Vergrendeling simkaart instellen", from Samsung's Dutch forum), "Weergave" on iOS 27 (was "Beeldscherm en helderheid"), and the iPhone's button for a strong password is described instead of named.
+- **iPhone test:** more steps (read aloud, sms, calendar, Photos, Berichten, Wachtwoorden) and an iPhone SE.
+
 ## What's new in 0.29
 
 - **"Is it really my bank calling?"** The apps of BNP Paribas Fortis, ING, KBC and CBC can show whether the bank is really calling at that moment. "Is dit oplichting?" › "Een telefoontje" › the bank now says how, during the call. Hanging up and calling yourself stays the first advice, for every bank. The words come from the banks' own sites (`callCheck` in `src/content/banks.ts`).
