@@ -161,7 +161,7 @@ export const TOPICS: Topic[] = [
       'Op een parkeerautomaat kleeft een sticker met een QR-code over een andere.',
     ],
     todo: [
-      'Geef een code aan niemand. Typ ze alleen in op een scherm dat u zelf opende.',
+      'Geef een code aan niemand. Typ er alleen een in als u er zelf mee begon, niet na een telefoontje, een bericht of een link.',
       'Weiger een vraag in itsme die u niet zelf begon.',
       'Parkeert u? Gebruik de parkeerapp die u al hebt, of betaal aan de automaat.',
     ],

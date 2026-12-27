@@ -11,6 +11,8 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 - **The app no longer sends anyone to their bank card for a phone number.** Most cards don't have one, and someone could type the card number or the CVC code instead. "Kies uw bank" now says: "Kies 'Een andere bank' en vul het telefoonnummer van uw bank in."
 - The same advice stood in the golden rule, the practice questions, the topic about calls from "de bank", "Is dit oplichting?", "Er ging iets mis", the word list and the emergency card. They now point to the emergency card, or to the bank's website that people open themselves.
 - For another bank, the field is called "Telefoonnummer van uw bank" (was "Fraudenummer"), also on paper.
+- **Typing a code yourself isn't always safe.** The app said it was, in an app or on a website you opened yourself. In "ghost pairing" a website shows a code and the victim types it into their own WhatsApp, which links the criminal's device (us.norton.com/blog/research/ghost-pairing). Rule 2 and the topic "Codes, itsme en QR-codes" now say: only when you started it yourself, not after a call, a message or a link.
+- Two clumsy sentences rewritten: the fixed place for the envelope ("Maak een vaste plek voor uw reservesleutels") and whom to call (rule 5: "Bel daarna het echte nummer. Dat vindt u zo:").
 
 ## What's new in 0.29.2
 

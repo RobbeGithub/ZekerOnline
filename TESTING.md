@@ -107,6 +107,9 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] "Maak uw noodkaart", step 2: choose "Een andere bank". Is it clear what to fill in, and where to find the number?
 - [ ] The emergency card with another bank and no number: it says "Nummer nog niet ingevuld".
 - [ ] Does any text still send you to your bank card for a phone number? There should be none.
+- [ ] "Leer de regels tegen oplichting", rule 2: is it clear when you may type in a code, and when not?
+- [ ] The same task, rule 5: "Bel daarna het echte nummer. Dat vindt u zo:". Does it read well?
+- [ ] "Maak een vaste plek voor uw reservesleutels", "Waarom?": one place, one envelope, with the booklet inside.
 
 ## Outlook without sms, and Samsung (version 0.29.2)
 

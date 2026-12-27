@@ -107,7 +107,7 @@ export const oplichting: Mission = {
         { type: 'p', text: 'Dit zijn codes die u nooit aan iemand anders geeft, ook niet aan de telefoon en ook niet in een bericht:' },
         { type: 'list', items: ['de code die uw kaartlezer toont', 'uw itsme-code, of een bevestiging in itsme', 'de pincode van uw bankkaart', 'een code die u per sms krijgt, bijvoorbeeld van WhatsApp, uw bank of uw e-mail'] },
         { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code.' },
-        { type: 'tip', text: 'Zelf een code intypen op een website of in een app die u zelf geopend hebt, is wel in orde. Doorgeven aan iemand anders nooit.' },
+        { type: 'tip', text: 'Een code intypen mag alleen als u er zelf mee begon, bijvoorbeeld om u aan te melden. Begon het met een telefoontje, een bericht of een link? Typ dan niets in, ook niet in uw eigen WhatsApp of bankapp.' },
       ],
     },
     {
@@ -133,7 +133,7 @@ export const oplichting: Mission = {
         { type: 'list', items: ['vraagt geld, een code, uw gegevens of een app, of', 'zegt dat het dringend is, of dat u niemand iets mag vertellen.'] },
         { type: 'p', text: 'Ook als het nummer of de naam echt lijkt.' },
         { type: 'p', text: 'Wat doet u? Hang op, of antwoord niet. Wacht een minuut, of gebruik een ander toestel: bij sommige vaste telefoons blijft de lijn even open.' },
-        { type: 'p', text: 'Wie belt u? Zelf degene die de beller zegt te zijn, op een nummer dat u zelf opzoekt:' },
+        { type: 'p', text: 'Bel daarna het echte nummer. Dat vindt u zo:' },
         {
           type: 'list',
           items: [

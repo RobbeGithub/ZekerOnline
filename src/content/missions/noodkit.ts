@@ -83,7 +83,7 @@ export const herstel: Mission = {
   minutes: 10,
   why: [
     'In de volgende stappen maakt u sterke wachtwoorden, pincodes en reservecodes. Die moeten ergens veilig liggen, anders sluit u uzelf buiten.',
-    'Daarom maakt u nu eerst één vaste plek thuis: een wachtwoordboekje en een envelop. Zo weet u later altijd waar alles ligt.',
+    'Daarom kiest u nu eerst één vaste plek thuis, voor een envelop met uw wachtwoordboekje erin. Zo weet u later altijd waar alles ligt.',
   ],
   changes: [
     'U hebt thuis één envelop met uw reservesleutels. Die vult u gaandeweg aan.',
