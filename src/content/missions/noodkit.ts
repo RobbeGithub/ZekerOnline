@@ -27,7 +27,7 @@ export const backup: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Back-up beheren (soms: ‘Back-up’)'] },
         { type: 'p', text: 'Staat de back-up uit? Zet hem hier aan. De schakelaar heet meestal ‘Back-up met Google One’ of ‘Back-up door Google One’.' },
         { type: 'p', text: 'Tik daarna op ‘Nu back-up maken’. Laat uw gsm aan de lader en op wifi.' },
-        { type: 'tip', text: 'Vindt u het niet? Tik eerst op ‘Alle services’, of typ ‘back-up’ in het zoekvak van Instellingen. Op een Samsung staat het ook onder Accounts en back-up › Back-up maken (Google-account).' },
+        { type: 'tip', text: 'Vindt u het niet? Tik eerst op ‘Alle services’, of typ ‘back-up’ in het zoekvak van Instellingen. Soms staat het ook onder ‘Accounts en back-up’.' },
         { type: 'ok', text: 'er bij de back-up een datum van vandaag staat.' },
       ],
     },

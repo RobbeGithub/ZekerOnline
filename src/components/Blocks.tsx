@@ -7,18 +7,17 @@ import { SystemCheck } from './SystemCheck';
 import { GText } from './Glossary';
 import { MenuPath } from './MenuPath';
 
-/** `ownPhone` is false when a helper looks at someone else's step on their own phone. */
-export function Blocks({ blocks, ownPhone = true }: { blocks: Block[]; ownPhone?: boolean }) {
+export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} ownPhone={ownPhone} />
+        <BlockView key={i} block={b} />
       ))}
     </>
   );
 }
 
-function BlockView({ block, ownPhone }: { block: Block; ownPhone: boolean }) {
+function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case 'p':
       return <p class="body"><GText text={block.text} /></p>;
@@ -34,7 +33,7 @@ function BlockView({ block, ownPhone }: { block: Block; ownPhone: boolean }) {
               </li>
             ))}
           </ol>
-          {block.drawn && <MenuPath items={block.items} options={block.drawn === true ? undefined : block.drawn} ownPhone={ownPhone} />}
+          {block.drawn && <MenuPath items={block.items} options={block.drawn === true ? undefined : block.drawn} />}
         </>
       );
     case 'tip':

@@ -42,7 +42,7 @@ export function Reminder({ date }: { date: string }) {
           </a>
           <a class="btn secondary" href={reminderFile(date)} download={`huisbewaarder-${date.slice(0, 7)}.ics`}>
             <Icon name="calendar" size={22} />
-            Samsung of een andere
+            Een andere agenda
           </a>
           <p class="muted small">
             Google Agenda krijgt alleen de naam en de datum van de afspraak. Bij een andere agenda downloadt uw toestel een klein bestand: open het en bewaar

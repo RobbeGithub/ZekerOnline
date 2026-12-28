@@ -197,7 +197,7 @@ export const locatie: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Privacy en beveiliging', 'Locatievoorzieningen'] },
         { type: 'p', text: 'Doe hetzelfde bij Camera, Microfoon en Contacten, op hetzelfde scherm.' },
       ],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Privacy', 'Toestemmingsbeheer (Samsung) of Rechtenbeheer'] }, { type: 'p', text: 'Tik op ‘Locatie’, dan op ‘Camera’, ‘Microfoon’ en ‘Contacten’.' }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Beveiliging en privacy', 'Privacy', 'Rechtenbeheer (soms: ‘Toestemmingsbeheer’)'] }, { type: 'p', text: 'Tik op ‘Locatie’, dan op ‘Camera’, ‘Microfoon’ en ‘Contacten’.' }],
     },
     {
       title: 'Waarschuwing voor onbekende trackers',

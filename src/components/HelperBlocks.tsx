@@ -36,7 +36,7 @@ function HelperBlock({ block }: { block: Block }) {
     case 'letter':
     case 'numbers':
     case 'example':
-      return <Blocks blocks={[block]} ownPhone={false} />;
+      return <Blocks blocks={[block]} />;
     case 'link':
       return (
         <OnTheirPhone>

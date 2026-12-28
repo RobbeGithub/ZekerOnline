@@ -102,13 +102,18 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
-## Automatic updates, and locking the phone (version 0.29.4)
+## One explanation for every Android phone (version 0.29.4)
 
-- [ ] "Houd uw gsm up-to-date", step 2, on a OnePlus: does the path end at the switch "Automatisch bijwerken 's nachts"? Is the step long enough now, and not too long?
-- [ ] The same step on a Samsung: is "Automatisch downloaden via wifi" on the page "Software-update"?
-- [ ] The same step on another brand (Pixel, Xiaomi, Motorola): do the four numbered lines lead to the switch?
-- [ ] Step 4 on a OnePlus: "Over apparaat" › "Versie" › "Android-beveiligingsupdate".
-- [ ] "Zet een slot op uw gsm", step 4: wait until the screen goes dark, count to ten, press the side button. Does the phone ask for the code? Try it on a Samsung too.
+On as many different Android phones as possible: does the word in the search field of Instellingen lead to the right line, and is that line easy to recognise?
+
+- [ ] "Houd uw gsm up-to-date", step 1 and 2: "update", then the switch with the word "automatisch".
+- [ ] The same mission, step 4: the date under "Android-beveiligingsupdate".
+- [ ] "Zet een slot op uw gsm", step 2: "schermvergrendeling" (works on a OnePlus). Step 3: "vingerafdruk".
+- [ ] The same mission, step 4: wait until the screen goes dark, count to ten, press the side button. Does the phone ask for the code?
+- [ ] "Bescherm uw telefoonnummer", step 2: "simkaart". Look only, unless you know the pincode.
+- [ ] "Uw oude gsm of computer wegdoen", wiping: "resetten". Look only, never tap the last button.
+- [ ] "Ruim apps op die u niet kent", step 4: "onbekende apps" or "installatiebronnen", and "automatisch blokkeren".
+- [ ] The spam protection in the app for sms.
 - [ ] "Maak uw noodkaart", step 2: do the bank list and the fields stand out as something you can tap?
 - [ ] On a computer, "Ruim uw internetbrowser op" with Chrome: "Geoptimaliseerde beveiliging" under Beveiliging.
 

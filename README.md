@@ -8,14 +8,16 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 ## What's new in 0.29.4
 
-From Robbe's test round on a OnePlus (27 December 2026), and from Microsoft's and Google's own files:
+From Robbe's test round on a OnePlus (27 and 28 December 2026), and from the makers' own texts:
 
-- **"Houd uw gsm up-to-date":** the step about automatic updates was far too short. It now has a path for Samsung and for OnePlus, a numbered way to find the switch on other brands, what happens from then on, and when it worked. It no longer says that a phone without the switch "does it by itself": Google says that most updates come by themselves. The step for a new update says what to tap. On an iPhone: "Installeer automatisch" (support.apple.com/nl-nl/128058).
-- **The date of the security update** on a OnePlus: "Over apparaat" › "Versie" › "Android-beveiligingsupdate". The old path didn't work there.
-- **"Zet een slot op uw gsm":** the step about locking quickly only sets the screen timer now ("Weergave en helderheid" › "Automatisch scherm uitschakelen" on a OnePlus), with a small test at the end. Android locks 5 seconds after the screen goes dark, unless someone changed "Vergrendelen na time-out voor scherm" (default in `KeyguardViewMediator.java`: 5000 ms). So the test says to count to ten, and only who isn't asked for a code gets the menu for that second setting.
+- **One explanation for every Android phone.** No step says "Samsung: …, andere merken: …" any more. Where menus differ, a numbered list says what to type in the search field of Instellingen, which line to tap (with a few names it can have), and what to do there. The drawn menus no longer ask for the brand. `check:menus` fails when a step names a brand of phone.
+- **"Houd uw gsm up-to-date":** the step about automatic updates was far too short. It now says how to find the switch, what happens from then on, and when it worked. It no longer says that a phone without the switch "does it by itself": Google says that most updates come by themselves. The date of the security update can now be found on every phone.
+- **"Zet een slot op uw gsm":** the step about locking quickly only sets the screen timer, with a small test at the end. Android locks 5 seconds after the screen goes dark, unless someone changed "Vergrendelen na time-out voor scherm" (default in `KeyguardViewMediator.java`: 5000 ms). So the test says to count to ten, and only who isn't asked for a code gets the word to search for.
+- **Wiping an old Android phone:** a warning not to choose a line that only resets the network, the settings or the preferences of apps.
 - **Chrome:** "Geoptimaliseerde beveiliging" (the app said "Verbeterde bescherming"). **Windows 11:** "Uw pc is bijgewerkt" (was "U bent up-to-date"). The other Windows and Chrome words match.
 - **Blue edges** on the bank list and on every field where you can type.
 - **New: `tests/windows/`** looks up Microsoft's own Dutch words in Windows 11, and Chrome's, on GitHub's Windows machines.
+- **`npm run build:preview`** works again: a version can be looked at before it's live.
 
 ## What's new in 0.29.3
 

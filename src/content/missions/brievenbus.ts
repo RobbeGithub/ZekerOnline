@@ -97,9 +97,17 @@ export const smsOproepen: Mission = {
         { type: 'ok', text: 'u bovenaan in Berichten een lijst ‘Onbekende afzenders’ kunt kiezen.' },
       ],
       android: [
-        { type: 'p', text: 'De meeste Android-gsm’s gebruiken de app Berichten van Google. Een Samsung heeft vaak Samsung Berichten.' },
-        { type: 'path', items: ['Berichten van Google: tik op uw foto rechtsboven', 'Instellingen voor Berichten', 'Bescherming en veiligheid', 'Spambescherming inschakelen: aan'] },
-        { type: 'path', items: ['Samsung Berichten: ⋮ rechtsboven', 'Instellingen', 'Spam- en geblokkeerde nummers (of: Nummers en spam blokkeren)', 'Spambescherming: aan'] },
+        { type: 'p', text: 'Doe dit in de app waarmee u uw sms’en leest. Meestal heet die ‘Berichten’.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open die app. Tik rechtsboven op uw foto of letter, of op de drie puntjes ⋮.',
+            'Tik op ‘Instellingen’ of ‘Instellingen voor Berichten’.',
+            'Zoek een regel met het woord ‘spam’. Ziet u die niet? Kijk dan onder ‘Bescherming en veiligheid’.',
+            'Zet de spambescherming aan.',
+          ],
+        },
         { type: 'ok', text: 'de spambescherming aanstaat.' },
       ],
     },
@@ -113,7 +121,7 @@ export const smsOproepen: Mission = {
         { type: 'warn', text: 'Let op: dan gaat ook een oproep van de dokter, het ziekenhuis of een hersteller niet over, als dat nummer niet in uw contacten staat. Verwacht u zulke oproepen? Laat het dan uit, of zet die nummers in uw contacten.' },
       ],
       android: [
-        { type: 'path', items: ['Open de app Telefoon', '⋮ rechtsboven', 'Instellingen', 'Beller-ID en spam (Samsung: Beller-ID en spambescherming)', 'Aan'] },
+        { type: 'path', items: ['Open de app Telefoon', '⋮ rechtsboven', 'Instellingen', 'Beller-ID en spam (soms: ‘Beller-ID en spambescherming’)', 'Aan'] },
         { type: 'p', text: 'Een verdachte oproep krijgt dan een rood scherm met ‘Vermoedelijke spam’. U kunt kiezen om die oproepen helemaal te weren: zet dan ook ‘Spamoproepen filteren’ aan.' },
         { type: 'ok', text: 'de schakelaar bij Beller-ID en spam aanstaat.' },
       ],

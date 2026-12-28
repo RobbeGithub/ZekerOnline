@@ -12,17 +12,24 @@ import { getState, update } from './storage';
  * Only for `npm run build:preview`: the whole app in one page, for Robbe to look at before a version goes live.
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
-const CHANGED: { label: string; mission: string; step: number }[] = [
+const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
+  { label: 'Update zoeken', mission: 'updates', step: 1 },
   { label: 'Automatische updates', mission: 'updates', step: 2 },
   { label: 'Datum beveiligingsupdate', mission: 'updates', step: 4 },
+  { label: 'Slot aanzetten', mission: 'schermslot', step: 2 },
+  { label: 'Vingerafdruk', mission: 'schermslot', step: 3 },
   { label: 'Snel op slot', mission: 'schermslot', step: 4 },
+  { label: 'Spam in sms’en', mission: 'sms-oproepen', step: 1 },
+  { label: 'Apps uit de winkel', mission: 'apps-opruimen', step: 4 },
+  { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 2 },
+  { label: 'Oude gsm wissen', mission: 'toestel-weg', step: 5, choice: 'android' },
 ];
 
-function open(c: { mission: string; step: number }): void {
+function open(c: { mission: string; step: number; choice?: string }): void {
   update((s) => {
     const done = { ...s.done };
     delete done[c.mission];
-    return { ...s, done, progress: { ...s.progress, [c.mission]: c.step - 1 } };
+    return { ...s, done, progress: { ...s.progress, [c.mission]: c.step - 1 }, choices: c.choice ? { ...s.choices, [c.mission]: c.choice } : s.choices };
   });
   location.hash = `#/missie/${c.mission}`;
 }

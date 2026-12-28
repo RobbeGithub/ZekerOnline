@@ -17,10 +17,19 @@ The main purpose of De Huisbewaarder is securing people's assets. Ask this about
 
 1. **Where you start**: the app or screen, and how to open it.
 2. **What may be asked first, and why that's fine**: a code, a password, a confirmation. Typing a code yourself, on a page you opened yourself, is fine. Passing a code on to someone is never fine.
-3. **The path, one tap per line** (`path` block). Use the exact button names; menus that differ per brand get "zoek in Instellingen naar …".
+3. **The path, one tap per line** (`path` block). Use the exact button names when they are the same on every phone.
 4. **What success looks like** (`ok` block, shown as "Gelukt als: …").
 
-These four parts are the minimum. "Op dezelfde pagina staat vaak …, zet het aan" isn't a step (Robbe, 27 December 2026: "way too concise"): people need to know which page, which word, and what they should see. A setting that sits somewhere else on each brand gets a path per brand that we know (Samsung, OnePlus), and a numbered way to look for it on the others.
+These four parts are the minimum. "Op dezelfde pagina staat vaak …, zet het aan" isn't a step (Robbe, 27 December 2026: "way too concise"): people need to know which page, which word, and what they should see.
+
+**One explanation for every Android phone** (Robbe, 28 December 2026: "I do not want brand specific instructions"). Never "Samsung: …, andere merken: …". Where menus differ, write a numbered list instead of a path:
+
+1. "Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: …" (one short word that works everywhere);
+2. which line to tap: say what it does, with two or three names it can have, without saying on which phone;
+3. what to do there, and how to see that it worked;
+4. below the list: where to look when the search finds nothing.
+
+Does one name fit almost everywhere? Then a path is fine, with the other name between brackets: "Gedownloade apps (soms: ‘Geïnstalleerde apps’)". Something that only one brand has is left out, or described so that it can be skipped. `check:menus` fails on a brand name in a step. The names per brand that we know are still useful for choosing those examples: they are in the comments and the project log.
 
 ## Words
 

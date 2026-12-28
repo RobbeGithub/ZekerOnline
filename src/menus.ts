@@ -1,14 +1,13 @@
 /**
  * Drawn menus: turns a menu path ("Instellingen", "Algemeen", "Software-update") into small drawn phone screens.
- * The drawing comes from the text, so a corrected path corrects the picture too. No real screenshots: those differ per
+ * The drawing comes from the text, so a corrected path corrects the picture too. One drawing for every phone: we don't split by brand (Robbe, 28 December 2026). No real screenshots: those differ per
  * brand and version, go out of date, can't grow with the text size, and can show someone's own details.
  *
  * Only for paths with `drawn` set (types.ts). Before you set it: check every word against the maker's own Dutch help
  * page or a real phone. A wrong word does more harm in a picture than in a sentence.
  *
  * What it understands in the text of a path:
- * - "A (Samsung) of B": one drawing for Samsung and one for other brands. Every other "A of B" in that path is split the same way.
- * - "A (of B)" or "A of B" without a brand: both lines are marked, with "of" in between.
+ * - "A (of B)" or "A of B": both lines are marked, with "of" in between.
  * - "A › B" and "A: B": two screens.
  * - "A: aan" or "A: uit": line A with a switch.
  * - "A (soms: ‘B’)", "A (oudere iOS: ‘B’)" or "A (iPhone: ‘B’)": line A, with the other name in small print below it.
@@ -26,8 +25,6 @@
  * - "Tik rechtsonder op ‘A’": the last button of the row at the bottom. "Tik onderaan op ‘A’": a button somewhere in that row.
  * And two things about the Google account, which has tabs at the top and headings that can't be tapped (TABS, HEADINGS).
  */
-export type Brand = 'samsung' | 'other';
-
 export interface MenuLine {
   label: string;
   /** Tap the gear next to this line, not the line itself. */
@@ -65,7 +62,6 @@ export interface MenuScreen {
 }
 
 export interface DrawnMenu {
-  brand?: Brand;
   screens: MenuScreen[];
 }
 
@@ -75,7 +71,6 @@ export interface MenuOptions {
   look?: true;
 }
 
-const BRANDED = /^(.+?) \(Samsung\) of (.+)$/;
 const SEARCH = /^Typ: (.+)$/;
 const BELOW = /^Schuif naar beneden: (.+)$/;
 const OPEN = /^Open (?:de )?(?:app )?(.+?)(?:-app)?$/;
@@ -96,11 +91,6 @@ const TABS: Record<string, string[]> = { 'Je Google-account beheren': ['Beveilig
 const SWIPE = ['Je Google-account beheren'];
 /** Headings on a screen: the next line of the path is below it, on the same screen. */
 const HEADINGS = ['Inloggen bij Google', 'Je apparaten', 'Je koppelingen met apps en services van derden'];
-
-function forBrand(item: string, brand: Brand): string {
-  const m = WHOLE.includes(item) ? null : (item.match(BRANDED) ?? item.match(TWO));
-  return m ? m[brand === 'samsung' ? 1 : 2].replace(/ \(andere merken\)$/, '') : item;
-}
 
 function line(text: string): MenuLine {
   const gear = text.match(/tandwiel naast ‘(.+)’/i);
@@ -160,7 +150,7 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
       out.push({ kind: 'corner', title, tap });
       // What opens: the panel with the person's own name, a short menu, or the settings.
       const gear = tap[0].note ? `Instellingen van ${opened}` : `Instellingen voor ${title}`;
-      // Without an app, the dots belong to the screen itself: "Software bijwerken" on a OnePlus.
+      // Without an app, the dots belong to the screen itself.
       title = { photo: 'Google', dots: opened ? `Het menu van ${opened}` : 'Het kleine menu', gear }[tap[0].icon];
       return;
     }
@@ -193,10 +183,6 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
   return out;
 }
 
-/** One drawing, or two when Samsung and other brands have different menus. */
-export function drawMenu(items: string[], options: MenuOptions = {}): DrawnMenu[] {
-  if (!items.some((i) => BRANDED.test(i))) return [{ screens: screens(items, options) }];
-  // What to look at can have either name on any phone, so that line isn't split per brand.
-  const split = (item: string, i: number, brand: Brand) => (options.look && i === items.length - 1 ? item : forBrand(item, brand));
-  return (['samsung', 'other'] as Brand[]).map((brand) => ({ brand, screens: screens(items.map((x, i) => split(x, i, brand)), options) }));
+export function drawMenu(items: string[], options: MenuOptions = {}): DrawnMenu {
+  return { screens: screens(items, options) };
 }

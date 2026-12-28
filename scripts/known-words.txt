@@ -25,6 +25,7 @@ aanprijst
 aanspreking
 aanstaan
 aanstaat
+aantal
 aanvaard
 aanvaarden
 aanvragen
@@ -87,6 +88,8 @@ ander
 andere
 anderen
 anders
+android-beveiligingsupdate
+android-versie
 anoniem
 antwoord
 antwoorden
@@ -219,6 +222,7 @@ beveiligd
 beveiligen
 beveiliging
 beveiligingsgegevens
+beveiligingsinstellingen
 beveiligingsopties
 beveiligingspagina
 bevestig
@@ -335,6 +339,7 @@ conversation
 criminelen
 cyber
 daar
+daarachter
 daarbij
 daarboven
 daarin
@@ -385,6 +390,7 @@ diensten
 diep
 dieven
 dingen
+display
 dit
 document
 documenten
@@ -404,6 +410,7 @@ dossier
 douane
 download
 downloaden
+downloadt
 draai
 dreigt
 drie
@@ -481,6 +488,8 @@ eventueel
 ex-partner
 experts
 extra
+fabrieksgegevens
+fabrieksinstellingen
 fabrikant
 facebook-app
 facturen
@@ -679,6 +688,7 @@ heeft
 heel
 heet
 heette
+helderheid
 hele
 helemaal
 help
@@ -764,6 +774,7 @@ installatie
 installeer
 installeerde
 installeert
+instellen
 instelling
 instellingen
 internet
@@ -1394,6 +1405,7 @@ snelst
 sociaal
 sociale
 software
+software-informatie
 sommige
 soms
 soorten
@@ -1463,6 +1475,7 @@ te
 tegelijk
 tegen
 tegengehouden
+tegenhouden
 tegenwoordig
 teken
 tekens
@@ -1490,6 +1503,7 @@ terughalen
 terugkrijgt
 terugvindt
 terugvragen
+terugzetten
 terwijl
 test
 testament
@@ -1578,6 +1592,7 @@ veel
 veilig
 veilige
 veiliger
+veiligheid
 veiligheidsvragen
 ver
 verander
@@ -1691,6 +1706,8 @@ vinden
 vindt
 vinger
 vingerafdruk
+vingerafdrukken
+vingerafdruklezer
 vinkje
 vlaamse
 vlaanderen.be
@@ -1717,6 +1734,7 @@ voordat
 voordeur
 voorgesteld
 voorgoed
+voorkeuren
 voorkeursservice
 voorkomen
 voorstellen
@@ -1776,6 +1794,7 @@ websites
 wedstrijd
 week
 weer
+weergave
 weet
 weg
 wegdoen
