@@ -769,6 +769,7 @@ iemand
 iets
 ik
 immers
+imprint
 improve
 inbrekers
 indien
@@ -1288,6 +1289,7 @@ persoonlijke
 persoonlijks
 pincode
 pincodes
+pixel
 plaats
 plaatse
 plaatsen
@@ -1418,6 +1420,8 @@ services
 sessies
 sharing
 si
+simkaarten
+simlock
 sinds
 sirene
 sirenes

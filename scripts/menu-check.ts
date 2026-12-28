@@ -100,7 +100,7 @@ for (const p of all) if (/^(facebook|sociale-media|ai-apps|whatsapp), /.test(p.w
 // One explanation for every phone (Robbe, 28 December 2026): no brand of phone in a step. A name of an app or a shop is fine.
 for (const m of MISSIONS)
   for (const st of m.steps) {
-    const found = JSON.stringify(st).match(/Samsung|OnePlus|Oppo|realme|Xiaomi|Motorola|Pixel|[Aa]ndere merken|per merk/);
+    const found = JSON.stringify(st).replace(/‘Pixel Imprint’/g, '').match(/Samsung|OnePlus|Oppo|realme|Xiaomi|Motorola|Pixel|[Aa]ndere merken|per merk/);
     check(!found, `${m.id}, ${st.title}: names a brand of phone (${found?.[0]})`);
   }
 

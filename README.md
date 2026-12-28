@@ -14,6 +14,12 @@ Compared with a real Windows 11 laptop in Dutch and with Edge (28 December 2026)
 - **"Uw oude gsm of computer wegdoen":** Windows has a second button that looks the same, "Pc opnieuw opbouwen". The step says to take "Pc opnieuw instellen", and now goes on to the very last button, with a warning before it.
 - **"Ruim uw internetbrowser op":** the exact words of Edge, and an explanation of the extension "Offline Documenten" from Google, which is on many computers from the start.
 
+And with standard Android 14 and 16 in Dutch, on Google's emulator:
+
+- **New: `tests/android/`** starts two Android phones on GitHub's machines, tries every search word that we tell people to type, and opens the app in Chrome. On demand: push to the branch `android-test`.
+- **The pincode of the simkaart:** searching for "simkaart" only finds "Simkaarten" there, which is another page. The step now goes on with "sim" and "Simlock".
+- "Pixel Imprint" as one of the names of the fingerprint, "Systeem en updates" on the way to the updates, and the switch "Meldingen tonen" for a website in Chrome.
+
 ## What's new in 0.29.5
 
 - **Codes: what goes in the booklet and what doesn't.** "Maak uw wachtwoordboekje klaar" gave "Bank" as an example of a page, with "het wachtwoord of de code" below it. That goes against the advice of Wikifin (FSMA), which says to learn the pincode of your card and the code of your bank app by heart. "Bank" is out, and there is a warning: codes of the bank card, the bank app and itsme are never written down.

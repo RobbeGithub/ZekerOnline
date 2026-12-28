@@ -701,6 +701,7 @@ export const gsmNummer: Mission = {
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
             'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
+            'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
             'Zet daar het slot van uw simkaart aan. Uw gsm vraagt de huidige pincode.',
           ],
         },

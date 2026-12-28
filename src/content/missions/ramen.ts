@@ -422,7 +422,7 @@ export const browser: Mission = {
           { type: 'p', text: 'Zoek de lijst ‘Toestemming om meldingen te sturen’. Staat daar ‘Geen sites toegevoegd’? Dan is het goed. Klik anders naast een website die u niet kent op de drie puntjes ⋮, en dan op ‘Blokkeren’.' },
           { type: 'p', text: 'Op een Android-gsm:' },
           { type: 'path', items: ['Open Chrome', '⋮ rechtsboven', 'Instellingen', 'Site-instellingen', 'Meldingen'] },
-          { type: 'p', text: 'De websites onder ‘Toegestaan’ mogen u meldingen sturen. Tik op een website die u niet kent, en zet de meldingen daar uit.' },
+          { type: 'p', text: 'De websites onder ‘Toegestaan’ mogen u meldingen sturen. Tik op een website die u niet kent, en zet ‘Meldingen tonen’ uit.' },
           { type: 'ok', text: 'er bij de toegelaten websites geen enkele staat die u niet kent.' },
         ],
         edge: [

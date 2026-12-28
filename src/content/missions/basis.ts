@@ -221,7 +221,7 @@ export const updates: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: update.',
-            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’. Ziet u ook ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.',
+            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’. Soms tikt u eerst op ‘Systeem en updates’. Ziet u ook ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.',
             'Kijk of er een update klaarstaat. Soms tikt u daarvoor eerst op ‘Controleren op updates’ of ‘Downloaden en installeren’.',
             'Is er een update? Tik op ‘Nu installeren’ of ‘Installeren’. Uw gsm haalt de update binnen en start daarna opnieuw op. Leg hem zolang aan de lader.',
           ],
@@ -386,7 +386,7 @@ export const schermslot: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: vingerafdruk.',
-            'Tik op de regel over ontgrendelen met uw vingerafdruk. Die heet bijvoorbeeld ‘Vingerafdruk’, ‘Vingerafdrukken’ of ‘Ontgrendelen via gezichtsherkenning en met vingerafdruk’.',
+            'Tik op de regel over ontgrendelen met uw vingerafdruk. Die heet bijvoorbeeld ‘Vingerafdruk’, ‘Vingerafdrukken’, ‘Pixel Imprint’ of ‘Ontgrendelen via gezichtsherkenning en met vingerafdruk’.',
             'Uw gsm vraagt nu uw code. Dat is in orde.',
             'Leg uw vinger een paar keer op de sensor, zoals uw gsm toont.',
           ],
