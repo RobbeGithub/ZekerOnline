@@ -381,7 +381,7 @@ All guides are marked `checkedOn: null` until tested on real phones (see TESTING
 npm install
 npm run dev            # local dev server
 npm run build          # installable PWA in dist/ (service worker, offline)
-npm run build:preview  # one self-contained HTML file in dist-preview/ for quick sharing
+npm run build:preview  # one self-contained HTML file in dist-preview/, to look at a version before it's live (list the changed steps in src/preview.tsx)
 ```
 
 `dist/` is a plain static site. Any static host works: Cloudflare Pages, GitHub Pages, Netlify. Routes use the URL hash, so no server rewrites are needed.

@@ -5,7 +5,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 
 // Two builds:
 // - default (`npm run build`): the real installable web app (PWA, works offline).
-// - `--mode single` (`npm run build:preview`): one self-contained index.html for quick previews.
+// - `--mode single` (`npm run build:preview`): one self-contained index.html to look at a version before it's live.
+//   It starts from src/preview.tsx, which has no service worker and adds a bar with the changed steps.
 export default defineConfig(({ mode }) => {
   const single = mode === 'single';
   return {
@@ -13,7 +14,20 @@ export default defineConfig(({ mode }) => {
     plugins: [
       preact(),
       single
-        ? viteSingleFile()
+        ? [
+            {
+              name: 'preview-entry',
+              transformIndexHtml: {
+                order: 'pre' as const,
+                handler: (html: string) =>
+                  html
+                    .replace('./src/main.tsx', './src/preview.tsx')
+                    .replace(/ *<link rel="(icon|apple-touch-icon)"[^>]*>\n/g, '')
+                    .replace('<title>De Huisbewaarder</title>', '<title>Preview De Huisbewaarder</title>\n    <meta name="claude:search" content="Preview of a Dutch web app that helps people secure their phone, email and bank step by step. A dark bar at the top jumps to the steps that changed; below it is the whole app, on a light background with blue buttons.">'),
+              },
+            },
+            viteSingleFile(),
+          ]
         : VitePWA({
             registerType: 'autoUpdate',
             includeAssets: ['icon.svg', 'apple-touch-icon.png', 'THIRD-PARTY-NOTICES.txt'],
