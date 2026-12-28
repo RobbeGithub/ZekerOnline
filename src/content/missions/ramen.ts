@@ -630,14 +630,14 @@ export const toestelWeg: Mission = {
             type: 'list',
             ordered: true,
             items: [
-              'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: resetten.',
-              'Vindt uw gsm niets? Typ dan: wissen. Lukt dat ook niet? Typ dan: opnieuw instellen.',
-              'Zoek de regel die alles wist. Die heet bijvoorbeeld ‘Fabrieksgegevens resetten’, ‘Telefoon opnieuw instellen’ of ‘Alle gegevens wissen’. Soms tikt u eerst op ‘Resetten’ of ‘Opties voor resetten’.',
+              'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: wissen.',
+              'Tik op ‘Alle gegevens wissen’. Soms staat daar nog ‘(fabrieksinstellingen terugzetten)’ achter.',
+              'Staat die regel er niet? Typ dan: resetten. Kies ‘Fabrieksgegevens resetten’ of ‘Fabrieksgegevens herstellen’. Soms tikt u eerst op ‘Resetten’.',
               'Schuif naar beneden en bevestig. Het toestel vraagt uw schermcode, en soms het wachtwoord van een account. Dat is in orde.',
             ],
           },
           { type: 'warn', text: 'Gaat een regel alleen over het netwerk, de instellingen of de voorkeuren van apps? Kies die niet. Dan blijven uw foto’s en berichten op het toestel staan.' },
-          { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Systeem’, ‘Algemeen beheer’ of ‘Aanvullende instellingen’.' },
+          { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Systeem’ of ‘Algemeen beheer’.' },
           { type: 'ok', text: 'het toestel opnieuw start en vraagt welke taal u wilt, zoals bij een nieuw toestel.' },
         ],
         windows: [

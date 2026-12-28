@@ -111,7 +111,7 @@ On as many different Android phones as possible: does the word in the search fie
 - [ ] "Zet een slot op uw gsm", step 2: "schermvergrendeling" (works on a OnePlus). Step 3: "vingerafdruk".
 - [ ] The same mission, step 4: wait until the screen goes dark, count to ten, press the side button. Does the phone ask for the code?
 - [ ] "Bescherm uw telefoonnummer", step 2: "simkaart". Look only, unless you know the pincode.
-- [ ] "Uw oude gsm of computer wegdoen", wiping: "resetten". Look only, never tap the last button.
+- [ ] "Uw oude gsm of computer wegdoen", wiping: "wissen" (works on a OnePlus), or else "resetten". Look only, never tap the last button.
 - [ ] "Ruim apps op die u niet kent", step 4: "onbekende apps" or "installatiebronnen", and "automatisch blokkeren".
 - [ ] The spam protection in the app for sms.
 - [ ] "Maak uw noodkaart", step 2: do the bank list and the fields stand out as something you can tap?
