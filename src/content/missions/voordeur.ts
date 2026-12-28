@@ -665,11 +665,11 @@ export const gsmNummer: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
-            'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’ of ‘Vergrendeling simkaart instellen’.',
+            'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
             'Zet daar het slot van uw simkaart aan. Uw gsm vraagt de huidige pincode.',
           ],
         },
-        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’, bij de extra beveiligingsinstellingen.' },
+        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' },
         { type: 'ok', text: 'het slot van uw simkaart aanstaat.' },
       ],
     },
