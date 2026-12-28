@@ -408,7 +408,7 @@ export const browser: Mission = {
       title: 'Stop de meldingen van websites',
       blocks: [
         { type: 'p', text: 'Sommige websites vragen of ze u meldingen mogen sturen. Zei u daar ooit ja op, dan kunnen er valse waarschuwingen op uw scherm verschijnen. U kijkt nu welke websites dat mogen, en stopt wat u niet kent.' },
-        { type: 'p', text: 'Een website die u echt wilt volgen, zoals uw krant, mag blijven.' },
+        { type: 'p', text: 'Een website die u echt wilt volgen, zoals uw krant, mag blijven. Staat er geen enkele website in de lijst? Dan is het goed, en is deze stap klaar.' },
       ],
       byChoice: {
         chrome: [

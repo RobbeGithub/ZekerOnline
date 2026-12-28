@@ -108,7 +108,7 @@ For every step: do the words match the screen, and is it still pleasant to read,
 
 - [ ] "Maak een vaste plek voor uw reservesleutels", step 2: is it clear which codes go in the booklet and which don't?
 - [ ] "Verlaag uw limieten", step 3: what do these settings of the card look like in your bank app?
-- [ ] "Beveilig uw WhatsApp", step 4: is there a button to save after "Mijn contacten"?
+- [x] "Beveilig uw WhatsApp", step 4: no button to save after "Mijn contacten", it's saved right away (Robbe's OnePlus, 28 December 2026).
 - [ ] "Ruim apps op die u niet kent", steps 1 and 3 (look, and remove only what you don't need).
 - [ ] "Ruim uw internetbrowser op", steps 1 to 3, on a computer and on a phone. In Chrome on Android: what do you see after tapping a website under "Toegestaan"?
 - [ ] "Kijk wie er in uw e-mail kan", step 3 with Gmail: "Details bekijken", and then which button?
