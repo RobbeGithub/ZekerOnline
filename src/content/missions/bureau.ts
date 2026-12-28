@@ -158,10 +158,10 @@ export const fotoCloud: Mission = {
       blocks: [],
       ios: [
         { type: 'p', text: 'Op een iPhone kunt u een foto verbergen. Hij staat dan niet meer tussen uw andere foto’s, maar in het album ‘Verborgen’. Dat album gaat alleen open met uw gezicht, uw vinger of uw code.' },
-        { type: 'path', items: ['Open de app Foto’s, en tik op de foto', 'Tik rechtsboven op de drie puntjes ···', 'Verberg', 'Tik nog eens op ‘Verberg foto’ om te bevestigen'] },
+        { type: 'path', items: ['Open de app Foto’s, en tik op de foto', 'Tik rechtsboven op de drie puntjes ···', 'Verberg', 'Bevestig dat u de foto wilt verbergen'] },
         { type: 'p', text: 'Zo vindt u de foto terug:' },
         { type: 'path', items: ['Open de app Foto’s', 'Tik onderaan op ‘Verzamelingen’', 'Schuif naar beneden en tik op ‘Verborgen’'] },
-        { type: 'p', text: 'Uw iPhone vraagt nu uw gezicht, vinger of code. Vraagt hij niets? Ga dan naar Instellingen › Apps › Foto’s, en zet daar ‘Gebruik Face ID’ of ‘Gebruik Touch ID’ aan.' },
+        { type: 'p', text: 'Uw iPhone vraagt nu uw gezicht, vinger of code. Vraagt hij niets? Ga dan naar Instellingen › Apps › Foto’s, en zet daar de schakelaar met ‘Face ID’ of ‘Touch ID’ aan.' },
         { type: 'ok', text: 'de foto alleen nog in ‘Verborgen’ staat, en dat album op slot is.' },
       ],
       android: [
