@@ -257,9 +257,10 @@ export const computer: Mission = {
       byChoice: {
         windows: [
           { type: 'path', items: ['Start', 'Typ: Windows-beveiliging', 'Open ‘Windows-beveiliging’'] },
-          { type: 'p', text: 'U ziet een rij blokken. Elk blok moet een groen vinkje hebben. Staat er een geel of rood teken? Klik erop en kies wat Windows voorstelt.' },
+          { type: 'p', text: 'U ziet een rij blokken. Bij de meeste staat een groen vinkje. Staat er ergens een geel of rood teken? Klik dan op de knop in dat blok, bijvoorbeeld ‘Inschakelen’, of op het blok zelf. Klik niet op ‘Sluiten’: dan verdwijnt alleen de waarschuwing.' },
+          { type: 'p', text: 'Sommige blokken hebben geen vinkje, zoals ‘Gezinsopties’ en ‘Beveiligingsgeschiedenis’. Dat is normaal.' },
           { type: 'tip', text: 'Hebt u ooit een ander antivirusprogramma gekocht, zoals Norton of McAfee? Dan staat dat hier. Dat mag. Is het abonnement verlopen? Verwijder het programma dan: Windows neemt het werk vanzelf over.' },
-          { type: 'ok', text: 'alle blokken een groen vinkje hebben.' },
+          { type: 'ok', text: 'er nergens een geel of rood teken staat.' },
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Netwerk', 'Firewall'] },
@@ -274,10 +275,14 @@ export const computer: Mission = {
       byChoice: {
         windows: [
           { type: 'path', items: ['Start', 'Instellingen', 'Accounts', 'Aanmeldingsopties'] },
-          { type: 'p', text: 'Stel een pincode in, als die er nog niet is. Windows vraagt eerst uw huidige wachtwoord.' },
+          { type: 'p', text: 'Klik op ‘Pincode (Windows Hello)’ en stel een pincode in, als die er nog niet is. Windows vraagt eerst uw huidige wachtwoord.' },
+          { type: 'p', text: 'Kijk daarna lager op dezelfde pagina, bij ‘Wanneer moet een wachtwoord worden vereist als u bij de computer terugkomt?’. Kies ‘Elke keer’. Ziet u dat niet? Kies dan een andere keuze waarbij uw computer het wel vraagt.' },
+          { type: 'tip', text: 'Gaat u even weg van uw computer? Druk tegelijk op de Windows-toets (met het Windows-logo) en de letter L. Dan gaat hij meteen op slot.' },
+          { type: 'p', text: 'Zet daarna de versleuteling aan:' },
           { type: 'path', items: ['Start', 'Instellingen', 'Privacy en beveiliging', 'Apparaatversleuteling'] },
           { type: 'p', text: 'Zet ze aan, als u dat ziet. Ziet u het niet? Dan ondersteunt uw computer het niet, of heet het ‘BitLocker’. Sla het dan over.' },
           { type: 'tip', text: 'De herstelsleutel van de versleuteling bewaart Windows in uw Microsoft-account. Daarom is het belangrijk dat u dat wachtwoord kent.' },
+          { type: 'ok', text: 'uw computer een pincode of wachtwoord vraagt nadat u op de Windows-toets en L drukte.' },
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Privacy en beveiliging', 'Schuif naar FileVault'] },
@@ -376,7 +381,7 @@ export const browser: Mission = {
           { type: 'p', text: 'Op een computer:' },
           { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven (drie puntjes naast elkaar)', 'Help en feedback', 'Over Microsoft Edge'] },
           { type: 'p', text: 'Edge zoekt nu zelf naar een update en installeert ze. Dat kan een paar minuten duren. Vraagt Edge om opnieuw te starten? Klik erop. Edge sluit dan even, en gaat weer open.' },
-          { type: 'ok', text: 'er staat dat Edge bijgewerkt is.' },
+          { type: 'ok', text: 'er ‘Microsoft Edge is bijgewerkt’ staat.' },
           { type: 'p', text: 'Op een gsm werkt Edge zich bij via de App Store of de Play Store, samen met uw andere apps. Dat stelde u in bij de opdracht ‘Houd uw gsm up-to-date’.' },
         ],
         safari: [
@@ -414,7 +419,7 @@ export const browser: Mission = {
         chrome: [
           { type: 'p', text: 'Op een computer:' },
           { type: 'path', items: ['Open Google Chrome', '⋮ rechtsboven', 'Instellingen', 'Privacy en beveiliging', 'Site-instellingen', 'Meldingen'] },
-          { type: 'p', text: 'Zoek de lijst ‘Toestemming om meldingen te sturen’. Klik naast een website die u niet kent op de drie puntjes ⋮, en dan op ‘Blokkeren’.' },
+          { type: 'p', text: 'Zoek de lijst ‘Toestemming om meldingen te sturen’. Staat daar ‘Geen sites toegevoegd’? Dan is het goed. Klik anders naast een website die u niet kent op de drie puntjes ⋮, en dan op ‘Blokkeren’.' },
           { type: 'p', text: 'Op een Android-gsm:' },
           { type: 'path', items: ['Open Chrome', '⋮ rechtsboven', 'Instellingen', 'Site-instellingen', 'Meldingen'] },
           { type: 'p', text: 'De websites onder ‘Toegestaan’ mogen u meldingen sturen. Tik op een website die u niet kent, en zet de meldingen daar uit.' },
@@ -424,7 +429,7 @@ export const browser: Mission = {
           { type: 'p', text: 'Op een computer:' },
           { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven', 'Instellingen', 'Privacy, zoeken en services', 'Sitemachtigingen'] },
           { type: 'p', text: 'Zoek daar ‘Meldingen’. Vindt u het niet? Typ ‘meldingen’ in het zoekvak van de instellingen.' },
-          { type: 'p', text: 'U ziet welke websites u meldingen mogen sturen. Klik naast een website die u niet kent op de drie puntjes ···, en dan op ‘Blokkeren’.' },
+          { type: 'p', text: 'Zoek de lijst ‘Toegestaan om meldingen te verzenden’. Staat daar ‘Geen sites toegevoegd’? Dan is het goed. Klik anders naast een website die u niet kent op de drie puntjes ···, en dan op ‘Blokkeren’.' },
           { type: 'p', text: 'Gebruikt u Edge op een gsm? Zoek dan in de instellingen van Edge naar ‘meldingen’.' },
           { type: 'ok', text: 'er bij de toegelaten websites geen enkele staat die u niet kent.' },
         ],
@@ -461,12 +466,14 @@ export const browser: Mission = {
         chrome: [
           { type: 'path', items: ['Open Google Chrome', '⋮ rechtsboven', 'Extensies', 'Extensies beheren'] },
           { type: 'p', text: 'Elke extensie staat in een eigen vakje. Kent u er een niet, of hebt u ze niet zelf geïnstalleerd? Klik in dat vakje op ‘Verwijderen’, en dan nog eens op ‘Verwijderen’ om te bevestigen.' },
+          { type: 'p', text: 'Ziet u ‘Offline Documenten’? Die extensie is van Google, en stond er misschien al vanzelf op. Ze is niet gevaarlijk.' },
           EXTENSIE_TWIJFEL,
           { type: 'ok', text: 'u elke extensie op die pagina kent, of als er geen staan.' },
         ],
         edge: [
           { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven', 'Extensies', 'Extensies beheren'] },
           { type: 'p', text: 'U ziet een lijst met uw extensies. Kent u er een niet, of hebt u ze niet zelf geïnstalleerd? Klik bij die extensie op ‘Verwijderen’, en bevestig.' },
+          { type: 'p', text: 'Ziet u ‘Offline Documenten’? Die extensie is van Google, en stond er misschien al vanzelf op. Ze is niet gevaarlijk.' },
           EXTENSIE_TWIJFEL,
           { type: 'ok', text: 'u elke extensie op die pagina kent, of als er geen staan.' },
         ],
@@ -744,9 +751,21 @@ export const toestelWeg: Mission = {
         ],
         windows: [
           { type: 'path', items: ['Start', 'Instellingen', 'Systeem', 'Systeemherstel', 'Pc opnieuw instellen'] },
+          { type: 'p', text: 'Staat er ook een knop ‘Pc opnieuw opbouwen’? Dat is iets anders. Kies ‘Pc opnieuw instellen’.' },
           { type: 'p', text: 'Windows 10? Daar staat ‘Systeemherstel’ onder ‘Bijwerken en beveiliging’.' },
           { type: 'p', text: 'Windows stelt u een paar vragen. Kies dit:' },
-          { type: 'list', ordered: true, items: ['‘Alles verwijderen’.', '‘Lokaal opnieuw installeren’.', 'Klik op ‘Instellingen wijzigen’ en zet ‘Gegevens opschonen’ aan. Dan kan niemand uw bestanden nog terughalen.'] },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              '‘Alles verwijderen’.',
+              '‘Lokaal opnieuw installeren’.',
+              'Klik op ‘Instellingen wijzigen’. Zet de schakelaar bij ‘Gegevens opschonen?’ op ‘Ja’. Dan kan niemand uw bestanden nog terughalen.',
+              'Klik op ‘Bevestigen’, en dan op ‘Volgende’.',
+              'U ziet nu wat er verdwijnt. Hebt u alles op uw nieuwe toestel? Klik dan op ‘Opnieuw instellen’. Pas dan begint het wissen.',
+            ],
+          },
+          { type: 'warn', text: 'Bent u niet zeker dat u alles hebt? Klik op ‘Annuleren’. Dan verandert er niets. Na het wissen krijgt u niets meer terug.' },
           { type: 'tip', text: 'Dat duurt soms enkele uren. Laat de computer in het stopcontact zitten, en zet hem niet uit.' },
           { type: 'ok', text: 'de computer opnieuw start en vraagt in welk land u woont, zoals bij een nieuwe computer.' },
         ],

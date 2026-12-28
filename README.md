@@ -6,6 +6,14 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.6
+
+Compared with a real Windows 11 laptop in Dutch and with Edge (28 December 2026):
+
+- **"Maak uw computer veilig":** not every block in Windows-beveiliging gets a green tick, so the step now says to look for a yellow or red sign, and not to click "Sluiten". The step about the lock names "Pincode (Windows Hello)", says where Windows asks for the password when someone comes back, and gives Windows + L.
+- **"Uw oude gsm of computer wegdoen":** Windows has a second button that looks the same, "Pc opnieuw opbouwen". The step says to take "Pc opnieuw instellen", and now goes on to the very last button, with a warning before it.
+- **"Ruim uw internetbrowser op":** the exact words of Edge, and an explanation of the extension "Offline Documenten" from Google, which is on many computers from the start.
+
 ## What's new in 0.29.5
 
 - **Codes: what goes in the booklet and what doesn't.** "Maak uw wachtwoordboekje klaar" gave "Bank" as an example of a page, with "het wachtwoord of de code" below it. That goes against the advice of Wikifin (FSMA), which says to learn the pincode of your card and the code of your bank app by heart. "Bank" is out, and there is a warning: codes of the bank card, the bank app and itsme are never written down.

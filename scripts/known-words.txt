@@ -92,6 +92,7 @@ anderen
 anders
 android-beveiligingsupdate
 android-versie
+annuleren
 anoniem
 antwoord
 antwoorden
@@ -228,6 +229,7 @@ beveiligd
 beveiligen
 beveiliging
 beveiligingsgegevens
+beveiligingsgeschiedenis
 beveiligingsinstellingen
 beveiligingsopties
 beveiligingspagina
@@ -430,6 +432,7 @@ drukke
 drukken
 drukpersstraat
 drukt
+drukte
 duidelijk
 duidelijke
 duimen
@@ -654,6 +657,7 @@ gezicht
 gezichtje
 gezichtsherkenning
 gezin
+gezinsopties
 gezocht
 gezondheid
 ging
@@ -711,6 +715,7 @@ heette
 helderheid
 hele
 helemaal
+hello
 help
 helpdesk
 helpen
@@ -1183,6 +1188,7 @@ onveilig
 onverwachte
 ooit
 ook
+opbouwen
 opdracht
 opdrachten
 opduikt
@@ -1417,6 +1423,7 @@ sirene
 sirenes
 site
 site-instellingen
+sites
 sla
 slaapkamer
 slaat
@@ -1546,6 +1553,7 @@ terugbelt
 terugbetalen
 terugbetaling
 terughalen
+terugkomt
 terugkrijgt
 terugvindt
 terugvragen
@@ -1574,6 +1582,7 @@ toe
 toegang
 toegelaten
 toegestaan
+toegevoegd
 toekomst
 toen
 toestaan
@@ -1667,6 +1676,7 @@ verder
 verdienen
 verdwijnen
 verdwijnt
+vereist
 vergeet
 vergeten
 vergissen
@@ -1745,6 +1755,7 @@ verzamelingen
 verzekeraar
 verzekering
 verzekeringen
+verzenden
 verzending
 verzinnen
 verzoek
@@ -1884,6 +1895,8 @@ willekeurig
 willen
 wilt
 windows-computer
+windows-logo
+windows-toets
 winkel
 winst
 wis

@@ -102,6 +102,13 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Windows and Edge (version 0.29.6)
+
+On a Windows computer at home, not managed by an organisation:
+
+- [ ] "Maak uw computer veilig", step 4: which choices are there under "Wanneer moet een wachtwoord worden vereist als u bij de computer terugkomt?", and is "Apparaatversleuteling" there?
+- [ ] "Ruim uw internetbrowser op" with Edge, step 2: is "Meldingen" easy to find under "Sitemachtigingen"?
+
 ## The short steps, written out (version 0.29.5)
 
 For every step: do the words match the screen, and is it still pleasant to read, or too long?
