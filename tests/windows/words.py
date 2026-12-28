@@ -12,8 +12,9 @@ WANT = {
     'Sign-in options': 'Aanmeldingsopties', 'Privacy & security': 'Privacy en beveiliging', 'Device encryption': 'Apparaatversleuteling', 'BitLocker': 'BitLocker', 'Task Manager': 'Taakbeheer', 'End task': 'Taak beëindigen',
     'Recovery': 'Systeemherstel', 'Reset this PC': 'Pc opnieuw instellen', 'Reset PC': 'Pc opnieuw instellen', 'Remove everything': 'Alles verwijderen', 'Local reinstall': 'Lokaal opnieuw installeren', 'Change settings': 'Instellingen wijzigen',
     'Clean data': 'Gegevens opschonen', 'Clean data?': 'Gegevens opschonen', 'Clean the drive': '', 'PIN (Windows Hello)': '', 'Restart now': '', 'Backup': '', 'Windows Backup': '',
+    'File Explorer': 'Verkenner', 'This PC': 'Deze pc', 'Copy': 'Kopiëren', 'Paste': 'Plakken', 'Eject': 'Uitwerpen', 'Safely Remove Hardware and Eject Media': 'Hardware veilig verwijderen en media uitwerpen', 'Safe to Remove Hardware': 'Hardware kan veilig worden verwijderd', 'Documents': 'Documenten', 'Pictures': 'Afbeeldingen', 'Desktop': 'Bureaublad',
 }
-PART = ['up to date', 'extended security', 'enroll', 'remove everything', 'local reinstall', 'clean data', 'reset this pc', 'device encryption', 'sign-in options', 'end task', 'no action needed', 'recovery key']
+PART = ['up to date', 'extended security', 'enroll', 'remove everything', 'local reinstall', 'clean data', 'reset this pc', 'device encryption', 'sign-in options', 'end task', 'no action needed', 'recovery key', 'safely remove', 'safe to remove', 'eject']
 
 
 def run(*cmd, t=900):
@@ -99,7 +100,7 @@ def mui(path):
     return out
 
 
-files = [f for d in (WIN + r'\System32\nl-NL', WIN + r'\nl-NL', WIN + r'\SystemResources') for f in glob.glob(d + r'\*.mui') if re.search(r'taskmgr|reset|recovery|systemsettings|shell32|sechealth|reagent|bitlocker|fve|usercpl|wuau|usoui|musupdate|bootux|settingshandlers|explorer', os.path.basename(f), re.I)]
+files = [f for d in (WIN + r'\System32\nl-NL', WIN + r'\nl-NL', WIN + r'\SystemResources') for f in glob.glob(d + r'\*.mui') if re.search(r'taskmgr|reset|recovery|systemsettings|shell32|sechealth|reagent|bitlocker|fve|usercpl|wuau|usoui|musupdate|bootux|settingshandlers|explorer|hotplug|stobject|shellwpd|windows\.storage', os.path.basename(f), re.I)]
 print('@@ MUI', len(files), [os.path.basename(f) for f in files][:60])
 for f in files:
     en, nl = mui(f.replace('nl-NL', 'en-US')), mui(f)

@@ -18,6 +18,7 @@ WANT = {
     'Add to Home Screen': 'Zet op beginscherm', 'Open as Web App': 'Open als webapp', 'Share': 'Deel', 'Shared Albums': 'Gedeelde albums', 'Hide': 'Verberg', 'Stop Sharing My Location': 'Stop delen van mijn locatie',
     'Location Services': 'Locatievoorzieningen', 'Privacy & Security': 'Privacy en beveiliging', 'Allow Notifications': 'Sta meldingen toe', 'Sign Out': 'Meld af', 'Ask Reason for Calling': '', 'Never': '', 'Silence': 'Houd stil',
     'iOS Version': 'iOS-versie', 'Fraudulent Website Warning': 'Meld frauduleuze websites', 'Passwords': 'Wachtwoorden', 'Security': 'Beveiliging', 'All': 'Alle',
+    'Never Used': 'Nooit gebruikt', 'Offload App': 'Verwijder app tijdelijk', 'Hide Photo': 'Verberg foto', 'Use Face ID': 'Gebruik Face ID', 'Show Hidden Album': '', 'Utilities': '', 'Hidden': 'Verborgen', 'Options': 'Opties', 'Location': 'Locatie', 'Stop Using Apple Account': '', 'Delete': 'Verwijder', 'Remove': 'Verwijder', 'Extensions': 'Extensies', 'Unhide': '',
 }
 WANT_LOW = {k.lower(): k for k in WANT}
 
@@ -33,7 +34,7 @@ OURS_SET = set(OURS)
 # English words that are only part of a text, or that need their context
 PART = ['transfer or reset', 'fingerprint', 'iphone storage', 'sign in with apple', 'using apple account', 'icloud backup', 'back up this', 'turn passcode', 'set up face id', 'sharing my location', 'autofill & passwords', 'autofill from', 'fill from', 'set up codes', 'set up verification codes',
         'unknown caller', 'hide photo', 'hide ', 'shared albums', 'legacy contact', 'trusted phone', 'add to home screen', 'strong password', 'device management', 'recovery contact',
-        'back up now', 'last backup', 'last successful backup', 'last back up', 'sign in requested', 'sign-in requested', 'signin requested', 'sign in to a', 'trying to sign in', 'add a finger', 'add finger', 'use strong', 'erase all content', 'manage filter', 'show preview']
+        'back up now', 'last backup', 'last successful backup', 'last back up', 'sign in requested', 'sign-in requested', 'signin requested', 'sign in to a', 'trying to sign in', 'add a finger', 'add finger', 'use strong', 'erase all content', 'manage filter', 'show preview', 'last used', 'never used', 'hidden album', 'hide photo', 'offload', 'include location', 'all photos data', 'stop using']
 # Files to show completely
 WHOLE = ['IntelligentCallScreeningSettingsBundle.bundle', 'NotificationsSettings.bundle', 'TouchID', 'PasscodeAndBiometrics', 'BiometricKitUI']
 

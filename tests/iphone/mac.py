@@ -9,9 +9,10 @@ WANT = {
     'Immediately': 'Onmiddellijk', 'Force Quit': 'Forceer stop', 'Force Quit…': '', 'Force Quit Applications': '', 'Websites': 'Websites', 'Notifications': 'Meldingen', 'Extensions': 'Extensies',
     'Security': 'Beveiliging', 'Warn when visiting a fraudulent website': 'Waarschuw bij bezoek aan frauduleuze website', 'Transfer or Reset': 'Zet over of stel opnieuw in',
     'Erase All Content and Settings': 'Wis alle inhoud en instellingen', 'Erase All Content and Settings…': '', 'Erase Assistant': 'Wisassistent', 'Settings…': 'Instellingen…', 'Turn On FileVault…': '', 'Turn On…': '',
+    'Uninstall': 'Verwijder', 'Deny': 'Weiger', 'Allow': 'Sta toe', 'Eject': 'Verwijder', 'Copy': 'Kopieer', 'Paste': 'Plak', 'Paste Item': 'Plak onderdeel', 'Edit': 'Wijzig', 'Locations': 'Locaties', 'Remove': 'Verwijder', 'Back Up Now': 'Maak nu back-up', 'Time Machine': 'Time Machine', 'Add Backup Disk…': 'Voeg reservekopieschijf toe…', 'Pictures': 'Afbeeldingen', 'Documents': 'Documenten',
 }
 PART = ['about this mac', 'account to unlock', 'recovery key', 'require password', 'mac is up to date', 'fraudulent', 'erase all content', 'erase assistant', 'transfer or reset', 'install macos updates', 'install security responses',
-        'automatic updates', 'automatically install', 'force quit', 'turn on filevault', 'firewall is']
+        'automatic updates', 'automatically install', 'force quit', 'turn on filevault', 'firewall is', 'eject', 'paste item', 'websites have asked', 'permission to show', 'extensions']
 ROOTS = ['/System/Library/ExtensionKit', '/System/Library/PreferencePanes', '/System/Library/PrivateFrameworks', '/System/Library/Frameworks', '/System/Library/CoreServices', '/System/Applications', '/Applications/Safari.app',
          '/System/Cryptexes/App/System/Applications', '/System/Cryptexes/App/System/Library', '/System/Volumes/Preboot/Cryptexes/App/System/Applications']
 
