@@ -50,8 +50,13 @@ export const whatsapp: Mission = {
     {
       title: 'Wie mag u in een groep zetten?',
       blocks: [
+        { type: 'p', text: 'Oplichters zetten mensen soms zomaar in een groep, bijvoorbeeld een valse ‘beleggingsclub’. Met deze instelling kunnen alleen mensen uit uw contacten dat nog.' },
+        { type: 'p', text: 'Ga terug naar de instellingen van WhatsApp.' },
         { type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Groepen', 'Mijn contacten'] },
-        { type: 'p', text: 'Dan kunnen vreemden u niet meer in een groep zetten, zoals de valse ‘beleggingsclubs’.' },
+        { type: 'p', text: 'U krijgt drie keuzes. Meestal staat het op ‘Iedereen’. Kies ‘Mijn contacten’. Staat er ook een knop om te bewaren? Tik erop.' },
+        { type: 'ok', text: 'er in de lijst bij ‘Groepen’ staat: Mijn contacten.' },
+        { type: 'p', text: 'Wat gebeurt er voortaan? Wil een vreemde u in een groep? Dan kan hij u alleen nog een uitnodiging sturen. Kent u de afzender niet? Ga er niet op in.' },
+        { type: 'tip', text: 'Zit u al in een groep die u niet kent? Open die groep en tik bovenaan op de naam. Helemaal onderaan staat de knop om de groep te verlaten.' },
       ],
     },
     {

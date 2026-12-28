@@ -6,6 +6,14 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.5
+
+- **Codes: what goes in the booklet and what doesn't.** "Maak uw wachtwoordboekje klaar" gave "Bank" as an example of a page, with "het wachtwoord of de code" below it. That goes against the advice of Wikifin (FSMA), which says to learn the pincode of your card and the code of your bank app by heart. "Bank" is out, and there is a warning: codes of the bank card, the bank app and itsme are never written down.
+- **A different code for each:** a line in "Kies een goede code", and one in the step about the pincode of the simkaart ("Neem niet de code van uw bankkaart").
+- **The short steps are written out,** in the style of 0.29.4: where to start, what to tap, what to see, and "Gelukt als". They are in "Verlaag uw limieten" (3), "Krijg een melding bij elke betaling" (4), "Beveilig uw WhatsApp" (4), "Ruim apps op die u niet kent" (1 and 3), "Ruim uw internetbrowser op" (1 to 3), "Zet een tweede slot op uw e-mail" (other addresses), "Kijk wie er in uw e-mail kan" (3), "Uw foto's: wie ziet wat?" (2 and 4), "AI-apps" (2) and "Maak een back-up van uw gsm" (5).
+- **New warnings on the way:** never remove your bank app, itsme, WhatsApp or an app with codes while cleaning up; removing an app doesn't end a subscription; on a Mac, the button to disconnect a disk is called "Verwijder", so the step uses the sign ⏏ instead.
+- **Outdated menus corrected:** "Log in met Apple" is directly under your name now (support.apple.com/nl-nl/102571). Copilot has a new app since 18 August 2026, with other names and without the switches for training (support.microsoft.com/nl-nl/privacy/microsoft-copilot/privacy-controls). Website notifications in Edge are under "Sitemachtigingen".
+
 ## What's new in 0.29.4
 
 From Robbe's test round on a OnePlus (27 and 28 December 2026), and from the makers' own texts:

@@ -102,6 +102,20 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## The short steps, written out (version 0.29.5)
+
+For every step: do the words match the screen, and is it still pleasant to read, or too long?
+
+- [ ] "Maak een vaste plek voor uw reservesleutels", step 2: is it clear which codes go in the booklet and which don't?
+- [ ] "Verlaag uw limieten", step 3: what do these settings of the card look like in your bank app?
+- [ ] "Beveilig uw WhatsApp", step 4: is there a button to save after "Mijn contacten"?
+- [ ] "Ruim apps op die u niet kent", steps 1 and 3 (look, and remove only what you don't need).
+- [ ] "Ruim uw internetbrowser op", steps 1 to 3, on a computer and on a phone. In Chrome on Android: what do you see after tapping a website under "Toegestaan"?
+- [ ] "Kijk wie er in uw e-mail kan", step 3 with Gmail: "Details bekijken", and then which button?
+- [ ] "Uw foto's: wie ziet wat?", step 4: "Fotolocaties delen" at a shared album.
+- [ ] "AI-apps", step 2, with the AI app you use.
+- [ ] "Maak een back-up van uw gsm", step 5, on a Windows computer.
+
 ## One explanation for every Android phone (version 0.29.4)
 
 On as many different Android phones as possible: does the word in the search field of Instellingen lead to the right line, and is that line easy to recognise?

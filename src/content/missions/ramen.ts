@@ -1,4 +1,4 @@
-import type { Mission } from '../types';
+import type { Block, Mission } from '../types';
 import { schermslot, updates } from './basis';
 
 /** Ramen: phones, tablets, computers, the browser, home wifi and smart devices. */
@@ -108,12 +108,21 @@ export const appsOpruimen: Mission = {
   steps: [
     {
       title: 'Bekijk uw apps',
-      blocks: [{ type: 'p', text: 'U ziet een lijst met alle apps op uw gsm, ook die niet op uw beginscherm staan.' }],
+      blocks: [{ type: 'p', text: 'U opent nu de lijst met alle apps op uw gsm. Daar staan ook apps in die u anders nooit ziet. U verwijdert nog niets: u kijkt alleen.' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'iPhone-opslag'] },
-        { type: 'p', text: 'Onder elke app staat wanneer u ze laatst gebruikte. ‘Nooit gebruikt’ is een goede kandidaat om weg te doen.' },
+        { type: 'p', text: 'Wacht even tot de lijst verschijnt. De apps die het meeste plaats innemen, staan bovenaan. Schuif naar beneden voor de rest.' },
+        { type: 'p', text: 'Onder elke app staat wanneer u ze laatst gebruikte. Staat er ‘Nooit gebruikt’, of een datum van lang geleden? Dan hebt u die app waarschijnlijk niet nodig.' },
+        { type: 'p', text: 'Ziet u een app die u niet kent of niet meer gebruikt? Schrijf de naam op een blad. In de volgende stappen kijkt u wat u ermee doet.' },
+        { type: 'ok', text: 'u de hele lijst bekeken hebt.' },
       ],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'] }],
+      android: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'] },
+        { type: 'p', text: 'Ziet u na ‘Apps’ meteen een lange lijst? Dan bent u er al.' },
+        { type: 'p', text: 'Schuif rustig door de lijst. U ziet misschien ook namen die u niets zeggen. Vaak horen die apps bij uw gsm zelf. Dat merkt u straks: die kunt u niet verwijderen.' },
+        { type: 'p', text: 'Ziet u een app die u niet kent of niet meer gebruikt? Schrijf de naam op een blad. In de volgende stappen kijkt u wat u ermee doet.' },
+        { type: 'ok', text: 'u de hele lijst bekeken hebt.' },
+      ],
     },
     {
       title: 'Eerst: hulp-op-afstand-apps',
@@ -125,13 +134,23 @@ export const appsOpruimen: Mission = {
     },
     {
       title: 'Verwijder wat u niet kent',
-      blocks: [{ type: 'p', text: 'Gebruikt u een app nooit, of weet u niet wat het is? Verwijder ze. Apps van uw gsm zelf, zoals Instellingen of Telefoon, kunt u niet verwijderen: dat is normaal.' }],
+      blocks: [
+        { type: 'p', text: 'Open opnieuw de lijst met apps, en neem uw blad erbij. Een app die u nooit gebruikt, of die u niet kent, mag weg.' },
+        { type: 'warn', text: 'Laat deze apps altijd staan: uw bankapp, itsme, WhatsApp, en apps die uw codes of wachtwoorden bewaren, zoals Microsoft Authenticator. Verwijdert u die, dan kunt u gesprekken of codes kwijtraken.' },
+        { type: 'p', text: 'Weet u niet zeker of u een app nodig hebt? Vraag het eerst aan iemand die u vertrouwt.' },
+      ],
       ios: [
         { type: 'path', items: ['Tik in de lijst op de app', 'Verwijder app', 'Tik nog eens op ‘Verwijder app’ om te bevestigen'] },
+        { type: 'p', text: 'Ziet u geen ‘Verwijder app’? Dan hoort de app bij uw iPhone. Laat ze staan.' },
+        { type: 'tip', text: 'Betaalt u elke maand voor een app? Zeg dan ook het abonnement op. De app verwijderen is niet genoeg.' },
+        { type: 'ok', text: 'er in de lijst geen apps meer staan die u niet kent.' },
       ],
       android: [
         { type: 'path', items: ['Tik in de lijst op de app', 'Verwijderen', 'OK'] },
         { type: 'p', text: 'Staat er geen ‘Verwijderen’, maar ‘Uitschakelen’? Dan hoort de app bij uw gsm. Laat die staan.' },
+        { type: 'p', text: 'Kunt u een app die u niet kent, niet verwijderen? Dan kreeg ze misschien extra rechten. Vraag hulp aan iemand die u vertrouwt, of in een digibank (bel 1700).' },
+        { type: 'tip', text: 'Betaalt u elke maand voor een app? Zeg dan ook het abonnement op. De app verwijderen is niet genoeg.' },
+        { type: 'ok', text: 'er in de lijst geen apps meer staan die u niet kent, behalve de apps van uw gsm zelf.' },
       ],
     },
     {
@@ -317,6 +336,9 @@ export const computer: Mission = {
   checkedOn: null,
 };
 
+/** The same doubt in every browser: turning off is safer than removing. */
+const EXTENSIE_TWIJFEL: Block = { type: 'tip', text: 'Weet u niet zeker of u een extensie nodig hebt? Zet dan alleen de schakelaar ernaast uit. Mist u na een week niets? Dan mag ze weg. De extensie van uw wachtwoordapp of van Safeonweb laat u staan.' };
+
 export const browser: Mission = {
   id: 'browser',
   room: 'ramen',
@@ -345,51 +367,131 @@ export const browser: Mission = {
       byChoice: {
         chrome: [
           { type: 'p', text: 'Op een computer:' },
-          { type: 'path', items: ['⋮ rechtsboven (drie puntjes onder elkaar)', 'Help', 'Over Google Chrome'] },
-          { type: 'p', text: 'Chrome zoekt zelf naar een update. Staat er ‘Opnieuw starten’? Klik erop.' },
-          { type: 'p', text: 'Op een gsm werkt Chrome zich bij via de App Store of de Play Store, samen met uw andere apps.' },
+          { type: 'path', items: ['Open Google Chrome', '⋮ rechtsboven (drie puntjes onder elkaar)', 'Help', 'Over Google Chrome'] },
+          { type: 'p', text: 'Chrome zoekt nu zelf naar een update en installeert ze. Dat kan een paar minuten duren. Staat er ‘Opnieuw starten’? Klik erop. Chrome sluit dan even, en opent daarna uw pagina’s opnieuw.' },
+          { type: 'ok', text: 'er staat dat Chrome up-to-date is.' },
+          { type: 'p', text: 'Op een gsm werkt Chrome zich bij via de App Store of de Play Store, samen met uw andere apps. Dat stelde u in bij de opdracht ‘Houd uw gsm up-to-date’.' },
         ],
         edge: [
-          { type: 'path', items: ['··· rechtsboven (drie puntjes naast elkaar)', 'Help en feedback', 'Over Microsoft Edge'] },
-          { type: 'p', text: 'Edge zoekt zelf naar een update. Staat er ‘Opnieuw starten’? Klik erop.' },
+          { type: 'p', text: 'Op een computer:' },
+          { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven (drie puntjes naast elkaar)', 'Help en feedback', 'Over Microsoft Edge'] },
+          { type: 'p', text: 'Edge zoekt nu zelf naar een update en installeert ze. Dat kan een paar minuten duren. Vraagt Edge om opnieuw te starten? Klik erop. Edge sluit dan even, en gaat weer open.' },
+          { type: 'ok', text: 'er staat dat Edge bijgewerkt is.' },
+          { type: 'p', text: 'Op een gsm werkt Edge zich bij via de App Store of de Play Store, samen met uw andere apps. Dat stelde u in bij de opdracht ‘Houd uw gsm up-to-date’.' },
         ],
-        safari: [{ type: 'p', text: 'Safari werkt zich bij samen met uw iPhone of Mac. Hebt u de updates gedaan (opdracht ‘Houd uw gsm up-to-date’)? Dan is Safari ook bijgewerkt. Ga naar de volgende stap.' }],
-        andere: [{ type: 'p', text: 'Zoek in het menu van uw browser naar ‘Help’ of ‘Over’. Daar ziet u of er een update is. Op een gsm werkt de browser zich bij via de App Store of de Play Store.' }],
+        safari: [
+          { type: 'p', text: 'Safari hoort bij uw iPhone of Mac, en werkt zich samen daarmee bij. Kijk dus of uw toestel zelf bijgewerkt is.' },
+          { type: 'p', text: 'Op een iPhone:' },
+          { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update'] },
+          { type: 'p', text: 'Op een Mac:' },
+          { type: 'path', items: ['Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Software-update'] },
+          { type: 'p', text: 'Staat er een update klaar? Installeer ze. Uw toestel start daarna opnieuw op.' },
+          { type: 'ok', text: 'er geen update meer klaarstaat.' },
+        ],
+        andere: [
+          { type: 'p', text: 'Op een computer:' },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Open uw browser. Klik op de knop van het menu: drie streepjes ☰ of drie puntjes, meestal rechtsboven.',
+              'Zoek een regel die met ‘Over’ begint, met de naam van uw browser erachter. Ziet u die niet? Klik dan eerst op ‘Help’.',
+              'Uw browser zoekt nu zelf naar een update. Vraagt hij om opnieuw te starten? Klik erop.',
+            ],
+          },
+          { type: 'ok', text: 'er staat dat uw browser bijgewerkt of up-to-date is.' },
+          { type: 'p', text: 'Op een gsm werkt uw browser zich bij via de App Store of de Play Store, samen met uw andere apps. Dat stelde u in bij de opdracht ‘Houd uw gsm up-to-date’.' },
+        ],
       },
     },
     {
       title: 'Stop de meldingen van websites',
-      blocks: [{ type: 'p', text: 'U ziet een lijst met websites die u meldingen mogen sturen. Verwijder of blokkeer alles wat u niet kent. Websites die u echt wilt, zoals uw krant, mogen blijven.' }],
+      blocks: [
+        { type: 'p', text: 'Sommige websites vragen of ze u meldingen mogen sturen. Zei u daar ooit ja op, dan kunnen er valse waarschuwingen op uw scherm verschijnen. U kijkt nu welke websites dat mogen, en stopt wat u niet kent.' },
+        { type: 'p', text: 'Een website die u echt wilt volgen, zoals uw krant, mag blijven.' },
+      ],
       byChoice: {
         chrome: [
           { type: 'p', text: 'Op een computer:' },
-          { type: 'path', items: ['⋮', 'Instellingen', 'Privacy en beveiliging', 'Site-instellingen', 'Meldingen'] },
+          { type: 'path', items: ['Open Google Chrome', '⋮ rechtsboven', 'Instellingen', 'Privacy en beveiliging', 'Site-instellingen', 'Meldingen'] },
+          { type: 'p', text: 'Zoek de lijst ‘Toestemming om meldingen te sturen’. Klik naast een website die u niet kent op de drie puntjes ⋮, en dan op ‘Blokkeren’.' },
           { type: 'p', text: 'Op een Android-gsm:' },
-          { type: 'path', items: ['Chrome', '⋮', 'Instellingen', 'Site-instellingen', 'Meldingen'] },
+          { type: 'path', items: ['Open Chrome', '⋮ rechtsboven', 'Instellingen', 'Site-instellingen', 'Meldingen'] },
+          { type: 'p', text: 'De websites onder ‘Toegestaan’ mogen u meldingen sturen. Tik op een website die u niet kent, en zet de meldingen daar uit.' },
+          { type: 'ok', text: 'er bij de toegelaten websites geen enkele staat die u niet kent.' },
         ],
-        edge: [{ type: 'path', items: ['···', 'Instellingen', 'Privacy, zoeken en services (of: Cookies en sitemachtigingen)', 'Meldingen'] }],
+        edge: [
+          { type: 'p', text: 'Op een computer:' },
+          { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven', 'Instellingen', 'Privacy, zoeken en services', 'Sitemachtigingen'] },
+          { type: 'p', text: 'Zoek daar ‘Meldingen’. Vindt u het niet? Typ ‘meldingen’ in het zoekvak van de instellingen.' },
+          { type: 'p', text: 'U ziet welke websites u meldingen mogen sturen. Klik naast een website die u niet kent op de drie puntjes ···, en dan op ‘Blokkeren’.' },
+          { type: 'p', text: 'Gebruikt u Edge op een gsm? Zoek dan in de instellingen van Edge naar ‘meldingen’.' },
+          { type: 'ok', text: 'er bij de toegelaten websites geen enkele staat die u niet kent.' },
+        ],
         safari: [
           { type: 'p', text: 'Op een iPhone:' },
           { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen'] },
-          { type: 'p', text: 'Kijk of er websites in de lijst met apps staan.' },
+          { type: 'p', text: 'U ziet een lijst met apps. Een website staat daar alleen tussen als u ze zelf op uw beginscherm zette. Ziet u er een die u niet kent? Tik erop, en zet ‘Sta meldingen toe’ uit.' },
           { type: 'p', text: 'Op een Mac:' },
-          { type: 'path', items: ['Safari', 'Instellingen', 'Websites', 'Meldingen'] },
+          { type: 'path', items: ['Open Safari', 'Safari (linksboven, naast het Apple-logo)', 'Instellingen', 'Websites', 'Meldingen'] },
+          { type: 'p', text: 'U ziet de websites die ooit vroegen om meldingen te sturen. Kies ‘Weiger’ bij elke website die u niet kent.' },
+          { type: 'ok', text: 'alleen websites die u kent, u nog meldingen mogen sturen.' },
         ],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw browser naar ‘meldingen’ of ‘notificaties’.' }],
+        andere: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Open het menu van uw browser, en dan de instellingen.',
+              'Typ in het zoekvak van de instellingen: meldingen. Is er geen zoekvak? Kijk dan onder ‘Privacy en beveiliging’ of ‘Site-instellingen’.',
+              'Zoek de lijst met websites die u meldingen mogen sturen. Blokkeer of verwijder elke website die u niet kent.',
+            ],
+          },
+          { type: 'ok', text: 'alleen websites die u kent, u nog meldingen mogen sturen.' },
+        ],
       },
     },
     {
       title: 'Verwijder onbekende extensies',
-      blocks: [{ type: 'p', text: 'Extensies zijn kleine extra programma’s in uw browser, meestal op een computer. Kent u er een niet, of hebt u hem niet zelf geïnstalleerd? Verwijder hem.' }],
+      blocks: [
+        { type: 'p', text: 'Extensies zijn kleine extra programma’s in uw browser. Sommige kunnen meelezen met alles wat u op een website typt. Houd daarom alleen wat u kent en gebruikt.' },
+        { type: 'p', text: 'U vindt ze vooral op een computer. Gebruikt u uw browser alleen op een Android-gsm? Sla deze stap dan over.' },
+      ],
       byChoice: {
-        chrome: [{ type: 'path', items: ['⋮', 'Extensies', 'Extensies beheren', 'Verwijderen'] }],
-        edge: [{ type: 'path', items: ['···', 'Extensies', 'Extensies beheren', 'Verwijderen'] }],
+        chrome: [
+          { type: 'path', items: ['Open Google Chrome', '⋮ rechtsboven', 'Extensies', 'Extensies beheren'] },
+          { type: 'p', text: 'Elke extensie staat in een eigen vakje. Kent u er een niet, of hebt u ze niet zelf geïnstalleerd? Klik in dat vakje op ‘Verwijderen’, en dan nog eens op ‘Verwijderen’ om te bevestigen.' },
+          EXTENSIE_TWIJFEL,
+          { type: 'ok', text: 'u elke extensie op die pagina kent, of als er geen staan.' },
+        ],
+        edge: [
+          { type: 'path', items: ['Open Microsoft Edge', '··· rechtsboven', 'Extensies', 'Extensies beheren'] },
+          { type: 'p', text: 'U ziet een lijst met uw extensies. Kent u er een niet, of hebt u ze niet zelf geïnstalleerd? Klik bij die extensie op ‘Verwijderen’, en bevestig.' },
+          EXTENSIE_TWIJFEL,
+          { type: 'ok', text: 'u elke extensie op die pagina kent, of als er geen staan.' },
+        ],
         safari: [
           { type: 'p', text: 'Op een Mac:' },
-          { type: 'path', items: ['Safari', 'Instellingen', 'Extensies'] },
-          { type: 'p', text: 'Op een iPhone: Instellingen › Apps › Safari › Extensies. Meestal staat daar niets.' },
+          { type: 'path', items: ['Open Safari', 'Safari (linksboven, naast het Apple-logo)', 'Instellingen', 'Extensies'] },
+          { type: 'p', text: 'Links staan uw extensies. Klik op een extensie die u niet kent. Rechts staat dan een knop om ze te verwijderen.' },
+          { type: 'p', text: 'Op een iPhone:' },
+          { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'Safari', 'Extensies'] },
+          { type: 'p', text: 'Meestal staat daar niets. Staat er een extensie die u niet kent? Tik erop en zet ze uit.' },
+          { type: 'ok', text: 'er geen extensies aanstaan die u niet kent.' },
         ],
-        andere: [{ type: 'p', text: 'Zoek in het menu naar ‘Extensies’ of ‘Add-ons’.' }],
+        andere: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Open het menu van uw browser: drie streepjes ☰ of drie puntjes.',
+              'Zoek ‘Extensies’ of ‘Add-ons’. U ziet een lijst.',
+              'Verwijder elke extensie die u niet kent, of die u niet zelf installeerde.',
+            ],
+          },
+          EXTENSIE_TWIJFEL,
+          { type: 'ok', text: 'u elke extensie in de lijst kent, of als er geen staan.' },
+        ],
       },
     },
     {

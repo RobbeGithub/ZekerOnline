@@ -65,9 +65,34 @@ export const backup: Mission = {
     {
       title: 'Een computer? Ook een back-up',
       blocks: [
-        { type: 'p', text: 'Hebt u een computer met belangrijke bestanden, zoals foto’s of brieven? Zet ze ook op een externe schijf, en haal de schijf daarna los. Zo blijft de kopie veilig als de computer stukgaat.' },
-        { type: 'tip', text: 'Probeer eens één bestand terug te zetten. Dan weet u dat het werkt.' },
-        { type: 'p', text: 'Geen computer? Sla deze stap over.' },
+        { type: 'p', text: 'Hebt u geen computer, of staat er niets op dat u wilt bewaren? Sla deze stap dan over.' },
+        { type: 'p', text: 'Staan er op uw computer foto’s, brieven of andere bestanden die u niet kwijt wilt? Zet er een kopie van op een externe schijf. Dat is een klein doosje dat u met een kabeltje aansluit. U koopt het in een winkel met computers.' },
+        { type: 'p', text: 'Op een Windows-computer:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Sluit de schijf aan. Open de Verkenner: het gele mapje onderaan op uw scherm.',
+            'Links staan ‘Documenten’ en ‘Afbeeldingen’. Klik met de rechtermuisknop op ‘Afbeeldingen’, en kies ‘Kopiëren’.',
+            'Klik links op de externe schijf. Klik dan in het grote vak rechts met de rechtermuisknop op een lege plek, en kies ‘Plakken’.',
+            'Wacht tot alles gekopieerd is. Dat kan lang duren als u veel foto’s hebt. Doe daarna hetzelfde met ‘Documenten’.',
+            'Open op de schijf eens één foto. Zo weet u dat de kopie werkt.',
+            'Klik links met de rechtermuisknop op de schijf, kies ‘Uitwerpen’, en haal de kabel los.',
+          ],
+        },
+        { type: 'p', text: 'Op een Mac:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Sluit de schijf aan. Open de Finder: het blauwe gezichtje onderaan op uw scherm.',
+            'Zoek de mappen ‘Documenten’ en ‘Afbeeldingen’. Sleep ze één voor één naar de schijf, links in het venster. Uw Mac maakt dan een kopie: de mappen zelf blijven staan.',
+            'Wacht tot alles gekopieerd is. Open dan op de schijf eens één foto. Zo weet u dat de kopie werkt.',
+            'Klik op het tekentje ⏏ naast de naam van de schijf. Daarmee wist u niets: u koppelt de schijf alleen veilig los. Haal daarna de kabel los.',
+          ],
+        },
+        { type: 'warn', text: 'Laat de schijf niet altijd aan uw computer hangen. Raakt uw computer ooit besmet, dan kan ook de kopie beschadigd worden. Leg de schijf op een veilige plek, en maak om de paar maanden een nieuwe kopie.' },
+        { type: 'ok', text: 'u uw foto’s en documenten ook op de schijf ziet staan.' },
       ],
     },
   ],
@@ -102,8 +127,9 @@ export const herstel: Mission = {
     {
       title: 'Maak uw wachtwoordboekje klaar',
       blocks: [
-        { type: 'p', text: 'Neem een klein boekje. Zet bovenaan elke bladzijde één dienst, bijvoorbeeld: Gmail, Bank, WhatsApp, Facebook.' },
+        { type: 'p', text: 'Neem een klein boekje. Zet bovenaan elke bladzijde één dienst, bijvoorbeeld: Gmail, Gsm, WhatsApp, Facebook.' },
         { type: 'p', text: 'Onder elke dienst komt later: het e-mailadres of de gebruikersnaam, en het wachtwoord of de code.' },
+        { type: 'warn', text: 'Schrijf de codes van uw bankkaart, uw bankapp en itsme nergens op, ook niet in dit boekje. Vergeet u er een? Dan kunt u een nieuwe instellen of aanvragen.' },
         { type: 'tip', text: 'Schrijf ‘wachtwoorden’ niet op de kaft. Een gewoon adresboekje of schrift valt minder op.' },
         { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden al? Dan mag het boekje dun blijven. Zet er dan minstens de code van uw gsm en het wachtwoord van uw e-mail in.' },
       ],

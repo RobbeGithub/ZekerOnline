@@ -13,16 +13,23 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'Update zoeken', mission: 'updates', step: 1 },
-  { label: 'Automatische updates', mission: 'updates', step: 2 },
-  { label: 'Datum beveiligingsupdate', mission: 'updates', step: 4 },
-  { label: 'Slot aanzetten', mission: 'schermslot', step: 2 },
-  { label: 'Vingerafdruk', mission: 'schermslot', step: 3 },
-  { label: 'Snel op slot', mission: 'schermslot', step: 4 },
-  { label: 'Spam in sms’en', mission: 'sms-oproepen', step: 1 },
-  { label: 'Apps uit de winkel', mission: 'apps-opruimen', step: 4 },
+  { label: 'Wachtwoordboekje', mission: 'herstel', step: 2 },
+  { label: 'Goede code', mission: 'schermslot', step: 1 },
   { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 2 },
-  { label: 'Oude gsm wissen', mission: 'toestel-weg', step: 5, choice: 'android' },
+  { label: 'Bank: kaart instellen', mission: 'bank-limieten', step: 3 },
+  { label: 'Bank: meldingen', mission: 'bank-meldingen', step: 4 },
+  { label: 'WhatsApp-groepen', mission: 'whatsapp', step: 4 },
+  { label: 'Apps bekijken', mission: 'apps-opruimen', step: 1 },
+  { label: 'Apps verwijderen', mission: 'apps-opruimen', step: 3 },
+  { label: 'Browser bijwerken', mission: 'browser', step: 1, choice: 'chrome' },
+  { label: 'Browser: meldingen', mission: 'browser', step: 2, choice: 'chrome' },
+  { label: 'Browser: extensies', mission: 'browser', step: 3, choice: 'chrome' },
+  { label: 'E-mail: tweede slot', mission: 'email-slot', step: 2, choice: 'andere' },
+  { label: 'E-mail: apps', mission: 'email-controle', step: 3, choice: 'gmail' },
+  { label: 'Foto’s: extra slot', mission: 'foto-cloud', step: 2 },
+  { label: 'Foto’s: locatie', mission: 'foto-cloud', step: 4 },
+  { label: 'AI: geheugen', mission: 'ai-apps', step: 2, choice: 'chatgpt' },
+  { label: 'Back-up computer', mission: 'back-up', step: 5 },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

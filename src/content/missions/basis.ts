@@ -339,6 +339,7 @@ export const schermslot: Mission = {
       blocks: [
         { type: 'p', text: 'Kies 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
+        { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
         { type: 'tip', text: 'Schrijf de code niet op een briefje bij uw gsm. Wilt u ze bewaren, schrijf ze dan in uw wachtwoordboekje thuis.' },
       ],
     },
