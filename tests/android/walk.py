@@ -1,6 +1,6 @@
 """Walks through standard Android in Dutch, on an emulator. Prints what is on every screen: the lines with @@ in the job's log.
 It only opens pages and types in search fields. Runs on GitHub (see .github/workflows/android.yml), not here: it needs adb."""
-import os, re, subprocess, time
+import http.server, os, re, subprocess, threading, time
 import xml.etree.ElementTree as ET
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
@@ -96,15 +96,50 @@ for word in WORDS:
     time.sleep(4)
     show('SEARCH ' + word)
 
-# Chrome: the live app, and the page with website notifications.
-sh("echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome")
+# The same with a lock on the phone: some lines only exist then.
+print('@@ LOCK', sh('locksettings set-pin 135790'), flush=True)
+sh('am force-stop com.android.settings; am start -W -a android.settings.SECURITY_SETTINGS'); time.sleep(3)
+for _ in range(4):
+    if tap('Meer beveiliging en privacy'): break
+    sh('input swipe 540 1700 540 600 300'); time.sleep(1)
+show('PAGE Meer beveiliging en privacy', scroll=2)
+sh('am force-stop com.android.settings; am start -W -a android.settings.SECURITY_SETTINGS'); time.sleep(3)
+if tap('Apparaatontgrendeling'): show('PAGE Apparaatontgrendeling')
+sh("am start -W -n com.android.settings/.Settings\\$IccLockSettingsActivity"); time.sleep(2); show('PAGE simkaart vergrendelen')
+for word in ('vergrendelen', 'vergrendeling', 'time-out', 'pincode', 'sim', 'simkaart', 'vingerafdruk'):
+    sh('am force-stop com.android.settings; am force-stop com.google.android.settings.intelligence; am force-stop com.android.settings.intelligence; am start -W -a android.settings.APP_SEARCH_SETTINGS')
+    time.sleep(2.5); sh('input text ' + word); time.sleep(4); show('LOCKED SEARCH ' + word)
+print('@@ UNLOCK', sh('locksettings clear --old 135790'), flush=True)
+
+# Chrome: the live app, and what is under a website that may send notifications.
+# The website is a small page on the machine itself: "localhost" may ask for notifications too.
+PAGE = b"<!doctype html><meta name=viewport content='width=device-width'><title>Testsite</title><button style='font-size:60px;width:100%;height:600px' onclick='Notification.requestPermission().then(r=>document.title=r)'>VRAAG</button>"
+class Site(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200); self.send_header('content-type', 'text/html'); self.end_headers(); self.wfile.write(PAGE)
+    def log_message(self, *a): pass
+threading.Thread(target=http.server.HTTPServer(('127.0.0.1', 8123), Site).serve_forever, daemon=True).start()
+adb('reverse', 'tcp:8123', 'tcp:8123')
+sh("echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; pm grant com.android.chrome android.permission.POST_NOTIFICATIONS")
 print('@@ CHROME', sh('dumpsys package com.android.chrome | grep versionName | head -1'))
-sh("am start -W -a android.intent.action.VIEW -d 'https://dehuisbewaarder.be/' com.android.chrome", t=90)
-time.sleep(15)
-show('CHROME De Huisbewaarder')
-if tap('Meer opties', 'Aanpassen en beheren', 'More options') or True:
-    show('CHROME menu')
-    if tap('Instellingen'):
-        show('CHROME instellingen', scroll=2)
-        if tap('Site-instellingen') and show('CHROME site-instellingen', scroll=0) and tap('Meldingen'): show('CHROME meldingen')
+def chrome(url, wait=12):
+    sh(f"am start -W -a android.intent.action.VIEW -d '{url}' com.android.chrome", t=90); time.sleep(wait)
+chrome('https://dehuisbewaarder.be/', 15)
+tap('Nee, bedankt', 'No thanks'); show('CHROME De Huisbewaarder')
+chrome('http://localhost:8123/')
+tap('VRAAG'); show('CHROME question'); tap('Toestaan', 'Allow'); time.sleep(2); show('CHROME after yes')
+if tap('Google Chrome aanpassen en beheren', 'Meer opties', 'Customize and control Google Chrome', 'More options'):
+    show('CHROME menu', scroll=1)
+    if tap('Instellingen', 'Settings'):
+        for _ in range(3):
+            if tap('Site-instellingen', 'Site settings'): break
+            sh('input swipe 540 1700 540 700 300'); time.sleep(1)
+        show('CHROME site-instellingen', scroll=1)
+        sh('input swipe 540 700 540 1700 300'); time.sleep(1)
+        if tap('Meldingen', 'Notifications'):
+            seen = show('CHROME meldingen')
+            site = next((t for t in seen if 'localhost' in t), None)
+            if site and tap(site):
+                show('CHROME a website under Toegestaan')
+                if tap('Meldingen', 'Notifications'): show('CHROME that website, Meldingen')
 print('@@ END', flush=True)
