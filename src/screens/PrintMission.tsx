@@ -13,7 +13,7 @@ import { usePlatform } from '../platform';
 import { appAddress, displayUrl, todayShort } from '../format';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
-import { ownBankName, withBank } from '../mybank';
+import { bankContactName, withBank } from '../mybank';
 import { BANKS_WITH_CHECK } from '../components/BankBlocks';
 import { choiceFor, stepsFor } from '../helper';
 
@@ -210,8 +210,7 @@ export function PrintHelp({ iosHomeScreen }: { iosHomeScreen: boolean }) {
 
 function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string; choiceLabel?: string; device?: Device; s: AppState }) {
   const { mission, steps, choice, choiceLabel, device, s } = props;
-  const bank = ownBankName(s.card);
-  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both').map((part) => ({ ...part, blocks: part.blocks.map((b) => withBank(b, bank)) })));
+  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both').map((part) => ({ ...part, blocks: part.blocks.map((b) => withBank(b, s.card)) })));
   const examples: Extract<Block, { type: 'example' }>[] = [];
   for (const parts of stepParts) for (const part of parts) for (const b of part.blocks) if (b.type === 'example') examples.push(b);
   const texts = [
@@ -561,8 +560,8 @@ function paperContacts(s: AppState): [string, string][] {
   const list: [string, string][] = [['Fraudstop (bank en kaart)', NUMBERS.fraudstop.value]];
   const bank = bankById(s.card.bankId);
   if (bank) {
-    list.push([`${bank.name} fraude: zelf bellen`, bank.fraud]);
-    if (bank.outside) list.push([`${bank.name} fraude buiten kantooruren: zelf bellen`, bank.outside]);
+    list.push([bankContactName(s.card), bank.fraud]);
+    if (bank.outside) list.push([bankContactName(s.card, 'buiten kantooruren'), bank.outside]);
   } else if (s.card.bankPhone.trim()) {
     list.push([s.card.bankName.trim() || 'Mijn bank', s.card.bankPhone.trim()]);
   } else {

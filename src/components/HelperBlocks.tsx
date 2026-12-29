@@ -1,6 +1,5 @@
 import type { Block } from '../content/types';
 import { displayUrl } from '../format';
-import { SOME_BANK } from '../mybank';
 import { Blocks } from './Blocks';
 
 /**
@@ -37,7 +36,7 @@ function HelperBlock({ block }: { block: Block }) {
     case 'letter':
     case 'numbers':
     case 'example':
-      return <Blocks blocks={[block]} bank={SOME_BANK} />;
+      return <Blocks blocks={[block]} helping />;
     case 'link':
       return (
         <OnTheirPhone>

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { BANKS, OTHER_BANK, bankById, storeLink, toTel, type Bank } from '../content/banks';
 import { NUMBERS } from '../content/numbers';
 import { update, useAppState, type AppState } from '../storage';
-import { ownBankName } from '../mybank';
+import { bankContactName } from '../mybank';
 import { usePlatform } from '../platform';
 import { downloadVCard, type Contact } from '../vcard';
 import { Icon } from './Icon';
@@ -113,10 +113,7 @@ export function CardForm() {
   );
 }
 
-/**
- * Never call a contact "(echt)": scammers can show the bank's own number, and then this name appears on the screen
- * during their call (found on 29 December 2026). "zelf bellen" says what to do instead.
- */
+/** The note with the bank's number in the contacts. Its name: see mybank.ts. */
 const CALL_YOURSELF = 'Belt dit nummer u op? Hang op, en bel zelf terug. Uit De Huisbewaarder.';
 
 export function contactsFor(s: AppState): Contact[] {
@@ -126,10 +123,10 @@ export function contactsFor(s: AppState): Contact[] {
   const bank = bankById(s.card.bankId);
   if (bank) {
     // Some banks use Fraudstop itself: one contact is enough.
-    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraude: zelf bellen`, tel: toTel(bank.fraud), note: CALL_YOURSELF });
-    if (bank.outside) list.push({ name: `${bank.name} fraude buiten kantooruren: zelf bellen`, tel: toTel(bank.outside), note: CALL_YOURSELF });
+    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: bankContactName(s.card), tel: toTel(bank.fraud), note: CALL_YOURSELF });
+    if (bank.outside) list.push({ name: bankContactName(s.card, 'buiten kantooruren'), tel: toTel(bank.outside), note: CALL_YOURSELF });
   } else if (s.card.bankPhone.trim()) {
-    list.push({ name: `${ownBankName(s.card)} fraude: zelf bellen`, tel: toTel(s.card.bankPhone), note: CALL_YOURSELF });
+    list.push({ name: bankContactName(s.card), tel: toTel(s.card.bankPhone), note: CALL_YOURSELF });
   }
   if (s.card.helperPhone.trim()) {
     list.push({ name: s.card.helperName.trim() ? `${s.card.helperName.trim()} (vertrouwenspersoon)` : 'Vertrouwenspersoon', tel: toTel(s.card.helperPhone) });

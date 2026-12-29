@@ -30,7 +30,7 @@ export interface Room {
 
 /**
  * A piece of content inside a mission step. Keep text short: one idea per block.
- * "{bank}" in a `p` or an `example` becomes the name of the person's own bank (see mybank.ts).
+ * "{bank}" in a `p` or an `example` becomes the name of the person's own bank, "{bankcontact}" its name in the contacts (see mybank.ts).
  */
 export type Block =
   | { type: 'p'; text: string }

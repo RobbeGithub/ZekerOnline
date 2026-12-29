@@ -112,7 +112,7 @@ On your own phone:
 - [ ] "Geef uw e-mail een uniek wachtwoord", step 1: do "Hersteltelefoonnummer" and "Herstelmailadres" open, and does Google ask for your password first?
 - [ ] The same task, step 3: what does Google show when you tap "Wachtwoord vergeten?" there? Look only, and go back. Which words are on the screen?
 - [ ] "Zet een tweede slot op uw e-mail", step 3: is "Back-upcodes" on the page "Verificatie in 2 stappen"?
-- [ ] "Maak uw noodkaart", step 3: change the old contact "… fraudelijn (echt)" in your phone, or delete it. The new name is "… fraude: zelf bellen".
+- [ ] "Maak uw noodkaart", step 3: change the old contact "… fraudelijn (echt)" in your phone, or delete it. The new name is "… fraudelijn: zelf bellen" (0.29.8 said "… fraude: zelf bellen").
 - [ ] After the twelfth task: does "Het belangrijkste is klaar" appear, and does the home screen then count to 42?
 
 On an iPhone: "Laat uw gsm uw wachtwoorden onthouden", step 3: what is the line about filling in passwords called, under "Face ID en toegangscode"? And is it on already?

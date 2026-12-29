@@ -58,8 +58,8 @@ with sync_playwright() as p:
         next_(); is_step(2, 'after Verder')
         if 'Gelukt, volgende' not in pg.locator('main button.btn.primary').first.inner_text(): problems.append(f'{w} a doing step should say Gelukt')
         next_(); is_step(3, 'bank chosen: no question')
-        need('Belfius fraude: zelf bellen', 'own bank in the contacts step'); need('(echt)', 'contacts', False); need('{bank}', 'contacts', False); scan('contacts'); shot('contacten')
-        next_(); is_step(4, 'golden rule'); need('Oproep: Belfius fraude', 'own bank in the example'); need('KBC', 'example', False); shot('gouden-regel')
+        need('Belfius fraudelijn: zelf bellen', 'own bank in the contacts step'); need('(echt)', 'contacts', False); need('{bank}', 'contacts', False); scan('contacts'); shot('contacten')
+        next_(); is_step(4, 'golden rule'); need('Oproep: Belfius fraudelijn: zelf bellen', 'own bank in the example'); need('KBC', 'example', False); shot('gouden-regel')
         pg.evaluate('window.scrollTo(0, 900)')
         for n in (3, 2, 1): back(f'to step {n}'); is_step(n, 'phone back')
         if saved()['progress'].get('noodkaart') != 0: problems.append(f'{w} progress after going back: {saved()["progress"]}')
@@ -84,7 +84,7 @@ with sync_playwright() as p:
         if pg.evaluate("document.activeElement.tagName") != 'SELECT': problems.append(f'{w} the list of banks has no focus')
         pg.select_option('main select', 'andere'); pg.wait_for_timeout(50); next_(); is_step(2, 'other bank without a number: asked already'.replace(': asked already', '')) if 'Er staat nog geen nummer' in main() else is_step(3, 'other bank')
         fresh(state(), '#/missie/noodkaart'); pg.click('text=Ik begin'); pg.wait_for_timeout(50); next_(); next_(); pg.click('text=Ga toch verder'); pg.wait_for_timeout(60)
-        is_step(3, 'goes on without a bank'); need('Mijn bank fraude: zelf bellen', 'without a bank')
+        is_step(3, 'goes on without a bank'); need('Mijn bank: zelf bellen', 'without a bank')
 
         # The same question isn't asked twice
         fresh(state(choices={"email-wachtwoord": "gmail"}), '#/missie/email-slot'); pg.click('text=Ik begin'); pg.wait_for_timeout(60)
@@ -112,7 +112,7 @@ with sync_playwright() as p:
             fresh(state(card={**CARD, "bankId": bank}, progress={"bank-controle": 1}), '#/missie/bank-controle'); need(there, f'call check {bank}'); need(not_there, f'call check {bank}', False); scan(f'call check {bank}')
             fresh(state(card={**CARD, "bankId": bank}), '#/afdrukken/bank-controle'); need(there, f'paper call check {bank}'); need('Check je gesprek' if bank == 'belfius' else not_there, f'paper call check {bank}', False)
         # On a helper's phone never the helper's own bank
-        fresh(state(card={**CARD, "bankId": "belfius"}), '#/helpen/noodkaart/4/android'); need('Mijn bank fraude', 'helper'); need('Belfius', 'helper', False)
+        fresh(state(card={**CARD, "bankId": "belfius"}), '#/helpen/noodkaart/4/android'); need('Mijn bank: zelf bellen', 'helper'); need('Belfius', 'helper', False)
 
         # No bank app: settled, and the home screen goes on
         fresh(state(done={m: '2026-12-20' for m in FIRST[:8]}), '#/missie/bank-meldingen'); pg.click('text=Ik gebruik geen bankapp'); pg.wait_for_timeout(80)

@@ -43,7 +43,7 @@ export const noodkaart: Mission = {
       blocks: [
         { type: 'p', text: 'Met één tik zet u deze nummers in de contacten van uw gsm:' },
         { type: 'contacts' },
-        { type: 'p', text: 'Lukt dat niet? Zet ze dan met de hand in uw contacten. Geef het nummer van uw bank deze naam: ‘{bank} fraude: zelf bellen’. Dan ziet u later meteen wat u moet doen.' },
+        { type: 'p', text: 'Lukt dat niet? Zet ze dan met de hand in uw contacten. Geef het nummer van uw bank deze naam: ‘{bankcontact}’. Belt dat nummer u ooit op, dan ziet u meteen wat u doet: ophangen, en zelf bellen.' },
       ],
       ios: [{ type: 'path', items: ['Open de app Telefoon', 'Contacten (onderaan)', '+ (rechtsboven)', 'Vul naam en nummer in', 'Gereed'] }],
       android: [{ type: 'path', items: ['Open de app Contacten', '+ (onderaan of rechtsboven)', 'Vul naam en nummer in', 'Bewaar'] }],
@@ -56,7 +56,7 @@ export const noodkaart: Mission = {
         { type: 'p', text: 'Daarom: gaat een gesprek over geld, codes of een verdachte betaling? Hang op. Wacht een minuut. Bel dan zelf het nummer dat u net bewaard hebt.' },
         {
           type: 'example',
-          from: 'Oproep: {bank} fraude: zelf bellen',
+          from: 'Oproep: {bankcontact}',
           message: '“Goedemiddag, de fraudedienst hier. Er is een verdachte betaling op uw rekening. Om uw geld te beschermen, moet u het nu naar een veilige rekening overzetten.”',
           answer: 'scam',
           explain: 'Ook al staat er de naam van uw bank op uw scherm: een bank vraagt nooit om geld over te zetten. Hang op en bel zelf.',

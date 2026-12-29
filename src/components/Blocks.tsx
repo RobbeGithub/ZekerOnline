@@ -3,19 +3,19 @@ import type { Block } from '../content/types';
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { Icon } from './Icon';
 import { useAppState } from '../storage';
-import { ownBankName, withBank } from '../mybank';
+import { withBank } from '../mybank';
 import { BankApp, BankCall, CardForm, ContactsButton } from './BankBlocks';
 import { SystemCheck } from './SystemCheck';
 import { GText } from './Glossary';
 import { MenuPath } from './MenuPath';
 
-/** `bank`: the name to show instead of the person's own bank (for a helper's phone). */
-export function Blocks({ blocks, bank }: { blocks: Block[]; bank?: string }) {
+/** `helping`: on a helper's phone. The bank on that phone isn't the bank of the person who needs help. */
+export function Blocks({ blocks, helping }: { blocks: Block[]; helping?: boolean }) {
   const { card } = useAppState();
   return (
     <>
       {blocks.map((b, i) => (
-        <BlockView key={i} block={withBank(b, bank ?? ownBankName(card))} />
+        <BlockView key={i} block={withBank(b, helping ? null : card)} />
       ))}
     </>
   );
