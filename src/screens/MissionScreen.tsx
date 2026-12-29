@@ -91,8 +91,9 @@ export function MissionScreen({ id }: { id: string }) {
 
   useLayoutEffect(() => {
     writeEntry(view, 'replace');
-    // Opened on a step, from a room for example: that's the one they are doing now.
-    if (mission && typeof view === 'number' && !single && !(s.done[id] && s.current !== id)) update((st) => ({ ...st, current: id }));
+    // Opened on a step, from a room for example: that's the one they are doing now. Only write when it changes: opening a mission
+    // must not put back older data (walk.py, 29 December 2026).
+    if (mission && typeof view === 'number' && !single && !s.done[id] && s.current !== id) update((st) => ({ ...st, current: id }));
     // Every step starts at the top, also after going back. New entries take this over, so give it back when leaving.
     history.scrollRestoration = 'manual';
     return () => {

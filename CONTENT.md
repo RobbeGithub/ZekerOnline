@@ -44,6 +44,7 @@ Does one name fit almost everywhere? Then a path is fine, with the other name be
 - Every "dit", "deze", "het" or "ze" has its subject on the same screen. End screens show the mission title, but don't lean on it.
 - Never "Twijfelt u?" on its own: say what the doubt is about ("Vraagt een beller geld, een code of een app?").
 - Every "bel terug" says which number and where to find it (the noodkaart, contacts, the real website, 101). **Never send people to their bank card for a number** (Robbe, 27 December 2026): most cards don't have it, and someone could type the card number or the CVC code instead.
+- **Never restart a phone, or start something that does (an update), before the person has tried the codes** (Robbe, 29 December 2026). After a restart only the code opens the phone, not a finger or face, and the simkaart may ask for its pincode. Who forgot the code can only have the phone wiped. Say how to try the code safely, at most three times, and what to do when they don't know it. Rather look at a setting than restart.
 - Difficult words get a plain explanation in `src/content/glossary.ts`. They are then underlined automatically, the first time per screen, in every mission. `npm run check:glossary` fails when a mission uses:
   - an abbreviation, brand-like word or word with digits that has no explanation (or isn't in its `ALLOW` list of names everyone knows);
   - any word that hasn't been reviewed yet. Explain it in the glossary, or, if it's an everyday word, run `npm run check:glossary -- --accept` to add it to `scripts/known-words.txt`.
