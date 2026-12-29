@@ -15,7 +15,7 @@ export const noodkaart: Mission = {
     'Met een noodkaart hebt u de echte nummers bij de hand: van Fraudstop, van uw eigen bank en van iemand die u vertrouwt. In uw gsm, en op papier.',
   ],
   changes: [
-    'De echte nummers staan in uw contacten. Belt er ooit iemand ‘namens de bank’, dan belt u zelf terug naar het nummer dat u nu bewaart.',
+    'De echte nummers staan in uw contacten. Belt er ooit iemand ‘namens de bank’? Dan hangt u op, en belt u zelf het nummer dat u nu bewaart.',
     'U hebt een kaart op papier, die ook werkt als uw gsm kwijt of stuk is.',
   ],
   needs: ['Uw gsm', 'Het telefoonnummer van iemand die u vertrouwt', 'Een printer, of een pen en een stevig blaadje papier'],
@@ -24,18 +24,28 @@ export const noodkaart: Mission = {
       title: 'Deze nummers staan al op uw kaart',
       readOnly: true,
       blocks: [
-        { type: 'p', text: 'Deze nummers zijn voor iedereen in België hetzelfde. U hoeft ze niet in te vullen.' },
+        { type: 'p', text: 'Deze nummers zijn voor iedereen hetzelfde. U hoeft ze niet in te vullen.' },
         { type: 'numbers' },
         { type: 'tip', text: 'U hoeft nu niemand te bellen. Ga gewoon verder.' },
       ],
     },
     {
-      title: 'Kies uw bank',
+      title: 'Uw bank, en iemand die u vertrouwt',
       blocks: [
         { type: 'p', text: 'Kies uw bank in de lijst. De Huisbewaarder vult dan het echte fraudenummer van uw bank in.' },
         { type: 'p', text: 'Staat uw bank er niet bij? Kies ‘Een andere bank’ en vul het telefoonnummer van uw bank in.' },
+        { type: 'p', text: 'Vul daaronder de naam en het nummer in van iemand die u vertrouwt.' },
         { type: 'card-form' },
         { type: 'tip', text: 'Wat u hier invult, blijft op uw gsm. De Huisbewaarder stuurt het nergens naartoe. U kunt het later altijd aanpassen.' },
+      ],
+    },
+    {
+      title: 'Uw provider',
+      blocks: [
+        { type: 'p', text: 'Uw provider is het bedrijf waar u uw gsm-abonnement of uw herlaadkaart hebt, bijvoorbeeld Proximus of Telenet. Is uw gsm ooit kwijt of gestolen? Dan belt u dat bedrijf met een andere telefoon, en laat u uw simkaart blokkeren.' },
+        { type: 'p', text: 'Kies uw provider in de lijst. De Huisbewaarder zet het juiste nummer op uw noodkaart.' },
+        { type: 'provider-form' },
+        { type: 'tip', text: 'Weet u het niet? Kijk in uw bankapp of op uw rekeninguittreksel: welk bedrijf haalt er elke maand geld af voor uw gsm?' },
       ],
     },
     {
@@ -43,17 +53,38 @@ export const noodkaart: Mission = {
       blocks: [
         { type: 'p', text: 'Met één tik zet u deze nummers in de contacten van uw gsm:' },
         { type: 'contacts' },
-        { type: 'p', text: 'Lukt dat niet? Zet ze dan met de hand in uw contacten. Geef het nummer van uw bank deze naam: ‘{bankcontact}’. Belt dat nummer u ooit op, dan ziet u meteen wat u doet: ophangen, en zelf bellen.' },
       ],
-      ios: [{ type: 'path', items: ['Open de app Telefoon', 'Contacten (onderaan)', '+ (rechtsboven)', 'Vul naam en nummer in', 'Gereed'] }],
-      android: [{ type: 'path', items: ['Open de app Contacten', '+ (onderaan of rechtsboven)', 'Vul naam en nummer in', 'Bewaar'] }],
+      ios: [
+        { type: 'p', text: 'Komt u in een andere app terecht? Open De Huisbewaarder daarna opnieuw: u gaat verder waar u was.' },
+        {
+          type: 'more',
+          label: 'Dat lukt niet',
+          blocks: [
+            { type: 'p', text: 'Lukt die knop niet? Zet de nummers dan met de hand in uw contacten. Geef het nummer van uw bank deze naam: ‘{bankcontact}’. Belt dat nummer u ooit op, dan ziet u meteen wat u doet: ophangen, en zelf bellen.' },
+            { type: 'path', items: ['Open de app Telefoon', 'Contacten (onderaan)', '+ (rechtsboven)', 'Vul naam en nummer in', 'Gereed'] },
+          ],
+        },
+        { type: 'ok', text: 'u deze nummers terugvindt in uw contacten.' },
+      ],
+      android: [
+        { type: 'p', text: 'Komt u in uw contacten terecht? Kom daarna terug met de terugknop van uw gsm. Hebt u geen terugknop? Veeg dan vanaf de rand van het scherm naar binnen.' },
+        {
+          type: 'more',
+          label: 'Dat lukt niet',
+          blocks: [
+            { type: 'p', text: 'Lukt die knop niet? Zet de nummers dan met de hand in uw contacten. Geef het nummer van uw bank deze naam: ‘{bankcontact}’. Belt dat nummer u ooit op, dan ziet u meteen wat u doet: ophangen, en zelf bellen.' },
+            { type: 'path', items: ['Open de app Contacten', '+ (onderaan of rechtsboven)', 'Vul naam en nummer in', 'Bewaar'] },
+          ],
+        },
+        { type: 'ok', text: 'u deze nummers terugvindt in uw contacten.' },
+      ],
     },
     {
       title: 'De gouden regel: ophangen en zelf bellen',
       readOnly: true,
       blocks: [
         { type: 'p', text: 'Oplichters bellen vaak ‘namens de bank’, ‘Card Stop’ of ‘de politie’. Ze kunnen zelfs een echt nummer, of de naam uit uw contacten, op uw scherm laten verschijnen.' },
-        { type: 'p', text: 'Daarom: gaat een gesprek over geld, codes of een verdachte betaling? Hang op. Wacht een minuut. Bel dan zelf het nummer dat u net bewaard hebt.' },
+        { type: 'p', text: 'Daarom: gaat een gesprek over geld, codes of een verdachte betaling? Hang op. Wacht een minuut: soms blijft de lijn nog even open. Bel dan zelf het nummer dat u net bewaard hebt.' },
         {
           type: 'example',
           from: 'Oproep: {bankcontact}',
@@ -61,7 +92,7 @@ export const noodkaart: Mission = {
           answer: 'scam',
           explain: 'Ook al staat er de naam van uw bank op uw scherm: een bank vraagt nooit om geld over te zetten. Hang op en bel zelf.',
         },
-        { type: 'tip', text: 'Een echte bankmedewerker vindt het altijd goed dat u ophangt en zelf terugbelt.' },
+        { type: 'tip', text: 'Een echte bankmedewerker vindt het altijd goed dat u ophangt en zelf belt.' },
       ],
     },
     {
@@ -100,7 +131,7 @@ export const oplichting: Mission = {
       blocks: [
         { type: 'p', text: 'Oplichters zetten u onder druk, zodat u niet rustig nadenkt. Ze zeggen bijvoorbeeld:' },
         { type: 'list', items: ['“Het moet vandaag nog, anders is uw geld weg.”', '“Uw rekening wordt binnen het uur geblokkeerd.”', '“Mama, ik zit in de problemen, ik heb nu geld nodig.”', '“Zeg dit tegen niemand, ook niet tegen uw bank.”'] },
-        { type: 'p', text: 'Een echte bank, de politie of uw familie geeft u altijd de tijd om op te hangen en zelf terug te bellen.' },
+        { type: 'p', text: 'Een echte bank, de politie of uw familie geeft u altijd de tijd om op te hangen en zelf te bellen.' },
       ],
     },
     {
@@ -133,7 +164,7 @@ export const oplichting: Mission = {
       ],
     },
     {
-      title: 'Regel 5: stop, hang op, bel zelf terug',
+      title: 'Regel 5: stop, hang op, bel zelf',
       readOnly: true,
       blocks: [
         { type: 'p', text: 'Wanneer? Iemand belt, sms’t, mailt of stuurt een WhatsApp, en:' },
@@ -150,7 +181,7 @@ export const oplichting: Mission = {
             'de politie: 101.',
           ],
         },
-        { type: 'warn', text: 'Bel nooit terug naar het nummer waarmee u gebeld werd, en nooit naar een nummer uit het bericht zelf.' },
+        { type: 'warn', text: 'Bel nooit het nummer waarmee u gebeld werd, en nooit een nummer uit het bericht zelf.' },
       ],
     },
     {
@@ -184,22 +215,26 @@ export const oplichting: Mission = {
     {
       title: 'Spreek een familiecodewoord af',
       blocks: [
-        { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af. Belt of schrijft iemand ‘van de familie’ om geld? Vraag dan naar het codewoord.' },
-        { type: 'tip', text: 'Spreek het woord af in persoon of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden, bijvoorbeeld de naam van een oude knuffel.' },
+        { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af. Belt of schrijft iemand ‘van de familie’ om geld? Vraag dan naar het codewoord. Kent die persoon het niet? Hang op, en bel het nummer dat u al had.' },
+        { type: 'tip', text: 'Spreek het woord af als u elkaar ziet of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden, bijvoorbeeld de naam van een oude knuffel.' },
         { type: 'ok', text: 'u met minstens één familielid een codewoord hebt afgesproken. Wilt u dat later doen? Tik toch op ‘Gelukt’ en spreek het deze week af.' },
       ],
     },
   ],
   doneTitle: 'U kent de regels',
   doneText: [
-    'Haast, een vraag om een code, om geld of om een app: dan stopt u en belt u zelf terug.',
+    'Haast, een vraag om een code, om geld of om een app: dan hangt u op, en belt u zelf.',
     'Weet u niet zeker of een bericht of telefoontje echt is? Tik onderaan op ‘Is dit oplichting?’.',
   ],
   checkedOn: null,
 };
 
 /** An update restarts the phone, so the app is gone from the screen. */
-const TERUG_NA_UPDATE: Block = { type: 'p', text: 'Start uw gsm opnieuw op? Dan is De Huisbewaarder even weg. Open de app daarna weer: u gaat verder waar u was.' };
+const TERUG_NA_UPDATE: Block[] = [
+  { type: 'p', text: 'Tijdens een update kan het scherm een paar minuten zwart zijn. Dat is normaal: laat uw gsm gewoon liggen, aan de lader. U verliest niets: uw foto’s en berichten blijven staan.' },
+  { type: 'home-icon' },
+  { type: 'p', text: 'Na de herstart is De Huisbewaarder even weg. Open de app dan weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. U gaat verder waar u was.' },
+];
 
 export const updates: Mission = {
   id: 'updates',
@@ -212,36 +247,50 @@ export const updates: Mission = {
   ],
   changes: [
     'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
-    'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij soms uw code.',
+    'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij altijd uw code.',
   ],
   needs: ['Uw gsm', 'Een lader en wifi', 'De pincode van uw simkaart, of het plastic kaartje waar ze op staat', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
   steps: [
     {
       title: 'Kijk of er een update klaarstaat',
       blocks: [
-        { type: 'warn', text: 'Na een update start uw gsm opnieuw op. Soms vraagt hij dan de pincode van uw simkaart. Dat is een andere code dan die van uw gsm. Kent u die niet? Zoek eerst het plastic kaartje van uw simkaart: daar staat ze op. Raad niet: na drie foute pogingen is uw simkaart geblokkeerd.' },
-        { type: 'p', text: 'Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de pincode dan aan uw provider, en doe de update pas daarna.' },
-        { type: 'p', text: 'Open nu de app Instellingen (het tandwiel) en ga naar de updates.' },
+        { type: 'p', text: 'Na een update start uw gsm opnieuw op. Soms vraagt hij dan de pincode van uw simkaart. Dat is een andere code dan die van uw gsm. Kent u de pincode van uw simkaart?' },
+        {
+          type: 'list',
+          items: [
+            'Ja? Ga verder.',
+            'Nee? Zoek het plastic kaartje van uw simkaart. Daar staat ze op, behalve als er ooit een andere gekozen is.',
+            'Geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de pincode aan uw provider, bijvoorbeeld Proximus of Telenet. Doe de update pas daarna.',
+          ],
+        },
+        { type: 'warn', text: 'Raad nooit: na drie foute pogingen is uw simkaart geblokkeerd. Werkt de code op het kaartje niet? Probeer dan niet verder, en vraag hulp aan uw provider.' },
       ],
       ios: [
+        ...TERUG_NA_UPDATE,
         { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update'] },
         { type: 'p', text: 'Staat er ‘Werk nu bij’ of ‘Download en installeer’? Tik erop. Uw gsm vraagt dan uw code. Dat is in orde: het is uw eigen gsm die vraagt.' },
-        TERUG_NA_UPDATE,
         { type: 'ok', text: 'er staat ‘iOS is bijgewerkt’ of ‘Uw software is bijgewerkt’.' },
       ],
       android: [
+        ...TERUG_NA_UPDATE,
         {
           type: 'list',
           ordered: true,
           items: [
-            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: update.',
-            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’. Soms tikt u eerst op ‘Systeem en updates’. Ziet u ook ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.',
+            'Open Instellingen (het tandwiel). Tik bovenaan op het vergrootglas of het zoekvak, en typ: update.',
+            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’.',
             'Kijk of er een update klaarstaat. Soms tikt u daarvoor eerst op ‘Controleren op updates’ of ‘Downloaden en installeren’.',
-            'Is er een update? Tik op ‘Nu installeren’ of ‘Installeren’. Uw gsm haalt de update binnen en start daarna opnieuw op. Leg hem zolang aan de lader.',
+            'Is er een update? Tik op ‘Nu installeren’ of ‘Installeren’. Uw gsm haalt de update binnen en start daarna opnieuw op.',
           ],
         },
-        { type: 'p', text: 'Vindt u zo niets? Schuif dan door de lijst in Instellingen. De updates staan er zelf in, of onder ‘Systeem’.' },
-        TERUG_NA_UPDATE,
+        {
+          type: 'more',
+          label: 'Ik vind het niet',
+          blocks: [
+            { type: 'p', text: 'Vindt u de regel niet? Soms tikt u eerst op ‘Systeem en updates’. Of schuif door de lijst in Instellingen: de updates staan er zelf in, of onder ‘Systeem’.' },
+            { type: 'p', text: 'Ziet u alleen ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.' },
+          ],
+        },
         { type: 'ok', text: 'er staat dat uw software up-to-date is.' },
       ],
     },
@@ -254,7 +303,7 @@ export const updates: Mission = {
         { type: 'p', text: 'Ziet u nog andere schakelaars, of staan er andere woorden? Dat is zo op een oudere iPhone. Zet dan alle schakelaars op dit scherm aan.' },
         { type: 'ok', text: 'elke schakelaar op dit scherm groen is.' },
         { type: 'p', text: 'Wat gebeurt er voortaan? Is er een update, dan krijgt u eerst een melding. Uw iPhone installeert de update daarna ’s nachts, als hij aan de lader ligt en wifi heeft.' },
-        { type: 'tip', text: 'Tijdens een update kan het scherm een paar minuten zwart zijn. Dat is normaal: laat uw iPhone gewoon liggen. Daarna vraagt hij de code van uw iPhone, en soms ook de pincode van uw simkaart.' },
+        { type: 'tip', text: 'Na een update vraagt uw iPhone zijn eigen code, en soms ook de pincode van uw simkaart.' },
       ],
       android: [
         {
@@ -270,7 +319,7 @@ export const updates: Mission = {
         { type: 'p', text: 'Vindt u nergens het woord ‘automatisch’? Dan hoeft u niets aan te zetten. Volgens Google komen de meeste updates op een Android-gsm vanzelf.' },
         { type: 'ok', text: 'de schakelaar aanstaat. Heeft uw gsm geen schakelaar? Dan is deze stap ook klaar.' },
         { type: 'p', text: 'Wat gebeurt er voortaan? Soms installeert uw gsm een update vanzelf, ’s nachts. Soms krijgt u eerst een melding, met de vraag om de update te installeren of om opnieuw op te starten. Doe dat op een moment dat u uw gsm even niet nodig hebt, bijvoorbeeld voor u gaat slapen.' },
-        { type: 'tip', text: 'Leg uw gsm tijdens een update aan de lader. Het scherm kan een paar minuten zwart zijn. Dat is normaal: laat hem gewoon liggen. Daarna vraagt hij de code van uw gsm, en soms ook de pincode van uw simkaart.' },
+        { type: 'tip', text: 'Leg uw gsm tijdens een update aan de lader. Daarna vraagt hij de code van uw gsm, en soms ook de pincode van uw simkaart.' },
       ],
     },
     {
@@ -329,7 +378,7 @@ export const updates: Mission = {
   ],
   doneTitle: 'Uw gsm houdt zichzelf voortaan bij',
   doneText: [
-    'Krijgt u in Instellingen een melding over een update? Die mag u gerust installeren.',
+    'Krijgt u een melding over een update? Open dan zelf Instellingen, en kijk of ze klaarstaat. Zo ja, dan mag u ze gerust installeren.',
     'Echte updates komen nooit via een sms, een e-mail of een pop-up op een website. Zo’n bericht is altijd vals.',
   ],
   checkedOn: null,
@@ -390,8 +439,10 @@ export const schermslot: Mission = {
     },
     {
       title: 'Kies een goede code',
+      skips: [{ label: 'Ik heb al een goede code: naar stap 4', steps: 2 }],
       blocks: [
-        { type: 'p', text: 'Kies 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
+        { type: 'p', text: 'Hebt u al een code van 6 cijfers of meer, die niemand kan raden? Houd die. Schrijf ze in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’, en ga naar stap 4.' },
+        { type: 'p', text: 'Anders kiest u nu een nieuwe code: 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
         { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
         { type: 'tip', text: 'Schrijf de code in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’. Leg ze nooit op een briefje bij uw gsm.' },
@@ -426,8 +477,9 @@ export const schermslot: Mission = {
     },
     {
       title: 'Ontgrendelen met uw vingerafdruk of gezicht',
+      skips: [{}],
       blocks: [
-        { type: 'p', text: 'Niet verplicht, wel handig: dan hoeft u niet telkens uw code te typen, en ziet niemand ze over uw schouder.' },
+        { type: 'p', text: 'Niet verplicht, wel handig: dan hoeft u niet telkens uw code te typen, en ziet niemand ze over uw schouder. Wilt u het niet? Sla deze stap dan over.' },
         { type: 'p', text: 'Uw vingerafdruk of gezicht blijft op uw gsm zelf. Ze worden nergens naartoe gestuurd.' },
         { type: 'p', text: 'Uw code blijft de reservesleutel. Uw gsm vraagt ze altijd na het opnieuw opstarten, en als uw vinger of gezicht een paar keer niet herkend wordt. Onthoud ze dus goed.' },
       ],
@@ -449,7 +501,7 @@ export const schermslot: Mission = {
             'Leg uw vinger een paar keer op de sensor, zoals uw gsm toont.',
           ],
         },
-        { type: 'p', text: 'Vindt u niets? Kijk onder ‘Beveiliging en privacy’. Staat het daar ook niet, dan heeft uw gsm geen vingerafdruklezer. Sla deze stap dan over.' },
+        { type: 'p', text: 'Vindt u niets? Kijk onder ‘Beveiliging en privacy’. Staat het daar ook niet? Dan heeft uw gsm geen vingerafdruklezer, en slaat u deze stap over.' },
         { type: 'tip', text: 'Kies liever uw vingerafdruk dan uw gezicht. Op veel Android-gsm’s gebruikt gezichtsherkenning alleen de gewone camera en is ze minder veilig. Voeg uw twee duimen toe.' },
       ],
     },
@@ -473,7 +525,7 @@ export const schermslot: Mission = {
           ],
         },
         { type: 'p', text: 'Probeer het meteen. Leg uw gsm neer en wacht tot het scherm donker wordt. Tel dan nog tot tien, en druk kort op de knop aan de zijkant.' },
-        { type: 'ok', text: 'uw gsm dan uw code, vinger of gezicht vraagt.' },
+        { type: 'ok', text: 'uw gsm dan uw code, vinger of gezicht vraagt. Ziet u alleen de klok? Veeg dan omhoog.' },
         { type: 'p', text: 'Vraagt uw gsm niets? Dan wacht hij te lang voordat hij op slot gaat. Typ in het zoekvak van Instellingen: vergrendelen. Zoek een regel zoals ‘Automatisch vergrendelen’ of ‘Vergrendelen na time-out voor scherm’, en kies ‘Onmiddellijk’ of ‘5 seconden’.' },
       ],
     },
@@ -497,7 +549,7 @@ export const schermslot: Mission = {
       title: 'Een handige gewoonte',
       blocks: [
         { type: 'p', text: 'Legt u uw gsm neer? Druk één keer kort op de knop aan de zijkant. Uw gsm gaat dan meteen op slot.' },
-        { type: 'ok', text: 'uw gsm na een druk op de zijknop uw code, vinger of gezicht vraagt.' },
+        { type: 'ok', text: 'uw gsm na een tweede druk op die knop uw code, vinger of gezicht vraagt. Ziet u alleen de klok? Veeg dan omhoog.' },
       ],
     },
   ],

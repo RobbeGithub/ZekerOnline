@@ -8,7 +8,8 @@ import { analyse, findLinks, findNumbers, imitates, isFreemail, mainPart, offici
 import { OTHER_OFFICIAL, SENDERS, SENDER_BY_ID, SENDER_GROUPS } from '../src/content/senders';
 import { BANKS } from '../src/content/banks';
 import { MISSIONS } from '../src/content/missions';
-import type { Block } from '../src/content/types';
+import { flat } from '../src/content/types';
+import { PROVIDERS, providerTel } from '../src/content/providers';
 
 let fail = 0;
 let count = 0;
@@ -48,6 +49,17 @@ for (const g of SENDER_GROUPS) for (const id of g.senders) check(Boolean(SENDER_
 // Banks whose web address we haven't seen at the source yet (TESTING.md). The others are in the tap list, or at least recognised.
 const NO_ADDRESS = ['bankdekremer'];
 for (const b of BANKS) check(SENDERS.some((s) => s.bankId === b.id) || OTHER_OFFICIAL.some((o) => o.name === b.name) !== NO_ADDRESS.includes(b.id), `bank ${b.id} has a known address`);
+
+/* The mobile providers: numbers that can be dialled, and the same address as in the scam check. */
+for (const p of PROVIDERS) {
+  check(/^0[\d ]{8,13}$/.test(p.lost) && /^(0800\d{5}|\+32\d{8,9})$/.test(providerTel(p.lost)), `provider ${p.id}: number ${p.lost} -> ${providerTel(p.lost)}`);
+  check(!p.lost.startsWith('0800') || Boolean(p.abroad) || p.id === 'hey', `provider ${p.id}: an 0800 number needs one for abroad`);
+  check(!p.abroad || /^\+32 [\d ]+$/.test(p.abroad), `provider ${p.id}: number from abroad`);
+  const s = SENDER_BY_ID[p.id];
+  check(!s || s.sites.includes(p.site), `provider ${p.id}: same address as the sender`);
+  check(analyse(p.site).level !== 'bad', `provider ${p.id}: its own address isn't called a scam`);
+}
+check(PROVIDERS.map((p) => p.name.toLowerCase()).join() === PROVIDERS.map((p) => p.name.toLowerCase()).sort().join(), 'providers in alphabetical order');
 
 /* Ordinary addresses with a sender's name in them by accident, or as an ordinary word. Never "dit lijkt sterk op oplichting" (0.28.2). */
 const ORDINARY = `restaurant-michelangelo.be pizzeriamichelangelo.be fortissimo.be tennisvlaanderen.be uitinvlaanderen.be wonenvlaanderen.be tv-vlaanderen.be
@@ -208,7 +220,7 @@ for (const [text, level, kinds, sender] of CASES) {
 // The practice messages in the missions: what we teach as a scam must never look fine here.
 for (const m of MISSIONS)
   for (const st of m.steps)
-    for (const b of [...st.blocks, ...(st.ios ?? []), ...(st.android ?? []), ...Object.values(st.byChoice ?? {}).flat()] as Block[])
+    for (const b of flat([...st.blocks, ...(st.ios ?? []), ...(st.android ?? []), ...Object.values(st.byChoice ?? {}).flat()]))
       if (b.type === 'example') {
         const r = analyse(`${b.from}\n${b.message}`);
         const links = findLinks(b.message);

@@ -4,14 +4,15 @@
  *
  * Safety: someone could send a fake transfer link (for example with a false bank number on the card).
  * So a link only works for 30 minutes, the receiving device always shows what will change before anything
- * is saved, the bank's numbers always come from our own list (only the bank's id travels), and every
+ * is saved, the numbers of banks and providers always come from our own lists (only their id travels), and every
  * field is checked and limited.
  */
 import { MISSIONS_BY_ID } from './content/missions';
 import { MOVED } from './content/moved';
 import { TOPICS, TOPICS_BY_ID } from './content/topics';
 import { BANKS, OTHER_BANK } from './content/banks';
-import type { AppState, CardData } from './storage';
+import { OTHER_PROVIDER, PROVIDERS } from './content/providers';
+import type { AppState, CardData, Skipped } from './storage';
 import { CHECK_QUESTIONS } from './content/checkup';
 
 export const TRANSFER_MINUTES = 30;
@@ -22,6 +23,7 @@ export interface TransferData {
   done: Record<string, string>;
   notNeeded: Record<string, string>;
   progress: Record<string, number>;
+  skipped: Record<string, Skipped>;
   choices: Record<string, string>;
   card: CardData | null;
   /** the last yearly check-up, and the missions still on its list */
@@ -40,8 +42,10 @@ interface Packed {
   d?: Record<string, string>;
   n?: Record<string, string>;
   p?: Record<string, number>;
+  /** skipped steps: 1 when only those are left, then their places in the mission */
+  s?: Record<string, number[]>;
   c?: Record<string, string>;
-  k?: { b?: string; bn?: string; bp?: string; hn?: string; hp?: string };
+  k?: { b?: string; bn?: string; bp?: string; hn?: string; hp?: string; pi?: string; pn?: string; pp?: string };
   g?: [string, number];
   u?: { l: string; t?: string[] };
   o?: string;
@@ -81,12 +85,22 @@ export async function pack(s: AppState, go?: { id: string; step: number }, now =
   }
   if (card.helperName) k.hn = card.helperName;
   if (card.helperPhone) k.hp = card.helperPhone;
+  if (card.providerId) k.pi = card.providerId;
+  if (card.providerId === OTHER_PROVIDER) {
+    if (card.providerName) k.pn = card.providerName;
+    if (card.providerPhone) k.pp = card.providerPhone;
+  }
+  const skipped = Object.entries(s.skipped).flatMap(([id, x]): [string, number[]][] => {
+    const at = x.steps.map((t) => MISSIONS_BY_ID[id]?.steps.findIndex((st) => st.title === t) ?? -1).filter((i) => i >= 0);
+    return at.length ? [[id, [x.end ? 1 : 0, ...at]]] : [];
+  });
   const packed: Packed = {
     v: 1,
     t: Math.floor(now / 60000),
     d: nonEmpty(s.done),
     n: nonEmpty(s.notNeeded),
     p: nonEmpty(s.progress),
+    s: nonEmpty(Object.fromEntries(skipped)),
     c: nonEmpty(s.choices),
     k: nonEmpty(k),
     g: go ? [go.id, go.step] : undefined,
@@ -136,6 +150,14 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
       for (const [id, n] of Object.entries(p.p))
         if (MISSIONS_BY_ID[id] && Number.isInteger(n) && n >= 0 && n < MISSIONS_BY_ID[id].steps.length) progress[id] = n;
 
+    const skipped: Record<string, Skipped> = {};
+    if (p.s && typeof p.s === 'object')
+      for (const [id, list] of Object.entries(p.s)) {
+        const all = Object.prototype.hasOwnProperty.call(MISSIONS_BY_ID, id) ? MISSIONS_BY_ID[id].steps : [];
+        const steps = Array.isArray(list) ? list.slice(1).flatMap((i) => (Number.isInteger(i) && all[i] ? [all[i].title] : [])) : [];
+        if (steps.length) skipped[id] = { steps: [...new Set(steps)], end: list[0] === 1 };
+      }
+
     const choices: Record<string, string> = {};
     if (p.c && typeof p.c === 'object')
       for (const [id, c] of Object.entries(p.c)) {
@@ -149,14 +171,20 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
       const bankId = b === OTHER_BANK || BANKS.some((x) => x.id === b) ? b : '';
       const bankPhone = clean(p.k.bp, 25);
       const helperPhone = clean(p.k.hp, 25);
+      const pi = clean(p.k.pi, 30);
+      const providerId = pi === OTHER_PROVIDER || PROVIDERS.some((x) => x.id === pi) ? pi : '';
+      const providerPhone = clean(p.k.pp, 25);
       card = {
         bankId,
         bankName: bankId === OTHER_BANK ? clean(p.k.bn, 60) : '',
         bankPhone: bankId === OTHER_BANK && PHONE.test(bankPhone) ? bankPhone : '',
         helperName: clean(p.k.hn, 60),
         helperPhone: PHONE.test(helperPhone) ? helperPhone : '',
+        providerId,
+        providerName: providerId === OTHER_PROVIDER ? clean(p.k.pn, 60) : '',
+        providerPhone: providerId === OTHER_PROVIDER && PHONE.test(providerPhone) ? providerPhone : '',
       };
-      if (!card.bankId && !card.helperName && !card.helperPhone) card = null;
+      if (!card.bankId && !card.helperName && !card.helperPhone && !card.providerId) card = null;
     }
 
     let go: TransferData['go'];
@@ -174,7 +202,7 @@ export async function unpack(payload: string, now = Date.now()): Promise<UnpackR
     const sent = [...(Array.isArray(p.l) ? p.l : []), ...fromMissions];
     const learned = TOPICS.map((x) => x.id).filter((id) => sent.includes(id));
 
-    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', learned, go } };
+    return { ok: true, data: { t: p.t, done: dates(p.d), notNeeded: dates(p.n), progress, skipped, choices, card, checkup, practice: typeof p.o === 'string' && DATE.test(p.o) ? p.o : '', learned, go } };
   } catch {
     return { ok: false, reason: 'broken' };
   }
@@ -193,6 +221,8 @@ export function merge(s: AppState, d: TransferData): AppState {
     if (done[id]) continue;
     progress[id] = Math.max(s.progress[id] ?? 0, d.progress[id] ?? 0);
   }
+  const skipped: Record<string, Skipped> = {};
+  for (const [id, x] of [...Object.entries(d.skipped), ...Object.entries(s.skipped)]) if (!done[id] && !notNeeded[id]) skipped[id] = x;
   if (d.go) {
     progress[d.go.id] = d.go.step;
     delete done[d.go.id];
@@ -202,6 +232,7 @@ export function merge(s: AppState, d: TransferData): AppState {
     done,
     notNeeded,
     progress,
+    skipped,
     choices: { ...s.choices, ...d.choices },
     card: d.card ?? s.card,
     // The most recent check-up wins.

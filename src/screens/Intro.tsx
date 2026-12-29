@@ -139,7 +139,7 @@ function SmallSteps() {
         ))}
       </div>
       <p class="body">In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten.</p>
-      <p class="body">Op het startscherm staat altijd één volgende stap. We beginnen met een noodkaart. Dan hebt u hulp bij de hand als er iets misgaat.</p>
+      <p class="body">Op het eerste scherm van de app staat altijd uw volgende opdracht. We beginnen met een noodkaart. Dan hebt u hulp bij de hand als er iets misgaat.</p>
       <p class="body">Stoppen mag altijd. De Huisbewaarder onthoudt waar u was.</p>
     </>
   );
@@ -154,8 +154,8 @@ const BUTTONS: { icon: IconName; tone: string; name: string; when: string }[] = 
 function Help() {
   return (
     <>
-      <Title>Hulp staat altijd onderaan</Title>
-      <p class="body">Deze drie knoppen vindt u onderaan uw scherm:</p>
+      <Title>Hulp staat onderaan</Title>
+      <p class="body">Deze drie knoppen vindt u onderaan bijna elk scherm:</p>
       <ul class="intro-list">
         {BUTTONS.map((b, i) => (
           <li key={b.name} class={`appear later-${i + 1}`} data-read data-say={`${b.name} ${b.when}`}>

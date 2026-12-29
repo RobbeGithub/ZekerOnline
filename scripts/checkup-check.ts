@@ -16,7 +16,7 @@ const check = (name: string, ok: boolean, extra: unknown = '') => {
 };
 const base: AppState = {
   v: 1, platform: 'android', done: {}, progress: {}, choices: {}, notNeeded: {}, seenIntro: true, readRate: 'normal', textSize: 'normal',
-  card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null },
+  card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '', providerId: '', providerName: '', providerPhone: '' }, skipped: {}, checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null },
 };
 
 for (const q of CHECK_QUESTIONS) {

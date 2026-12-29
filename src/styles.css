@@ -224,6 +224,8 @@ a.room:hover { border-color: var(--ink-2); }
 .number-label { font-size: calc(17px * var(--ts)); font-weight: 700; }
 .number-value { font-size: calc(19px * var(--ts)); font-weight: 700; color: var(--blue); white-space: nowrap; }
 .number-value.small { font-size: calc(15px * var(--ts)); white-space: normal; text-align: right; word-break: break-all; }
+/* Inside a numbered action, where every li is a row. */
+.actions-list .provider-numbers li { flex-direction: column; align-items: stretch; gap: 2px; }
 .number-note { font-size: calc(15px * var(--ts)); color: var(--muted); padding: 0 4px; }
 .form { display: flex; flex-direction: column; gap: 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; }
@@ -265,6 +267,7 @@ a.room:hover { border-color: var(--ink-2); }
 .noodkaart dt { font-size: calc(15px * var(--ts)); color: var(--muted); }
 .noodkaart dd { margin: 0; font-size: calc(21px * var(--ts)); font-weight: 700; }
 .noodkaart dd.small-dd { font-size: calc(17px * var(--ts)); overflow-wrap: anywhere; }
+.noodkaart dd.write-line { font-size: calc(17px * var(--ts)); font-weight: 400; color: var(--muted); }
 .noodkaart .rules { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: calc(17px * var(--ts)); font-weight: 700; }
 
 @media print {
@@ -272,6 +275,7 @@ a.room:hover { border-color: var(--ink-2); }
   .no-print, .bottom-nav { display: none !important; }
   .screen { padding: 0; min-height: 0; }
   .noodkaart { max-width: 12cm; break-inside: avoid; }
+  .noodkaart dd.write-line { min-height: 1.8em; border-bottom: 1.5px solid #111; }
 }
 
 /* Rooms and missions (0.2) */
@@ -301,6 +305,11 @@ html { overflow-wrap: break-word; }
 .select { width: 100%; min-height: 56px; font: inherit; font-size: calc(18px * var(--ts)); padding: 10px 12px; border-radius: 12px;
   border: 2px solid var(--blue); background: var(--card); color: var(--ink); }
 .contacts-box { display: flex; flex-direction: column; gap: 10px; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.contact-list label { display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 6px 0; font-size: calc(18px * var(--ts)); line-height: 1.35; }
+.contact-list input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--blue); }
+.contact-list label > span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.btn:disabled { opacity: 0.5; }
 .intro-section { display: flex; flex-direction: column; gap: 10px; }
 /* Large text / narrow phones: numbers move to their own line, rooms go to two columns when three don't fit */
 .number { flex-wrap: wrap; }
@@ -472,7 +481,7 @@ html { overflow-wrap: break-word; }
 .btn svg { flex: none; }
 /* Very narrow, or very large text: the step number goes above the text instead of beside it */
 @media (max-width: 300px) { .actions-list li { flex-direction: column; gap: 8px; } .actions-list .action-body { width: 100%; } .actions-list .btn { padding: 10px; font-size: calc(18px * var(--ts)); } }
-.btn .nowrap, .noodkaart .nowrap { white-space: nowrap; }
+.btn .nowrap, .noodkaart .nowrap, .note .nowrap { white-space: nowrap; }
 
 /* 0.13: text size */
 html[data-text='large'] { --ts: 1.2; --th: 1.1; }
@@ -557,10 +566,10 @@ button.is-other { color: var(--muted); }
 .topic-row.learned svg { color: var(--green); }
 
 /* 0.16: drawn menus (trial) */
-.menu-path { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.menu-toggle { min-height: 48px; font-size: calc(17px * var(--ts)); }
-.menu-drawing { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.menu-drawing[hidden] { display: none; }
+.menu-path, .more { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.menu-toggle, .more-toggle { min-height: 48px; font-size: calc(17px * var(--ts)); }
+.menu-drawing, .more-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.menu-drawing[hidden], .more-body[hidden] { display: none; }
 .menu-legend { margin: 0; font-size: calc(16px * var(--ts)); line-height: 1.45; color: var(--ink-2); }
 .menu-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .menu-steps li { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }

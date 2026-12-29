@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { MISSIONS, MISSIONS_BY_ID } from '../content/missions';
 import { TOPICS } from '../content/topics';
 import { bankById, OTHER_BANK } from '../content/banks';
+import { OTHER_PROVIDER, providerById } from '../content/providers';
 import { merge, unpack, type TransferData, type UnpackResult } from '../transfer';
 import { update, useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
@@ -72,8 +73,8 @@ export function Receive({ payload }: { payload?: string }) {
           <h1 class="h1">Deze code werkt niet {result.reason === 'expired' ? 'meer' : ''}</h1>
           <p class="body">
             {result.reason === 'expired'
-              ? 'Een code werkt maar een half uur. Maak op uw andere toestel een nieuwe code: tik op het startscherm op ‘Menu’ en ga naar ‘Naar een ander toestel’.'
-              : 'De code is niet volledig of niet van De Huisbewaarder. Maak op uw andere toestel een nieuwe code: tik op het startscherm op ‘Menu’ en ga naar ‘Naar een ander toestel’.'}
+              ? 'Een code werkt maar een half uur. Maak op uw andere toestel een nieuwe code: tik op het eerste scherm van de app op ‘Menu’ en ga naar ‘Naar een ander toestel’.'
+              : 'De code is niet volledig of niet van De Huisbewaarder. Maak op uw andere toestel een nieuwe code: tik op het eerste scherm van de app op ‘Menu’ en ga naar ‘Naar een ander toestel’.'}
           </p>
         </main>
         <BottomNav />
@@ -84,8 +85,9 @@ export function Receive({ payload }: { payload?: string }) {
   const d = result.data;
   const doneCount = MISSIONS.filter((m) => d.done[m.id] || d.notNeeded[m.id]).length;
   const bank = d.card?.bankId && d.card.bankId !== OTHER_BANK ? bankById(d.card.bankId) : undefined;
+  const provider = d.card ? providerById(d.card.providerId) : undefined;
   const replacesCard =
-    d.card && (s.card.bankId || s.card.helperName || s.card.helperPhone) && JSON.stringify(s.card) !== JSON.stringify({ ...s.card, ...d.card });
+    d.card && (s.card.bankId || s.card.helperName || s.card.helperPhone || s.card.providerId) && JSON.stringify(s.card) !== JSON.stringify({ ...s.card, ...d.card });
   const go = d.go && MISSIONS_BY_ID[d.go.id];
 
   const accept = () => {
@@ -125,6 +127,13 @@ export function Receive({ payload }: { payload?: string }) {
                   <li>
                     Uw bank: {d.card.bankName || '(geen naam)'}
                     {d.card.bankPhone && <>. Nummer <strong>{d.card.bankPhone}</strong>: kijk na of dit het echte nummer van uw bank is.</>}
+                  </li>
+                )}
+                {provider && <li>Uw provider: {provider.name}. Simkaart blokkeren: {provider.lost}.</li>}
+                {d.card.providerId === OTHER_PROVIDER && (
+                  <li>
+                    Uw provider: {d.card.providerName || '(geen naam)'}
+                    {d.card.providerPhone && <>. Nummer <strong>{d.card.providerPhone}</strong>: kijk na of dit het echte nummer van uw provider is.</>}
                   </li>
                 )}
                 {(d.card.helperName || d.card.helperPhone) && (

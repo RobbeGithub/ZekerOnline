@@ -8,13 +8,17 @@
  * either phone, so a false link can't do harm.
  */
 import { MISSIONS, MISSIONS_BY_ID, nextMission } from './content/missions';
-import type { Mission, Platform, Step } from './content/types';
+import type { Block, Mission, Platform, Step } from './content/types';
 import { toTel } from './content/banks';
 import { isSettled, type AppState } from './storage';
 
 /** The steps that apply to this person's choice. */
 export function stepsFor(mission: Mission, choice: string | undefined): Step[] {
-  return mission.steps.filter((st) => (!st.only || (choice !== undefined && st.only.includes(choice))) && !(choice !== undefined && st.notFor?.includes(choice)));
+  const not = (x: { notFor?: string[] }) => choice !== undefined && Boolean(x.notFor?.includes(choice));
+  const without = (blocks: Block[]) => (blocks.some(not) ? blocks.filter((b) => !not(b)) : blocks);
+  return mission.steps
+    .filter((st) => (!st.only || (choice !== undefined && st.only.includes(choice))) && !not(st))
+    .map((st) => ({ ...st, blocks: without(st.blocks), ios: st.ios && without(st.ios), android: st.android && without(st.android) }));
 }
 
 /**

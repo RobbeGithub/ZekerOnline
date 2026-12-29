@@ -498,5 +498,10 @@ export const OTHER_OFFICIAL: { name: string; sites: string[] }[] = [
   { name: 'de federale overheid', sites: ['belgium.be', 'fgov.be', 'fed.be'] },
 ];
 
+/** The address of a bank's website, as people type it. */
+export function bankSite(name: string, id: string): string | undefined {
+  return SENDERS.find((s) => s.bankId === id)?.sites[0] ?? OTHER_OFFICIAL.find((o) => o.name === name)?.sites[0];
+}
+
 /** The FOD Financiën says that mail from this address is always false (fin.belgium.be). */
 export const KNOWN_FALSE: Record<string, string> = { 'minfin.fgov.be': 'belastingen' };

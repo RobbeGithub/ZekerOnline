@@ -5,6 +5,8 @@
 export interface Contact {
   name: string;
   tel: string;
+  /** The number as people write it, for the screen. */
+  shown: string;
   note?: string;
 }
 

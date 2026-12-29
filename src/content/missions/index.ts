@@ -1,5 +1,6 @@
 import type { Mission } from '../types';
 import { isSettled, type AppState } from '../../storage';
+import { isAlmost } from '../../skipped';
 import { VOORDEUR } from './voordeur';
 import { RAMEN } from './ramen';
 import { KLUIS } from './kluis';
@@ -71,7 +72,13 @@ export function firstRunDone(s: AppState): boolean {
   return FIRST_RUN.every((id) => isSettled(s, id));
 }
 
-/** The one "next step" shown on the home screen. */
+/**
+ * The one next mission shown on the home screen. A mission with only a skipped step left waits until the others are done:
+ * those of the first twelve at the end of the twelve, the rest at the very end.
+ */
 export function nextMission(s: AppState): Mission | undefined {
-  return ORDER.map((id) => MISSIONS_BY_ID[id]).find((m) => m && !isSettled(s, m.id));
+  const open = ORDER.map((id) => MISSIONS_BY_ID[id]).filter((m) => m && !isSettled(s, m.id));
+  const first = open.filter((m) => FIRST_RUN.includes(m.id));
+  const group = first.length ? first : open;
+  return group.find((m) => !isAlmost(s, m)) ?? group[0];
 }

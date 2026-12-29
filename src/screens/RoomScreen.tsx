@@ -5,6 +5,7 @@ import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
 import { shortDate } from '../format';
+import { almostLabel } from '../skipped';
 
 export function RoomScreen({ id }: { id: string }) {
   const s = useAppState();
@@ -41,7 +42,7 @@ export function RoomScreen({ id }: { id: string }) {
               : notNeeded
                 ? 'Niet nodig voor u'
                 : busy
-                  ? 'Bezig'
+                  ? almostLabel(s, m) || 'Bezig'
                   : `Ongeveer ${m.minutes} minuten`;
             const chip = done || notNeeded ? 'done' : busy ? 'busy' : 'todo';
             return (

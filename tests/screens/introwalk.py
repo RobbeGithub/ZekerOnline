@@ -11,7 +11,7 @@ widths=[int(a) for a in sys.argv[1:] if a.isdigit()] or [390,320,260]
 shots='--shots' in sys.argv; problems=0; errors=[]
 def bad(*a):
     global problems; problems+=1; print('PROBLEM',*a)
-TITLES=['Welkom bij De Huisbewaarder','Uw digitale huis','In kleine stappen','Hulp staat altijd onderaan','Dit doen we nooit','Welke gsm hebt u?']
+TITLES=['Welkom bij De Huisbewaarder','Uw digitale huis','In kleine stappen','Hulp staat onderaan','Dit doen we nooit','Welke gsm hebt u?']
 ROOMS=['voordeur','ramen','kluis','brievenbus','woonkamer','bureau','gemeentehuis','zolder','noodkit']
 saved="JSON.parse(localStorage.getItem('zekeronline:v1')||'{}')"
 # Every button on the screen: seen through nothing, and its edge or fill stands out from what is behind it (3:1 or more).

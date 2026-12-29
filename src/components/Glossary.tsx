@@ -14,6 +14,33 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
   const [openId, setOpenId] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const entry = openId ? GLOSSARY_BY_ID[openId] : undefined;
+  /**
+   * The sheet is an entry in the browser's history too, so that the phone's back button closes it instead of leaving the page.
+   * It keeps the state of the page below, because a mission reads its step from it (MissionScreen.tsx).
+   */
+  const inHistory = useRef(false);
+  const openTerm = (id: string) => {
+    try {
+      history.pushState({ ...(history.state as object | null), sheet: true }, '');
+      inHistory.current = true;
+    } catch {
+      // Not allowed here (some previews). The buttons still work.
+    }
+    setOpenId(id);
+  };
+  const close = () => {
+    setOpenId(null);
+    if (!inHistory.current) return;
+    inHistory.current = false;
+    history.back();
+  };
+  /** A link in the sheet takes its place in the history: going back from there shows the page, not the sheet. */
+  const follow = (e: MouseEvent) => {
+    if (!inHistory.current) return;
+    e.preventDefault();
+    inHistory.current = false;
+    location.replace((e.currentTarget as HTMLAnchorElement).href);
+  };
 
   useEffect(() => {
     const d = dialog.current;
@@ -26,9 +53,16 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
   }, [entry]);
 
   useEffect(() => {
-    const close = () => setOpenId(null);
-    window.addEventListener('hashchange', close);
-    return () => window.removeEventListener('hashchange', close);
+    const gone = () => {
+      inHistory.current = false;
+      setOpenId(null);
+    };
+    window.addEventListener('hashchange', gone);
+    window.addEventListener('popstate', gone);
+    return () => {
+      window.removeEventListener('hashchange', gone);
+      window.removeEventListener('popstate', gone);
+    };
   }, []);
 
   const mission = entry?.mission ? MISSIONS_BY_ID[entry.mission] : undefined;
@@ -37,15 +71,15 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
   const onThisMission = mission && (location.hash.startsWith(`#/missie/${mission.id}`) || location.hash.startsWith('#/helpen/'));
 
   return (
-    <OpenTerm.Provider value={setOpenId}>
+    <OpenTerm.Provider value={openTerm}>
       {children}
       <dialog
         ref={dialog}
         class="term-sheet"
         aria-labelledby="term-title"
-        onClose={() => setOpenId(null)}
+        onClose={close}
         onClick={(e) => {
-          if (e.target === dialog.current) setOpenId(null);
+          if (e.target === dialog.current) close();
         }}
       >
         {entry && (
@@ -56,19 +90,19 @@ export function GlossaryProvider({ children }: { children: ComponentChildren }) 
             </h2>
             <p class="body">{entry.text}</p>
             {mission && !onThisMission && (
-              <a class="btn secondary" href={`#/missie/${mission.id}`}>
+              <a class="btn secondary" href={`#/missie/${mission.id}`} onClick={follow}>
                 Meer in de opdracht ‘{mission.title}’
               </a>
             )}
             {topic && !onThisTopic && (
-              <a class="btn secondary" href={`#/oefenen/leren/${topic.id}`}>
+              <a class="btn secondary" href={`#/oefenen/leren/${topic.id}`} onClick={follow}>
                 Meer in de oefenhoek: ‘{topic.title}’
               </a>
             )}
-            <a class="feedback-toggle" href={`#/woorden/${entry.id}`}>
+            <a class="feedback-toggle" href={`#/woorden/${entry.id}`} onClick={follow}>
               Alle moeilijke woorden
             </a>
-            <button type="button" class="btn primary" onClick={() => setOpenId(null)}>
+            <button type="button" class="btn primary" onClick={close}>
               <Icon name="check" size={22} strokeWidth={2.4} />
               Begrepen
             </button>

@@ -10,6 +10,7 @@ import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
 import { choiceFor, stepsFor } from '../helper';
+import { almostLabel } from '../skipped';
 import { PrintHelp } from './PrintMission';
 
 /** All rooms and missions on one sheet: what is done, what is busy, what is still to do. */
@@ -59,7 +60,7 @@ export function Overview() {
           )}
           {next && (
             <div class="paper-meta">
-              Volgende stap: <strong>{next.title}</strong>
+              Volgende opdracht: <strong>{next.title}</strong>
             </div>
           )}
         </header>
@@ -86,7 +87,7 @@ export function Overview() {
                       : notNeeded
                         ? 'niet nodig'
                         : at !== undefined
-                          ? `bezig met stap ${Math.min(at + 1, total)} van ${total}`
+                          ? almostLabel(s, m).toLowerCase() || `bezig met stap ${Math.min(at + 1, total)} van ${total}`
                           : '';
                     return (
                       <li key={m.id} class={settled ? 'is-done' : undefined}>

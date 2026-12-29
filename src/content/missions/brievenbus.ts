@@ -41,7 +41,7 @@ export const whatsapp: Mission = {
       title: 'Zet onbekende bellers op stil',
       blocks: [
         { type: 'p', text: 'Oplichters bellen vaak via WhatsApp met een buitenlands nummer. Met deze instelling gaat zo’n oproep niet meer over.' },
-        { type: 'p', text: 'Let op: belt een nieuwe dokter, een loodgieter of een bezorger u via WhatsApp, en staat die niet in uw contacten? Dan gaat uw gsm ook niet over. U ziet de oproep wel in uw lijst en kunt terugbellen. Bewaar nummers die u vertrouwt in uw contacten.' },
+        { type: 'p', text: 'Let op: belt een nieuwe dokter, een loodgieter of een koerier u via WhatsApp, en staat die niet in uw contacten? Dan gaat uw gsm ook niet over. U ziet de oproep wel in uw lijst. Kent u het nummer niet? Bel het dan niet. Verwacht u iemand? Bel dan het nummer dat u van hen kreeg. Bewaar nummers die u vertrouwt in uw contacten.' },
         { type: 'p', text: 'Ga terug naar de instellingen van WhatsApp. Vindt u de regel hieronder niet? Tik daar op het vergrootglas, en typ ‘bellers’.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen van WhatsApp', 'Privacy', 'Gesprekken', 'Houd onbekende bellers stil: aan'] }],
@@ -172,7 +172,7 @@ export const smsOproepen: Mission = {
   doneTitle: 'Oplichters bereiken u nu minder makkelijk',
   doneText: [
     'Een sms met een link over een pakje, een boete of een premie? Tik er niet op. Kijk zelf in de app of op de website van de afzender.',
-    'Vraagt een beller geld, een code of een app, of heeft hij haast? Hang op en bel zelf terug, naar het nummer van wie hij zegt te zijn, dat u zelf opzoekt.',
+    'Vraagt een beller geld, een code of een app, of heeft hij haast? Hang op. Zoek zelf het nummer op van wie hij zegt te zijn, en bel dat.',
   ],
   checkedOn: null,
 };

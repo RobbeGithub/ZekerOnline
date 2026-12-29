@@ -32,7 +32,12 @@ export interface Room {
  * A piece of content inside a mission step. Keep text short: one idea per block.
  * "{bank}" in a `p` or an `example` becomes the name of the person's own bank, "{bankcontact}" its name in the contacts (see mybank.ts).
  */
-export type Block =
+export type Block = BlockContent & {
+  /** Leave this block out for these answers to the mission's question (see Mission.choose). */
+  notFor?: string[];
+};
+
+type BlockContent =
   | { type: 'p'; text: string }
   /** A settings path, shown as "Instellingen › Algemeen › Software-update". */
   | {
@@ -67,13 +72,38 @@ export type Block =
   | { type: 'bank-call' }
   /** On-device check of the system version (iOS / Android). Never says "safe". */
   | { type: 'system-check' }
+  /** The person's mobile provider, with the number to have the simkaart blocked (see providers.ts). */
+  | { type: 'provider-form' }
+  /** Before a restart: an icon on the home screen, for who doesn't have one yet. Shows nothing to the others, and nothing on an iPhone (see install.ts). */
+  | { type: 'home-icon' }
+  /** Behind a button, so that the step stays short: what to do when the normal way doesn't work. On paper and for a helper it's just shown. */
+  | { type: 'more'; label: string; blocks: Block[] }
   /** What success looks like: shown as a green 'Gelukt als: …' note. */
   | { type: 'ok'; text: string };
+
+/** A block, with the ones behind a button in their place. For everything that reads texts: paper, the checks. */
+export function flat(blocks: Block[]): Block[] {
+  return blocks.flatMap((b) => (b.type === 'more' ? flat(b.blocks) : [b]));
+}
+
+/** An extra button under "Gelukt", for a step whose text says that some people may skip it. */
+export interface Skip {
+  /** Default: "Stap overslaan". */
+  label?: string;
+  /** How many steps it skips, this one included. Default 1. */
+  steps?: number;
+  /** The person still has to do it one day: the last page asks for it, and the mission stays open. Without it, the step just isn't meant for them. */
+  later?: true;
+  /** Only on this kind of phone, or for these answers. */
+  on?: 'ios' | 'android';
+  only?: string[];
+}
 
 export interface Step {
   title: string;
   /** Nothing to do here, only to read: the button says "Verder" instead of "Gelukt, volgende". */
   readOnly?: true;
+  skips?: Skip[];
   /** Shown on every platform. */
   blocks: Block[];
   /** Shown after `blocks`, only on that platform. On a computer, both are shown with a heading. */

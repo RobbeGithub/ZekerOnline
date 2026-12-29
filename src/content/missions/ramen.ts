@@ -81,7 +81,7 @@ export const toestelKwijt: Mission = {
           items: [
             'Laat hem rinkelen, of kijk waar hij is.',
             'Zet hem op slot als ‘verloren’, met een bericht en een ander telefoonnummer.',
-            'Gestolen? Bel uw provider om de simkaart te blokkeren. Blokkeer ook itsme, en zet MyGov.be uit als u dat gebruikt (opdracht ‘Uw digitale sleutel: itsme of MyGov.be’). Doe aangifte bij de politie, met het IMEI-nummer.',
+            'Gestolen? Bel uw provider, en laat de simkaart blokkeren. Het nummer staat op uw noodkaart. Blokkeer ook itsme, en zet MyGov.be uit als u dat gebruikt (opdracht ‘Uw digitale sleutel: itsme of MyGov.be’). Doe aangifte bij de politie, met het IMEI-nummer.',
             'Was hij niet vergrendeld, of kent de dief uw code? Bel dan ook uw bank, of Fraudstop: 078 170 170.',
             'Wis hem op afstand pas als u hem echt niet terugkrijgt. Daarna kunt u hem niet meer zoeken.',
           ],
@@ -178,6 +178,7 @@ export const appsOpruimen: Mission = {
     },
     {
       title: 'Wat mag een app overnemen?',
+      skips: [{ on: 'ios' }],
       blocks: [],
       ios: [{ type: 'p', text: 'Op een iPhone kan een gewone app uw scherm niet overnemen. U mag deze stap overslaan.' }],
       android: [
@@ -287,7 +288,7 @@ export const computer: Mission = {
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Privacy en beveiliging', 'Schuif naar FileVault'] },
-          { type: 'p', text: 'Zet FileVault aan, als het nog uitstaat. Vraagt uw Mac hoe u uw schijf wilt ontgrendelen? Kies dan ‘Mijn schijf mag worden ontgrendeld door mijn iCloud-account’. Toont uw Mac een herstelsleutel? Schrijf die in uw wachtwoordboekje.' },
+          { type: 'p', text: 'Zet FileVault aan, als het nog uitstaat. Vraagt uw Mac hoe u uw schijf wilt ontgrendelen? Kies dan ‘Mijn schijf mag worden ontgrendeld door mijn iCloud-account’. Toont uw Mac een herstelsleutel? Schrijf die op een blad, en steek dat in uw envelop met reservesleutels.' },
           { type: 'path', items: ['Systeeminstellingen', 'Toegangsscherm', 'Vraag om wachtwoord na activering sluimerstand of uitschakelen scherm: Onmiddellijk'] },
         ],
       },
@@ -461,6 +462,7 @@ export const browser: Mission = {
     },
     {
       title: 'Verwijder onbekende extensies',
+      skips: [{}],
       blocks: [
         { type: 'p', text: 'Extensies zijn kleine extra programma’s in uw browser. Sommige kunnen meelezen met alles wat u op een website typt. Houd daarom alleen wat u kent en gebruikt.' },
         { type: 'p', text: 'U vindt ze vooral op een computer. Gebruikt u uw browser alleen op een Android-gsm? Sla deze stap dan over.' },

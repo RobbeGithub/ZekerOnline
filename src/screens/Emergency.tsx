@@ -1,22 +1,19 @@
-import { useState } from 'preact/hooks';
 import { SITUATIONS } from '../content/emergency';
 import { NUMBERS } from '../content/numbers';
 import { BackLink, BottomNav } from '../components/BottomNav';
+import { ProviderNumbers } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
 
-export function Emergency({ initial }: { initial?: string } = {}) {
-  const [chosen, setChosen] = useState<string | null>(initial ?? null);
-  const situation = SITUATIONS.find((s) => s.id === chosen);
+/** #/hulp is the list, #/hulp/<id> what to do. Two addresses, so that the phone's back button goes back to the list. */
+export function Emergency({ id }: { id?: string }) {
+  const situation = SITUATIONS.find((s) => s.id === id);
 
   return (
     <>
       <main class="screen with-nav">
         {situation ? (
-          <button type="button" class="back" onClick={() => setChosen(null)}>
-            <Icon name="arrowLeft" size={22} strokeWidth={2.2} />
-            Andere situatie
-          </button>
+          <BackLink href="#/hulp" label="Andere situatie" />
         ) : (
           <BackLink href="#/" label="Uw huis" />
         )}
@@ -35,10 +32,10 @@ export function Emergency({ initial }: { initial?: string } = {}) {
             <p class="body">Blijf rustig. Kies wat het best past.</p>
             <div class="choice-list">
               {SITUATIONS.map((s) => (
-                <button type="button" key={s.id} class="choice" onClick={() => { setChosen(s.id); window.scrollTo(0, 0); }}>
+                <a key={s.id} class="choice" href={`#/hulp/${s.id}`}>
                   <span>{s.label}</span>
                   <Icon name="arrowRight" size={22} />
-                </button>
+                </a>
               ))}
             </div>
           </>
@@ -66,6 +63,7 @@ export function Emergency({ initial }: { initial?: string } = {}) {
                         Doorsturen
                       </a>
                     )}
+                    {a.providers && <ProviderNumbers />}
                     {a.links?.map((l) => (
                       <a key={l.href} class="btn secondary" href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                         {l.href.startsWith('tel:') && <Icon name="phone" size={22} />}

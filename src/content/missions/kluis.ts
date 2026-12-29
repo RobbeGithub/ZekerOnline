@@ -20,7 +20,7 @@ export const bankMeldingen: Mission = {
       blocks: [
         { type: 'p', text: 'Oplichters maken namaak-apps met hetzelfde logo als uw bank. Daarom installeert u de app alleen via de knop hieronder, of zelf uit de App Store of de Play Store.' },
         { type: 'bank-app' },
-        { type: 'p', text: 'Hebt u de app al? Kijk dan gewoon of het de juiste is: dezelfde naam en dezelfde maker. Installeren hoeft niet opnieuw.' },
+        { type: 'p', text: 'Hebt u de app al? Tik dan toch op de knop. Staat er in de winkel ‘Open’, ‘Openen’ of ‘Updaten’? Dan hebt u de echte app al. Installeren hoeft niet opnieuw.' },
         { type: 'p', text: 'Nieuw? Installeer de app en open ze. Uw bank legt zelf uit hoe u ze activeert, meestal met itsme of met uw bankkaart en kaartlezer.' },
         { type: 'warn', text: 'Installeer nooit een bankapp via een link in een sms, mail of WhatsApp. Ook niet als het bericht van uw bank lijkt te komen.' },
       ],
@@ -64,7 +64,7 @@ export const bankMeldingen: Mission = {
       blocks: [
         { type: 'p', text: 'Probeer het eens: betaal iets kleins met uw kaart, bijvoorbeeld in de winkel. Krijgt u binnen een minuut een melding? Dan werkt het.' },
         { type: 'p', text: 'Ziet u ooit een betaling die u niet deed:' },
-        { type: 'list', items: ['Blokkeer uw kaart in de app, als dat kan.', 'Bel Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Doe daarna aangifte bij de politie.'] },
+        { type: 'list', items: ['Bel meteen Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Blokkeer ook uw kaart in de app, als dat kan.', 'Doe daarna aangifte bij de politie.'] },
         { type: 'ok', text: 'u een melding kreeg bij uw laatste betaling. Wilt u dat later proberen? Tik toch op ‘Gelukt’, en let op bij uw volgende betaling.' },
       ],
     },
@@ -178,7 +178,8 @@ export const bankLimieten: Mission = {
       blocks: [
         { type: 'p', text: 'U blokkeert nu niets. U zoekt alleen op waar het kan, zodat u het in een noodgeval meteen vindt.' },
         { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op uw kaart (of op ‘Kaarten’)', 'Zoek ‘Blokkeren’, ‘Kaart tijdelijk blokkeren’ of ‘Card Stop’'] },
-        { type: 'tip', text: 'Kunt u uw kaart ‘tijdelijk blokkeren’? Dan mag u dat eens proberen, en ze meteen weer aanzetten. Zo weet u hoe het werkt. Definitief blokkeren, vervangen of ‘Card Stop’ probeert u niet: dan hebt u een nieuwe kaart nodig.' },
+        { type: 'warn', text: 'Probeer de knop nu niet uit. Na ‘definitief blokkeren’, ‘vervangen’ of ‘Card Stop’ hebt u een nieuwe kaart nodig.' },
+        { type: 'ok', text: 'u weet waar de knop staat.' },
         { type: 'p', text: 'Vindt u het niet? Vraag het aan uw bank (in het kantoor of aan de klantendienst), in een digibank (bel 1700) of aan iemand die u vertrouwt.' },
       ],
     },
@@ -186,8 +187,8 @@ export const bankLimieten: Mission = {
       title: 'In een noodgeval',
       readOnly: true,
       blocks: [
-        { type: 'p', text: 'Is uw kaart kwijt of gestolen, of ziet u een betaling die u niet deed? Dan blokkeert u ze meteen in de app.' },
-        { type: 'p', text: 'Lukt dat niet, bijvoorbeeld omdat uw gsm ook gestolen is? Bel dan Fraudstop: 078 170 170. Dag en nacht.' },
+        { type: 'p', text: 'Ziet u een betaling die u niet deed? Bel altijd meteen Fraudstop: 078 170 170. Dag en nacht. Uw kaart blokkeren is dan niet genoeg.' },
+        { type: 'p', text: 'Is alleen uw kaart kwijt? Blokkeer ze in de app. Lukt dat niet, bijvoorbeeld omdat uw gsm ook gestolen is? Bel dan ook Fraudstop.' },
         { type: 'warn', text: 'Fraudstop is alleen voor noodgevallen, niet voor vragen over uw app. En vraagt iemand aan de telefoon om uw limiet te verhogen? Dat is altijd oplichting. Hang op.' },
       ],
     },

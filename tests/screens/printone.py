@@ -2,7 +2,7 @@ import json, sys
 from playwright.sync_api import sync_playwright
 BASE='http://localhost:4173/'
 def state(choices=None, card=None, done=None, notNeeded=None, progress=None, platform='android'):
-    return json.dumps({"v":1,"stepsRev":2,"platform":platform,"done":done or {},"progress":progress or {},"choices":choices or {},"notNeeded":notNeeded or {},
+    return json.dumps({"v":1,"stepsRev":3,"platform":platform,"done":done or {},"progress":progress or {},"choices":choices or {},"notNeeded":notNeeded or {},
       "card": card or {"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""},"seenIntro":True,"readRate":"normal"})
 def render(route, out, st, device=None):
     with sync_playwright() as p:

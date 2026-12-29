@@ -12,7 +12,7 @@ problems, errors = [], []
 
 
 def state(**kw):
-    s = {"v": 1, "stepsRev": 2, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
+    s = {"v": 1, "stepsRev": 3, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
     s.update(kw)
     return json.dumps(s)
 
@@ -58,11 +58,13 @@ with sync_playwright() as p:
                     for i, s in enumerate(steps):
                         for platform in ('ios', 'android'):
                             blocks = s['blocks'] + (s.get('byChoice') or {}).get(c, []) + s.get(platform, [])
+                            blocks = [y for x in blocks if c not in (x.get('notFor') or []) for y in (x['blocks'] if x['type'] == 'more' else [x])]
                             want = sum(1 for x in blocks if x['type'] == 'path' and x.get('drawn'))
                             if not want or (platform == 'ios' and not s.get('ios')):
                                 continue
                             pg.evaluate("s=>localStorage.setItem('zekeronline:v1',s)", state(platform=platform, progress={m['id']: i}, choices={m['id']: c} if c else {}, textSize=size))
-                            pg.goto(BASE + '#/missie/' + m['id']); pg.reload(); pg.wait_for_selector('.path')
+                            pg.goto(BASE + '#/missie/' + m['id']); pg.reload(); pg.wait_for_selector('.path', state='attached')
+                            for t in pg.locator('.more-toggle').all(): t.click()
                             where = f"{m['id']} {i + 1} {platform} {c or ''} {size}"
                             buttons = pg.locator('.menu-toggle')
                             if pg.inner_text('h1') != s['title'] or buttons.count() != want:

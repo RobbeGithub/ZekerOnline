@@ -1,24 +1,29 @@
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { bankById } from '../content/banks';
+import { MISSIONS_BY_ID } from '../content/missions';
 import { useAppState } from '../storage';
+import { ownProvider } from '../mybank';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { ContactsButton } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 
 export function EmergencyCard() {
-  const { card, platform, choices } = useAppState();
+  const { card, platform, choices, progress, done } = useAppState();
   const key = choices['itsme'];
   const bank = bankById(card.bankId);
   const bankName = bank?.name ?? card.bankName;
   const bankPhone = bank?.fraud ?? card.bankPhone;
-  const hasOwn = Boolean(bankName || bankPhone || card.helperName || card.helperPhone);
+  const hasOwn = Boolean(bankName || bankPhone || card.helperName || card.helperPhone || card.providerId);
+  const provider = ownProvider(card);
   const [fraudstop, ...rest] = CARD_NUMBERS;
+  /** Halfway through the task that makes this card, at the step that sends people here: go back to it. */
+  const fromTask = !done.noodkaart && progress.noodkaart === MISSIONS_BY_ID.noodkaart.steps.length - 1;
 
   return (
     <>
       <main class="screen with-nav">
         <div class="no-print">
-          <BackLink href="#/" label="Uw huis" />
+          {fromTask ? <BackLink href="#/missie/noodkaart" label="Terug naar de opdracht" /> : <BackLink href="#/" label="Uw huis" />}
         </div>
         <h1 class="h1 no-print">Uw noodkaart</h1>
 
@@ -44,9 +49,15 @@ export function EmergencyCard() {
                 {card.helperPhone ? <dd>{card.helperPhone}</dd> : <dd class="small-dd">Nummer nog niet ingevuld</dd>}
               </div>
             )}
+            <div>
+              <dt>Mijn provider{provider ? `: ${provider.name}` : ''} (simkaart blokkeren{provider?.always && ', dag en nacht'})</dt>
+              {/* Nothing filled in: a line to write on. */}
+              {provider?.phone ? <dd>{provider.phone}</dd> : <dd class="write-line"><span class="no-print">Nog niet ingevuld</span></dd>}
+              {provider?.abroad && <dd class="small-dd">Vanuit het buitenland: <span class="nowrap">{provider.abroad}</span></dd>}
+            </div>
             {rest.map((n) => (
               <div key={n.value}>
-                <dt>{n.label}</dt>
+                <dt>{n.label}{n === NUMBERS.docstop && ': identiteitskaart kwijt of gestolen'}</dt>
                 <dd>{n.value}</dd>
                 {'abroad' in n && <dd class="small-dd">Vanuit het buitenland: <span class="nowrap">{n.abroad}</span></dd>}
               </div>
@@ -57,14 +68,13 @@ export function EmergencyCard() {
               {platform !== 'ios' && <dd class="small-dd">Android zoeken: google.com/android/find</dd>}
               {key !== 'mygov' && key !== 'geen' && <dd class="small-dd">itsme blokkeren: my.itsme.be/nl/block</dd>}
               {(key === 'mygov' || key === 'beide') && <dd class="small-dd">MyGov.be uitzetten: mygov.be</dd>}
-              <dd class="small-dd">Simkaart blokkeren: bel uw provider</dd>
             </div>
             <div>
               <dt>Verdacht bericht? Stuur door naar</dt>
               <dd class="small-dd">{NUMBERS.safeonweb.value}</dd>
             </div>
           </dl>
-          <p class="rules">Nooit een code, nooit geld, nooit een app. Twijfel? Hang op en bel zelf terug.</p>
+          <p class="rules">Nooit een code, nooit geld, nooit een app. Twijfel? Hang op, en bel zelf een nummer van deze kaart.</p>
         </article>
 
         <div class="actions no-print">

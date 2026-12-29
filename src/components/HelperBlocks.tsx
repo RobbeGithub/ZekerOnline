@@ -53,6 +53,12 @@ function HelperBlock({ block }: { block: Block }) {
       return <OnTheirPhone>Op die gsm staat hier de naam van de echte app van de eigen bank, met een knop naar de App Store of de Play Store.</OnTheirPhone>;
     case 'bank-call':
       return <OnTheirPhone>Op die gsm staat hier of de app van de eigen bank kan tonen dat de bank echt belt, en waar die knop staat.</OnTheirPhone>;
+    case 'provider-form':
+      return <OnTheirPhone>Op die gsm staat hier een lijst met providers, met het nummer om de simkaart te laten blokkeren.</OnTheirPhone>;
+    case 'home-icon':
+      return <OnTheirPhone>Op die gsm staat hier soms een knop om De Huisbewaarder op het startscherm te zetten.</OnTheirPhone>;
+    case 'more':
+      return <HelperBlocks blocks={block.blocks} />;
     case 'system-check':
       return <OnTheirPhone>Op die gsm staat hier welke versie van het systeem erop staat, en of die te oud is.</OnTheirPhone>;
   }

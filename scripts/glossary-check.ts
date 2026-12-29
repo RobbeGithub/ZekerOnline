@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { MISSIONS, MISSIONS_BY_ID } from '../src/content/missions';
 import { GLOSSARY } from '../src/content/glossary';
 import { TOPICS, TOPICS_BY_ID } from '../src/content/topics';
-import type { Block } from '../src/content/types';
+import { flat } from '../src/content/types';
 
 /** Names and keys everyone knows, or that are menu labels to tap exactly as written. */
 const ALLOW = new Set(
@@ -40,7 +40,7 @@ function texts(): { mission: string; text: string }[] {
     m.needs.forEach(add);
     m.doneText.forEach(add);
     for (const st of m.steps) {
-      const blocks: Block[] = [...st.blocks, ...(st.ios ?? []), ...(st.android ?? []), ...Object.values(st.byChoice ?? {}).flat()];
+      const blocks = flat([...st.blocks, ...(st.ios ?? []), ...(st.android ?? []), ...Object.values(st.byChoice ?? {}).flat()]);
       for (const b of blocks) {
         if (b.type === 'p' || b.type === 'tip' || b.type === 'warn' || b.type === 'ok') add(b.text);
         if (b.type === 'list') b.items.forEach(add);

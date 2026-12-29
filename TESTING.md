@@ -61,6 +61,7 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Loans in your name: free, with itsme or an eID card reader, at the National Bank. **The Dutch page behind the button was found through the English one, not opened** | nbb.be, vlaanderen.be (24 December 2026) |
 | A company must tell people about a leak that is a high risk for them | commission.europa.eu (24 December 2026) |
 | Passkeys: "toegangssleutel" (Google), "wachtwoordsleutel" (Microsoft), and the warning about devices of others | support.google.com, microsoft.com (24 December 2026) |
+| Every number in `src/content/providers.ts` (simkaart blokkeren) | The provider's own contact page, or its page about a lost phone. All 13 read on 29 December 2026 |
 | Every bank fraud line in `src/content/banks.ts` | The bank's own website, and the police list "telefoonnummers fraudelijn" (politie.be, Febelfin). All 13 match Febelfin's newer list, file of June 2026 (checked 24 December 2026) |
 | Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** vinted.be, ing.com, live.com, office.com, google.com, google.be and youtube.com | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
 | The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
@@ -101,6 +102,20 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## The second Rita (version 0.29.9)
+
+Not live yet. In the preview, or after the release.
+
+- [ ] "Maak uw noodkaart", step 3: choose your provider. Is the number the one you know? Is it on the noodkaart?
+- [ ] Step 4: untick one number, and tap "Zet deze nummers in mijn contacten". Are only the others added?
+- [ ] Any task: "Ik zit vast", "Stap overslaan", and go on to the end. Does it say "Bijna klaar"? Does the first screen offer another task?
+- [ ] Open that task again, do the step. Now "Goed gedaan"?
+- [ ] Tap an underlined word, then your phone's back button. Does only the explanation close?
+- [ ] "Er ging iets mis": choose something, then the back button. Are you back in the list?
+- [ ] "Er ging iets mis", "Mijn gsm … is kwijt": tap "Toon de nummers van de providers".
+- [ ] "Bescherm uw gsm-nummer", step 1: does your phone restart the way it says there?
+- [ ] Print the noodkaart: does it still fit on one page?
 
 ## Rita's findings (version 0.29.8)
 

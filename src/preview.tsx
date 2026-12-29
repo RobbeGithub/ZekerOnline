@@ -13,15 +13,16 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'Bank in contacten', mission: 'noodkaart', step: 3 },
-  { label: 'Heen en terug', mission: 'schermslot', step: 1 },
-  { label: 'Updates', mission: 'updates', step: 1 },
-  { label: 'Welke app bewaart?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
-  { label: 'Extra controle', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
+  { label: 'Uw provider', mission: 'noodkaart', step: 3 },
+  { label: 'Contacten', mission: 'noodkaart', step: 4 },
+  { label: 'Goede code', mission: 'schermslot', step: 2 },
+  { label: 'Update', mission: 'updates', step: 1 },
+  { label: 'Welke app?', mission: 'wachtwoorden', step: 1, choice: 'gsm' },
+  { label: 'Waar bewaard?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
   { label: 'Herstelgegevens', mission: 'email-wachtwoord', step: 1, choice: 'gmail' },
-  { label: 'Eerst opschrijven', mission: 'email-wachtwoord', step: 2, choice: 'gmail' },
   { label: 'Reservecodes', mission: 'email-slot', step: 3, choice: 'gmail' },
-  { label: 'Belt uw bank?', mission: 'bank-controle', step: 2 },
+  { label: 'Noodgeval kaart', mission: 'bank-limieten', step: 5 },
+  { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 1 },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

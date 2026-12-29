@@ -9,7 +9,7 @@ problems=0; errors=[]
 def bad(*a):
     global problems; problems+=1; print('PROBLEM',*a)
 CARD={"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""}
-def st(platform,done=0,**kw): return json.dumps({"v":1,"stepsRev":2,"platform":platform,"done":{m:'2026-12-20' for m in ['noodkaart','herstel'][:done]},"progress":{},"choices":{},"notNeeded":{},"card":CARD,"seenIntro":True,**kw})
+def st(platform,done=0,**kw): return json.dumps({"v":1,"stepsRev":3,"platform":platform,"done":{m:'2026-12-20' for m in ['noodkaart','herstel'][:done]},"progress":{},"choices":{},"notNeeded":{},"card":CARD,"seenIntro":True,**kw})
 EVENT="""(answer)=>{const e=new Event('beforeinstallprompt',{cancelable:true}); window.asked=0; e.prompt=()=>{window.asked++;return Promise.resolve()}; e.userChoice=Promise.resolve({outcome:answer}); window.dispatchEvent(e); return e.defaultPrevented}"""
 saved="JSON.parse(localStorage.getItem('zekeronline:v1'))"
 OFFER='op uw startscherm'
@@ -33,11 +33,11 @@ with sync_playwright() as p:
             if got: look('home-'+name.split(',')[0])
         # Right after the introduction: above the next step. Once someone has started: below it.
         for platform in ('android','ios'):
-            open_('#/welkom/6',st(platform).replace('"seenIntro": true','"seenIntro": false')); pg.locator('main button.primary, main a.primary').last.click(); pg.wait_for_selector('text=Uw volgende stap')
+            open_('#/welkom/6',st(platform).replace('"seenIntro": true','"seenIntro": false')); pg.locator('main button.primary, main a.primary').last.click(); pg.wait_for_selector('text=Uw volgende opdracht')
             t=pg.inner_text('main')
-            if 'Nee, bedankt' not in t or t.lower().index('nee, bedankt')>t.lower().index('uw volgende stap'): bad(w,platform,'the icon is not offered first, right after the introduction')
+            if 'Nee, bedankt' not in t or t.lower().index('nee, bedankt')>t.lower().index('uw volgende opdracht'): bad(w,platform,'the icon is not offered first, right after the introduction')
         t=open_('#/',st('android',1)).lower()
-        if t.index('nee, bedankt')<t.index('uw volgende stap'): bad(w,'the icon stands above the next step')
+        if t.index('nee, bedankt')<t.index('uw volgende opdracht'): bad(w,'the icon stands above the next step')
         open_('#/',st('android',1)); pg.click('text=Nee, bedankt'); pg.reload(); pg.wait_for_selector('h1')
         if 'Nee, bedankt' in pg.inner_text('main') or pg.evaluate(saved)['homeIcon']!='no': bad(w,'"Nee, bedankt" is forgotten')
         # 2. Without the browser's own question: steps per phone, also in the largest text.

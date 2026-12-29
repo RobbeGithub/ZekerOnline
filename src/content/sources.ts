@@ -24,7 +24,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'email-slot': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   'email-controle': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  'gsm-nummer': { from: ['Apple', 'het forum van Samsung'], checked: '2026-12-26' },
+  'gsm-nummer': { from: ['Apple', 'Samsung', 'Androidworld', 'het forum van Samsung'], checked: '2026-12-26' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
@@ -64,7 +64,7 @@ export const SOURCES: Record<string, MissionSource> = {
   gdpr: { from: ['de Gegevensbeschermingsautoriteit', 'de Europese privacywet (AVG)'], checked: '2026-12-26' },
   'zoek-uzelf': { from: ['Google', 'de Vlaamse overheid'], checked: '2026-12-21' },
   // Noodkit
-  noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid'], checked: '2026-12-24' },
+  noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid', 'de websites van de providers'], checked: '2026-12-24' },
   herstel: { from: ['Safeonweb', 'Wikifin'], checked: '2026-12-26' },
   'back-up': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   nalatenschap: { from: ['Apple'], checked: '2026-12-23' },

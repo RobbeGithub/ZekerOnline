@@ -10,7 +10,7 @@ def mission_ids(page):
     return page.evaluate("""() => [...document.querySelectorAll('a.mission-row')].map(a => a.getAttribute('href').split('/').pop())""")
 
 def state(platform):
-    return json.dumps({"v": 1, "stepsRev": 2, "platform": platform, "done": {}, "progress": {}, "choices": {}, "notNeeded": {},
+    return json.dumps({"v": 1, "stepsRev": 3, "platform": platform, "done": {}, "progress": {}, "choices": {}, "notNeeded": {},
                        "card": {"bankId": "", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}, "seenIntro": True})
 
 

@@ -13,6 +13,18 @@ export interface CardData {
   bankPhone: string;
   helperName: string;
   helperPhone: string;
+  /** Chosen provider from PROVIDERS, 'andere', or ''. The name and number only for 'andere'. */
+  providerId: string;
+  providerName: string;
+  providerPhone: string;
+}
+
+/** Steps someone skipped and still has to do (see skipped.ts). */
+export interface Skipped {
+  /** Titles of the steps: they stay right when the order changes. */
+  steps: string[];
+  /** The person has been at the end of the mission: only these steps are left. */
+  end: boolean;
 }
 
 export type TextSize = 'normal' | 'large' | 'larger';
@@ -59,6 +71,8 @@ export interface AppState {
   progress: Record<string, number>;
   /** Which order of steps `progress` counts in (see NEW_STEPS in moved.ts). Missing: before 0.29.8. */
   stepsRev?: number;
+  /** missionId -> skipped steps. Gone as soon as the mission is finished. */
+  skipped: Record<string, Skipped>;
   /** missionId -> chosen option (e.g. email provider). */
   choices: Record<string, string>;
   /** missionId -> date the person said "I don't use this". */
@@ -79,10 +93,10 @@ export interface AppState {
 /** The app's first name. Never change it: everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
-const STEPS_REV = 2;
+const STEPS_REV = 3;
 
 function emptyState(): AppState {
-  return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
+  return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, skipped: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '', providerId: '', providerName: '', providerPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
 }
 
 /** Missions that became topics in the practice corner: who had finished one keeps the tick. */
@@ -102,7 +116,8 @@ function keepMovedTicks(s: AppState): AppState {
 function moveProgress(s: AppState, rev: number | undefined): AppState {
   if ((rev ?? 1) >= STEPS_REV) return s;
   const progress = { ...s.progress };
-  for (const [id, to] of Object.entries(NEW_STEPS)) if (progress[id] !== undefined) progress[id] = to(progress[id], s.choices[id]);
+  for (let r = (rev ?? 1) + 1; r <= STEPS_REV; r++)
+    for (const [id, to] of Object.entries(NEW_STEPS[r] ?? {})) if (progress[id] !== undefined) progress[id] = to(progress[id], s.choices[id]);
   return { ...s, progress, stepsRev: STEPS_REV };
 }
 

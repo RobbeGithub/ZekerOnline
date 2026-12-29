@@ -121,7 +121,7 @@ export const aiApps: Mission = {
       title: 'Een tweede slot op uw account',
       blocks: [
         { type: 'p', text: 'Meldt u zich aan bij de AI-app met uw Google-, Microsoft- of Apple-account? Dan beschermt het tweede slot van dat account ook uw AI-app. Dat hebt u al gedaan in de Voordeur.' },
-        { type: 'p', text: 'Hebt u een apart account, met een eigen wachtwoord? Zoek in de instellingen naar ‘Beveiliging’ en zet de verificatie in twee stappen aan. Schrijf de reservecodes in uw boekje.' },
+        { type: 'p', text: 'Hebt u een apart account, met een eigen wachtwoord? Zoek in de instellingen naar ‘Beveiliging’ en zet de verificatie in twee stappen aan. Schrijf de reservecodes op een blad, en steek dat in uw envelop.' },
         { type: 'ok', text: 'uw AI-app beschermd is met een tweede slot.' },
       ],
     },

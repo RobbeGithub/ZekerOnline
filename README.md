@@ -10,6 +10,33 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 - **The bank's contact** is called "Belfius fraudelijn: zelf bellen". "Belfius fraude" (0.29.8) read as if the caller is a fraud, also when it's really the bank. For a bank that isn't in the list: "<name>: zelf bellen", because that number can be any number of that bank.
 
+A second "Rita", played by a separate Claude that had never seen the app, went through the introduction and the first twelve tasks. All 47 findings are in this version.
+
+**Can lock someone out, or was wrong**
+
+- **Your provider's number** is filled in by itself, like the one of your bank: a new step in "Maak uw noodkaart", with a list of 13 providers (`src/content/providers.ts`). It's on the noodkaart, in "Bescherm uw gsm-nummer", and in "Er ging iets mis". There, all numbers are in a list too, for someone who looks on another phone because their own is gone.
+- **A step you skipped isn't forgotten.** With "Stap overslaan" the task doesn't count as done: its last page says "Bijna klaar", with the steps that are left. The other tasks go first. "Niet nodig voor mij" finishes it anyway (`src/skipped.ts`).
+- **The simkaart:** cross out the old pincode on the plastic card if you choose your own; write both codes down, also if you had a pincode already; and nobody can call you after a restart until you type it.
+- **The lock:** if you already have a good code, you keep it, and go straight to step 4.
+- **A payment you didn't make:** always call Fraudstop, the same in every task. New in "Er ging iets mis": "Ik zie een betaling die ik niet deed".
+- **Recovery details you don't know:** ask who set up your phone before you delete anything.
+- **"Bel zelf terug"** is gone everywhere: "hang op, en bel zelf".
+
+**Order**
+
+- "Laat uw gsm uw wachtwoorden onthouden" starts with which app saves them, and only then opens that app.
+- "Houd uw gsm up-to-date" starts with a question: do you know the pincode of your simkaart? What a black screen means now comes before the update, and so does the icon on the home screen.
+
+**Where she got stuck**
+
+- A visible button to skip, on every step whose text says that some people may skip it.
+- The phone's back button closes the explanation of a word, and in "Er ging iets mis" it goes back to the list.
+- The three buttons at the bottom are on the first and the last page of every task.
+- "Zet de nummers in uw contacten" shows the numbers, and lets you leave some out.
+- "Ik vind het niet" opens the extra help in two long steps.
+- How to restart a phone, how many reserve codes you get, where to check your bank's number, and what to do if you know no password at all.
+- Reserve codes always go on a sheet in the envelope, never in the booklet.
+
 ## What's new in 0.29.8
 
 Claude went through the introduction and the first twelve tasks as "Rita", 62, with an Android phone, Gmail and Belfius. All 37 findings are in this version, together with what Robbe found in the password tasks.

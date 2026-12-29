@@ -7,6 +7,8 @@ export interface EmergencyAction {
   mail?: string;
   /** Extra buttons: another situation, a mission, a website or a number that isn't urgent. */
   links?: { label: string; href: string }[];
+  /** The numbers of the mobile providers (see providers.ts). */
+  providers?: true;
 }
 
 export interface Situation {
@@ -45,6 +47,21 @@ const noShame: EmergencyAction = {
 };
 
 export const SITUATIONS: Situation[] = [
+  {
+    id: 'betaling',
+    label: 'Ik zie een betaling die ik niet deed',
+    actions: [
+      { ...fraudstop, note: `Doe dit eerst, ook als u nog twijfelt. ${fraudstop.note}` },
+      {
+        // The same terms as in the mission "Twee controles in uw bankapp" (Wikifin).
+        text: 'Haalde een bedrijf dat geld zelf van uw rekening? Bel uw bank',
+        note: 'Dat heet een domiciliëring. U kunt het geld tot 8 weken later terugvragen aan uw bank. Gaf u nooit toestemming? Dan hebt u 13 maanden.',
+        links: [{ label: 'Kijk uw domiciliëringen na', href: '#/missie/bank-controle' }],
+      },
+      police,
+      noShame,
+    ],
+  },
   {
     id: 'geld',
     label: 'Ik heb geld overgeschreven of mijn bankgegevens gegeven',
@@ -121,7 +138,7 @@ export const SITUATIONS: Situation[] = [
     label: 'Ik kan niet meer in mijn e-mail of een account',
     actions: [
       {
-        text: 'Ga naar de officiële hulppagina van de dienst',
+        text: 'Ga naar de officiële hulppagina van die app of website',
         note: 'Typ het adres zelf in. Klik niet op links in berichten. Gaat het om Facebook? Gebruik dan de knop hieronder.',
         links: [{ label: 'Open facebook.com/hacked', href: 'https://www.facebook.com/hacked' }],
       },
@@ -164,7 +181,8 @@ export const SITUATIONS: Situation[] = [
     actions: [
       { text: `Bankkaart erbij? Bel Fraudstop: ${NUMBERS.fraudstop.value}`, note: `Zij blokkeren uw kaarten. Dag en nacht. Vanuit het buitenland: ${NUMBERS.fraudstop.abroad}.`, tel: NUMBERS.fraudstop.tel },
       { text: `Identiteitskaart erbij? Bel DOC STOP: ${NUMBERS.docstop.value}`, note: `Gratis, dag en nacht. Lukt het niet, of bent u in het buitenland: ${NUMBERS.docstop.abroad}.`, tel: NUMBERS.docstop.tel },
-      { text: 'Gsm kwijt? Blokkeer uw simkaart en itsme', note: 'Bel uw provider vanaf een andere telefoon. Blokkeer itsme op my.itsme.be/nl/block. Zoek uw gsm via icloud.com/find of google.com/android/find.' },
+      { text: 'Gsm kwijt? Laat uw simkaart blokkeren', note: 'Bel uw provider met een andere telefoon. Neemt er ’s avonds of in het weekend niemand op? Kijk dan of het ook kan op de website van uw provider.', providers: true },
+      { text: 'Blokkeer ook itsme, en zoek uw gsm', note: 'itsme blokkeert u op my.itsme.be/nl/block. Uw gsm zoekt u via icloud.com/find (iPhone) of google.com/android/find (Android).' },
       { text: 'Gestolen? Doe aangifte bij de politie', note: 'Vraag het nummer van uw aangifte (pv-nummer). Uw bank en verzekeraar vragen daarnaar.' },
     ],
   },

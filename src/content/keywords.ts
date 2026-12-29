@@ -58,7 +58,8 @@ export const SITUATION_KEYWORDS: Record<string, string[]> = {
   account: ['gehackt', 'account gehackt', 'facebook gehackt', 'mail gehackt', 'kan niet inloggen', 'buitengesloten', 'wachtwoord veranderd', 'overgenomen'],
   link: ['link geklikt', 'op link getikt', 'link geopend', 'verkeerde link', 'sms link'],
   besmet: ['virus', 'besmet', 'computer geblokkeerd', 'scherm geblokkeerd', 'microsoft bellen', 'apple bellen', 'sirene', 'pop-up', 'waarschuwing scherm'],
-  kwijt: ['gestolen', 'kwijt', 'verloren', 'gsm gestolen', 'portefeuille', 'identiteitskaart kwijt', 'bankkaart kwijt', 'diefstal', 'zakkenroller'],
+  betaling: ['vreemde betaling', 'onbekende betaling', 'betaling niet gedaan', 'niet door mij betaald', 'geld van mijn rekening', 'geld is weg', 'rekening leeg', 'afgeschreven', 'domiciliëring niet gegeven'],
+  kwijt: ['simkaart blokkeren', 'simkaart laten blokkeren', 'gestolen', 'kwijt', 'verloren', 'gsm gestolen', 'portefeuille', 'identiteitskaart kwijt', 'bankkaart kwijt', 'diefstal', 'zakkenroller'],
 };
 
 /** Words that mean "something is going wrong right now": emergency situations go first. */

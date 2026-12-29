@@ -1,5 +1,6 @@
 /** Run: npm run check:helper. Helper support: every link opens the right step, and nothing private travels. */
-import { MISSIONS } from '../src/content/missions';
+import { FIRST_RUN, MISSIONS, MISSIONS_BY_ID, nextMission } from '../src/content/missions';
+import { almostLabel, isAlmost, skippedSteps } from '../src/skipped';
 import { helpHash, helperTel, messageText, parseHelp, progressMessage, smsLink, stepMessage, stepsFor, whatsappLink } from '../src/helper';
 import { parseRoute } from '../src/router';
 import type { AppState } from '../src/storage';
@@ -15,10 +16,11 @@ const check = (name: string, ok: boolean, extra: unknown = '') => {
   }
 };
 const BASE = 'https://dehuisbewaarder.be/';
-const SECRET = ['Peeters', '0470', '470123456', 'kbc', 'Geheime Bank', '09 999'];
+const SECRET = ['Peeters', '0470', '470123456', 'kbc', 'Geheime Bank', '09 999', 'Stille Provider', '078 11'];
 const state: AppState = {
   v: 1, platform: 'android', done: {}, progress: {}, choices: {}, notNeeded: {}, seenIntro: true, readRate: 'normal', textSize: 'normal',
-  card: { bankId: 'kbc', bankName: 'Geheime Bank', bankPhone: '09 999 99 99', helperName: 'An Peeters', helperPhone: '0470 12 34 56' },
+  card: { bankId: 'kbc', bankName: 'Geheime Bank', bankPhone: '09 999 99 99', helperName: 'An Peeters', helperPhone: '0470 12 34 56', providerId: 'andere', providerName: 'Stille Provider', providerPhone: '078 11 11 11' },
+  skipped: {},
   checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} },
 };
 const open = (url: string) => {
@@ -75,6 +77,25 @@ check('sms iphone', smsLink('', 'a', true) === 'sms:?&body=a');
 check('whatsapp to a mobile', whatsappLink('+32470123456', 'a') === 'https://wa.me/32470123456?text=a');
 check('whatsapp, landline or no number: choose a contact', whatsappLink('+3216123456', 'a') === 'https://wa.me/?text=a' && whatsappLink('', 'a') === 'https://wa.me/?text=a');
 check('whatsapp abroad', whatsappLink('+31612345678', 'a').startsWith('https://wa.me/31612345678?'));
+
+/* Skipped steps: an extra button never points past the end, and a mission with a skipped step waits for the others. */
+for (const m of MISSIONS)
+  for (const choice of [undefined, ...(m.choose?.options.map((o) => o.id) ?? [])])
+    stepsFor(m, choice).forEach((st, i, all) => {
+      check(`${m.id} ${st.title}: titles are unique`, all.filter((x) => x.title === st.title).length === 1);
+      for (const k of st.skips ?? []) {
+        check(`${m.id} ${st.title}: skips too far`, i + (k.steps ?? 1) <= all.length);
+        const to = k.label?.match(/naar stap (\d+)/)?.[1];
+        check(`${m.id} ${st.title}: "${k.label}" goes to that step`, !to || Number(to) === i + (k.steps ?? 1) + 1);
+      }
+    });
+const lock = MISSIONS_BY_ID['schermslot'];
+const parked: AppState = { ...state, done: { noodkaart: 'x', herstel: 'x', oplichting: 'x' }, skipped: { schermslot: { steps: [lock.steps[2].title], end: true } }, progress: { schermslot: 2 } };
+check('only a skipped step left', isAlmost(parked, lock) && skippedSteps(parked, lock).join() === '2' && almostLabel(parked, lock) === 'Nog 1 stap te doen');
+check('the next one goes first', nextMission(parked)?.id === 'updates', nextMission(parked)?.id);
+check('and comes back at the end of the twelve', nextMission({ ...parked, done: Object.fromEntries(FIRST_RUN.filter((x) => x !== 'schermslot').map((x) => [x, 'x'])) })?.id === 'schermslot');
+check('not at the end yet: just busy', nextMission({ ...parked, skipped: { schermslot: { steps: [lock.steps[2].title], end: false } } })?.id === 'schermslot');
+check('a step that no longer exists is forgotten', !isAlmost({ ...parked, skipped: { schermslot: { steps: ['Bestaat niet'], end: true } } }, lock));
 
 console.log(`longest message: ${longest} characters`);
 console.log(`${count - fail}/${count} passed`);

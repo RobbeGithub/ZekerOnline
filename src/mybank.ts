@@ -3,6 +3,7 @@
  * In a mission: "{bank}" is its name, "{bankcontact}" the name of its number in the contacts.
  */
 import { OTHER_BANK, bankById } from './content/banks';
+import { providerById } from './content/providers';
 import type { Block } from './content/types';
 import type { CardData } from './storage';
 
@@ -20,6 +21,14 @@ export function ownBankName(card: CardData | null): string {
 export function bankContactName(card: CardData | null, when = ''): string {
   const line = card && bankById(card.bankId) ? ' fraudelijn' : '';
   return `${ownBankName(card)}${line}${when && ` ${when}`}: zelf bellen`;
+}
+
+/** The person's mobile provider, with the number to have the simkaart blocked. null: nothing filled in. */
+export function ownProvider(card: CardData): { name: string; phone: string; always?: boolean; abroad?: string } | null {
+  const p = providerById(card.providerId);
+  if (p) return { name: p.name, phone: p.lost, always: p.always, abroad: p.abroad };
+  const [name, phone] = [card.providerName.trim(), card.providerPhone.trim()];
+  return name || phone ? { name: name || 'uw provider', phone } : null;
 }
 
 /** A bank is chosen, and there is a number to call. */

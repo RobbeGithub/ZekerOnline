@@ -1,7 +1,7 @@
 /** Run: npm run check:menus. The drawn menus: every drawing says exactly what the menu path in the text says. */
 import { MISSIONS } from '../src/content/missions';
 import { drawMenu, type DrawnMenu, type MenuLine, type MenuOptions } from '../src/menus';
-import type { Block } from '../src/content/types';
+import { flat, type Block } from '../src/content/types';
 
 let fail = 0;
 let count = 0;
@@ -66,7 +66,7 @@ type Path = Extract<Block, { type: 'path' }>;
 const all: { where: string; path: Path }[] = [];
 for (const m of MISSIONS)
   for (const s of m.steps)
-    for (const b of [...s.blocks, ...(s.ios ?? []), ...(s.android ?? []), ...Object.values(s.byChoice ?? {}).flat()] as Block[]) if (b.type === 'path') all.push({ where: `${m.id}, ${s.title}`, path: b });
+    for (const b of flat([...s.blocks, ...(s.ios ?? []), ...(s.android ?? []), ...Object.values(s.byChoice ?? {}).flat()])) if (b.type === 'path') all.push({ where: `${m.id}, ${s.title}`, path: b });
 const drawn = all.filter((p) => p.path.drawn);
 for (const { where, path } of drawn) {
   const text = path.items.join(' ');

@@ -46,11 +46,12 @@ export const backup: Mission = {
     },
     {
       title: 'Uw WhatsApp-gesprekken',
+      skips: [{}],
       blocks: [
         { type: 'p', text: 'WhatsApp maakt een aparte kopie van uw gesprekken. Die zit niet altijd in de gewone back-up.' },
         { type: 'path', items: ['Open WhatsApp', 'Instellingen (iPhone: ‘Jij’ rechtsonder, en dan soms het tandwiel rechtsboven; Android: ⋮ rechtsboven)', 'Chats', 'Chatback-up (iPhone: ‘Reservekopie chats’ of ‘Back-up chats’)', 'Automatische back-up: dagelijks of wekelijks'] },
         { type: 'p', text: 'Tik daarna op de knop om nu een back-up of reservekopie te maken.' },
-        { type: 'tip', text: 'Gebruikt u geen WhatsApp? Sla deze stap over.' },
+        { type: 'tip', text: 'Gebruikt u geen WhatsApp? Sla deze stap dan over.' },
         { type: 'ok', text: 'er bij ‘Laatste back-up’ een datum van vandaag staat.' },
       ],
     },
@@ -64,6 +65,7 @@ export const backup: Mission = {
     },
     {
       title: 'Een computer? Ook een back-up',
+      skips: [{}],
       blocks: [
         { type: 'p', text: 'Hebt u geen computer, of staat er niets op dat u wilt bewaren? Sla deze stap dan over.' },
         { type: 'p', text: 'Staan er op uw computer foto’s, brieven of andere bestanden die u niet kwijt wilt? Zet er een kopie van op een externe schijf. Dat is een klein doosje dat u met een kabeltje aansluit. U koopt het in een winkel met computers.' },
@@ -107,7 +109,7 @@ export const herstel: Mission = {
   title: 'Maak een vaste plek voor uw reservesleutels',
   minutes: 10,
   why: [
-    'In de volgende stappen maakt u sterke wachtwoorden, pincodes en reservecodes. Die moeten ergens veilig liggen, anders sluit u uzelf buiten.',
+    'In de volgende opdrachten maakt u sterke wachtwoorden, pincodes en reservecodes. Die moeten ergens veilig liggen, anders sluit u uzelf buiten.',
     'Daarom kiest u nu eerst één vaste plek thuis, voor een envelop met uw wachtwoordboekje erin. Zo weet u later altijd waar alles ligt.',
   ],
   changes: [
@@ -121,15 +123,15 @@ export const herstel: Mission = {
       readOnly: true,
       blocks: [
         { type: 'p', text: 'Reservesleutels zijn alles wat u nodig hebt als u een wachtwoord vergeet, of als uw gsm kwijt of stuk is. U krijgt ze in de volgende opdrachten:' },
-        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en de PUK-code van uw simkaart (die staan op het plastic kaartje dat u bij uw simkaart kreeg)'] },
+        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail, op een blad in de envelop (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en de PUK-code van uw simkaart (die staan op het plastic kaartje dat u bij uw simkaart kreeg)'] },
         { type: 'p', text: 'U hoeft ze nu nog niet te hebben. U maakt alleen de plek klaar.' },
       ],
     },
     {
       title: 'Maak uw wachtwoordboekje klaar',
       blocks: [
-        { type: 'p', text: 'Neem een klein boekje. Zet bovenaan elke bladzijde één dienst, bijvoorbeeld: Gmail, Gsm, WhatsApp, Facebook.' },
-        { type: 'p', text: 'Onder elke dienst komt later: het e-mailadres of de gebruikersnaam, en het wachtwoord of de code.' },
+        { type: 'p', text: 'Neem een klein boekje. Zet bovenaan elke bladzijde de naam van één app of website, bijvoorbeeld Gmail, WhatsApp of Facebook. Maak ook een bladzijde ‘Gsm’.' },
+        { type: 'p', text: 'Onder elke naam komt later: het e-mailadres of de gebruikersnaam, en het wachtwoord of de code.' },
         { type: 'warn', text: 'Schrijf de codes van uw bankkaart, uw bankapp en itsme nergens op, ook niet in dit boekje. Vergeet u er een? Dan kunt u een nieuwe instellen of aanvragen.' },
         { type: 'tip', text: 'Schrijf ‘wachtwoorden’ niet op de kaft. Een gewoon adresboekje of schrift valt minder op.' },
         { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden al? Dan mag het boekje dun blijven. Zet er dan minstens de code van uw gsm en het wachtwoord van uw e-mail in.' },
@@ -154,7 +156,7 @@ export const herstel: Mission = {
   ],
   doneTitle: 'Uw reservesleutels hebben een vaste plek',
   doneText: [
-    'Krijgt u in een volgende opdracht een code of wachtwoord om te bewaren? Dan weet u waar het naartoe moet: in het boekje, in de envelop.',
+    'Krijgt u in een volgende opdracht een code of wachtwoord om te bewaren? Dan weet u waar het naartoe moet: wachtwoorden en pincodes in het boekje, reservecodes op een blad in de envelop.',
     'Verandert u later een wachtwoord? Zet het nieuwe er meteen in, en streep het oude door.',
   ],
   checkedOn: null,
@@ -190,6 +192,7 @@ export const nalatenschap: Mission = {
     },
     {
       title: 'Facebook',
+      skips: [{}],
       blocks: [
         { type: 'p', text: 'Op Facebook kunt u een contactpersoon voor nalatenschap kiezen. Die kan uw profiel na uw overlijden beheren als herdenkingsprofiel. Of u kiest dat uw account dan verwijderd wordt.' },
         { type: 'path', items: ['Facebook', 'Instellingen', 'Accountcentrum', 'Persoonlijke gegevens', 'Accounteigendom en -beheer', 'Herdenking'] },

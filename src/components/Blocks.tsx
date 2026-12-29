@@ -1,10 +1,12 @@
-import { useState } from 'preact/hooks';
+import { useId, useState } from 'preact/hooks';
 import type { Block } from '../content/types';
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { Icon } from './Icon';
 import { useAppState } from '../storage';
 import { withBank } from '../mybank';
-import { BankApp, BankCall, CardForm, ContactsButton } from './BankBlocks';
+import { offerRestartIcon } from '../install';
+import { usePlatform } from '../platform';
+import { BankApp, BankCall, CardForm, ContactsButton, ProviderForm } from './BankBlocks';
 import { SystemCheck } from './SystemCheck';
 import { GText } from './Glossary';
 import { MenuPath } from './MenuPath';
@@ -92,6 +94,12 @@ function BlockView({ block }: { block: Block }) {
       return <BankCall />;
     case 'system-check':
       return <SystemCheck />;
+    case 'provider-form':
+      return <ProviderForm />;
+    case 'home-icon':
+      return <HomeIcon />;
+    case 'more':
+      return <More label={block.label} blocks={block.blocks} />;
     case 'ok':
       return (
         <div class="note good">
@@ -102,6 +110,34 @@ function BlockView({ block }: { block: Block }) {
         </div>
       );
   }
+}
+
+/** Without an icon, someone who came through a link may not find the app again after a restart. */
+function HomeIcon() {
+  const s = useAppState();
+  const platform = usePlatform();
+  if (!offerRestartIcon(s, platform)) return null;
+  return (
+    <>
+      <p class="body">Staat De Huisbewaarder nog niet op uw startscherm? Doe dat dan eerst. Zo vindt u ze na de herstart meteen terug.</p>
+      <a class="btn secondary" href="#/startscherm">Zet De Huisbewaarder op uw startscherm</a>
+    </>
+  );
+}
+
+function More({ label, blocks }: { label: string; blocks: Block[] }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <div class="more">
+      <button type="button" class="btn secondary more-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        {open ? 'Verberg deze hulp' : label}
+      </button>
+      <div id={id} class="more-body" hidden={!open}>
+        <Blocks blocks={blocks} />
+      </div>
+    </div>
+  );
 }
 
 function Letter({ title, text }: { title: string; text: string }) {
@@ -145,7 +181,7 @@ function Example({ from, message, answer, explain }: { from: string; message: st
         <div class={`note ${right ? 'good' : 'warn'}`} role="status">
           <Icon name={right ? 'check' : 'info'} size={22} />
           <span>
-            <strong>{right ? 'Goed gezien. ' : 'Bijna. '}</strong>
+            <strong>{right ? 'Goed gezien. ' : 'Toch niet. '}</strong>
             {answer === 'scam' ? 'Dit is oplichting. ' : 'Dit is waarschijnlijk echt. '}
             <GText text={explain} />
           </span>

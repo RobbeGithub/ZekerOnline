@@ -90,6 +90,11 @@ export function hasStarted(s: AppState): boolean {
   );
 }
 
+/** Before a restart of the phone, also after "Nee, bedankt". Not on an iPhone: there the icon starts with an empty house. */
+export function offerRestartIcon(s: AppState, platform: Platform): boolean {
+  return platform === 'android' && s.homeIcon !== 'done' && !openedAsApp();
+}
+
 /** The card on the home screen, right after the introduction (Robbe, 26 December 2026). On an iPhone only before the first mission. Never again after "Nee, bedankt". */
 export function offerIcon(s: AppState, platform: Platform): boolean {
   if (s.homeIcon || platform === 'other' || openedAsApp()) return false;

@@ -49,8 +49,8 @@ export const facebook: Mission = {
         { type: 'p', text: 'Facebook stuurt meteen een code om te testen. Typ die zelf in, op dit scherm.' },
         { type: 'p', text: 'Bewaar daarna de reservecodes:' },
         { type: 'path', items: ['Tweestapsverificatie', 'Aanvullende methoden', 'Herstelcodes', 'Codes ophalen'] },
-        { type: 'p', text: 'Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Facebook’. Met één code komt u binnen als u uw gsm kwijt bent.' },
-        { type: 'ok', text: 'er bij Tweestapsverificatie ‘Aan’ staat, en de codes in uw boekje staan.' },
+        { type: 'p', text: 'Schrijf ze op een blad, met ‘Facebook’ erboven, en steek dat in uw envelop met reservesleutels. Met één code komt u binnen als u uw gsm kwijt bent.' },
+        { type: 'ok', text: 'er bij Tweestapsverificatie ‘Aan’ staat, en de codes in uw envelop zitten.' },
       ],
     },
     {
@@ -63,6 +63,7 @@ export const facebook: Mission = {
     },
     {
       title: 'Bezwaar tegen AI-training (niet verplicht)',
+      skips: [{}],
       blocks: [
         { type: 'p', text: 'Meta, het bedrijf achter Facebook, gebruikt openbare berichten en foto’s van volwassenen in de EU om zijn AI te trainen. U mag daartegen bezwaar maken. Hebt u in de privacycontrole alles op ‘Vrienden’ gezet? Dan is er al veel minder openbaar.' },
         { type: 'path', items: ['Instellingen', 'Privacycentrum', 'Tik in de tekst op ‘bezwaar te maken’'] },
@@ -127,7 +128,7 @@ export const socialeMedia: Mission = {
       byChoice: {
         instagram: [
           { type: 'path', items: ['☰', 'Accountcentrum', 'Wachtwoord en beveiliging', 'Tweestapsverificatie', 'Tik op uw account'] },
-          { type: 'p', text: 'Bewaar de herstelcodes: Tweestapsverificatie › Aanvullende methoden › Herstelcodes. Schrijf ze in uw wachtwoordboekje.' },
+          { type: 'p', text: 'Bewaar de herstelcodes: Tweestapsverificatie › Aanvullende methoden › Herstelcodes. Schrijf ze op een blad, met ‘Instagram’ erboven, en steek dat in uw envelop met reservesleutels.' },
           { type: 'tip', text: 'Zit uw Instagram in hetzelfde Accountcentrum als uw Facebook? Dan ziet u beide hier.' },
         ],
         tiktok: [
@@ -136,13 +137,14 @@ export const socialeMedia: Mission = {
         ],
         linkedin: [
           { type: 'path', items: ['Tik op uw foto', 'Instellingen', 'Aanmelden en beveiliging', 'Verificatie in twee stappen', 'Inschakelen'] },
-          { type: 'p', text: 'LinkedIn toont daarna herstelcodes. Schrijf ze in uw wachtwoordboekje.' },
+          { type: 'p', text: 'LinkedIn toont daarna herstelcodes. Schrijf ze op een blad, met ‘LinkedIn’ erboven, en steek dat in uw envelop met reservesleutels.' },
         ],
       },
     },
     {
       title: 'AI-training uitzetten (niet verplicht)',
-      blocks: [{ type: 'p', text: 'Sommige diensten gebruiken uw berichten om hun AI te trainen. U mag dat weigeren. Wilt u dit niet? Sla de stap over.' }],
+      skips: [{}],
+      blocks: [{ type: 'p', text: 'Sommige bedrijven gebruiken uw berichten om hun AI te trainen. U mag dat weigeren. Wilt u dit niet? Sla de stap over.' }],
       byChoice: {
         instagram: [{ type: 'p', text: 'Instagram is van Meta, net als Facebook. U maakt bezwaar via het Privacycentrum: ☰ › Privacycentrum › tik in de tekst op ‘bezwaar te maken’. Vindt u die woorden niet? Zoek er naar ‘AI’. Zit uw account in hetzelfde Accountcentrum als Facebook? Dan geldt één bezwaar voor beide.' }],
         tiktok: [{ type: 'p', text: 'TikTok heeft hier geen aparte schakelaar voor. Uw account privé zetten, zoals in de eerste stap, helpt het meest.' }],

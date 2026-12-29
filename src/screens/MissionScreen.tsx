@@ -2,23 +2,24 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { firstRunDone, MISSIONS_BY_ID, nextMission } from '../content/missions';
 import { CHECK_QUESTIONS } from '../content/checkup';
 import { ROOMS } from '../content/rooms';
-import type { Block, Mission, Platform, Step } from '../content/types';
+import type { Block, Mission, Platform, Skip, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
 import { sourceLines } from '../content/sources';
 import { getState, today, update, useAppState } from '../storage';
 import { hasBank } from '../mybank';
 import { withoutTodo } from '../checkup';
 import { choiceFor, stepsFor } from '../helper';
+import { isAlmost, skippedSteps, withoutSkipped, withSkipped } from '../skipped';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
 import { Blocks } from '../components/Blocks';
-import { BackLink } from '../components/BottomNav';
+import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { StepFeedback } from '../components/StepFeedback';
 import { GlossaryScope, GText } from '../components/Glossary';
 import { ReadAloud } from '../components/ReadAloud';
 
-/** What the screen shows: the first page, the question, a step (from 0) or the last page. */
-type View = 'intro' | 'choose' | 'done' | number;
+/** What the screen shows: the first page, the question, a step (from 0), the steps that were skipped, or the last page. */
+type View = 'intro' | 'choose' | 'almost' | 'done' | number;
 
 /**
  * Every view is an entry in the browser's history, so that the phone's own back button goes to the previous step
@@ -41,6 +42,7 @@ function firstView(id: string): View {
   const e = entryOf(id);
   // Back from another screen, in a mission that was finished already.
   if (s.done[id] && e && (e.view === 'done' || typeof e.view === 'number')) return e.view;
+  if (MISSIONS_BY_ID[id] && isAlmost(s, MISSIONS_BY_ID[id])) return typeof e?.view === 'number' ? e.view : 'almost';
   if (s.progress[id] === undefined) return 'intro';
   return !s.done[id] || onlyStep(id) ? s.progress[id] : 'intro';
 }
@@ -59,6 +61,8 @@ export function MissionScreen({ id }: { id: string }) {
   const [fromCheckup] = useState<boolean>(s.checkup.todo.includes(id));
   const [single] = useState<boolean>(() => onlyStep(id));
   const [hadFirstRun] = useState<boolean>(() => firstRunDone(s));
+  /** Been at the end already: only skipped steps are left. */
+  const atEnd = useRef(Boolean(s.skipped[id]?.end));
 
   const choice = mission && choiceFor(s, mission);
   const steps = mission ? stepsFor(mission, choice) : [];
@@ -94,7 +98,8 @@ export function MissionScreen({ id }: { id: string }) {
   useEffect(() => {
     const onPop = () => {
       const e = entryOf(id);
-      if (e) show(e.view, 'back');
+      // The same page: only the explanation of a word was closed (Glossary.tsx).
+      if (e && e.view !== view) show(e.view, 'back');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -123,17 +128,43 @@ export function MissionScreen({ id }: { id: string }) {
       delete progress[id];
       const notNeeded = { ...st.notNeeded };
       delete notNeeded[id];
-      return withoutTodo({ ...st, done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
+      return withoutTodo({ ...withoutSkipped(st, id), done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
     });
     if (single) location.hash = '#/controle/klaar';
     else show('done');
+  };
+
+  /** After a step, or after skipping one: the next one, what is left of the skipped ones, or the last page. */
+  const goOn = (from: number, over = 1) => {
+    if (single) return finish();
+    const now = getState();
+    const left = skippedSteps(now, mission);
+    if (!atEnd.current && from + over < steps.length) return show(from + over);
+    atEnd.current = true;
+    if (left.length === 0) return finish();
+    update((st) => ({ ...st, progress: { ...st.progress, [id]: left[0] }, skipped: { ...st.skipped, [id]: { ...st.skipped[id], end: true } } }));
+    show('almost');
+  };
+
+  const stepDone = () => {
+    update((st) => withoutSkipped(st, id, [steps[index].title]));
+    goOn(index);
+  };
+
+  /** `later`: the person still has to do it, so the mission stays open until then. A step to read is never owed. */
+  const skip = (over: number, later: boolean) => {
+    const titles = steps.slice(index, index + over).filter((x) => !x.readOnly).map((x) => x.title);
+    // From the yearly check-up: it stays on that list.
+    if (single && later) return void (location.hash = '#/controle/klaar');
+    update((st) => (later && titles.length ? withSkipped(st, id, titles) : withoutSkipped(st, id, titles)));
+    goOn(index, over);
   };
 
   const markNotNeeded = () => {
     update((st) => {
       const progress = { ...st.progress };
       delete progress[id];
-      return withoutTodo({ ...st, notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
+      return withoutTodo({ ...withoutSkipped(st, id), notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
     });
     location.hash = fromCheckup ? '#/controle/klaar' : !hadFirstRun && firstRunDone(getState()) ? '#/belangrijkste' : `#/kamer/${mission.room}`;
   };
@@ -152,7 +183,10 @@ export function MissionScreen({ id }: { id: string }) {
       />
     );
   }
-  if (view === 'done') return <Done mission={mission} fromCheckup={fromCheckup} milestone={!hadFirstRun && !fromCheckup && firstRunDone(s)} />;
+  const left = skippedSteps(s, mission);
+  if (view === 'almost' && left.length > 0) return <Almost mission={mission} steps={steps} left={left} fromCheckup={fromCheckup} onOpen={(i) => show(i)} onNotNeeded={finish} />;
+  // Going back to the list of skipped steps when they are done by now: the last page.
+  if (view === 'done' || view === 'almost') return <Done mission={mission} fromCheckup={fromCheckup} milestone={!hadFirstRun && !fromCheckup && firstRunDone(s)} />;
 
   const step = steps[index];
   const isLast = single || index === steps.length - 1;
@@ -168,8 +202,9 @@ export function MissionScreen({ id }: { id: string }) {
       choiceLabel={chosen?.label}
       onChangeChoice={() => show('choose')}
       onBack={back}
-      onNext={() => (isLast ? finish() : show(index + 1))}
-      isLast={isLast}
+      onNext={stepDone}
+      onSkip={skip}
+      isLast={isLast || atEnd.current}
     />
   );
 }
@@ -181,7 +216,7 @@ function roomName(mission: Mission): string {
 function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () => void; onNotUsed: () => void }) {
   return (
     <GlossaryScope>
-    <main class="screen">
+    <main class="screen with-nav">
       <BackLink href={`#/kamer/${mission.room}`} label={roomName(mission)} />
       <span class="chip busy big">
         {roomName(mission)} {'·'} ongeveer {mission.minutes} minuten
@@ -234,6 +269,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
 
       <PrintLink id={mission.id} />
     </main>
+    <BottomNav />
     </GlossaryScope>
   );
 }
@@ -287,8 +323,9 @@ function StepView(props: {
   onChangeChoice: () => void;
   onBack: () => void;
   onNext: () => void;
+  onSkip: (over: number, later: boolean) => void;
 }) {
-  const { mission, steps, step, index, choice, choiceLabel, isLast, onChangeChoice, onBack, onNext } = props;
+  const { mission, steps, step, index, choice, choiceLabel, isLast, onChangeChoice, onBack, onNext, onSkip } = props;
   const platform = usePlatform();
   const [stuck, setStuck] = useState(false);
   const total = steps.length;
@@ -299,6 +336,8 @@ function StepView(props: {
   /** Asked once whether the person really wants to go on without a bank. */
   const [asked, setAsked] = useState(false);
   const goOn = () => (noBank && !asked ? setAsked(true) : onNext());
+  const skips = (step.skips ?? []).filter((k) => (!k.on || platform === 'other' || k.on === platform) && (!k.only || (choice !== undefined && k.only.includes(choice))));
+  const skipBy = (k: Skip) => onSkip(k.steps ?? 1, Boolean(k.later));
 
   return (
     <GlossaryScope>
@@ -337,9 +376,9 @@ function StepView(props: {
         </div>
       ))}
 
-      {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} onSkip={onNext} onClose={() => setStuck(false)} />}
+      {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} onSkip={() => onSkip(1, true)} onClose={() => setStuck(false)} />}
 
-      {noBank && asked && <NoBankPanel phoneOnly={card.bankId !== ''} onGoOn={onNext} onClose={() => setAsked(false)} />}
+      {noBank && asked && <NoBankPanel phoneOnly={card.bankId !== ''} onGoOn={() => onSkip(1, true)} onClose={() => setAsked(false)} />}
 
       <div class="actions">
         <button type="button" class="btn primary" onClick={goOn}>
@@ -355,6 +394,9 @@ function StepView(props: {
             </>
           )}
         </button>
+        {skips.map((k) => (
+          <button type="button" key={k.label ?? ''} class="btn secondary" onClick={() => skipBy(k)}>{k.label ?? 'Stap overslaan'}</button>
+        ))}
         <div class="two-buttons">
           <button type="button" class="btn secondary" onClick={() => setStuck(true)}>Ik zit vast</button>
           <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Later</a>
@@ -475,7 +517,8 @@ function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () 
         <li>
           <Icon name="arrowRight" />
           <span>
-            <strong>Ziet uw scherm er anders uit?</strong> Zoek in de instellingen naar het vetgedrukte woord, of sla deze stap over en kom later terug.
+            <strong>Ziet uw scherm er anders uit?</strong> Zoek naar een woord dat erop lijkt. Er gaat niets stuk als u alleen kijkt. Lukt het niet? Sla deze
+            stap dan over, en kom later terug.
           </span>
         </li>
       </ul>
@@ -487,12 +530,53 @@ function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () 
   );
 }
 
+/** The end of the mission, but a step was skipped. Never a dead end: "Niet nodig voor mij" finishes it anyway. */
+function Almost(props: { mission: Mission; steps: Step[]; left: number[]; fromCheckup: boolean; onOpen: (i: number) => void; onNotNeeded: () => void }) {
+  const { mission, steps, left, fromCheckup, onOpen, onNotNeeded } = props;
+  const s = useAppState();
+  const one = left.length === 1;
+  const other = nextMission(s);
+  const next = fromCheckup || !other || other.id === mission.id ? undefined : other;
+  return (
+    <>
+    <main class="screen with-nav">
+      <BackLink href={fromCheckup ? '#/controle/klaar' : `#/kamer/${mission.room}`} label={fromCheckup ? 'Jaarlijkse controle' : roomName(mission)} />
+      <div class="muted strong">{mission.title}</div>
+      <h1 class="h1 large">Bijna klaar</h1>
+      <ReadAloud />
+      <p class="body">{one ? 'Deze stap sloeg u over:' : 'Deze stappen sloeg u over:'}</p>
+      <div class="choice-list">
+        {left.map((i) => (
+          <button type="button" key={i} class="choice" onClick={() => onOpen(i)}>
+            <span data-read>
+              {steps[i].title}
+              <span class="choice-hint">Doe die stap nu</span>
+            </span>
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </button>
+        ))}
+      </div>
+      <p class="body">Lukt het nu niet? Dat geeft niet. De Huisbewaarder onthoudt {one ? 'deze stap' : 'deze stappen'}. U vindt ze terug in de kamer ‘{roomName(mission)}’.</p>
+      <div class="actions">
+        {next && (
+          <a class="btn secondary" href={`#/missie/${next.id}`}>
+            Later. Ga naar de volgende opdracht
+          </a>
+        )}
+        <button type="button" class="btn secondary quiet" onClick={onNotNeeded}>{one ? 'Deze stap is niet nodig voor mij' : 'Deze stappen zijn niet nodig voor mij'}</button>
+      </div>
+    </main>
+    <BottomNav />
+    </>
+  );
+}
+
 function Done({ mission, fromCheckup, milestone }: { mission: Mission; fromCheckup: boolean; milestone: boolean }) {
   const s = useAppState();
   const next = fromCheckup || milestone ? undefined : nextMission(s);
   return (
     <GlossaryScope>
-    <main class="screen center">
+    <main class="screen center with-nav">
       <div class="done-mark" aria-hidden="true">
         <Icon name="check" size={44} strokeWidth={3} />
       </div>
@@ -510,10 +594,10 @@ function Done({ mission, fromCheckup, milestone }: { mission: Mission; fromCheck
         {next ? (
           <>
             <p class="muted">
-              Volgende stap: <strong>{next.title}</strong>
+              Volgende opdracht: <strong>{next.title}</strong>
             </p>
             <a class="btn primary" href={`#/missie/${next.id}`}>
-              Volgende stap
+              Volgende opdracht
               <Icon name="arrowRight" size={22} strokeWidth={2.2} />
             </a>
           </>
@@ -534,6 +618,7 @@ function Done({ mission, fromCheckup, milestone }: { mission: Mission; fromCheck
         </a>
       </div>
     </main>
+    <BottomNav />
     </GlossaryScope>
   );
 }

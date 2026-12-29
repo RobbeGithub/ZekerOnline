@@ -2,7 +2,7 @@ import { createContext } from 'preact';
 import { useContext, useState } from 'preact/hooks';
 import { MISSIONS_BY_ID } from '../content/missions';
 import { ROOMS } from '../content/rooms';
-import type { Block, Mission, Step } from '../content/types';
+import { flat, type Block, type Mission, type Step } from '../content/types';
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { bankById } from '../content/banks';
 import { sourceLines } from '../content/sources';
@@ -13,7 +13,8 @@ import { usePlatform } from '../platform';
 import { appAddress, displayUrl, todayShort } from '../format';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
-import { bankContactName, withBank } from '../mybank';
+import { bankContactName, ownProvider, withBank } from '../mybank';
+import { offerRestartIcon } from '../install';
 import { BANKS_WITH_CHECK } from '../components/BankBlocks';
 import { choiceFor, stepsFor } from '../helper';
 
@@ -210,7 +211,7 @@ export function PrintHelp({ iosHomeScreen }: { iosHomeScreen: boolean }) {
 
 function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string; choiceLabel?: string; device?: Device; s: AppState }) {
   const { mission, steps, choice, choiceLabel, device, s } = props;
-  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both').map((part) => ({ ...part, blocks: part.blocks.map((b) => withBank(b, s.card)) })));
+  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both').map((part) => ({ ...part, blocks: flat(part.blocks).map((b) => withBank(b, s.card)) })));
   const examples: Extract<Block, { type: 'example' }>[] = [];
   for (const parts of stepParts) for (const part of parts) for (const b of part.blocks) if (b.type === 'example') examples.push(b);
   const texts = [
@@ -468,6 +469,30 @@ function PaperBlock({ block, exampleNumber, s }: { block: Block; exampleNumber: 
         </>
       );
     }
+    case 'provider-form': {
+      const own = ownProvider(s.card);
+      const rows: [string, string][] = [
+        ['Mijn provider', own?.name ?? ''],
+        ['Nummer om mijn simkaart te laten blokkeren', own?.phone ?? ''],
+      ];
+      return (
+        <dl class="paper-fill">
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value || LINE}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+    }
+    case 'home-icon':
+      return offerRestartIcon(s, s.platform ?? 'android') ? (
+        <p>Staat De Huisbewaarder nog niet op uw startscherm? Doe dat dan eerst: tik in de app op ‘Menu’, en op ‘Zet op uw startscherm’.</p>
+      ) : null;
+    case 'more':
+      // Already in its place (see flat).
+      return null;
     case 'contacts':
       return (
         <>

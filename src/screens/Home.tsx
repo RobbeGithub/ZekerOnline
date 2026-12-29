@@ -8,6 +8,7 @@ import { checkupStatus, longDate, nextCheckup } from '../checkup';
 import { CHECK_QUESTIONS } from '../content/checkup';
 import { learnedCount, practiceStatus, testStatus } from '../practice';
 import { TOPICS } from '../content/topics';
+import { almostLabel } from '../skipped';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
@@ -122,10 +123,10 @@ export function Home() {
         {next ? (
           <section class="card next-step">
             {mostDone && <p class="body">Het belangrijkste is klaar. Hebt u zin in meer?</p>}
-            <div class="eyebrow">Uw volgende stap</div>
+            <div class="eyebrow">Uw volgende opdracht</div>
             <div class="next-title">{next.title}</div>
             <div class="muted">
-              {ROOMS.find((r) => r.id === next.room)?.name.replace('­', '')} {'·'} ongeveer {next.minutes} minuten
+              {ROOMS.find((r) => r.id === next.room)?.name.replace('­', '')} {'·'} {almostLabel(s, next).toLowerCase() || `ongeveer ${next.minutes} minuten`}
             </div>
             <a class="btn primary" href={`#/missie/${next.id}`}>
               {s.progress[next.id] !== undefined ? 'Verder' : 'Begin'}

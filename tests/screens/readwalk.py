@@ -12,7 +12,7 @@ MOCK = """
 
 })();
 """
-st={"v":1,"stepsRev":2,"platform":"android","done":{},"progress":{},"choices":{},"notNeeded":{},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
+st={"v":1,"stepsRev":3,"platform":"android","done":{},"progress":{},"choices":{},"notNeeded":{},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
 problems=0; errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

@@ -53,7 +53,7 @@ function Screen() {
     case 'scam':
       return <ScamCheck key={`${route.how}-${route.who}`} how={route.how} who={route.who} />;
     case 'help':
-      return <Emergency key={route.id ?? ''} initial={route.id} />;
+      return <Emergency key={route.id ?? ''} id={route.id} />;
     case 'search':
       return <Search />;
     case 'words':

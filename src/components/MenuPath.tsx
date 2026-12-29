@@ -16,7 +16,7 @@ export function MenuPath({ items, options = {} }: { items: string[]; options?: M
       </button>
       {/* Read aloud already reads the path itself. */}
       <div id={id} class="menu-drawing" data-noread hidden={!open}>
-        <p class="menu-legend">Tik telkens op het blauwe vak. De grijze strepen zijn andere regels. Ziet u uw regel niet? Veeg dan omhoog om verder te kijken.</p>
+        <p class="menu-legend">Dit is een tekening. Tik op uw eigen gsm op wat hier blauw is. De grijze strepen zijn andere regels. Ziet u uw regel niet? Veeg dan omhoog om verder te kijken.</p>
         <ol class="menu-steps">
           {menu.screens.map((s, i) => (
             <li key={i}>

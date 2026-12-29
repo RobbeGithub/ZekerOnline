@@ -7,7 +7,7 @@ BASE = 'http://localhost:4173/'
 WIDTHS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '390,320,260').split(',')]
 SHOTS = '--shots' in sys.argv
 QUICK = '--quick' in sys.argv  # while building: skip most of the 96 sender screens
-st = {"v": 1, "stepsRev": 2, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {},
+st = {"v": 1, "stepsRev": 3, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {},
       "card": {"bankId": "kbc", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}, "seenIntro": True}
 MOCK = open('readwalk.py').read().split('MOCK = """')[1].split('"""')[0] % 'true'
 SECRET = 'bpost: uw pakket wacht. Betaal vandaag nog € 1,99 via bpost-pakket-info.com/zwpq7'

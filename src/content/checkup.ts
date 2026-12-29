@@ -20,10 +20,10 @@ export const CHECK_QUESTIONS: CheckQuestion[] = [
   {
     id: 'kaart',
     question: 'Kloppen de nummers op uw noodkaart nog?',
-    text: 'Misschien hebt u intussen een andere bank, of kreeg de persoon die u vertrouwt een nieuw nummer.',
+    text: 'Misschien hebt u intussen een andere bank of een andere provider, of kreeg de persoon die u vertrouwt een nieuw nummer.',
     fix: 'Pas uw noodkaart aan',
     mission: 'noodkaart',
-    step: 'Kies uw bank',
+    step: 'Uw bank, en iemand die u vertrouwt',
   },
   {
     id: 'updates',
