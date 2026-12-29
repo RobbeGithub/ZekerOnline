@@ -11,8 +11,8 @@ export const noodkaart: Mission = {
   title: 'Maak uw noodkaart',
   minutes: 10,
   why: [
-    'Als er iets misgaat, telt elke minuut. Dan wilt u niet zoeken naar het juiste nummer, en zeker niet naar een nummer in een verdacht bericht.',
-    'Met een noodkaart hebt u de echte nummers bij de hand: van Fraudstop, van uw eigen bank en van iemand die u vertrouwt. In uw gsm, en op papier.',
+    'Als er iets misgaat, telt elke minuut. Dan hebt u geen tijd om het juiste nummer op te zoeken. En bel nooit het nummer uit een verdacht bericht: dat is vaak van de oplichter zelf.',
+    'Met een noodkaart hebt u de echte nummers bij de hand: van Fraudstop, uw bank, uw provider en iemand die u vertrouwt. In uw gsm, en op papier.',
   ],
   changes: [
     'De echte nummers staan in uw contacten. Belt er ooit iemand ‘namens de bank’? Dan hangt u op, en belt u zelf het nummer dat u nu bewaart.',

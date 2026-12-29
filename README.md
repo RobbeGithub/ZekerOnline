@@ -6,6 +6,10 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.10
+
+- **"Maak uw noodkaart", "Waarom?":** a clearer sentence about the number in a suspicious message (never call it), and the provider is in the list of numbers on the card.
+
 ## What's new in 0.29.9
 
 - **The bank's contact** is called "Belfius fraudelijn: zelf bellen". "Belfius fraude" (0.29.8) read as if the caller is a fraud, also when it's really the bank. For a bank that isn't in the list: "<name>: zelf bellen", because that number can be any number of that bank.
