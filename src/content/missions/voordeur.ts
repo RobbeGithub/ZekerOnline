@@ -356,7 +356,6 @@ export const wachtwoorden: Mission = {
         { type: 'list', items: ['Uw hoofdwachtwoord is lang: minstens 12 tekens.', 'U gebruikt het nergens anders.'] },
         { type: 'p', text: 'Klopt een van de twee niet? Verander dan uw hoofdwachtwoord. Dat doet u in de instellingen van de app, of op de website van de maker. Typ het adres van die website zelf in.' },
         { type: 'tip', text: 'Het makkelijkste is vier losse woorden die niet bij elkaar horen, met streepjes ertussen. Bijvoorbeeld: fiets-wolk-tomaat-lantaarn. Maar kies uw eigen woorden, niet deze.' },
-        { type: 'warn', text: 'Vraagt iemand uw hoofdwachtwoord in een mail, een sms of aan de telefoon? Dat is altijd oplichting.' },
         { type: 'ok', text: 'uw hoofdwachtwoord lang is, en u het nergens anders gebruikt.' },
       ],
     },
