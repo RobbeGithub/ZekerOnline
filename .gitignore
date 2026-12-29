@@ -14,3 +14,4 @@ tests/screens/results/
 __pycache__/
 tests/iphone/out/
 tests/iphone/Walk.xcodeproj/
+tests/android/out

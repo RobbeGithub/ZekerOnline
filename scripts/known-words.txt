@@ -4,6 +4,7 @@ aan-uitknop
 aanbelt
 aanbod
 aanduiden
+aangaat
 aangeduid
 aangemeld
 aangeraden
@@ -22,6 +23,7 @@ aanmeldingsmethoden
 aanmeldt
 aanpassen
 aanprijst
+aansluit
 aanspreking
 aanstaan
 aanstaat
@@ -90,6 +92,7 @@ anderen
 anders
 android-beveiligingsupdate
 android-versie
+annuleren
 anoniem
 antwoord
 antwoorden
@@ -103,6 +106,7 @@ apparaatontgrendeling
 apparaatvergrendeling
 apple-toestellen
 appwinkels
+augustus
 auto
 automaat
 automatisch
@@ -149,6 +153,7 @@ beheert
 beheren
 beide
 bekeek
+bekeken
 bekend
 bekende
 bekijk
@@ -166,6 +171,7 @@ beleggen
 belegging
 beleggingen
 beleggingsadvies
+beleggingsclub
 beleggingsclubs
 beleggingsfraude
 belg
@@ -187,6 +193,7 @@ bericht
 berichten
 berichtje
 besafe.be
+beschadigd
 bescherm
 beschermd
 beschermen
@@ -222,6 +229,7 @@ beveiligd
 beveiligen
 beveiliging
 beveiligingsgegevens
+beveiligingsgeschiedenis
 beveiligingsinstellingen
 beveiligingsopties
 beveiligingspagina
@@ -263,6 +271,7 @@ binnenlandse
 binnenraakte
 blad
 bladzijde
+blauwe
 blijf
 blijft
 blijkt
@@ -321,6 +330,7 @@ codes
 codewoord
 collecties
 computer
+computers
 computerwinkel
 connecties
 contact
@@ -372,6 +382,7 @@ dekt
 denk
 denken
 denkt
+details
 deur
 deurbel
 deurbellen
@@ -406,6 +417,7 @@ doorsturen
 doorstuuradres
 doorstuurt
 doos
+doosje
 dossier
 douane
 download
@@ -420,6 +432,7 @@ drukke
 drukken
 drukpersstraat
 drukt
+drukte
 duidelijk
 duidelijke
 duimen
@@ -470,7 +483,9 @@ erfenis
 ergens
 ergste
 erin
+ermee
 ernaar
+ernaast
 ernstig
 eronder
 erop
@@ -510,6 +525,7 @@ filteren
 filters
 financien
 find
+finder
 firma
 focus
 folders
@@ -575,16 +591,21 @@ geheime
 geheimhouding
 geheugen
 geheugenkaart
+geheugenoverzicht
 geinstalleerd
 gekleurd
 gekocht
+gekopieerd
 gekopieerde
 gekoppeld
+gekoppelde
 gekozen
 gekregen
 geld
 gelden
 geldt
+gele
+geleden
 geleverd
 geliefd
 gelijkaardige
@@ -633,8 +654,10 @@ gewoon
 gewoonlijk
 gezet
 gezicht
+gezichtje
 gezichtsherkenning
 gezin
+gezinsopties
 gezocht
 gezondheid
 ging
@@ -654,6 +677,7 @@ groeien
 groeit
 groen
 groep
+groepen
 groot
 grote
 groter
@@ -691,6 +715,7 @@ heette
 helderheid
 hele
 helemaal
+hello
 help
 helpdesk
 helpen
@@ -699,6 +724,7 @@ helpt
 hem
 hen
 herinnering
+herinneringen
 herken
 herkend
 herkennen
@@ -743,6 +769,7 @@ iemand
 iets
 ik
 immers
+imprint
 improve
 inbrekers
 indien
@@ -764,6 +791,7 @@ inlezen
 inlogde
 inloggen
 inlogt
+innemen
 inschakelen
 inschreef
 inschrijft
@@ -778,6 +806,7 @@ instellen
 instelling
 instellingen
 internet
+intrekken
 intypen
 invul
 invulde
@@ -801,6 +830,8 @@ kaart-app
 kaartgegevens
 kaartje
 kaartnummer
+kabel
+kabeltje
 kaft
 kan
 kandidaat
@@ -864,6 +895,8 @@ kopie
 kopieer
 kopieren
 koppel
+koppeling
+koppelt
 kort
 korte
 korter
@@ -909,6 +942,7 @@ leert
 lees
 leest
 leg
+lege
 legt
 leidt
 lekken
@@ -934,6 +968,7 @@ lijn
 lijst
 linksboven
 livebox
+locatievoorzieningen
 log
 loggen
 logo
@@ -944,6 +979,7 @@ loodgieter
 loopt
 lopen
 los
+loskoppelt
 losse
 lukt
 maak
@@ -954,6 +990,7 @@ maanden
 maar
 mag
 mail
+mailapp
 mails
 mailt
 maken
@@ -967,6 +1004,8 @@ manager
 manier
 manieren
 map
+mapje
+mappen
 maria
 markeer
 marketplace
@@ -978,9 +1017,11 @@ media
 mee
 meedoet
 meegaan
+meegaat
 meegeven
 meekijken
 meekijkt
+meelezen
 meeluisteren
 meer
 meerdere
@@ -999,6 +1040,7 @@ menu
 menus
 merk
 merken
+merkt
 met
 meteen
 methoden
@@ -1078,6 +1120,7 @@ nieuwsbrief
 nieuwste
 no
 nodig
+noemt
 nog
 noodgeval
 noodgevallen
@@ -1119,6 +1162,7 @@ ondersteunt
 ondertekenen
 onderweg
 onderwerp
+onderwerpen
 ongedaan
 ongeldig
 ongeluk
@@ -1145,6 +1189,7 @@ onveilig
 onverwachte
 ooit
 ook
+opbouwen
 opdracht
 opdrachten
 opduikt
@@ -1159,6 +1204,7 @@ openstaat
 opent
 operatie
 opgelicht
+opgeslagen
 opgroeide
 ophalen
 ophangen
@@ -1243,6 +1289,7 @@ persoonlijke
 persoonlijks
 pincode
 pincodes
+pixel
 plaats
 plaatse
 plaatsen
@@ -1373,10 +1420,14 @@ services
 sessies
 sharing
 si
+simkaarten
+simlock
 sinds
 sirene
 sirenes
 site
+site-instellingen
+sites
 sla
 slaapkamer
 slaat
@@ -1384,6 +1435,7 @@ slachtoffer
 slapen
 slecht
 slechte
+sleep
 sleutel-icoon
 sleuteltje
 slim
@@ -1418,6 +1470,7 @@ spelletje
 sprak
 spreek
 spullen
+sta
 staan
 staat
 standaard
@@ -1435,6 +1488,7 @@ steelt
 steken
 stekker
 stel
+stelde
 stelen
 stellen
 stelt
@@ -1444,6 +1498,7 @@ sterke
 sticker
 stil
 stilaan
+stond
 stoort
 stopcontact
 stoppen
@@ -1480,6 +1535,7 @@ tegenhouden
 tegenwoordig
 teken
 tekens
+tekentje
 tekst
 tel
 telecombedrijven
@@ -1501,6 +1557,7 @@ terugbelt
 terugbetalen
 terugbetaling
 terughalen
+terugkomt
 terugkrijgt
 terugvindt
 terugvragen
@@ -1527,7 +1584,9 @@ tikte
 toch
 toe
 toegang
+toegelaten
 toegestaan
+toegevoegd
 toekomst
 toen
 toestaan
@@ -1561,10 +1620,12 @@ uitgebreide
 uitleg
 uitleggen
 uitloggen
+uitnodiging
 uitschakelen
 uitschrijven
 uitstaan
 uitstaat
+uitwerpen
 uitzet
 uitzetten
 unie
@@ -1574,6 +1635,7 @@ uur
 uw
 uzelf
 vaak
+vak
 vaker
 vakje
 vakman
@@ -1595,6 +1657,7 @@ veilige
 veiliger
 veiligheid
 veiligheidsvragen
+venster
 ver
 verander
 veranderd
@@ -1617,6 +1680,7 @@ verder
 verdienen
 verdwijnen
 verdwijnt
+vereist
 vergeet
 vergeten
 vergissen
@@ -1635,6 +1699,7 @@ verifiez
 verjaardag
 verjaardagen
 verkeersboete
+verkenner
 verkocht
 verkoop
 verkoopt
@@ -1644,6 +1709,7 @@ verkoper
 verkopers
 verlaat
 verlagen
+verlaten
 verlengen
 verlies
 verliest
@@ -1687,11 +1753,13 @@ verwart
 verwerkt
 verwijderd
 verwijderen
+verwijdert
 verwittigen
 verzamelingen
 verzekeraar
 verzekering
 verzekeringen
+verzenden
 verzending
 verzinnen
 verzoek
@@ -1757,6 +1825,7 @@ vriendenlijst
 vriendin
 vriendschapsverzoek
 vroeg
+vroegen
 vroeger
 vroegere
 vuilnisbakje
@@ -1829,6 +1898,9 @@ wilde
 willekeurig
 willen
 wilt
+windows-computer
+windows-logo
+windows-toets
 winkel
 winst
 wis
@@ -1851,6 +1923,7 @@ ze
 zeg
 zeggen
 zegt
+zei
 zeker
 zekere
 zelden
@@ -1878,6 +1951,7 @@ zit
 zitten
 zo
 zoals
+zocht
 zodat
 zodra
 zoeken
@@ -1893,6 +1967,7 @@ zon
 zonder
 zonnepanelen
 zoon
+zorg
 zorgvuldig
 zulke
 zult

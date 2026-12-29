@@ -45,12 +45,18 @@ export const bankMeldingen: Mission = {
     },
     {
       title: 'Laat uw gsm de meldingen toe',
-      blocks: [{ type: 'p', text: 'Uw gsm moet de bankapp ook toestaan om meldingen te tonen.' }],
-      ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'] }],
+      blocks: [{ type: 'p', text: 'In de vorige stap koos u in uw bankapp welke meldingen u wilt krijgen. Uw gsm moet die ook mogen tonen. Dat kijkt u nu na, in de instellingen van uw gsm.' }],
+      ios: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen', 'Tik op uw bankapp', 'Sta meldingen toe: aan'] },
+        { type: 'p', text: 'Aan is groen. Stond de schakelaar al aan? Dan hoeft u niets te veranderen.' },
+        { type: 'p', text: 'Staat uw bankapp niet in de lijst? Open dan eerst uw bankapp, en zet daar de meldingen aan zoals in de vorige stap. Vraagt uw iPhone of de app u meldingen mag sturen? Tik op ‘Sta toe’.' },
+        { type: 'ok', text: 'de schakelaar bij uw bankapp groen is.' },
+      ],
       android: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Meldingen (soms: ‘Meldingen en Snelle instellingen’)', 'App-meldingen', 'Uw bankapp: aan'] },
         { type: 'p', text: 'Ziet u meteen een lijst met apps, of staat er geen schakelaar? Tik dan op uw bankapp, en zet de meldingen daar aan.' },
         { type: 'tip', text: 'Staat uw bankapp er niet bij? De lijst toont soms alleen de apps van de laatste dagen. Kies dan ‘Alles beheren’ of ‘Alle’.' },
+        { type: 'ok', text: 'de schakelaar bij uw bankapp aanstaat. Dan staat het bolletje rechts.' },
       ],
     },
     {
@@ -135,8 +141,14 @@ export const bankLimieten: Mission = {
     {
       title: 'Stel uw kaart in',
       blocks: [
-        { type: 'p', text: 'Zoek in uw bankapp naar de instellingen van uw kaart. Zet uit wat u niet gebruikt:' },
-        { type: 'list', items: ['betalen in het buitenland, als u niet reist', 'online betalen, als u nooit online koopt', 'contactloos betalen, als u dat niet wilt'] },
+        { type: 'p', text: 'Bij veel banken kiest u zelf waarvoor uw kaart werkt. Zet uit wat u niet gebruikt. Dan heeft een dief minder aan uw kaart.' },
+        { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op uw kaart (of op ‘Kaarten’)', 'Zoek de instellingen van de kaart'] },
+        { type: 'p', text: 'Zoek daar deze drie dingen. Elke bank noemt ze een beetje anders, en niet elke bank heeft ze alle drie:' },
+        { type: 'list', items: ['Betalen in het buitenland: zet het uit als u niet reist.', 'Online betalen: zet het uit als u nooit iets koopt op internet.', 'Contactloos betalen: zet het uit als u dat niet wilt.'] },
+        { type: 'p', text: 'Vraagt uw bankapp uw code of uw vinger? Dat is in orde: u bent zelf bezig.' },
+        { type: 'tip', text: 'U kunt alles op dezelfde plaats weer aanzetten. Gaat u op reis? Doe het dan een paar dagen voor u vertrekt.' },
+        { type: 'p', text: 'Vindt u het niet? Vraag het in uw bankkantoor of aan de klantendienst.' },
+        { type: 'ok', text: 'alleen nog aanstaat wat u echt gebruikt.' },
       ],
     },
     {

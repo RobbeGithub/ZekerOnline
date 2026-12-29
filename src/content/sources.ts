@@ -32,7 +32,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
   computer: { from: ['Microsoft', 'Apple'], checked: '2026-12-27' },
-  browser: { from: ['Google', 'Apple', 'Safeonweb'], checked: '2026-12-27' },
+  browser: { from: ['Google', 'Microsoft', 'Apple', 'Safeonweb'], checked: '2026-12-27' },
   wifi: { from: ['Safeonweb', 'Proximus', 'CallMePower'], checked: '2026-12-26' },
   'slimme-toestellen': { from: ['Safeonweb', 'Besafe (de federale overheid)'], checked: '2026-12-26' },
   'toestel-weg': { from: ['Apple', 'Microsoft', 'Google', 'Samsung', 'Motorola'], checked: '2026-12-27' },
@@ -51,8 +51,8 @@ export const SOURCES: Record<string, MissionSource> = {
   tweedehands: { from: ['Safeonweb'], checked: '2026-12-24' },
   delen: { from: ['de politie', 'Mediawijs', 'iCreate'], checked: '2026-12-26' },
   // Bureau
-  'ai-apps': { from: ['Anthropic', 'Mistral'], checked: '2026-12-22' },
-  'foto-cloud': { from: ['Google'], checked: '2026-12-23' },
+  'ai-apps': { from: ['Anthropic', 'Mistral', 'OpenAI', 'Microsoft'], checked: '2026-12-22' },
+  'foto-cloud': { from: ['Google', 'iCulture', 'iCreate'], checked: '2026-12-23' },
   locatie: { from: ['Apple', 'Google'], checked: '2026-12-23' },
   // Kast met papieren (id gemeentehuis)
   itsme: { from: ['itsme', 'MyGov.be', 'de Vlaamse overheid', 'Test Aankoop'], checked: '2026-12-24' },
@@ -64,7 +64,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'zoek-uzelf': { from: ['Google', 'de Vlaamse overheid'], checked: '2026-12-21' },
   // Noodkit
   noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid'], checked: '2026-12-24' },
-  herstel: { from: ['Safeonweb'], checked: '2026-12-26' },
+  herstel: { from: ['Safeonweb', 'Wikifin'], checked: '2026-12-26' },
   'back-up': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   nalatenschap: { from: ['Apple'], checked: '2026-12-23' },
   verzekering: { from: ['Ombudsfin'], checked: '2026-12-21' },

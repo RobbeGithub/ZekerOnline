@@ -442,17 +442,34 @@ export const emailSlot: Mission = {
         gmail: [
           { type: 'p', text: 'Tik op ‘Verificatie in 2 stappen aanzetten’ en volg de stappen. Google vraagt uw gsm-nummer en stuurt een code per sms. Typ die code zelf in: u bent zelf bezig.' },
           { type: 'p', text: 'Daarna gebruikt Google meestal een melding op uw gsm: ‘Probeer je in te loggen?’ Dat werkt via de Gmail- of Google-app die al op uw gsm staat. U hoeft geen extra app te installeren.' },
+          { type: 'ok', text: 'er staat dat de verificatie in 2 stappen aanstaat.' },
         ],
         outlook: [
           { type: 'p', text: 'Ga terug naar de pagina van Microsoft. Tik bij ‘Verificatie in twee stappen’ op ‘Inschakelen’ en volg de stappen.' },
           { type: 'p', text: 'Vraagt Microsoft hoe u wilt bevestigen? Kies de app Microsoft Authenticator. Gebruikt u die app niet? Kies dan een tweede e-mailadres van uzelf.' },
           { type: 'warn', text: 'Kies geen sms, ook als die keuze er nog staat. Microsoft stopt stap voor stap met codes via sms. Kreeg u uw codes tot nu toe via sms? Voeg dan nu de app of een tweede e-mailadres toe, zodat u later niet buitengesloten raakt.' },
           { type: 'tip', text: 'Toont Microsoft een vierkante code om te scannen? Dat lukt niet met de gsm waarop u ze ziet. Open de pagina dan op een computer of tablet. Tik in de app op + › Persoonlijk account › ‘Een QR-code scannen’.' },
+          { type: 'ok', text: 'er bij ‘Verificatie in twee stappen’ staat dat ze aanstaat.' },
         ],
         icloud: [
           { type: 'p', text: 'Staat het nog uit? Tik op ‘Twee-factor-authenticatie’ › ‘Ga door’ en volg de stappen. Apple vraagt een telefoonnummer en stuurt een code: typ die zelf in.' },
+          { type: 'ok', text: 'bij ‘Twee-factor-authenticatie’ het woord ‘Aan’ staat.' },
         ],
-        andere: [{ type: 'p', text: 'Volg de stappen op de website. Kies een sms naar uw eigen gsm-nummer als u twijfelt.' }],
+        andere: [
+          { type: 'p', text: 'U zet het aan op de website van uw e-maildienst, op de pagina die u in de eerste stap zocht. Elke dienst doet het een beetje anders, maar meestal gaat het zo:' },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Klik op de knop om de tweestapsverificatie aan te zetten. Moet u eerst uw wachtwoord typen? Dat is in orde: u hebt de pagina zelf geopend.',
+              'Kies hoe u een code wilt krijgen. Een sms naar uw eigen gsm-nummer is het eenvoudigst.',
+              'U krijgt meteen een code om het te proberen. Typ die zelf over op de website.',
+              'Toont de website reservecodes? Schrijf ze meteen over. U bewaart ze straks in uw envelop.',
+            ],
+          },
+          { type: 'p', text: 'Vindt u nergens zo’n knop? Niet elke e-maildienst heeft een tweede slot. Zorg dan zeker voor een lang wachtwoord dat u nergens anders gebruikt (opdracht ‘Geef uw e-mail een eigen wachtwoord’), en ga verder.' },
+          { type: 'ok', text: 'er staat dat de verificatie aanstaat.' },
+        ],
       },
     },
     {
@@ -587,13 +604,31 @@ export const emailControle: Mission = {
     {
       title: 'Welke apps mogen in uw account?',
       blocks: [
-        { type: 'p', text: 'Soms gaf u een app of website ooit toegang tot uw account, bijvoorbeeld ‘Inloggen met Google’. Herkent u er een niet, of gebruikt u ze niet meer? Verwijder de toegang. Dat doet niets aan uw mails.' },
+        { type: 'p', text: 'Misschien gaf u een app of website ooit toegang tot uw account. Dat gebeurt bijvoorbeeld als u ergens koos voor ‘Inloggen met Google’. U bekijkt nu welke dat zijn.' },
+        { type: 'p', text: 'Kent u een app of website niet, of gebruikt u ze niet meer? Haal de toegang dan weg. Met uw mails gebeurt er niets.' },
+        { type: 'p', text: 'Gebruikt u ze nog? Laat ze dan staan. Zonder die toegang kunt u er misschien niet meer inloggen.' },
       ],
       byChoice: {
-        gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] }],
-        outlook: [{ type: 'link', label: 'Open de apps met toegang', href: 'https://account.live.com/consent/Manage' }],
-        icloud: [{ type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Log in met Apple'] }],
-        andere: [{ type: 'p', text: 'Niet elke e-maildienst toont dit. Vindt u het niet? Ga dan verder.' }],
+        gmail: [
+          { type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] },
+          { type: 'p', text: 'Tik op een naam die u niet kent, en dan op ‘Details bekijken’. Daar staat de knop om te stoppen. Die heet ‘Toegang intrekken’, ‘Koppeling verwijderen’ of ‘Inloggen met Google niet meer gebruiken’. Tik daarna op ‘Bevestigen’.' },
+          { type: 'tip', text: 'Ziet u iOS, macOS of de naam van uw mailapp in de lijst? Laat die staan als u daarmee uw mails leest. Anders komen ze daar niet meer binnen.' },
+          { type: 'ok', text: 'u elke naam in de lijst kent, of als de lijst leeg is.' },
+        ],
+        outlook: [
+          { type: 'link', label: 'Open de apps met toegang', href: 'https://account.live.com/consent/Manage' },
+          { type: 'p', text: 'Meld u aan als Microsoft dat vraagt. U ziet een lijst met apps en websites. Tik op een naam die u niet kent, en zoek daar de knop om de toegang te verwijderen.' },
+          { type: 'ok', text: 'u elke naam in de lijst kent, of als de lijst leeg is.' },
+        ],
+        icloud: [
+          { type: 'path', items: ['Instellingen', 'Tik bovenaan op uw naam', 'Log in met Apple (oudere iOS: eerst ‘Inloggen en beveiliging’)'] },
+          { type: 'p', text: 'Tik op een naam die u niet kent, en dan op ‘Verwijder’. Volg de stappen op uw scherm om te bevestigen.' },
+          { type: 'ok', text: 'u elke naam in de lijst kent, of als de lijst leeg is.' },
+        ],
+        andere: [
+          { type: 'p', text: 'Meld u aan op de website van uw e-maildienst. Zoek in de instellingen naar ‘apps’, ‘toegang’ of ‘gekoppelde accounts’. Staat er iets bij dat u niet kent? Haal de toegang weg.' },
+          { type: 'p', text: 'Niet elke e-maildienst toont dit. Vindt u het niet? Ga dan verder.' },
+        ],
       },
     },
     {
@@ -652,7 +687,7 @@ export const gsmNummer: Mission = {
     {
       title: 'Zet de pincode van uw simkaart aan',
       blocks: [
-        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt.' },
+        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt. Neem niet de code van uw bankkaart.' },
         { type: 'p', text: 'Schrijf de nieuwe pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’.' },
       ],
       ios: [
@@ -666,6 +701,7 @@ export const gsmNummer: Mission = {
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
             'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
+            'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
             'Zet daar het slot van uw simkaart aan. Uw gsm vraagt de huidige pincode.',
           ],
         },

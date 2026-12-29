@@ -1,0 +1,48 @@
+name: Android (on demand)
+
+# Walks through standard Android in Dutch on an emulator, and tries the search words that De Huisbewaarder uses.
+# Never part of a release: start it by hand (Actions > Android > Run workflow), or push to the branch android-test.
+# What it can and can't show: tests/android/README.md
+on:
+  workflow_dispatch:
+  push:
+    branches: [android-test]
+
+permissions:
+  contents: read
+
+jobs:
+  phone:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [36, 34]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # actions/checkout@v4 can't fetch SHA-256 repositories yet; plain git can.
+      - name: Check out
+        run: |
+          git clone --quiet --no-checkout --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" .
+          git fetch --quiet --depth 1 origin "$GITHUB_REF"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Walk through the phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 tests/android/walk.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.api }}
+          path: tests/android/out
+          retention-days: 14

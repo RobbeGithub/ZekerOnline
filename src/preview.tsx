@@ -13,16 +13,15 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'Update zoeken', mission: 'updates', step: 1 },
-  { label: 'Automatische updates', mission: 'updates', step: 2 },
-  { label: 'Datum beveiligingsupdate', mission: 'updates', step: 4 },
-  { label: 'Slot aanzetten', mission: 'schermslot', step: 2 },
-  { label: 'Vingerafdruk', mission: 'schermslot', step: 3 },
-  { label: 'Snel op slot', mission: 'schermslot', step: 4 },
-  { label: 'Spam in sms’en', mission: 'sms-oproepen', step: 1 },
-  { label: 'Apps uit de winkel', mission: 'apps-opruimen', step: 4 },
+  { label: 'Windows-beveiliging', mission: 'computer', step: 3, choice: 'windows' },
+  { label: 'Slot op de computer', mission: 'computer', step: 4, choice: 'windows' },
+  { label: 'Computer wissen', mission: 'toestel-weg', step: 3, choice: 'windows' },
   { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 2 },
-  { label: 'Oude gsm wissen', mission: 'toestel-weg', step: 5, choice: 'android' },
+  { label: 'Vingerafdruk', mission: 'schermslot', step: 3 },
+  { label: 'Chrome: meldingen', mission: 'browser', step: 2, choice: 'chrome' },
+  { label: 'Edge bijwerken', mission: 'browser', step: 1, choice: 'edge' },
+  { label: 'Edge: meldingen', mission: 'browser', step: 2, choice: 'edge' },
+  { label: 'Edge: extensies', mission: 'browser', step: 3, choice: 'edge' },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

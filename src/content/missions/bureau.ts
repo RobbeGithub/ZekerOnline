@@ -42,7 +42,8 @@ export const aiApps: Mission = {
         ],
         copilot: [
           { type: 'path', items: ['Open Copilot', 'Tik op uw foto of ☰', 'Instellingen', 'Privacy', 'Modeltraining op tekst: uit', 'Modeltraining op spraak: uit'] },
-          { type: 'ok', text: 'beide schakelaars uitstaan.' },
+          { type: 'p', text: 'Vindt u die schakelaars niet? Dan hebt u waarschijnlijk de nieuwe app van Copilot, die er sinds augustus 2026 is. Daarin staat deze keuze niet. Ga dan gewoon verder.' },
+          { type: 'ok', text: 'beide schakelaars uitstaan, of als ze er niet zijn.' },
         ],
         claude: [
           { type: 'path', items: ['Open Claude', 'Tik op ☰ linksboven, dan op uw naam onderaan', 'Instellingen', 'Privacy', 'Help onze AI-modellen verbeteren: uit'] },
@@ -68,19 +69,52 @@ export const aiApps: Mission = {
     },
     {
       title: 'Wat onthoudt de app over u?',
-      blocks: [{ type: 'p', text: 'Sommige apps onthouden dingen over u, zoals uw naam, uw familie of uw gezondheid. Kijk wat er staat, en wis wat u niet wilt dat de app weet.' }],
+      blocks: [
+        { type: 'p', text: 'Sommige apps onthouden dingen over u, zoals uw naam, uw familie of uw gezondheid. Dat heet het ‘geheugen’ van de app. U kijkt nu wat erin staat, en wist wat de app niet hoeft te weten.' },
+      ],
       byChoice: {
-        chatgpt: [{ type: 'path', drawn: { app: 'ChatGPT' }, items: ['Instellingen', 'Personalisatie', 'Geheugen', 'Beheren'] }, { type: 'p', text: 'Tik op het vuilnisbakje naast iets dat u wilt laten vergeten.' }],
-        gemini: [{ type: 'path', items: ['Tik op uw foto', 'Instellingen', 'Persoonlijke context (of: Opgeslagen informatie)'] }],
-        copilot: [{ type: 'path', drawn: { app: 'Copilot' }, items: ['Instellingen', 'Privacy', 'Geheugen of Personalisatie'] }],
-        claude: [
-          { type: 'path', items: ['Instellingen', 'Your Claude (of: Geheugen)', 'Open naast ‘Claude’s memory’'] },
-          { type: 'p', text: 'U ziet wat Claude over u onthoudt. Klopt iets niet, of wilt u het weg hebben? Wis het daar. Wilt u helemaal geen geheugen? Zet ‘Generate memory from chats’ (geheugen uit gesprekken) uit.' },
-          { type: 'tip', text: 'Vindt u het niet? Zoek in Instellingen naar ‘geheugen’ of ‘memory’.' },
+        chatgpt: [
+          { type: 'p', text: 'Open de instellingen van ChatGPT, zoals in de vorige stap.' },
+          { type: 'path', drawn: { app: 'ChatGPT' }, items: ['Instellingen', 'Personalisatie', 'Geheugen'] },
+          { type: 'p', text: 'Zoek op dat scherm ‘Beheren’, ‘Geheugenoverzicht’ of ‘Opgeslagen herinneringen’. Welke van de drie u ziet, verschilt. Daar leest u wat ChatGPT over u onthoudt. Verwijder wat weg mag.' },
+          { type: 'p', text: 'Wilt u dat ChatGPT niets meer onthoudt? Zet het geheugen dan uit.' },
+          { type: 'ok', text: 'er niets meer staat dat u liever voor uzelf houdt.' },
         ],
-        mistral: [{ type: 'p', text: 'Zoek in de instellingen naar ‘Memories’, ‘Knowledge’ of ‘Geheugen’. Wis wat de app niet over u hoeft te weten.' }],
+        gemini: [
+          { type: 'path', items: ['Open Gemini', 'Tik op uw foto rechtsboven', 'Instellingen', 'Persoonlijke context (soms: ‘Personal Intelligence’ of ‘Opgeslagen informatie’)'] },
+          { type: 'p', text: 'Daar ziet u wat Gemini mag gebruiken om u beter te kennen, zoals uw vorige gesprekken. Zet uit wat u niet wilt. Staat er informatie die u zelf liet bewaren? Verwijder wat weg mag.' },
+          { type: 'ok', text: 'alleen nog aanstaat wat u wilt.' },
+        ],
+        copilot: [
+          { type: 'p', text: 'Open de instellingen van Copilot, zoals in de vorige stap.' },
+          { type: 'path', drawn: { app: 'Copilot' }, items: ['Instellingen', 'Persoonlijke instellingen'] },
+          { type: 'p', text: 'Zoek op dat scherm ‘Opgeslagen herinneringen’, en tik daarnaast op ‘Beheren’. U ziet wat Copilot over u onthoudt. Tik op het vuilnisbakje naast wat weg mag. Alles weg? Kies ‘Alle herinneringen verwijderen’.' },
+          { type: 'p', text: 'Wilt u dat Copilot niets meer onthoudt? Zet dan ook de schakelaar ‘Opgeslagen herinneringen’ uit. Let op: daarmee wist u niet wat er al staat.' },
+          { type: 'tip', text: 'Vindt u het niet? In de oude app van Copilot staat het onder ‘Geheugen’ of ‘Personalisatie’.' },
+          { type: 'ok', text: 'er niets meer staat dat u liever voor uzelf houdt.' },
+        ],
+        claude: [
+          { type: 'p', text: 'Open de instellingen van Claude, zoals in de vorige stap.' },
+          { type: 'path', items: ['Instellingen', 'Your Claude (soms: ‘Geheugen’ of ‘Memory’)', 'Open naast ‘Claude’s memory’'] },
+          { type: 'p', text: 'U ziet een lijst met onderwerpen. Tik op een onderwerp om te lezen wat Claude erover onthoudt. Klopt iets niet, of wilt u het weg hebben? Pas het aan of wis het.' },
+          { type: 'p', text: 'Wilt u helemaal geen geheugen? Zet ‘Generate memory from chats’ (geheugen uit gesprekken) uit.' },
+          { type: 'tip', text: 'Vindt u het niet? Zoek in Instellingen naar ‘geheugen’ of ‘memory’.' },
+          { type: 'ok', text: 'er niets meer staat dat u liever voor uzelf houdt.' },
+        ],
+        mistral: [
+          { type: 'p', text: 'Open de app van Mistral. Zoek in het menu links, of in de instellingen, naar ‘Memories’ of ‘Knowledge’. Dat is het geheugen.' },
+          { type: 'p', text: 'U ziet wat de app over u onthoudt. Tik op het vuilnisbakje naast wat weg mag, en bevestig.' },
+          { type: 'ok', text: 'er niets meer staat dat u liever voor uzelf houdt.' },
+        ],
         meta: [{ type: 'p', text: 'Typ in een gesprek met Meta AI geen persoonlijke gegevens, zoals uw adres, uw gezondheid of uw bank.' }],
-        andere: [{ type: 'p', text: 'Zoek naar ‘geheugen’, ‘memory’ of ‘personalisatie’.' }],
+        andere: [
+          {
+            type: 'list',
+            ordered: true,
+            items: ['Open de instellingen van de app.', 'Zoek ‘geheugen’, ‘memory’ of ‘personalisatie’.', 'Lees wat er staat, en wis wat de app niet hoeft te weten. Of zet het geheugen helemaal uit.'],
+          },
+          { type: 'p', text: 'Vindt u niets? Wis dan de oude gesprekken die niemand mag lezen.' },
+        ],
       },
     },
     {
@@ -123,9 +157,12 @@ export const fotoCloud: Mission = {
       title: 'Een extra slot voor wat u wilt bewaren',
       blocks: [],
       ios: [
-        { type: 'p', text: 'Op een iPhone staat het album ‘Verborgen’ achter uw gezicht of vinger.' },
-        { type: 'path', items: ['Open de foto', '··· rechtsboven', 'Verberg'] },
-        { type: 'p', text: 'U vindt hem terug in Foto’s › Verzamelingen › Verborgen.' },
+        { type: 'p', text: 'Op een iPhone kunt u een foto verbergen. Hij staat dan niet meer tussen uw andere foto’s, maar in het album ‘Verborgen’. Dat album gaat alleen open met uw gezicht, uw vinger of uw code.' },
+        { type: 'path', items: ['Open de app Foto’s, en tik op de foto', 'Tik rechtsboven op de drie puntjes ···', 'Verberg', 'Bevestig dat u de foto wilt verbergen'] },
+        { type: 'p', text: 'Zo vindt u de foto terug:' },
+        { type: 'path', items: ['Open de app Foto’s', 'Tik onderaan op ‘Verzamelingen’', 'Schuif naar beneden en tik op ‘Verborgen’'] },
+        { type: 'p', text: 'Uw iPhone vraagt nu uw gezicht, vinger of code. Vraagt hij niets? Ga dan naar Instellingen › Apps › Foto’s, en zet daar de schakelaar met ‘Face ID’ of ‘Touch ID’ aan.' },
+        { type: 'ok', text: 'de foto alleen nog in ‘Verborgen’ staat, en dat album op slot is.' },
       ],
       android: [
         { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger. De eerste keer stelt u hem in:' },
@@ -133,6 +170,8 @@ export const fotoCloud: Mission = {
         { type: 'p', text: 'Zet daarna uw foto’s erin. Ga terug naar uw foto’s:' },
         { type: 'path', items: ['Houd uw vinger op een foto, tot er een vinkje bij staat', 'Tik onderaan op ‘Toevoegen aan’', 'Verplaatsen naar vergrendelde map', 'Verplaatsen'] },
         { type: 'warn', text: 'De foto’s in de Vergrendelde map staan meestal alleen op deze gsm. Ook de kopie in uw back-up verdwijnt. Gaat uw gsm stuk, dan zijn die foto’s weg. Bewaar hier dus alleen wat u ook kwijt mag, of maak er een papieren kopie van.' },
+        { type: 'p', text: 'Zo vindt u de foto’s terug: Google Foto’s › Collecties › Vergrendeld. Uw gsm vraagt dan uw code of vinger.' },
+        { type: 'ok', text: 'de foto alleen nog in ‘Vergrendeld’ staat.' },
       ],
     },
     {
@@ -150,12 +189,18 @@ export const fotoCloud: Mission = {
       title: 'Deel uw foto’s zonder locatie',
       blocks: [{ type: 'p', text: 'Een foto kan bewaren waar hij genomen is: bijvoorbeeld bij u thuis. Wie de foto krijgt, kan dat soms zien.' }],
       ios: [
-        { type: 'p', text: 'Tik bij het delen van een foto bovenaan op ‘Opties’ en zet ‘Locatie’ uit. Dat moet elke keer.' },
+        { type: 'path', items: ['Open de app Foto’s, en tik op de foto', 'Tik op de deelknop (een vierkantje met een pijl omhoog)', 'Tik bovenaan op ‘Opties’', 'Locatie: uit', 'Ga terug, en kies naar wie u de foto stuurt'] },
+        { type: 'p', text: 'Doe dit elke keer dat u een foto deelt waarop de plaats niemand aangaat.' },
+        { type: 'tip', text: 'Wilt u dat uw iPhone de plaats nooit meer bewaart in nieuwe foto’s? Kies ‘Nooit’ bij Instellingen › Privacy en beveiliging › Locatievoorzieningen › Camera.' },
+        { type: 'ok', text: 'de schakelaar bij ‘Locatie’ uitstaat.' },
       ],
       android: [
-        { type: 'p', text: 'Deelt u een album met Google Foto’s? Dan gaat de locatie normaal niet mee. Kijk het na bij de albums die u al deelt: open het album, tik op ‘Delen’ › ‘Opties’, en kijk of ‘Fotolocaties delen’ uitstaat.' },
+        { type: 'p', text: 'Deelt u een album met Google Foto’s? Kijk dan na of de locatie meegaat:' },
+        { type: 'path', items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Albums', 'Tik op een album dat u deelt', 'Delen', 'Opties', 'Fotolocaties delen: uit', 'Gereed'] },
+        { type: 'p', text: 'Doe dit voor elk album dat u deelt. Deelt u geen albums? Dan hoeft u hier niets te veranderen.' },
         { type: 'p', text: 'Deelt u al uw foto’s met een partner? Dan gaat de locatie wel altijd mee.' },
         { type: 'tip', text: 'Stuurt u een foto met een andere app, bijvoorbeeld uw mail? Dan kan de locatie meegaan. Maak een schermafbeelding van de foto, en stuur die: daar zit geen locatie in.' },
+        { type: 'ok', text: '‘Fotolocaties delen’ uitstaat bij elk album dat u deelt.' },
       ],
     },
   ],

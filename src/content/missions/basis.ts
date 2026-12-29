@@ -221,7 +221,7 @@ export const updates: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: update.',
-            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’. Ziet u ook ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.',
+            'Tik op de regel over de updates van uw gsm. Die heet bijvoorbeeld ‘Software-update’, ‘Software bijwerken’ of ‘Systeemupdates’. Soms tikt u eerst op ‘Systeem en updates’. Ziet u ook ‘Google Play-systeemupdate’? Dat is iets anders, die hebt u hier niet nodig.',
             'Kijk of er een update klaarstaat. Soms tikt u daarvoor eerst op ‘Controleren op updates’ of ‘Downloaden en installeren’.',
             'Is er een update? Tik op ‘Nu installeren’ of ‘Installeren’. Uw gsm haalt de update binnen en start daarna opnieuw op. Leg hem zolang aan de lader.',
           ],
@@ -339,6 +339,7 @@ export const schermslot: Mission = {
       blocks: [
         { type: 'p', text: 'Kies 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
+        { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
         { type: 'tip', text: 'Schrijf de code niet op een briefje bij uw gsm. Wilt u ze bewaren, schrijf ze dan in uw wachtwoordboekje thuis.' },
       ],
     },
@@ -385,7 +386,7 @@ export const schermslot: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: vingerafdruk.',
-            'Tik op de regel over ontgrendelen met uw vingerafdruk. Die heet bijvoorbeeld ‘Vingerafdruk’, ‘Vingerafdrukken’ of ‘Ontgrendelen via gezichtsherkenning en met vingerafdruk’.',
+            'Tik op de regel over ontgrendelen met uw vingerafdruk. Die heet bijvoorbeeld ‘Vingerafdruk’, ‘Vingerafdrukken’, ‘Pixel Imprint’ of ‘Ontgrendelen via gezichtsherkenning en met vingerafdruk’.',
             'Uw gsm vraagt nu uw code. Dat is in orde.',
             'Leg uw vinger een paar keer op de sensor, zoals uw gsm toont.',
           ],
