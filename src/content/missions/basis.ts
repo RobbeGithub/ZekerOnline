@@ -305,7 +305,8 @@ export const updates: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: schermvergrendeling.',
-            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’.',
+            // On a OnePlus the search opens 'Apparaatontgrendeling' first, with the same line again (Robbe's phone, 29 December 2026).
+            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’. Ziet u daarna weer die regel? Tik er nog eens op.',
             'Uw gsm vraagt uw code. Typ ze, en ga daarna terug. U verandert niets.',
           ],
         },
@@ -522,7 +523,8 @@ export const schermslot: Mission = {
           ordered: true,
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: schermvergrendeling.',
-            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’.',
+            // On a OnePlus the search opens 'Apparaatontgrendeling' first, with the same line again (Robbe's phone, 29 December 2026).
+            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’. Ziet u daarna weer die regel? Tik er nog eens op.',
             'Kies ‘Pincode’, of een andere keuze met cijfers. Vraagt uw gsm eerst uw oude code? Dat is in orde.',
             'Typ uw nieuwe code twee keer en tik op ‘Bevestigen’ of ‘OK’.',
           ],

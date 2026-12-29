@@ -110,7 +110,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [x] Step 3 of that task: search "sim" in Instellingen. The line is called "Pincode voor simkaart wijzigen" on Robbe's OnePlus. (On a Samsung: not checked.)
 - [ ] Does step 3 make clear that it's about the simkaart, and not about the code of your screen?
 - [ ] Step 1 of that task: search "sim" in Instellingen. Do you find the switch "Simkaart vergrendelen", without restarting?
-- [ ] "Houd uw gsm up-to-date", step 1: does your phone ask for its code as soon as you tap "Schermvergrendeling"?
+- [x] "Houd uw gsm up-to-date", step 1: does your phone ask for its code when you tap "Schermvergrendeling"? (Robbe's OnePlus: yes, at the second tap. The first one opens "Apparaatontgrendeling".)
 
 ## The second Rita (version 0.29.9)
 
