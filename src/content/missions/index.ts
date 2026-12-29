@@ -38,36 +38,40 @@ export const MISSIONS: Mission[] = [
 export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIONS.map((m) => [m.id, m]));
 
 /**
- * The fixed order of the first run, chosen so each step prepares the next:
- * 1. Safety net first: the emergency card (with the bank's real number) and a fixed place for reserve keys,
- *    BEFORE any mission creates passwords, PINs or backup codes that need to go somewhere.
- * 2. The scam rules: the biggest everyday risk, and nothing can go wrong.
- * 3. The phone itself: a lock first, then updates. An update restarts the phone, and then it asks for that code. The lock mission also
- *    practises going to another app and back, because it's the first one that needs it.
- * 4. Where passwords live from now on (the phone, the person's own password app, or the booklet), so the next one has a place to go.
- *    Then the email front door: recovery details, a new password that is on paper before anything changes, and a second lock with its
- *    backup codes right after it (they go into the envelope from step 1).
- * 5. The bank's safety nets, WhatsApp, and the SIM PIN.
- * After that, the rest follows room by room.
+ * The most important missions, in a fixed order. Compared with all 42 on 29 December 2026, with Belgian figures (project log, that day).
+ * Many people stop somewhere along the way, so what comes early counts most.
+ * 1. The emergency card (with the bank's real number) and the scam rules: phishing, often by a false bank employee, costs people the most,
+ *    and nothing can go wrong here.
+ * 2. A fixed place for reserve keys, BEFORE any mission creates codes or passwords that need to go somewhere. Then the lock of the phone.
+ *    The lock mission also practises going to another app and back, because it's the first one that needs it.
+ * 3. The bank: an alert shows a strange payment at once, a low limit caps the damage. After the lock, because the fingerprint in the bank
+ *    app needs it. The alerts first: that mission checks that it's the real app, or installs it.
+ * 4. The back-up, before the first update and before anything that needs a code they may have forgotten. An update restarts the phone.
+ * 5. WhatsApp: ten easy minutes before the longest part.
+ * 6. Where passwords live from now on, then the email: recovery details, a new password that is on paper before anything changes, and a
+ *    second lock with its backup codes right after it.
+ * 7. The computer, for who has one.
  */
 export const FIRST_RUN: string[] = [
   'noodkaart',
-  'herstel',
   'oplichting',
+  'herstel',
   'schermslot',
-  // Before the first update, and before anything that needs a code she may have forgotten (Robbe, 29 December 2026).
+  'bank-meldingen',
+  'bank-limieten',
   'back-up',
   'updates',
+  'whatsapp',
   'wachtwoorden',
   'email-wachtwoord',
   'email-slot',
-  'bank-meldingen',
-  'bank-limieten',
-  'whatsapp',
-  'gsm-nummer',
+  'computer',
 ];
 
-export const ORDER: string[] = [...FIRST_RUN, ...MISSIONS.map((m) => m.id).filter((id) => !FIRST_RUN.includes(id))];
+/** Right after them; the rest follows room by room. */
+const NEXT: string[] = ['gsm-nummer'];
+
+export const ORDER: string[] = [...new Set([...FIRST_RUN, ...NEXT, ...MISSIONS.map((m) => m.id)])];
 
 /** The ones that matter most (FIRST_RUN) are done, or not needed for this person. */
 export function firstRunDone(s: AppState): boolean {

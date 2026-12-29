@@ -143,6 +143,7 @@ export const oplichting: Mission = {
         {
           type: 'list',
           items: [
+            'uw bankkaart: niemand van de bank of de politie komt ze bij u thuis ophalen',
             'de pincode van uw bankkaart, en de code die uw kaartlezer toont',
             'uw itsme-code',
             'een code die u per sms of mail krijgt, bijvoorbeeld van WhatsApp of uw bank',
@@ -220,6 +221,14 @@ export const oplichting: Mission = {
           message: 'Herinnering: uw afspraak is morgen om 10 uur. Tot dan!',
           answer: 'real',
           explain: 'Er wordt niets gevraagd: geen geld, geen code, geen link. Zulke berichten zijn meestal echt.',
+        },
+        {
+          // FSMA, press release of 1 October 2026: an investment that a celebrity or politician recommends online is almost always fraud.
+          type: 'example',
+          from: 'Reclame op Facebook, met een bekende Belg',
+          message: 'Zo verdien ik € 3.000 per week. Begin vandaag, met € 250!',
+          answer: 'scam',
+          explain: 'Beleg nooit via reclame of een WhatsApp-groep, ook niet als een bekende Belg het aanraadt. Zijn foto wordt misbruikt. Het begint met een klein bedrag, en u ziet uw geld niet terug.',
         },
       ],
     },

@@ -43,7 +43,7 @@ export const SOURCES: Record<string, MissionSource> = {
   naamcheck: { from: ['Febelfin', 'KBC', 'Test Aankoop'], checked: '2026-12-24' },
   betaalapps: { from: ['Bancontact'], checked: '2026-12-22' },
   // Brievenbus
-  oplichting: { from: ['de Europese Bankautoriteit', 'KBC', 'BNP Paribas Fortis', 'Norton'], checked: '2026-12-24' },
+  oplichting: { from: ['de Europese Bankautoriteit', 'Febelfin', 'de FSMA', 'KBC', 'BNP Paribas Fortis', 'Norton'], checked: '2026-12-29' },
   whatsapp: { from: ['WhatsApp'], checked: '2026-12-23' },
   'sms-oproepen': { from: ['Apple', 'Safeonweb', 'de Vlaamse overheid'], checked: '2026-12-24' },
   // Woonkamer

@@ -17,7 +17,7 @@ const WON: Record<string, string> = {
   'bank-meldingen': 'een melding bij elke betaling',
   'bank-limieten': 'limieten die bij u passen',
   whatsapp: 'een WhatsApp die niemand zomaar overneemt',
-  'gsm-nummer': 'een beter beschermd gsm-nummer',
+  computer: 'een bijgewerkte computer met een slot erop',
 };
 
 /** #/belangrijkste: once, after the last of the missions in FIRST_RUN. Until then the address shows the list (Important.tsx). */

@@ -208,7 +208,7 @@ export const computer: Mission = {
     'Windows 10 krijgt sinds 14 oktober 2025 geen gewone updates meer. In Europa krijgt u gratis extra beveiligingsupdates tot 12 oktober 2027, als u zich inschrijft en aangemeld bent met een Microsoft-account.',
   ],
   changes: ['Uw computer werkt zichzelf bij, meestal ’s nachts of bij het afsluiten.', 'U ziet op één scherm of uw beveiliging in orde is.', 'Uw computer vraagt een pincode of wachtwoord bij het opstarten.'],
-  needs: ['Uw computer, aangesloten op het stopcontact', 'Ongeveer 20 minuten, en soms een herstart', 'Het wachtwoord van uw Microsoft- of Apple-account'],
+  needs: ['Uw computer, aangesloten op het stopcontact', 'Ongeveer 20 minuten, en soms een herstart', 'Het wachtwoord van uw Microsoft- of Apple-account, als u het kent'],
   notUsed: 'Ik heb geen computer',
   choose: {
     question: 'Welke computer hebt u?',
@@ -239,7 +239,7 @@ export const computer: Mission = {
       byChoice: {
         windows: [
           { type: 'path', items: ['Start', 'Instellingen', 'Windows Update (Windows 10: ‘Bijwerken en beveiliging’)', 'Naar updates zoeken'] },
-          { type: 'p', text: 'Installeer alles wat verschijnt. Vraagt uw computer om opnieuw op te starten? Doe het.' },
+          { type: 'p', text: 'Installeer alles wat verschijnt. Vraagt uw computer om opnieuw op te starten? Doe het, als u de pincode of het wachtwoord kent waarmee u uw computer opent.' },
           { type: 'p', text: 'Windows 10? Zoek op hetzelfde scherm naar ‘Nu inschrijven’ bij ‘Uitgebreide beveiligingsupdates’ en volg de stappen. In België is dat gratis.' },
           { type: 'warn', text: 'Voor die gratis updates moet u met een Microsoft-account op uw computer aangemeld zijn, en u moet zich minstens eens om de 60 dagen aanmelden. Anders stoppen de updates. Gebruikt u uw computer zelden? Zet hem dan eens per maand aan.' },
           { type: 'tip', text: 'Kan uw computer naar Windows 11? Dan ziet u dat ook in Windows Update. Overstappen is gratis. Vraag hulp aan iemand die u vertrouwt, of in de winkel.' },
@@ -277,18 +277,18 @@ export const computer: Mission = {
       byChoice: {
         windows: [
           { type: 'path', items: ['Start', 'Instellingen', 'Accounts', 'Aanmeldingsopties'] },
-          { type: 'p', text: 'Klik op ‘Pincode (Windows Hello)’ en stel een pincode in, als die er nog niet is. Windows vraagt eerst uw huidige wachtwoord.' },
+          { type: 'p', text: 'Klik op ‘Pincode (Windows Hello)’ en stel een pincode in, als die er nog niet is. Windows vraagt eerst uw huidige wachtwoord. Schrijf de pincode in uw wachtwoordboekje, op een bladzijde ‘Computer’.' },
           { type: 'p', text: 'Kijk daarna lager op dezelfde pagina, bij ‘Wanneer moet een wachtwoord worden vereist als u bij de computer terugkomt?’. Kies ‘Elke keer’. Ziet u dat niet? Kies dan een andere keuze waarbij uw computer het wel vraagt.' },
           { type: 'tip', text: 'Gaat u even weg van uw computer? Druk tegelijk op de Windows-toets (met het Windows-logo) en de letter L. Dan gaat hij meteen op slot.' },
-          { type: 'p', text: 'Zet daarna de versleuteling aan:' },
+          // Before turning it on: without that password, the recovery key can't be reached.
+          { type: 'p', text: 'Kent u het wachtwoord van uw Microsoft-account? Zet dan de versleuteling aan. Kent u het niet? Sla dat over: Windows bewaart de herstelsleutel in dat account.' },
           { type: 'path', items: ['Start', 'Instellingen', 'Privacy en beveiliging', 'Apparaatversleuteling'] },
           { type: 'p', text: 'Zet ze aan, als u dat ziet. Ziet u het niet? Dan ondersteunt uw computer het niet, of heet het ‘BitLocker’. Sla het dan over.' },
-          { type: 'tip', text: 'De herstelsleutel van de versleuteling bewaart Windows in uw Microsoft-account. Daarom is het belangrijk dat u dat wachtwoord kent.' },
           { type: 'ok', text: 'uw computer een pincode of wachtwoord vraagt nadat u op de Windows-toets en L drukte.' },
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Privacy en beveiliging', 'Schuif naar FileVault'] },
-          { type: 'p', text: 'Zet FileVault aan, als het nog uitstaat. Vraagt uw Mac hoe u uw schijf wilt ontgrendelen? Kies dan ‘Mijn schijf mag worden ontgrendeld door mijn iCloud-account’. Toont uw Mac een herstelsleutel? Schrijf die op een blad, en steek dat in uw envelop met reservesleutels.' },
+          { type: 'p', text: 'Kent u het wachtwoord van uw Apple-account? Zet dan FileVault aan, als het nog uitstaat. Kent u het niet? Sla dat over. Vraagt uw Mac hoe u uw schijf wilt ontgrendelen? Kies dan ‘Mijn schijf mag worden ontgrendeld door mijn iCloud-account’. Toont uw Mac een herstelsleutel? Schrijf die op een blad, en steek dat in uw envelop met reservesleutels.' },
           { type: 'path', items: ['Systeeminstellingen', 'Toegangsscherm', 'Vraag om wachtwoord na activering sluimerstand of uitschakelen scherm: Onmiddellijk'] },
         ],
       },

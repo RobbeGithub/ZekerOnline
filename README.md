@@ -6,6 +6,12 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.11
+
+- **Another order for the thirteen most important tasks,** after comparing all 42 with Belgian figures: the scam rules second, the two bank tasks right after the lock (after about an hour of tasks instead of more than two), WhatsApp before the passwords.
+- **"Maak uw computer veilig" is one of them now,** and "Bescherm uw gsm-nummer" comes right after them. The computer task no longer has people turn on encryption, or restart, without knowing their password.
+- **"Leer de regels tegen oplichting":** nobody from the bank or the police comes to collect your bank card, and an example about investment fraud.
+
 ## What's new in 0.29.10
 
 - **"Maak uw noodkaart", "Waarom?":** a clearer sentence about the number in a suspicious message (never call it), and the provider is in the list of numbers on the card.

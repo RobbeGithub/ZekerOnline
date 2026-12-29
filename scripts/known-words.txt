@@ -24,6 +24,7 @@ aanmeldingsmethoden
 aanmeldt
 aanpassen
 aanprijst
+aanraadt
 aansluit
 aanspreking
 aanstaan
@@ -175,6 +176,7 @@ belangrijkst
 belangrijkste
 belastingen
 belde
+beleg
 beleggen
 belegging
 beleggingen
@@ -1087,6 +1089,7 @@ minuten
 minuut
 mis
 misbruiken
+misbruikt
 misdaan
 misgaat
 misleidende

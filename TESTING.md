@@ -103,6 +103,12 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Another order (version 0.29.11)
+
+- [ ] Tap "x van de 13 belangrijkste klaar": is the order right for you? Are your finished tasks still marked "Klaar"?
+- [ ] "Leer de regels tegen oplichting": Regel 2 (the bank card) and the last example (the advertisement). Clear?
+- [ ] "Maak uw computer veilig" on a real computer: nobody has gone through this one from start to end yet.
+
 ## Findings on 0.29.9 (version 0.29.10)
 
 - [ ] Open "Bescherm uw gsm-nummer" from the room "Voordeur", tap "Ik begin", and close the app. Open it again: is "U was hiermee bezig" on top? Does "Verder" open the same step?

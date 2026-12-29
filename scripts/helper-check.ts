@@ -92,7 +92,7 @@ for (const m of MISSIONS)
 const lock = MISSIONS_BY_ID['schermslot'];
 const parked: AppState = { ...state, done: { noodkaart: 'x', herstel: 'x', oplichting: 'x' }, skipped: { schermslot: { steps: [lock.steps[2].title], end: true } }, progress: { schermslot: 2 } };
 check('only a skipped step left', isAlmost(parked, lock) && skippedSteps(parked, lock).join() === '2' && almostLabel(parked, lock) === 'Nog 1 stap te doen');
-check('the next one goes first', nextMission(parked)?.id === 'back-up', nextMission(parked)?.id);
+check('the next one goes first', nextMission(parked)?.id === 'bank-meldingen', nextMission(parked)?.id);
 check('and comes back at the end of the important ones', nextMission({ ...parked, done: Object.fromEntries(FIRST_RUN.filter((x) => x !== 'schermslot').map((x) => [x, 'x'])) })?.id === 'schermslot');
 check('not at the end yet: just busy', nextMission({ ...parked, skipped: { schermslot: { steps: [lock.steps[2].title], end: false } } })?.id === 'schermslot');
 check('a step that no longer exists is forgotten', !isAlmost({ ...parked, skipped: { schermslot: { steps: ['Bestaat niet'], end: true } } }, lock));
