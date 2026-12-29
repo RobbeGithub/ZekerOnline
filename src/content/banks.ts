@@ -10,11 +10,12 @@ import type { Platform } from './types';
  * Where the list says "Card Stop" outside opening hours, `outside` is left empty: the card then shows Fraudstop.
  *
  * Seven banks added on 24 December 2026, all from that June 2026 list: Bank de Kremer, Bank Van Breda, CPH, Deutsche Bank, Europabank,
- * MeDirect and Nagelmackers. All except Bank de Kremer match the bank's own site (26 December 2026). For CPH and Nagelmackers the list gives the number of Fraudstop itself. Names and makers of the apps come from
- * the App Store pages, for Bank de Kremer from a list of apps. The apps of CPH and Europabank weren't found: they have no `app`.
+ * MeDirect and Nagelmackers. All except Bank de Kremer match the bank's own site (26 December 2026). For CPH and Nagelmackers the list gives the number of Fraudstop itself. The apps of CPH and Europabank weren't found: they have no `app`.
  *
- * App links: Apple App Store pages and Google Play package names checked December 2026.
- * Where no Play package name was confirmed, the button opens a Play Store search and the app names the maker to look for.
+ * App links: every one compared with its App Store and Play Store page on 29 December 2026: the right app, of the right maker.
+ * `app` and `maker` are the part of the name that both stores show (the App Store adds "NV", the Play Store sometimes doesn't).
+ * KBC and CBC changed their maker's name from "KBC Groep NV" to "KBC Global Services". Triodos has other apps for other countries.
+ * Bank de Kremer: name and maker are on the maker's page in the Play Store, but no address was found, so its button opens a search.
  *
  * RECHECK every few months (see TESTING.md). A wrong number on an emergency card is dangerous.
  */
@@ -51,42 +52,42 @@ export interface Bank {
 }
 
 export const BANKS: Bank[] = [
-  { id: 'argenta', name: 'Argenta', fraud: '03 285 53 33', app: 'Argenta', maker: 'Argenta', iosUrl: 'https://apps.apple.com/be/app/id893585833', androidId: 'be.argenta.bankieren' },
-  { id: 'bankdekremer', name: 'Bank de Kremer', fraud: '03 245 00 11', app: 'Bank de Kremer', maker: 'Bank J. Van Breda en Co NV' },
-  { id: 'vanbreda', name: 'Bank Van Breda', fraud: '03 245 00 11', app: 'VanBredaOnline', maker: 'Bank J. Van Breda en Co NV', iosUrl: 'https://apps.apple.com/be/app/id1029442542' },
+  { id: 'argenta', name: 'Argenta', fraud: '03 285 53 33', app: 'Argenta Belgium', maker: 'Argenta', iosUrl: 'https://apps.apple.com/be/app/id893585833', androidId: 'be.argenta.bankieren' },
+  { id: 'bankdekremer', name: 'Bank de Kremer', fraud: '03 245 00 11', app: 'Bank de Kremer', maker: 'Bank J. Van Breda & Co' },
+  { id: 'vanbreda', name: 'Bank Van Breda', fraud: '03 245 00 11', app: 'VanBredaOnline', maker: 'Bank J. Van Breda & Co', iosUrl: 'https://apps.apple.com/be/app/id1029442542', androidId: 'be.bankvanbreda.mobile' },
   { id: 'belfius', name: 'Belfius', fraud: '02 222 46 00', app: 'Belfius Mobile', maker: 'Belfius Bank', iosUrl: 'https://apps.apple.com/be/app/id572835707', androidId: 'be.belfius.directmobile.android' },
-  { id: 'beobank', name: 'Beobank', fraud: '02 622 20 00', outsideFraudstop: true, app: 'Beobank Mobile', maker: 'Beobank' },
+  { id: 'beobank', name: 'Beobank', fraud: '02 622 20 00', outsideFraudstop: true, app: 'Beobank Mobile', maker: 'Beobank', iosUrl: 'https://apps.apple.com/be/app/id1008666594', androidId: 'com.beobank_prod.bad' },
   { id: 'bnp', name: 'BNP Paribas Fortis', fraud: '02 762 60 00', outside: '02 433 43 80', app: 'Easy Banking App', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id516502006', androidId: 'com.bnpp.easybanking',
     callCheck: {
       steps: ['Tik op ‘Controleer of BNP Paribas Fortis u belt’.'],
       ready: 'Easy Banking App toont de knop ‘Controleer of BNP Paribas Fortis u belt’ alleen tijdens een oproep. Kijk nu wel na of de bank uw juiste gsm-nummer heeft: Instellingen › Persoonlijke gegevens › Contact.',
     } },
-  { id: 'cbc', name: 'CBC', fraud: '016 43 20 00', app: 'CBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458081756',
+  { id: 'cbc', name: 'CBC', fraud: '016 43 20 00', app: 'CBC Mobile', maker: 'KBC Global Services', iosUrl: 'https://apps.apple.com/be/app/id458081756', androidId: 'com.kbc.mobile.android.phone.cbc',
     callCheck: {
       steps: ['Tik op het aanmeldscherm op ‘Vérifiez votre conversation’ (soms: ‘Vérifiez si c’est bien CBC’).'],
       ready: 'op het aanmeldscherm van CBC Mobile staat ‘Vérifiez votre conversation’ (soms: ‘Vérifiez si c’est bien CBC’).',
     } },
   { id: 'cph', name: 'CPH', fraud: '078 170 170' },
   { id: 'crelan', name: 'Crelan', fraud: '02 555 92 00', app: 'Crelan Mobile', maker: 'Crelan', iosUrl: 'https://apps.apple.com/be/app/id893189359', androidId: 'be.crelan.channels.mobile.android.store' },
-  { id: 'deutsche', name: 'Deutsche Bank', fraud: '02 551 99 98', app: 'MyBank Belgium', maker: 'Deutsche Bank AG', iosUrl: 'https://apps.apple.com/be/app/id1082668633' },
+  { id: 'deutsche', name: 'Deutsche Bank', fraud: '02 551 99 98', app: 'MyBank Belgium', maker: 'Deutsche Bank AG', iosUrl: 'https://apps.apple.com/be/app/id1082668633', androidId: 'com.db.pbc.mybankbelgium' },
   { id: 'europabank', name: 'Europabank', fraud: '09 224 76 90', outside: '09 224 74 07' },
-  { id: 'fintro', name: 'Fintro', fraud: '02 433 43 80', note: 'Tijdens de kantooruren kunt u ook uw eigen Fintro-kantoor bellen.', app: 'Fintro Easy Banking', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id544288649' },
-  { id: 'hello', name: 'Hello bank!', fraud: '02 433 41 41', outside: '02 433 43 80', app: 'Hello bank! Belgium', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id642897716' },
-  { id: 'ing', name: 'ING', fraud: '02 464 60 60', outsideFraudstop: true, app: 'ING Banking', maker: 'ING Belgium', iosUrl: 'https://apps.apple.com/be/app/id1364967778',
+  { id: 'fintro', name: 'Fintro', fraud: '02 433 43 80', note: 'Tijdens de kantooruren kunt u ook uw eigen Fintro-kantoor bellen.', app: 'Fintro Easy Banking', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id544288649', androidId: 'com.bnpp.easybanking.fintro' },
+  { id: 'hello', name: 'Hello bank!', fraud: '02 433 41 41', outside: '02 433 43 80', app: 'Hello bank! Belgium', maker: 'BNP Paribas Fortis', iosUrl: 'https://apps.apple.com/be/app/id642897716', androidId: 'com.bnpp.hellobank' },
+  { id: 'ing', name: 'ING', fraud: '02 464 60 60', outsideFraudstop: true, app: 'ING Banking', maker: 'ING Belgium', iosUrl: 'https://apps.apple.com/be/app/id1364967778', androidId: 'com.ing.banking',
     callCheck: {
       steps: ['Tik op het aanmeldscherm op ‘Belt ING? Check je gesprek’.', 'Vul uw eigen telefoonnummer in: het nummer waarop u gebeld wordt.'],
       ready: 'op het aanmeldscherm van ING Banking staat ‘Belt ING? Check je gesprek’. Tijdens een oproep vult u daar uw eigen telefoonnummer in, waarop u gebeld wordt.',
     } },
-  { id: 'kbc', name: 'KBC', fraud: '016 43 20 00', app: 'KBC Mobile', maker: 'KBC Groep NV', iosUrl: 'https://apps.apple.com/be/app/id458066754',
+  { id: 'kbc', name: 'KBC', fraud: '016 43 20 00', app: 'KBC Mobile', maker: 'KBC Global Services', iosUrl: 'https://apps.apple.com/be/app/id458066754', androidId: 'com.kbc.mobile.android.phone.kbc',
     callCheck: {
       steps: ['Tik op het aanmeldscherm op ‘Check je gesprek’.'],
       ready: 'op het aanmeldscherm van KBC Mobile staat ‘Check je gesprek’.',
     } },
-  { id: 'keytrade', name: 'Keytrade Bank', fraud: '02 679 90 00', app: 'Keytrade Bank', maker: 'Keytrade Bank' },
-  { id: 'medirect', name: 'MeDirect', fraud: '02 887 20 05', outside: '02 887 20 04', app: 'MeDirect', maker: 'MeDirect Bank', iosUrl: 'https://apps.apple.com/be/app/id1444845440' },
-  { id: 'nagelmackers', name: 'Nagelmackers', fraud: '078 170 170', app: 'Nagelmackers', maker: 'Bank Nagelmackers NV', iosUrl: 'https://apps.apple.com/be/app/id885804394' },
-  { id: 'triodos', name: 'Triodos', fraud: '02 549 57 56', app: 'Triodos Bank', maker: 'Triodos Bank' },
-  { id: 'vdk', name: 'vdk bank', fraud: '09 267 32 11', outsideFraudstop: true, app: 'vdk bank', maker: 'vdk bank' },
+  { id: 'keytrade', name: 'Keytrade Bank', fraud: '02 679 90 00', app: 'Keytrade Bank', maker: 'Keytrade Bank', iosUrl: 'https://apps.apple.com/be/app/id640974593', androidId: 'be.keytradebank.phone' },
+  { id: 'medirect', name: 'MeDirect', fraud: '02 887 20 05', outside: '02 887 20 04', app: 'MeDirect', maker: 'MeDirect', iosUrl: 'https://apps.apple.com/be/app/id1444845440', androidId: 'com.medirect.MobileApp' },
+  { id: 'nagelmackers', name: 'Nagelmackers', fraud: '078 170 170', app: 'Nagelmackers', maker: 'Nagelmackers', iosUrl: 'https://apps.apple.com/be/app/id885804394', androidId: 'be.dlbank.mobilebankingapp' },
+  { id: 'triodos', name: 'Triodos', fraud: '02 549 57 56', app: 'Triodos Banking BE', maker: 'Triodos Bank', iosUrl: 'https://apps.apple.com/be/app/id1399480095', androidId: 'com.triodos.bankingbe' },
+  { id: 'vdk', name: 'vdk bank', fraud: '09 267 32 11', outsideFraudstop: true, app: 'mobile@vdk', maker: 'vdk bank', iosUrl: 'https://apps.apple.com/be/app/id895434057', androidId: 'com.vdk.prod' },
 ];
 
 export const OTHER_BANK = 'andere';

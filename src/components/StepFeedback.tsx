@@ -17,7 +17,8 @@ interface Props {
 
 const REASONS = ['Mijn scherm ziet er anders uit', 'Ik vind een knop of menu niet', 'Ik begrijp de uitleg niet', 'Iets anders'];
 
-type Status = 'closed' | 'open' | 'sending' | 'sent' | 'failed';
+/** 'offline': the phone got no answer at all. 'refused': FormSubmit answered, but didn't pass the report on. That is our fault, not the tester's. */
+type Status = 'closed' | 'open' | 'sending' | 'sent' | 'offline' | 'refused';
 
 /**
  * "Klopt iets niet, of is het onduidelijk?" One tap sends a short report by email to the makers.
@@ -68,10 +69,13 @@ export function StepFeedback(p: Props) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(body),
       });
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-      setStatus(res.ok && String(data.success) === 'true' ? 'sent' : 'failed');
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      const ok = res.ok && String(data.success) === 'true';
+      // The usual reason: FormSubmit wants a new activation for a new web address (28 December 2026). See `config.ts`.
+      if (!ok) console.warn('FormSubmit:', res.status, data.message);
+      setStatus(ok ? 'sent' : 'refused');
     } catch {
-      setStatus('failed');
+      setStatus('offline');
     }
   };
 
@@ -144,15 +148,24 @@ export function StepFeedback(p: Props) {
 
       {hint && <p class="feedback-hint" role="alert">{hint}</p>}
 
-      {status === 'failed' && (
+      {(status === 'offline' || status === 'refused') && (
         <div class="note warn" role="alert">
           <Icon name="alert" size={22} />
-          <span>Uw melding is niet verstuurd. Hebt u internet? Probeer het nog eens. Lukt het niet? Probeer later opnieuw: uw tekst blijft staan zolang deze stap open is.</span>
+          {status === 'offline' ? (
+            <span>
+              Uw melding is niet verstuurd: uw toestel kreeg geen verbinding. Kijk of uw wifi of mobiele data aanstaat, en tik dan op ‘Probeer opnieuw’. Uw tekst
+              blijft staan zolang deze stap open is.
+            </span>
+          ) : (
+            <span>
+              Uw melding is niet verstuurd. Dat ligt aan ons, niet aan u. Probeer het later nog eens, of vertel het aan de persoon die u deze app gaf.
+            </span>
+          )}
         </div>
       )}
 
       <button type="button" class="btn primary" onClick={send} disabled={status === 'sending'}>
-        {status === 'sending' ? 'Bezig met versturen…' : status === 'failed' ? 'Probeer opnieuw' : 'Verstuur'}
+        {status === 'sending' ? 'Bezig met versturen…' : status === 'offline' || status === 'refused' ? 'Probeer opnieuw' : 'Verstuur'}
       </button>
       <button type="button" class="feedback-toggle" onClick={() => setStatus('closed')}>
         Annuleren

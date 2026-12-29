@@ -55,7 +55,7 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | KBO Public Search and ConsumerConnect | economie.fgov.be |
 | Payconiq app renamed Bancontact Pay (March 2026); Wero in most banking apps | bancontact.com, your bank |
 | Fraud lines of the seven banks added in 0.22 (Bank de Kremer, Bank Van Breda, CPH, Deutsche Bank, Europabank, MeDirect, Nagelmackers) | Febelfin's list of June 2026 (24 December 2026). **Not yet compared with the banks' own websites** |
-| Apps of CPH and Europabank: name and maker (not in the app yet). Bank de Kremer: the App Store page itself (name and maker come from a list of apps) | The bank's own website |
+| Apps of CPH and Europabank: name and maker (not in the app yet). Bank de Kremer: the address of its app (name and maker are on the maker's page in the Play Store) | The bank's own website |
 | Web addresses of Bank de Kremer, CPH and Europabank (not in the scam check yet, see `NO_ADDRESS` in `scripts/scam-check.ts`) | The bank's own website |
 | Direct debits: 8 weeks to get the money back, 13 months without permission | wikifin.be (24 December 2026) |
 | Loans in your name: free, with itsme or an eID card reader, at the National Bank. **The Dutch page behind the button was found through the English one, not opened** | nbb.be, vlaanderen.be (24 December 2026) |
@@ -65,7 +65,7 @@ Every number in `src/content/numbers.ts` and `src/content/emergency.ts` against 
 | Every address in `src/content/senders.ts` (the comment at the top says which were checked, when and where). **Not yet checked at the source:** vinted.be, ing.com, live.com, office.com, google.com, google.be and youtube.com | The organisation's own website, or a warning by Safeonweb. Never add an address you didn't find there: a wrong one makes a scam site look real |
 | The "never" lines in `src/content/senders.ts` (what bpost, itsme, PostNL… never do) | The source in the comment above each line |
 | Solidaris and other health insurers: add their real address | Their own website |
-| Every app link in `src/content/banks.ts` (opens the right official app?) | Tap each link on an iPhone and an Android phone |
+| Every app link in `src/content/banks.ts` (opens the right official app, with the same name and maker?) | The page in the App Store and the Play Store. All compared on 29 December 2026 |
 | Microsoft Authenticator links (`email-slot`) | App Store and Play Store, maker Microsoft Corporation |
 | `LATEST_IOS` and `OLD_ANDROID` in `src/components/SystemCheck.tsx` | Apple (new iOS each September), Android security bulletins |
 | iPhone 'Bescherming voor gestolen apparaat' on by default since iOS 26.4 | Apple support (nl-be) |
@@ -101,6 +101,11 @@ The interview guide in the project has more questions and a note sheet you can r
 - Offline: open the installed app once, switch to airplane mode, open it again.
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
+
+## The app of your bank, and the feedback form (version 0.29.7)
+
+- [ ] "Krijg een melding bij elke betaling", step 1, with your own bank: does the button open the app that you have, and are the name and the maker the same as in the shop?
+- [ ] A step with the phone in airplane mode: send a report. Does it say that there was no connection? Turn airplane mode off and tap "Probeer opnieuw": does the report arrive?
 
 ## Windows and Edge (version 0.29.6)
 

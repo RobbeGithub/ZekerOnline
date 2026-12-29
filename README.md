@@ -6,6 +6,15 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.7
+
+- **The feedback form says whose fault it is.** Without a connection: "uw toestel kreeg geen verbinding", with what to do. When FormSubmit refuses a report: "Dat ligt aan ons, niet aan u". Before, both asked "Hebt u internet?". On 28 December 2026 it refused every report from dehuisbewaarder.be, because the new web address wasn't activated yet (see `src/config.ts`).
+- **The real app of your bank** (step 1 of "Krijg een melding bij elke betaling"): all links and names compared with the App Store and the Play Store.
+  - KBC and CBC: the maker is called "KBC Global Services" now, not "KBC Groep NV".
+  - The app of vdk bank is called "mobile@vdk", and the one of Triodos "Triodos Banking BE" (Triodos also has apps for other countries). Argenta's is "Argenta Belgium".
+  - The makers of MeDirect, Nagelmackers and Bank Van Breda are written the way both shops show them.
+  - On Android, 17 of the 18 banks with an app now open the app's own page; before, 14 of them opened a search, where people had to pick the right one themselves. On an iPhone, Beobank, Keytrade Bank, Triodos and vdk bank got a link too. Only Bank de Kremer still opens a search.
+
 ## What's new in 0.29.6
 
 Compared with a real Windows 11 laptop in Dutch and with Edge (28 December 2026):
