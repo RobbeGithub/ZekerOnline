@@ -107,7 +107,7 @@ The interview guide in the project has more questions and a note sheet you can r
 
 - [ ] Open "Bescherm uw gsm-nummer" from the room "Voordeur", tap "Ik begin", and close the app. Open it again: is "U was hiermee bezig" on top? Does "Verder" open the same step?
 - [ ] Tap "Later" in that step, and go to the first screen. Is the card gone?
-- [ ] Step 3 of that task: search "simkaart" in Instellingen. What is the line called to change the pincode? (The app says "Pincode van simkaart wijzigen" or "Pin simkaart wijzigen".)
+- [x] Step 3 of that task: search "sim" in Instellingen. The line is called "Pincode voor simkaart wijzigen" on Robbe's OnePlus. (On a Samsung: not checked.)
 - [ ] Does step 3 make clear that it's about the simkaart, and not about the code of your screen?
 
 ## The second Rita (version 0.29.9)

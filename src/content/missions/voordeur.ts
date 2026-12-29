@@ -785,6 +785,8 @@ const SIMPINCODE: Block[] = [
   { type: 'ok', text: 'uw gsm na die herstart de SIM-pincode vraagt, en de pincode en de PUK-code in uw boekje staan.' },
 ];
 
+const SIM_NIET_GEVONDEN: Block = { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' };
+
 /** The way to the lock of the simkaart, on Android. `last`: what to do there. */
 const simSlot = (last: string): Block[] => [
   {
@@ -797,7 +799,7 @@ const simSlot = (last: string): Block[] => [
       last,
     ],
   },
-  { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' },
+  SIM_NIET_GEVONDEN,
 ];
 
 const ESIM: Block = { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' };
@@ -891,7 +893,20 @@ export const gsmNummer: Mission = {
         { type: 'p', text: 'Schrijf de nieuwe code eerst in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Zet erbij: simkaart.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Wijzig pincode'] }, ESIM, ...NIEUWE_PINCODE],
-      android: [...simSlot('Tik daar op ‘Pincode van simkaart wijzigen’ of ‘Pin simkaart wijzigen’.'), ...NIEUWE_PINCODE],
+      // 'sim' finds the line itself on a OnePlus ('Pincode voor simkaart wijzigen', Robbe's phone, 29 December 2026), and 'Simlock' on standard Android.
+      android: [
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: sim.',
+            'Tik op de regel over het wijzigen van de pincode. Die heet bijvoorbeeld ‘Pincode voor simkaart wijzigen’ of ‘Pin simkaart wijzigen’. Soms moet u er daarna nog eens op tikken.',
+            'Ziet u die regel niet? Tik dan op ‘Simlock’, of op de regel over het vergrendelen van uw simkaart. Daar staat ze ook.',
+          ],
+        },
+        SIM_NIET_GEVONDEN,
+        ...NIEUWE_PINCODE,
+      ],
     },
     {
       title: 'Geef uw voicemail een code',
