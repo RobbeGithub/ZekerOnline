@@ -9,7 +9,7 @@ problems=0; errors=[]
 def bad(*a):
     global problems; problems+=1; print('PROBLEM',*a)
 CARD={"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""}
-def st(platform,done=0,**kw): return json.dumps({"v":1,"stepsRev":3,"platform":platform,"done":{m:'2026-12-20' for m in ['noodkaart','herstel'][:done]},"progress":{},"choices":{},"notNeeded":{},"card":CARD,"seenIntro":True,**kw})
+def st(platform,done=0,**kw): return json.dumps({"v":1,"stepsRev":4,"platform":platform,"done":{m:'2026-12-20' for m in ['noodkaart','herstel'][:done]},"progress":{},"choices":{},"notNeeded":{},"card":CARD,"seenIntro":True,**kw})
 EVENT="""(answer)=>{const e=new Event('beforeinstallprompt',{cancelable:true}); window.asked=0; e.prompt=()=>{window.asked++;return Promise.resolve()}; e.userChoice=Promise.resolve({outcome:answer}); window.dispatchEvent(e); return e.defaultPrevented}"""
 saved="JSON.parse(localStorage.getItem('zekeronline:v1'))"
 OFFER='op uw startscherm'

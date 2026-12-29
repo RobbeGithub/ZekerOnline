@@ -233,7 +233,7 @@ export const oplichting: Mission = {
 const TERUG_NA_UPDATE: Block[] = [
   { type: 'p', text: 'Tijdens een update kan het scherm een paar minuten zwart zijn. Dat is normaal: laat uw gsm gewoon liggen, aan de lader. U verliest niets: uw foto’s en berichten blijven staan.' },
   { type: 'home-icon' },
-  { type: 'p', text: 'Na de herstart is De Huisbewaarder even weg. Open de app dan weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. U gaat verder waar u was.' },
+  { type: 'p', text: 'Na de herstart is De Huisbewaarder even weg. Open de app dan weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. Ziet u ‘U was hiermee bezig’? Tik daar op ‘Verder’: u gaat verder waar u was.' },
 ];
 
 export const updates: Mission = {

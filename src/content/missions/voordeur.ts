@@ -779,17 +779,40 @@ export const emailControle: Mission = {
 
 /** What the phone asks when the SIM PIN goes on. Comes after the way to that setting. */
 const SIMPINCODE: Block[] = [
-  { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje. Daarna mag u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt. Dat hoeft niet. Neem zeker niet de code van uw bankkaart.' },
+  { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje. Is het een makkelijke code? In de volgende stap kiest u een eigen code.' },
   { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Schrijf erbij waarvoor elke code is: scherm, simkaart of PUK.' },
-  { type: 'warn', text: 'Koos u een eigen code? Streep de pincode op het plastic kaartje dan door. Gooi het kaartje niet weg: de PUK-code hebt u nog nodig.' },
   { type: 'p', text: 'Zet uw gsm nu nog eens uit en weer aan, zoals in de vorige stap.' },
   { type: 'ok', text: 'uw gsm na die herstart de SIM-pincode vraagt, en de pincode en de PUK-code in uw boekje staan.' },
 ];
 
+/** The way to the lock of the simkaart, on Android. `last`: what to do there. */
+const simSlot = (last: string): Block[] => [
+  {
+    type: 'list',
+    ordered: true,
+    items: [
+      'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
+      'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
+      'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
+      last,
+    ],
+  },
+  { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' },
+];
+
+const ESIM: Block = { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' };
+
+/** What the phone asks when the pincode changes. */
+const NIEUWE_PINCODE: Block[] = [
+  { type: 'p', text: 'Uw gsm vraagt eerst de oude pincode, en dan twee keer de nieuwe. Typ rustig: na drie keer een foute oude code is uw simkaart geblokkeerd.' },
+  { type: 'p', text: 'Gelukt? Streep de oude pincode door, in uw boekje en op het plastic kaartje. Gooi dat kaartje niet weg: de PUK-code hebt u nog nodig.' },
+  { type: 'ok', text: 'uw gsm de nieuwe pincode aanvaardt, en ze in uw boekje staat.' },
+];
+
 /** After the restart of step 1. */
 const NA_DE_HERSTART: Block[] = [
-  { type: 'p', text: 'Open daarna De Huisbewaarder weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. U gaat verder waar u was.' },
-  { type: 'p', text: 'Vroeg uw gsm, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. Schrijf ze nu in uw boekje, op de bladzijde ‘Gsm’, samen met de PUK-code. De volgende stap hebt u niet nodig.' },
+  { type: 'p', text: 'Open daarna De Huisbewaarder weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. Ziet u ‘U was hiermee bezig’? Tik daar op ‘Verder’: u gaat verder waar u was.' },
+  { type: 'p', text: 'Vroeg uw gsm, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. Schrijf ze nu in uw boekje, op de bladzijde ‘Gsm’, samen met de PUK-code. Ga daarna naar stap 3.' },
   { type: 'p', text: 'Vroeg hij niets? Dan zet u de pincode aan in de volgende stap.' },
 ];
 
@@ -797,7 +820,7 @@ export const gsmNummer: Mission = {
   id: 'gsm-nummer',
   room: 'voordeur',
   title: 'Bescherm uw gsm-nummer',
-  minutes: 10,
+  minutes: 15,
   why: [
     'Uw gsm-nummer krijgt codes van uw bank, uw e-mail en WhatsApp. Daarom proberen oplichters soms uw nummer over te zetten naar hun eigen simkaart. Dat heet een ‘simswap’.',
     'Is uw gsm gestolen, en heeft uw simkaart geen pincode? Dan kan de dief de simkaart in een andere gsm steken, en daar uw sms-codes ontvangen.',
@@ -811,10 +834,10 @@ export const gsmNummer: Mission = {
   steps: [
     {
       title: 'Heeft uw simkaart al een pincode?',
-      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { steps: 2, later: true }],
+      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik heb de codes nog niet', steps: 3, later: true }],
       blocks: [
         { type: 'p', text: 'Neem eerst het plastic kaartje van uw simkaart erbij. Daarop staan de pincode en de PUK-code. Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de codes dan eerst aan uw provider, bijvoorbeeld Proximus of Telenet.' },
-        { type: 'p', text: 'Hebt u de codes nog niet? Sla deze en de volgende stap dan over. Op het einde komt u hier terug.' },
+        { type: 'p', text: 'Hebt u de codes nog niet? Sla de eerste drie stappen dan over. Op het einde komt u hier terug.' },
         { type: 'warn', text: 'Raad de pincode nooit. Na drie foute pogingen is uw simkaart geblokkeerd.' },
         { type: 'p', text: 'Hebt u de codes? Zet uw gsm dan eens uit en weer aan. Lees eerst alles.' },
         { type: 'home-icon' },
@@ -846,27 +869,29 @@ export const gsmNummer: Mission = {
     },
     {
       title: 'Zet de pincode van uw simkaart aan',
-      skips: [{ later: true }],
+      // Without the lock, the pincode can't be changed either.
+      skips: [{ steps: 2, later: true }],
       blocks: [],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'] },
-        { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
+        ESIM,
         ...SIMPINCODE,
       ],
-      android: [
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
-            'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
-            'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
-            'Zet daar het slot van uw simkaart aan.',
-          ],
-        },
-        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' },
-        ...SIMPINCODE,
+      android: [...simSlot('Zet daar het slot van uw simkaart aan.'), ...SIMPINCODE],
+    },
+    {
+      // Robbe, 29 December 2026: many simkaarten come with an easy pincode. Mobile Vikings: 1111 by default (support.vikingco.com).
+      // BASE: not '1111' or your year of birth (base.be). 'Wijzig pincode' and 'Pin simkaart wijzigen': kpn.com, ben.nl. 'Pincode van simkaart wijzigen': Android itself.
+      title: 'Is de pincode van uw simkaart makkelijk te raden?',
+      skips: [{ label: 'Mijn pincode is al goed' }],
+      blocks: [
+        { type: 'p', text: 'Een nieuwe simkaart heeft vaak een makkelijke pincode, zoals 0000, 1111 of 1234. Een dief probeert die eerst.' },
+        { type: 'p', text: 'Hebt u zo’n code? Kies dan nu een eigen code van 4 cijfers. Is uw pincode niet makkelijk te raden? Dan mag u ze houden, en slaat u deze stap over.' },
+        { type: 'warn', text: 'Niet: uw geboortejaar, uw huisnummer, of een code die u al gebruikt voor uw scherm, uw bankkaart of itsme.' },
+        { type: 'p', text: 'Schrijf de nieuwe code eerst in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Zet erbij: simkaart.' },
       ],
+      ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Wijzig pincode'] }, ESIM, ...NIEUWE_PINCODE],
+      android: [...simSlot('Tik daar op ‘Pincode van simkaart wijzigen’ of ‘Pin simkaart wijzigen’.'), ...NIEUWE_PINCODE],
     },
     {
       title: 'Geef uw voicemail een code',

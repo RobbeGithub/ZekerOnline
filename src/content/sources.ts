@@ -24,7 +24,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'email-slot': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   'email-controle': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
-  'gsm-nummer': { from: ['Apple', 'Samsung', 'Androidworld', 'het forum van Samsung'], checked: '2026-12-26' },
+  'gsm-nummer': { from: ['Apple', 'Samsung', 'Androidworld', 'het forum van Samsung', 'BASE', 'Mobile Vikings'], checked: '2026-12-29' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },

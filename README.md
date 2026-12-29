@@ -9,6 +9,8 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 ## What's new in 0.29.10
 
 - **"Maak uw noodkaart", "Waarom?":** a clearer sentence about the number in a suspicious message (never call it), and the provider is in the list of numbers on the card.
+- **"U was hiermee bezig":** the first screen shows the task you were in on top, with the step and "Verder". Before, it only offered the next task in the fixed order, so after a restart the promise "u gaat verder waar u was" wasn't true for someone who had opened another task. It goes away when the task is finished, or with "Later".
+- **"Bescherm uw gsm-nummer", new step 3:** "Is de pincode van uw simkaart makkelijk te raden?" Many new simkaarten come with 0000, 1111 or 1234. Before, choosing your own code was a side note in step 2, which people with a pincode skipped.
 
 ## What's new in 0.29.9
 

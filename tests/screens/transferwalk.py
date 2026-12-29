@@ -2,7 +2,7 @@ import json, cv2, numpy as np, zxingcpp  # OpenCV's own QR reader fails on about
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
 done={m:'2026-12-20' for m in ['noodkaart','herstel','oplichting','updates','schermslot','email-wachtwoord','email-slot','bank-meldingen','bank-limieten','bank-nooit']}
-st={"v":1,"stepsRev":3,"platform":"android","done":done,"progress":{"whatsapp":2},"choices":{"itsme":"beide"},"notNeeded":{"slimme-toestellen":"2026-12-19"},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
+st={"v":1,"stepsRev":4,"platform":"android","done":done,"progress":{"whatsapp":2},"choices":{"itsme":"beide"},"notNeeded":{"slimme-toestellen":"2026-12-19"},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
 problems=0; errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

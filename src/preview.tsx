@@ -23,6 +23,7 @@ const CHANGED: { label: string; mission: string; step: number; choice?: string }
   { label: 'Reservecodes', mission: 'email-slot', step: 3, choice: 'gmail' },
   { label: 'Noodgeval kaart', mission: 'bank-limieten', step: 5 },
   { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 1 },
+  { label: 'Makkelijke pincode?', mission: 'gsm-nummer', step: 3 },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

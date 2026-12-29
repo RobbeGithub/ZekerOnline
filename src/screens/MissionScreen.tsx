@@ -5,7 +5,7 @@ import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Skip, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
 import { sourceLines } from '../content/sources';
-import { getState, today, update, useAppState } from '../storage';
+import { getState, today, update, useAppState, type AppState } from '../storage';
 import { hasBank } from '../mybank';
 import { withoutTodo } from '../checkup';
 import { choiceFor, stepsFor } from '../helper';
@@ -42,6 +42,8 @@ function firstView(id: string): View {
   const e = entryOf(id);
   // Back from another screen, in a mission that was finished already.
   if (s.done[id] && e && (e.view === 'done' || typeof e.view === 'number')) return e.view;
+  // "Verder" on the first screen, also for a skipped step or a finished mission that someone does again.
+  if (s.current === id && s.progress[id] !== undefined) return s.progress[id];
   if (MISSIONS_BY_ID[id] && isAlmost(s, MISSIONS_BY_ID[id])) return typeof e?.view === 'number' ? e.view : 'almost';
   if (s.progress[id] === undefined) return 'intro';
   return !s.done[id] || onlyStep(id) ? s.progress[id] : 'intro';
@@ -82,13 +84,15 @@ export function MissionScreen({ id }: { id: string }) {
   const show = (v: View, how: 'push' | 'replace' | 'back' = 'push') => {
     if (how !== 'back') writeEntry(v, how);
     // Looking back at a finished mission isn't starting it again.
-    if (typeof v === 'number' && !(how === 'back' && getState().done[id])) update((st) => ({ ...st, progress: { ...st.progress, [id]: v } }));
+    if (typeof v === 'number' && !(how === 'back' && getState().done[id])) update((st) => ({ ...st, progress: { ...st.progress, [id]: v }, current: single ? st.current : id }));
     setView(v);
     window.scrollTo(0, 0);
   };
 
   useLayoutEffect(() => {
     writeEntry(view, 'replace');
+    // Opened on a step, from a room for example: that's the one they are doing now.
+    if (mission && typeof view === 'number' && !single && !(s.done[id] && s.current !== id)) update((st) => ({ ...st, current: id }));
     // Every step starts at the top, also after going back. New entries take this over, so give it back when leaving.
     history.scrollRestoration = 'manual';
     return () => {
@@ -128,7 +132,7 @@ export function MissionScreen({ id }: { id: string }) {
       delete progress[id];
       const notNeeded = { ...st.notNeeded };
       delete notNeeded[id];
-      return withoutTodo({ ...withoutSkipped(st, id), done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
+      return withoutTodo({ ...withoutCurrent(withoutSkipped(st, id), id), done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
     });
     if (single) location.hash = '#/controle/klaar';
     else show('done');
@@ -142,7 +146,7 @@ export function MissionScreen({ id }: { id: string }) {
     if (!atEnd.current && from + over < steps.length) return show(from + over);
     atEnd.current = true;
     if (left.length === 0) return finish();
-    update((st) => ({ ...st, progress: { ...st.progress, [id]: left[0] }, skipped: { ...st.skipped, [id]: { ...st.skipped[id], end: true } } }));
+    update((st) => ({ ...withoutCurrent(st, id), progress: { ...st.progress, [id]: left[0] }, skipped: { ...st.skipped, [id]: { ...st.skipped[id], end: true } } }));
     show('almost');
   };
 
@@ -164,7 +168,7 @@ export function MissionScreen({ id }: { id: string }) {
     update((st) => {
       const progress = { ...st.progress };
       delete progress[id];
-      return withoutTodo({ ...withoutSkipped(st, id), notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
+      return withoutTodo({ ...withoutCurrent(withoutSkipped(st, id), id), notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
     });
     location.hash = fromCheckup ? '#/controle/klaar' : !hadFirstRun && firstRunDone(getState()) ? '#/belangrijkste' : `#/kamer/${mission.room}`;
   };
@@ -207,6 +211,11 @@ export function MissionScreen({ id }: { id: string }) {
       isLast={isLast || atEnd.current}
     />
   );
+}
+
+/** Finished, or "Later": the first screen doesn't offer it as the one they were doing any more. */
+function withoutCurrent(s: AppState, id: string): AppState {
+  return s.current === id ? { ...s, current: '' } : s;
 }
 
 function roomName(mission: Mission): string {
@@ -264,7 +273,7 @@ function Intro({ mission, onStart, onNotUsed }: { mission: Mission; onStart: () 
             {mission.notUsed}
           </button>
         )}
-        <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Liever later</a>
+        <a class="btn secondary quiet" href={`#/kamer/${mission.room}`} onClick={() => update((st) => withoutCurrent(st, mission.id))}>Liever later</a>
       </div>
 
       <PrintLink id={mission.id} />
@@ -399,7 +408,7 @@ function StepView(props: {
         ))}
         <div class="two-buttons">
           <button type="button" class="btn secondary" onClick={() => setStuck(true)}>Ik zit vast</button>
-          <a class="btn secondary quiet" href={`#/kamer/${mission.room}`}>Later</a>
+          <a class="btn secondary quiet" href={`#/kamer/${mission.room}`} onClick={() => update((st) => withoutCurrent(st, mission.id))}>Later</a>
         </div>
       </div>
 

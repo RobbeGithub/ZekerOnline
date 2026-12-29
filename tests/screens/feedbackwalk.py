@@ -1,7 +1,7 @@
 import json
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
-st={"v":1,"stepsRev":3,"platform":"android","done":{},"progress":{},"choices":{"email-wachtwoord":"outlook"},"notNeeded":{},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Geheim","helperPhone":"0470 99 88 77"},"seenIntro":True}
+st={"v":1,"stepsRev":4,"platform":"android","done":{},"progress":{},"choices":{"email-wachtwoord":"outlook"},"notNeeded":{},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Geheim","helperPhone":"0470 99 88 77"},"seenIntro":True}
 problems=0; errors=[]; posted=[]
 def ok_route(route):
     posted.append((route.request.url, route.request.post_data))

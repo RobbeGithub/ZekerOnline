@@ -103,6 +103,13 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Findings on 0.29.9 (version 0.29.10)
+
+- [ ] Open "Bescherm uw gsm-nummer" from the room "Voordeur", tap "Ik begin", and close the app. Open it again: is "U was hiermee bezig" on top? Does "Verder" open the same step?
+- [ ] Tap "Later" in that step, and go to the first screen. Is the card gone?
+- [ ] Step 3 of that task: search "simkaart" in Instellingen. What is the line called to change the pincode? (The app says "Pincode van simkaart wijzigen" or "Pin simkaart wijzigen".)
+- [ ] Does step 3 make clear that it's about the simkaart, and not about the code of your screen?
+
 ## The second Rita (version 0.29.9)
 
 - [x] "Maak uw noodkaart", step 3: choose your provider. Is the number the one you know? Is it on the noodkaart?

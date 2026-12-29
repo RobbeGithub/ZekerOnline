@@ -69,6 +69,11 @@ export interface AppState {
   done: Record<string, string>;
   /** missionId -> index of the step the person was on, to resume later. */
   progress: Record<string, number>;
+  /**
+   * The mission someone is in the middle of, or ''. The first screen offers it on top, also after a restart and also when it isn't
+   * the next one in the order. Gone when it's finished, or with "Later". Stays on this device.
+   */
+  current: string;
   /** Which order of steps `progress` counts in (see NEW_STEPS in moved.ts). Missing: before 0.29.8. */
   stepsRev?: number;
   /** missionId -> skipped steps. Gone as soon as the mission is finished. */
@@ -93,10 +98,10 @@ export interface AppState {
 /** The app's first name. Never change it: everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
-const STEPS_REV = 3;
+const STEPS_REV = 4;
 
 function emptyState(): AppState {
-  return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, skipped: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '', providerId: '', providerName: '', providerPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
+  return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, current: '', skipped: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '', providerId: '', providerName: '', providerPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
 }
 
 /** Missions that became topics in the practice corner: who had finished one keeps the tick. */

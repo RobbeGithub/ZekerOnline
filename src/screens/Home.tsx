@@ -1,5 +1,5 @@
 import { ROOMS } from '../content/rooms';
-import { FIRST_RUN, firstRunDone, MISSIONS, nextMission } from '../content/missions';
+import { FIRST_RUN, firstRunDone, MISSIONS, MISSIONS_BY_ID, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
 import { isSettled, today, update, useAppState, type AppState } from '../storage';
 import { hasStarted, offerIcon } from '../install';
@@ -9,6 +9,7 @@ import { CHECK_QUESTIONS } from '../content/checkup';
 import { learnedCount, practiceStatus, testStatus } from '../practice';
 import { TOPICS } from '../content/topics';
 import { almostLabel } from '../skipped';
+import { choiceFor, stepsFor } from '../helper';
 import { Icon } from '../components/Icon';
 import { BottomNav } from '../components/BottomNav';
 
@@ -39,6 +40,9 @@ function greeting(): string {
 
 export function Home() {
   const s = useAppState();
+  // What they were doing comes first, also when it isn't the next one in the order (Robbe, 29 December 2026: gone after a restart).
+  const busy = s.progress[s.current] !== undefined ? MISSIONS_BY_ID[s.current] : undefined;
+  const busySteps = busy ? stepsFor(busy, choiceFor(s, busy)).length : 0;
   const next = nextMission(s);
   // First count to twelve, the missions that matter most. "3 van 42" would only discourage people.
   const mostDone = firstRunDone(s);
@@ -98,6 +102,20 @@ export function Home() {
 
         {iconFirst && iconCard}
 
+        {busy && (
+          <section class="card next-step">
+            <div class="eyebrow">U was hiermee bezig</div>
+            <div class="next-title">{busy.title}</div>
+            <div class="muted">
+              Stap {Math.min(s.progress[busy.id] + 1, busySteps)} van {busySteps}
+            </div>
+            <a class="btn primary" href={`#/missie/${busy.id}`}>
+              Verder
+              <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+            </a>
+          </section>
+        )}
+
         {(check === 'due' || check === 'busy') && (
           <section class="card next-step">
             <div class="eyebrow">Jaarlijkse controle</div>
@@ -120,7 +138,7 @@ export function Home() {
           </section>
         )}
 
-        {next ? (
+        {next && next.id === busy?.id ? null : next ? (
           <section class="card next-step">
             {mostDone && <p class="body">Het belangrijkste is klaar. Hebt u zin in meer?</p>}
             <div class="eyebrow">Uw volgende opdracht</div>
@@ -128,7 +146,7 @@ export function Home() {
             <div class="muted">
               {ROOMS.find((r) => r.id === next.room)?.name.replace('­', '')} {'·'} {almostLabel(s, next).toLowerCase() || `ongeveer ${next.minutes} minuten`}
             </div>
-            <a class="btn primary" href={`#/missie/${next.id}`}>
+            <a class={`btn ${busy ? 'secondary' : 'primary'}`} href={`#/missie/${next.id}`}>
               {s.progress[next.id] !== undefined ? 'Verder' : 'Begin'}
               <Icon name="arrowRight" size={22} strokeWidth={2.2} />
             </a>
