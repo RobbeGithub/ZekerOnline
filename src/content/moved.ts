@@ -28,8 +28,9 @@ export const NEW_STEPS: Record<number, Record<string, (step: number, choice?: st
     noodkaart: (i) => (i <= 2 ? i : i + 1),
     wachtwoorden: (i, choice) => (choice !== 'app' && i === 1 ? 0 : i),
   },
-  // 0.29.10: a new step for an easy pincode. Who was past it, gets to see it too.
+  // 0.29.10: a new step for an easy pincode; who was past it, gets to see it too. Before any update: do they know the codes?
   4: {
     'gsm-nummer': (i) => Math.min(i, 2),
+    updates: () => 0,
   },
 };

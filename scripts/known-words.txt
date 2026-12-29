@@ -406,6 +406,7 @@ dichte
 die
 dief
 diefstal
+diefstalbescherming
 diefstaldetectie
 dien
 dienst
@@ -765,6 +766,7 @@ hoeveel
 hoger
 hoofd
 hoogstens
+hooguit
 hoort
 horen
 hotel

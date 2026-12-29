@@ -140,7 +140,18 @@ export const oplichting: Mission = {
       blocks: [
         { type: 'p', text: 'Met een code bevestigt u iets: een betaling, een aanmelding, een nieuw toestel. Wie uw code krijgt, kan dat in uw naam doen. Wie uw wachtwoord krijgt, kan in uw account.' },
         { type: 'p', text: 'Dit geeft u nooit aan iemand anders, ook niet aan de telefoon en ook niet in een bericht:' },
-        { type: 'list', items: ['de code die uw kaartlezer toont', 'uw itsme-code, of een bevestiging in itsme', 'de pincode van uw bankkaart', 'een code die u per sms krijgt, bijvoorbeeld van WhatsApp, uw bank of uw e-mail', 'uw wachtwoorden'] },
+        {
+          type: 'list',
+          items: [
+            'de pincode van uw bankkaart, en de code die uw kaartlezer toont',
+            'uw itsme-code',
+            'een code die u per sms of mail krijgt, bijvoorbeeld van WhatsApp of uw bank',
+            'een code uit een authenticator-app, zoals Google Authenticator of Microsoft Authenticator',
+            'uw reservecodes',
+            'uw wachtwoorden',
+          ],
+        },
+        { type: 'p', text: 'Vraagt iemand u om op ‘Ja’ te tikken in itsme, uw bankapp of een authenticator-app? Doe het niet. Dat is hetzelfde als een code geven.' },
         { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code of wachtwoord.' },
         { type: 'tip', text: 'Een code of wachtwoord intypen mag alleen als u er zelf mee begon, bijvoorbeeld om u aan te melden. Begon het met een telefoontje, een bericht of een link? Typ dan niets in, ook niet in uw eigen WhatsApp of bankapp.' },
       ],
@@ -236,6 +247,31 @@ const TERUG_NA_UPDATE: Block[] = [
   { type: 'p', text: 'Na de herstart is De Huisbewaarder even weg. Open de app dan weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. Ziet u ‘U was hiermee bezig’? Tik daar op ‘Verder’: u gaat verder waar u was.' },
 ];
 
+/**
+ * After a restart only the code works, not a finger or a face. Who forgot it can only have the phone wiped (Robbe, 29 December 2026).
+ * Tapping 'Schermvergrendeling' asks for the code before anything else: ChooseLockGeneric.java in Android's own code.
+ */
+const CODE_VERGETEN: Block = {
+  type: 'warn',
+  text: 'Probeer hooguit drie keer. Kent u de code niet meer? Zet uw gsm dan niet uit, en installeer geen update: daarna raakt u er misschien niet meer in. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.',
+};
+
+const OOK_DE_SIMKAART: Block[] = [
+  CODE_VERGETEN,
+  { type: 'p', text: 'Kent u ook de pincode van uw simkaart? Die staat op het plastic kaartje van uw simkaart, behalve als er ooit een andere gekozen is. Geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag ze aan uw provider, bijvoorbeeld Proximus of Telenet.' },
+  { type: 'warn', text: 'Raad de pincode van uw simkaart nooit: na drie foute pogingen is de kaart geblokkeerd.' },
+  {
+    type: 'more',
+    label: 'Heeft mijn simkaart een pincode?',
+    blocks: [
+      { type: 'p', text: 'Dat ziet u in Instellingen, zonder uw gsm uit te zetten. Stap 1 van de opdracht ‘Bescherm uw gsm-nummer’ toont waar. Heeft uw simkaart geen pincode? Dan hebt u hier alleen de code van uw gsm nodig.' },
+      { type: 'link', label: 'Open ‘Bescherm uw gsm-nummer’', href: '#/missie/gsm-nummer' },
+    ],
+  },
+  { type: 'p', text: 'Kent u een van de twee nog niet? Sla dan de eerste drie stappen over. Op het einde komt u hier terug.' },
+  { type: 'ok', text: 'u beide codes kent, en ze in uw wachtwoordboekje staan, op de bladzijde ‘Gsm’.' },
+];
+
 export const updates: Mission = {
   id: 'updates',
   room: 'ramen',
@@ -249,22 +285,37 @@ export const updates: Mission = {
     'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
     'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij altijd uw code.',
   ],
-  needs: ['Uw gsm', 'Een lader en wifi', 'De pincode van uw simkaart, of het plastic kaartje waar ze op staat', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
+  needs: ['Uw gsm', 'Een lader en wifi', 'De code van uw gsm', 'De pincode van uw simkaart, of het plastic kaartje waar ze op staat', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
   steps: [
     {
-      title: 'Kijk of er een update klaarstaat',
+      title: 'Kent u de codes van uw gsm?',
+      skips: [{ label: 'Ik ken een van de codes niet', steps: 3, later: true }],
       blocks: [
-        { type: 'p', text: 'Na een update start uw gsm opnieuw op. Soms vraagt hij dan de pincode van uw simkaart. Dat is een andere code dan die van uw gsm. Kent u de pincode van uw simkaart?' },
+        { type: 'p', text: 'Na een update start uw gsm opnieuw op. Dan vraagt hij de code van uw gsm, en soms ook de pincode van uw simkaart. Dat zijn twee verschillende codes.' },
+        { type: 'p', text: 'Gebruikt u altijd uw vinger of gezicht? Na een herstart werkt dat niet: dan hebt u de code nodig. Probeer ze nu uit.' },
+      ],
+      ios: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)'] },
+        { type: 'p', text: 'Uw iPhone vraagt meteen uw code. Typ ze, en ga daarna terug. U verandert niets.' },
+        ...OOK_DE_SIMKAART,
+      ],
+      android: [
         {
           type: 'list',
+          ordered: true,
           items: [
-            'Ja? Ga verder.',
-            'Nee? Zoek het plastic kaartje van uw simkaart. Daar staat ze op, behalve als er ooit een andere gekozen is.',
-            'Geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de pincode aan uw provider, bijvoorbeeld Proximus of Telenet. Doe de update pas daarna.',
+            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: schermvergrendeling.',
+            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’.',
+            'Uw gsm vraagt uw code. Typ ze, en ga daarna terug. U verandert niets.',
           ],
         },
-        { type: 'warn', text: 'Raad nooit: na drie foute pogingen is uw simkaart geblokkeerd. Werkt de code op het kaartje niet? Probeer dan niet verder, en vraag hulp aan uw provider.' },
+        { type: 'p', text: 'Vraagt uw gsm niets? Zet dan het scherm uit en weer aan, en typ uw code in plaats van uw vinger te gebruiken.' },
+        ...OOK_DE_SIMKAART,
       ],
+    },
+    {
+      title: 'Kijk of er een update klaarstaat',
+      blocks: [{ type: 'p', text: 'Installeer een update alleen als u de code van uw gsm kent, en ook de pincode van uw simkaart als die er een heeft.' }],
       ios: [
         ...TERUG_NA_UPDATE,
         { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update'] },
@@ -360,7 +411,7 @@ export const updates: Mission = {
           ],
         },
         { type: 'p', text: 'Onder die woorden staat een datum, bijvoorbeeld 1 november 2026. Is die minder dan zes maanden oud? Dan is alles in orde.' },
-        { type: 'p', text: 'Is de datum ouder? Zoek dan eerst nog eens naar updates, zoals in de eerste stap. Blijft de datum daarna meer dan zes maanden oud? Dan krijgt uw gsm geen beveiligingsupdates meer. In de volgende stap leest u wat u dan het best doet.' },
+        { type: 'p', text: 'Is de datum ouder? Zoek dan eerst nog eens naar updates, zoals in stap 2. Blijft de datum daarna meer dan zes maanden oud? Dan krijgt uw gsm geen beveiligingsupdates meer. In de volgende stap leest u wat u dan het best doet.' },
         { type: 'ok', text: 'u de datum gevonden hebt.' },
       ],
     },
@@ -385,6 +436,9 @@ export const updates: Mission = {
 };
 
 const TERUG_TIP: Block = { type: 'tip', text: 'Leest u De Huisbewaarder in een browser, zoals Chrome of Safari? Tik dan op het kaartje van die browser. Vindt u het niet? Open De Huisbewaarder opnieuw zoals u altijd doet: u gaat verder waar u was.' };
+
+/** Someone who always uses a finger or face, and never needed the code. */
+const OUDE_CODE_VERGETEN: Block = { type: 'warn', text: 'Kent u uw oude code niet meer, omdat u altijd uw vinger of gezicht gebruikt? Probeer hooguit drie keer. Zet uw gsm dan niet uit: na een herstart werkt alleen de code. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.' };
 
 export const schermslot: Mission = {
   id: 'schermslot',
@@ -441,7 +495,7 @@ export const schermslot: Mission = {
       title: 'Kies een goede code',
       skips: [{ label: 'Ik heb al een goede code: naar stap 4', steps: 2 }],
       blocks: [
-        { type: 'p', text: 'Hebt u al een code van 6 cijfers of meer, die niemand kan raden? Houd die. Schrijf ze in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’, en ga naar stap 4.' },
+        { type: 'p', text: 'Hebt u al een code van 6 cijfers of meer, die niemand kan raden en die u nog kent? Houd die. Schrijf ze in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’, en ga naar stap 4.' },
         { type: 'p', text: 'Anders kiest u nu een nieuwe code: 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
         { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
@@ -450,6 +504,7 @@ export const schermslot: Mission = {
     },
     {
       title: 'Zet het slot aan',
+      skips: [{ label: 'Ik ken mijn oude code niet meer', later: true }],
       blocks: [
         { type: 'p', text: 'Hebt u al een slot met een code van minstens 6 cijfers? Dan is deze stap klaar.' },
         { type: 'p', text: 'Hebt u een code van 4 cijfers, of tekent u een patroon? Kies dan nu een code van 6 cijfers. Die is veel moeilijker te raden.' },
@@ -458,6 +513,7 @@ export const schermslot: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'] },
         { type: 'p', text: 'Had u al een code? Dan staat er in de plaats een regel om uw code te wijzigen. Tik daarop.' },
         { type: 'p', text: 'Typ uw nieuwe code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
+        OUDE_CODE_VERGETEN,
         { type: 'ok', text: 'uw iPhone ‘Zet code uit’ toont. Dat betekent dat ze aanstaat.' },
       ],
       android: [
@@ -472,6 +528,7 @@ export const schermslot: Mission = {
           ],
         },
         { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Vergrendelscherm’ of ‘Beveiliging en privacy’.' },
+        OUDE_CODE_VERGETEN,
         { type: 'ok', text: 'er bij ‘Schermvergrendeling’ staat dat u een pincode gebruikt. Soms staat er ‘Numeriek’.' },
       ],
     },

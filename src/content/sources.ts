@@ -27,7 +27,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'gsm-nummer': { from: ['Apple', 'Samsung', 'Androidworld', 'het forum van Samsung', 'BASE', 'Mobile Vikings'], checked: '2026-12-29' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
-  updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
+  updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-29' },
   schermslot: { from: ['Google', 'Apple', 'Samsung', 'OnePlus', 'iCulture', 'iCreate'], checked: '2026-12-27' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },

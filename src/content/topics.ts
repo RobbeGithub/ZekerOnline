@@ -189,7 +189,7 @@ export const TOPICS: Topic[] = [
     how: 'Een code, een ‘Ja’ in itsme of een QR-code is een sleutel tot uw rekening of uw account. Oplichters hebben die sleutel nodig, en alleen u kunt ze geven. Daarom vragen ze ernaar, met een smoes.',
     signs: [
       'Iemand vraagt u een code voor te lezen of door te sturen. Ook als het een vriend lijkt.',
-      'itsme of uw bankapp vraagt iets, terwijl u nergens mee bezig bent.',
+      'itsme, uw bankapp of een authenticator-app vraagt iets, terwijl u nergens mee bezig bent.',
       'U moet een QR-code scannen om geld te krijgen.',
       'Op een parkeerautomaat kleeft een sticker met een QR-code over een andere.',
     ],

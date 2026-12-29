@@ -11,6 +11,8 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 - **"Maak uw noodkaart", "Waarom?":** a clearer sentence about the number in a suspicious message (never call it), and the provider is in the list of numbers on the card.
 - **"U was hiermee bezig":** the first screen shows the task you were in on top, with the step and "Verder". Before, it only offered the next task in the fixed order, so after a restart the promise "u gaat verder waar u was" wasn't true for someone who had opened another task. It goes away when the task is finished, or with "Later".
 - **"Bescherm uw gsm-nummer", new step 3:** "Is de pincode van uw simkaart makkelijk te raden?" Many new simkaarten come with 0000, 1111 or 1234. Before, choosing your own code was a side note in step 2, which people with a pincode skipped.
+- **Nobody restarts a phone without knowing the codes.** After a restart only the code opens a phone, not a finger or face, and someone who forgot it can only have the phone wiped. "Bescherm uw gsm-nummer" no longer restarts the phone: the switch in Instellingen shows whether the simkaart has a pincode. "Houd uw gsm up-to-date" starts with "Kent u de codes van uw gsm?", with a safe way to try the code. "Zet een slot op uw gsm" says what to do when someone doesn't know the old code.
+- **"Regel 2: geef nooit een code of wachtwoord door":** also the codes of an authenticator-app, codes by mail and reserve codes, and never tap "Ja" because someone asks.
 
 ## What's new in 0.29.9
 

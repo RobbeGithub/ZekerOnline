@@ -110,11 +110,19 @@ with sync_playwright() as p:
         # A button for who may skip a step: not owed afterwards
         fresh(state(progress={"schermslot": 1}), '#/missie/schermslot'); pg.click('text=Ik heb al een goede code: naar stap 4'); pg.wait_for_timeout(60); is_step(4, 'to step 4'); pg.locator('main button', has_text='Stap overslaan').click(); pg.wait_for_timeout(60); is_step(5, 'no fingerprint')
         if saved()['skipped']: problems.append(f'{w} owed: {saved()["skipped"]}')
-        fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); pg.click('text=Ik heb de codes nog niet'); pg.wait_for_timeout(60); is_step(4, 'without the codes')
+        fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); need('uit en weer aan', 'no restart', False); need('Zet uw gsm dan niet uit', 'pincode not known'); scan('look at the switch'); shot('simkaart-schakelaar'); pg.click('text=Ik ken de pincode niet'); pg.wait_for_timeout(60); is_step(4, 'without the codes')
         if len(saved()['skipped'].get('gsm-nummer', {}).get('steps', [])) != 3: problems.append(f'{w} three steps owed: {saved()["skipped"]}')
         fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); pg.click('text=Ik heb er al een: naar stap 3'); pg.wait_for_timeout(60); is_step(3, 'a pincode already'); need('Een nieuwe simkaart heeft vaak een makkelijke pincode', 'easy pincode'); scan('easy pincode'); shot('pincode-android')
         pg.click('text=Mijn pincode is al goed'); pg.wait_for_timeout(60); is_step(4, 'a good pincode')
         if saved()['skipped']: problems.append(f'{w} a good pincode is owed: {saved()["skipped"]}')
+        # Before a restart: do they know the codes? Without them no update, but the apps can go on
+        for platform, words in (('android', 'typ: schermvergrendeling'), ('ios', 'Face ID en toegangscode')):
+            fresh(state(platform=platform, progress={"updates": 0}), '#/missie/updates'); need(words, f'codes {platform}'); need('hooguit drie keer', f'codes {platform}'); scan(f'codes {platform}'); shot(f'codes-{platform}')
+            pg.click('text=Heeft mijn simkaart een pincode?'); pg.wait_for_timeout(60); scan(f'codes more {platform}'); need('Open ‘Bescherm uw gsm-nummer’', 'way to the switch')
+        pg.click('text=Ik ken een van de codes niet'); pg.wait_for_timeout(60)
+        if h1() != 'Laat ook uw apps automatisch bijwerken' or len(saved()['skipped']['updates']['steps']) != 3: problems.append(f'{w} without the codes: {h1()} {saved()["skipped"]}')
+        fresh(state(progress={"schermslot": 2}), '#/missie/schermslot'); need('na een herstart werkt alleen de code', 'old code'); scan('old code'); pg.click('text=Ik ken mijn oude code niet meer'); pg.wait_for_timeout(60); is_step(4, 'old code forgotten')
+        fresh(state(progress={"oplichting": 1}), '#/missie/oplichting'); need('een code uit een authenticator-app', 'rule 2'); need('uw reservecodes', 'rule 2'); scan('rule 2'); shot('regel-2')
         fresh(state(platform='ios', progress={"gsm-nummer": 2}), '#/missie/gsm-nummer'); need('Wijzig pincode', 'iphone'); scan('easy pincode iphone'); shot('pincode-iphone')
 
         # The bottom bar: on the first and the last page, not in the steps
@@ -166,6 +174,8 @@ with sync_playwright() as p:
         for old, title in ((1, 'Zet de pincode van uw simkaart aan'), (2, 'Is de pincode van uw simkaart makkelijk te raden?'), (4, 'Is de pincode van uw simkaart makkelijk te raden?')):
             fresh(state(stepsRev=3, progress={"gsm-nummer": old}), '#/missie/gsm-nummer')
             if h1() != title: problems.append(f'{w} 0.29.9 step {old} of gsm-nummer opens "{h1()}"')
+        fresh(state(stepsRev=3, progress={"updates": 2}), '#/missie/updates')
+        if h1() != 'Kent u de codes van uw gsm?': problems.append(f'{w} 0.29.9 updates opens "{h1()}"')
 
         # What they were doing is on top of the first screen, also after a restart and when it isn't the next one in the order
         busy = 'U was hiermee bezig'

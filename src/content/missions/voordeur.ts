@@ -781,8 +781,7 @@ export const emailControle: Mission = {
 const SIMPINCODE: Block[] = [
   { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje. Is het een makkelijke code? In de volgende stap kiest u een eigen code.' },
   { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Schrijf erbij waarvoor elke code is: scherm, simkaart of PUK.' },
-  { type: 'p', text: 'Zet uw gsm nu nog eens uit en weer aan, zoals in de vorige stap.' },
-  { type: 'ok', text: 'uw gsm na die herstart de SIM-pincode vraagt, en de pincode en de PUK-code in uw boekje staan.' },
+  { type: 'ok', text: 'de schakelaar aanstaat, en de pincode en de PUK-code in uw boekje staan.' },
 ];
 
 const SIM_NIET_GEVONDEN: Block = { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' };
@@ -793,9 +792,8 @@ const simSlot = (last: string): Block[] => [
     type: 'list',
     ordered: true,
     items: [
-      'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
-      'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
-      'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
+      'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: sim.',
+      'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaartvergrendeling’, ‘Simlock’ of ‘Vergrendeling simkaart instellen’. Staat er ‘Diefstalbescherming’ bij? Neem dan een andere regel.',
       last,
     ],
   },
@@ -811,11 +809,12 @@ const NIEUWE_PINCODE: Block[] = [
   { type: 'ok', text: 'uw gsm de nieuwe pincode aanvaardt, en ze in uw boekje staat.' },
 ];
 
-/** After the restart of step 1. */
-const NA_DE_HERSTART: Block[] = [
-  { type: 'p', text: 'Open daarna De Huisbewaarder weer, zoals u altijd doet, of typ dehuisbewaarder.be in uw browser. Ziet u ‘U was hiermee bezig’? Tik daar op ‘Verder’: u gaat verder waar u was.' },
-  { type: 'p', text: 'Vroeg uw gsm, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. Schrijf ze nu in uw boekje, op de bladzijde ‘Gsm’, samen met de PUK-code. Ga daarna naar stap 3.' },
-  { type: 'p', text: 'Vroeg hij niets? Dan zet u de pincode aan in de volgende stap.' },
+/** The switch in Instellingen says whether there's a pincode. Not by restarting: who doesn't know the codes, locks themselves out (Robbe, 29 December 2026). */
+const AAN_OF_UIT: Block[] = [
+  { type: 'p', text: 'Staat de schakelaar aan? Dan heeft uw simkaart al een pincode. Kent u ze? Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’, samen met de PUK-code. Ga daarna naar stap 3.' },
+  { type: 'p', text: 'Staat de schakelaar uit? Dan zet u de pincode aan in de volgende stap.' },
+  { type: 'warn', text: 'Staat hij aan, maar kent u de pincode niet? Zet uw gsm dan niet uit. Zoek eerst het plastic kaartje, of vraag de PUK-code aan uw provider.' },
+  { type: 'ok', text: 'u weet of de schakelaar aanstaat of uit.' },
 ];
 
 export const gsmNummer: Mission = {
@@ -828,7 +827,7 @@ export const gsmNummer: Mission = {
     'Is uw gsm gestolen, en heeft uw simkaart geen pincode? Dan kan de dief de simkaart in een andere gsm steken, en daar uw sms-codes ontvangen.',
   ],
   changes: [
-    'Start uw gsm opnieuw op, dan vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
+    'Telkens als uw gsm opnieuw opstart, vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
     'Zolang u die pincode niet intypt, kan niemand u bellen. Soms start uw gsm ’s nachts opnieuw op, na een update. Kijk dus ’s morgens even naar uw gsm.',
     'Uw voicemail en uw klantenaccount bij uw provider krijgen een eigen code of wachtwoord.',
   ],
@@ -836,44 +835,20 @@ export const gsmNummer: Mission = {
   steps: [
     {
       title: 'Heeft uw simkaart al een pincode?',
-      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik heb de codes nog niet', steps: 3, later: true }],
-      blocks: [
-        { type: 'p', text: 'Neem eerst het plastic kaartje van uw simkaart erbij. Daarop staan de pincode en de PUK-code. Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de codes dan eerst aan uw provider, bijvoorbeeld Proximus of Telenet.' },
-        { type: 'p', text: 'Hebt u de codes nog niet? Sla de eerste drie stappen dan over. Op het einde komt u hier terug.' },
-        { type: 'warn', text: 'Raad de pincode nooit. Na drie foute pogingen is uw simkaart geblokkeerd.' },
-        { type: 'p', text: 'Hebt u de codes? Zet uw gsm dan eens uit en weer aan. Lees eerst alles.' },
-        { type: 'home-icon' },
-      ],
-      // iPhone: support.apple.com/nl-be/118259. Android: Pixel uses volume up, Samsung volume down (androidworld.nl, samsung.com/be). Read on 29 December 2026.
-      ios: [
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Houd de zijknop en een volumeknop samen ingedrukt, tot er een schuif verschijnt. Heeft uw iPhone een ronde knop onderaan? Houd dan alleen de zijknop ingedrukt.',
-            'Versleep de schuif, en wacht een halve minuut.',
-            'Houd de zijknop ingedrukt tot u het appeltje ziet.',
-          ],
-        },
-        ...NA_DE_HERSTART,
-      ],
-      android: [
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Houd de zijknop een paar seconden ingedrukt. Opent er iets anders, zoals een assistent? Houd dan de zijknop samen met een volumeknop ingedrukt.',
-            'Kies ‘Opnieuw opstarten’, of iets dat daarop lijkt.',
-          ],
-        },
-        ...NA_DE_HERSTART,
-      ],
+      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik ken de pincode niet', steps: 3, later: true }],
+      blocks: [{ type: 'p', text: 'Dat ziet u in Instellingen. Kijk alleen: u verandert nog niets.' }],
+      ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode'] }, ESIM, ...AAN_OF_UIT],
+      android: [...simSlot('Zoek daar de schakelaar om uw simkaart te vergrendelen. Tik er nog niet op.'), ...AAN_OF_UIT],
     },
     {
       title: 'Zet de pincode van uw simkaart aan',
       // Without the lock, the pincode can't be changed either.
-      skips: [{ steps: 2, later: true }],
-      blocks: [],
+      skips: [{ label: 'Ik heb de codes nog niet', steps: 2, later: true }],
+      blocks: [
+        { type: 'p', text: 'Neem eerst het plastic kaartje van uw simkaart erbij. Daarop staan de pincode en de PUK-code. Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de codes dan eerst aan uw provider, bijvoorbeeld Proximus of Telenet.' },
+        { type: 'p', text: 'Hebt u de codes nog niet? Sla deze en de volgende stap dan over. Op het einde komt u hier terug.' },
+        { type: 'warn', text: 'Raad de pincode nooit. Na drie foute pogingen is uw simkaart geblokkeerd.' },
+      ],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'] },
         ESIM,
