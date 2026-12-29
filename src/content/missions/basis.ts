@@ -101,13 +101,13 @@ export const oplichting: Mission = {
       ],
     },
     {
-      title: 'Regel 2: geef nooit een code door',
+      title: 'Regel 2: geef nooit een code of wachtwoord door',
       blocks: [
-        { type: 'p', text: 'Met een code bevestigt u iets: een betaling, een aanmelding, een nieuw toestel. Wie uw code krijgt, kan dat in uw naam doen.' },
-        { type: 'p', text: 'Dit zijn codes die u nooit aan iemand anders geeft, ook niet aan de telefoon en ook niet in een bericht:' },
-        { type: 'list', items: ['de code die uw kaartlezer toont', 'uw itsme-code, of een bevestiging in itsme', 'de pincode van uw bankkaart', 'een code die u per sms krijgt, bijvoorbeeld van WhatsApp, uw bank of uw e-mail'] },
-        { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code.' },
-        { type: 'tip', text: 'Een code intypen mag alleen als u er zelf mee begon, bijvoorbeeld om u aan te melden. Begon het met een telefoontje, een bericht of een link? Typ dan niets in, ook niet in uw eigen WhatsApp of bankapp.' },
+        { type: 'p', text: 'Met een code bevestigt u iets: een betaling, een aanmelding, een nieuw toestel. Wie uw code krijgt, kan dat in uw naam doen. Wie uw wachtwoord krijgt, kan in uw account.' },
+        { type: 'p', text: 'Dit geeft u nooit aan iemand anders, ook niet aan de telefoon en ook niet in een bericht:' },
+        { type: 'list', items: ['de code die uw kaartlezer toont', 'uw itsme-code, of een bevestiging in itsme', 'de pincode van uw bankkaart', 'een code die u per sms krijgt, bijvoorbeeld van WhatsApp, uw bank of uw e-mail', 'uw wachtwoorden'] },
+        { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code of wachtwoord.' },
+        { type: 'tip', text: 'Een code of wachtwoord intypen mag alleen als u er zelf mee begon, bijvoorbeeld om u aan te melden. Begon het met een telefoontje, een bericht of een link? Typ dan niets in, ook niet in uw eigen WhatsApp of bankapp.' },
       ],
     },
     {

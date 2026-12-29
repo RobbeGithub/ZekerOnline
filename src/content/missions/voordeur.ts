@@ -109,7 +109,6 @@ export const emailWachtwoord: Mission = {
       blocks: [
         { type: 'p', text: 'Uw e-maildienst stuurt u een bericht dat uw wachtwoord gewijzigd is. Dat bericht is alleen ter informatie: u hoeft niets te doen.' },
         { type: 'p', text: 'Op uw tablet of computer vraagt uw e-mail misschien om het nieuwe wachtwoord. Typ het in, of laat uw gsm het invullen.' },
-        { type: 'warn', text: 'Krijgt u, nu of later, een mail of sms die vraagt om uw wachtwoord te ‘bevestigen’ of in te typen via een link? Dat is altijd oplichting. Tik niet op de link.' },
       ],
     },
   ],

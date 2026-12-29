@@ -13,6 +13,8 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
+  { label: 'Regel 2', mission: 'oplichting', step: 2 },
+  { label: 'E-mail: daarna', mission: 'email-wachtwoord', step: 4, choice: 'gmail' },
   { label: 'Welke app bewaart?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
   { label: 'Eén wachtwoord bewaren', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
   { label: 'Sterk wachtwoord', mission: 'wachtwoorden', step: 7, choice: 'gsm' },

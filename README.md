@@ -13,6 +13,7 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 - **The same task, the step about a strong password** says where the suggestion comes: on the website itself, on Android in Chrome, and never in the app Wachtwoorden. New: what to do when there is no suggestion.
 - **The same task, the last step** says when you need what: how you get your passwords back on a new phone, and what to write on which page of the booklet. It has its own text for iPhone and Android now.
 - **"Geef uw e-mail een uniek wachtwoord"** is the new name of the task about the email password. "Een eigen wachtwoord" can also mean "my own password", which everyone thinks they have. The same words changed in the other tasks, and the word list explains "uniek wachtwoord".
+- **The email task** no longer repeats the warning about messages that ask for your password. It belongs in "Leer de regels tegen oplichting", where rule 2 now also covers passwords; before, it only spoke of codes.
 - **The same task, for people with their own password app:** a new step, "Laat uw wachtwoordapp vanzelf op slot gaan". The app then asks for a finger or face before it fills in a password. Google's own check doesn't cover other apps, and nothing in De Huisbewaarder said so.
 
 ## What's new in 0.29.7
