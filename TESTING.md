@@ -104,7 +104,8 @@ The interview guide in the project has more questions and a note sheet you can r
 
 ## The app that fills in your passwords (version 0.29.8)
 
-- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 3, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
+- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 2, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
+- [ ] The same task, step 3, on a phone where step 2 is done: does the phone ask to save the password after signing in?
 - [ ] The same task with "Een aparte wachtwoordapp", step 5: do you find the lock of the app and the time? After that time, does the app ask for your finger before it fills in a password?
 
 ## The app of your bank, and the feedback form (version 0.29.7)
@@ -184,7 +185,6 @@ On a Samsung:
 - [ ] "Is dit oplichting?" › "Een telefoontje" › your own bank: if it's BNP Paribas Fortis, ING or KBC, is the button in your bank app where the app says, with the same name?
 - [ ] KBC or ING: open the button without a call. What does it say? Is it clear?
 - [ ] "Krijg een melding bij elke betaling", step 6: are the sentences clear for someone with another bank?
-- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 3, on another brand than OnePlus: does searching for "wachtwoord" show a line that starts with "Wachtwoorden,"? And "invul"?
 - [ ] "Menu" › "Er kan iets fout zijn": do you agree with the text?
 - [ ] In the browser, not with the icon: "Menu" › "Hoe werkt De Huisbewaarder?" › "Openen als een app".
 - [ ] A private tab in the browser: go through the introduction. Is "Zet De Huisbewaarder op uw startscherm" at the top of the home screen right after it?

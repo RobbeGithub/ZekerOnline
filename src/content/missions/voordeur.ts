@@ -154,7 +154,7 @@ export const wachtwoorden: Mission = {
         { type: 'p', text: 'Op een iPhone is dat de app Wachtwoorden. In deze stap kijkt u alleen. Uw iPhone vraagt eerst uw gezicht, vinger of code.' },
         { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Alle'] },
         { type: 'p', text: 'Hebt u die app niet? Dan is uw iPhone ouder. Kijk dan in Instellingen › Wachtwoorden.' },
-        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 3 bewaart u uw eerste wachtwoord.' },
       ],
       android: [
         { type: 'p', text: 'Op een Android-gsm is dat Google Wachtwoordmanager. U vindt die het snelst met een kleine, gratis app van Google. De app is gewoon een kortere weg: uw wachtwoorden blijven waar ze zijn.' },
@@ -164,7 +164,36 @@ export const wachtwoorden: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op ‘Wachtwoordmanager’'] },
         { type: 'p', text: 'Staat ‘Wachtwoordmanager’ er niet bij? Typ dan: manager.' },
         { type: 'p', text: 'Is de lijst leeg, terwijl uw gsm toch wachtwoorden invult? Dan staan ze misschien in een andere app, van het merk van uw gsm. Dat is ook goed. Gebruik één van de twee, anders zoekt u later op twee plaatsen. In die andere app zien de volgende stappen er wel anders uit.' },
-        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in de volgende stap begint u.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 3 bewaart u uw eerste wachtwoord.' },
+      ],
+    },
+    {
+      // Before saving the first password: the app chosen here is also the one that saves. Android says so itself when you change it (Robbe, 29 December 2026).
+      title: 'Kies welke app uw wachtwoorden bewaart',
+      notFor: ['app'],
+      blocks: [{ type: 'p', text: 'Uw gsm kan uw wachtwoorden bewaren en voor u invullen. Dat is een instelling. Kijk eerst of ze goed staat. Anders vraagt uw gsm straks niet of hij uw wachtwoord mag bewaren.' }],
+      ios: [
+        { type: 'path', items: ['Instellingen', 'Algemeen', '‘Vul automatisch in’ en wachtwoorden', 'Vul wachtwoorden en passkeys automatisch in: aan'] },
+        { type: 'ok', text: 'de schakelaar aanstaat.' },
+      ],
+      android: [
+        { type: 'p', text: 'Eén app bewaart uw wachtwoorden en vult ze in. U kiest zelf welke. Meestal is dat Google.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: invul.',
+            'Meestal ziet u maar één regel. Ze heet ‘Automatische invulservice’ of ‘Voorkeursservice’, of het eerste woord is ‘Wachtwoorden’. Tik erop.',
+            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app, of ‘Geen’.',
+            'Staat er ‘Google’, of een andere app waarin u al wachtwoorden bewaart? Dan hoeft u niets te doen.',
+            'Staat er ‘Geen’, of een app die u niet gebruikt? Tik erop, en kies ‘Google’. Vraagt uw gsm of u die app vertrouwt? Zeg ja: u kiest ze zelf.',
+          ],
+        },
+        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
+        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
+        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Algemeen beheer’. Zoek daar een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
+        { type: 'tip', text: 'Staat er Microsoft Authenticator? Kies dan een andere app, want Authenticator vult geen wachtwoorden meer in. De codes in Authenticator blijven gewoon werken.' },
+        { type: 'ok', text: 'daar ‘Google’ staat, of de andere app waarin u uw wachtwoorden bewaart.' },
       ],
     },
     {
@@ -176,43 +205,16 @@ export const wachtwoorden: Mission = {
       ],
       ios: [
         { type: 'p', text: 'Uw iPhone vraagt daarna of hij het wachtwoord mag bewaren. Zeg ja.' },
-        { type: 'p', text: 'Was u al aangemeld? Meld u dan niet af. Zet het wachtwoord er zelf in:' },
+        { type: 'p', text: 'Was u al aangemeld, of vraagt uw gsm niets? Dan hoeft u zich niet af te melden. Zet het wachtwoord er zelf in:' },
         { type: 'path', items: ['Open de app Wachtwoorden', '+ (rechtsonder)', 'Vul de website, uw e-mailadres of gebruikersnaam en het wachtwoord in', 'Bewaar'] },
         { type: 'ok', text: 'u de naam van de website terugvindt in de lijst.' },
       ],
       android: [
         { type: 'p', text: 'Uw gsm vraagt daarna of hij het wachtwoord mag bewaren. Tik op ‘Opslaan’.' },
-        { type: 'p', text: 'Was u al aangemeld? Meld u dan niet af. Zet het wachtwoord er zelf in:' },
+        { type: 'p', text: 'Was u al aangemeld, of vraagt uw gsm niets? Dan hoeft u zich niet af te melden. Zet het wachtwoord er zelf in:' },
         { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Wachtwoord toevoegen'] },
         { type: 'p', text: 'Vul de website, uw e-mailadres of gebruikersnaam en het wachtwoord in. Tik dan op ‘Opslaan’.' },
         { type: 'ok', text: 'u de naam van de website terugvindt in de lijst.' },
-      ],
-    },
-    {
-      title: 'Kijk welke app uw wachtwoorden invult',
-      notFor: ['app'],
-      blocks: [{ type: 'p', text: 'Uw gsm kan uw wachtwoorden voor u invullen. Dat is een instelling. Kijk één keer of ze goed staat.' }],
-      ios: [
-        { type: 'path', items: ['Instellingen', 'Algemeen', '‘Vul automatisch in’ en wachtwoorden', 'Vul wachtwoorden en passkeys automatisch in: aan'] },
-        { type: 'ok', text: 'de schakelaar aanstaat.' },
-      ],
-      android: [
-        { type: 'p', text: 'Eén app vult uw wachtwoorden in. Dat moet de app zijn waarin u ze bewaart. Meestal is dat Google. Anders toont uw gsm ze niet als u zich aanmeldt.' },
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: invul.',
-            'Meestal ziet u maar één regel. Ze heet ‘Automatische invulservice’ of ‘Voorkeursservice’, of het eerste woord is ‘Wachtwoorden’. Tik erop.',
-            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app.',
-            'Is dat de app waarin u uw wachtwoorden bewaart? Dan hoeft u niets te doen. Is het een andere app? Tik erop, en kies de juiste.',
-          ],
-        },
-        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
-        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
-        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Algemeen beheer’. Zoek daar een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
-        { type: 'tip', text: 'Staat er Microsoft Authenticator? Kies dan een andere app, want Authenticator vult geen wachtwoorden meer in. De codes in Authenticator blijven gewoon werken.' },
-        { type: 'ok', text: 'daar de app staat waarin u uw wachtwoorden bewaart.' },
       ],
     },
     {
@@ -241,8 +243,8 @@ export const wachtwoorden: Mission = {
           items: [
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: invul.',
             'Meestal ziet u maar één regel. Ze heet ‘Automatische invulservice’ of ‘Voorkeursservice’, of het eerste woord is ‘Wachtwoorden’. Tik erop.',
-            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app.',
-            'Is dat uw eigen wachtwoordapp? Dan hoeft u niets te doen. Is het een andere app? Tik erop, en kies uw eigen app.',
+            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app, of ‘Geen’.',
+            'Is dat uw eigen wachtwoordapp? Dan hoeft u niets te doen. Staat er een andere app, of ‘Geen’? Tik erop, en kies uw eigen app. Vraagt uw gsm of u die app vertrouwt? Zeg ja: u kiest ze zelf.',
           ],
         },
         { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
