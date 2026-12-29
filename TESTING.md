@@ -105,15 +105,15 @@ The interview guide in the project has more questions and a note sheet you can r
 
 ## The second Rita (version 0.29.9)
 
-- [ ] "Maak uw noodkaart", step 3: choose your provider. Is the number the one you know? Is it on the noodkaart?
-- [ ] Step 4: untick one number, and tap "Zet deze nummers in mijn contacten". Are only the others added?
-- [ ] Any task: "Ik zit vast", "Stap overslaan", and go on to the end. Does it say "Bijna klaar"? Does the first screen offer another task?
+- [x] "Maak uw noodkaart", step 3: choose your provider. Is the number the one you know? Is it on the noodkaart?
+- [x] Step 4: untick one number, and tap "Zet deze nummers in mijn contacten". Are only the others added?
+- [x] Any task: "Ik zit vast", "Stap overslaan", and go on to the end. Does it say "Bijna klaar"? Does the first screen offer another task?
 - [ ] Open that task again, do the step. Now "Goed gedaan"?
-- [ ] Tap an underlined word, then your phone's back button. Does only the explanation close?
+- [x] Tap an underlined word, then your phone's back button. Does only the explanation close?
 - [ ] "Er ging iets mis": choose something, then the back button. Are you back in the list?
 - [ ] "Er ging iets mis", "Mijn gsm … is kwijt": tap "Toon de nummers van de providers".
-- [ ] "Bescherm uw gsm-nummer", step 1: does your phone restart the way it says there?
-- [ ] Print the noodkaart: does it still fit on one page?
+- [ ] "Bescherm uw gsm-nummer", step 1: does your phone restart the way it says there? (Robbe, 29 December 2026: after the restart, the first screen offers another task when this one isn't the next in the order.)
+- [x] Print the noodkaart: does it still fit on one page?
 
 ## Rita's findings (version 0.29.8)
 
