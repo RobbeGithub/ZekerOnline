@@ -6,6 +6,10 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.8
+
+- **"Laat uw gsm uw wachtwoorden onthouden", the step about the app that fills in** (both routes): people now search for "invul" instead of "wachtwoord". On a OnePlus and on standard Android 14 and 16 that gives one line. "wachtwoord" gave a whole list, with "Wachtwoord uitschakelen" in it, which is about the lock of the phone. It's the second way now, with a warning.
+
 ## What's new in 0.29.7
 
 - **The feedback form says whose fault it is.** Without a connection: "uw toestel kreeg geen verbinding", with what to do. When FormSubmit refuses a report: "Dat ligt aan ons, niet aan u". Before, both asked "Hebt u internet?". On 28 December 2026 it refused every report from dehuisbewaarder.be, because the new web address wasn't activated yet (see `src/config.ts`).

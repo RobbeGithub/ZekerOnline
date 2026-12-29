@@ -13,7 +13,8 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'De app van uw bank', mission: 'bank-meldingen', step: 1 },
+  { label: 'Welke app vult in?', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
+  { label: 'Eigen wachtwoordapp', mission: 'wachtwoorden', step: 2, choice: 'app' },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

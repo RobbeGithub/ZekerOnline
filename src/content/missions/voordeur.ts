@@ -198,9 +198,18 @@ export const wachtwoorden: Mission = {
       ],
       android: [
         { type: 'p', text: 'Eén app vult uw wachtwoorden in. Dat moet de app zijn waarin u ze bewaart. Meestal is dat Google. Anders toont uw gsm ze niet als u zich aanmeldt.' },
-        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op de regel die begint met ‘Wachtwoorden,’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
-        { type: 'p', text: 'Vindt u die regel niet? Typ dan: invul.' },
-        { type: 'p', text: 'Staat bij ‘Automatische invulservice’ de juiste app? Laat ze dan staan. Staat er een andere? Tik erop, en kies de app waarin u uw wachtwoorden bewaart.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: invul.',
+            'Meestal ziet u maar één regel. Ze heet ‘Automatische invulservice’ of ‘Voorkeursservice’, of het eerste woord is ‘Wachtwoorden’. Tik erop.',
+            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app.',
+            'Is dat de app waarin u uw wachtwoorden bewaart? Dan hoeft u niets te doen. Is het een andere app? Tik erop, en kies de juiste.',
+          ],
+        },
+        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
+        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
         { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Algemeen beheer’. Zoek daar een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
         { type: 'tip', text: 'Staat er Microsoft Authenticator? Kies dan een andere app, want Authenticator vult geen wachtwoorden meer in. De codes in Authenticator blijven gewoon werken.' },
         { type: 'ok', text: 'daar de app staat waarin u uw wachtwoorden bewaart.' },
@@ -226,9 +235,18 @@ export const wachtwoorden: Mission = {
         { type: 'ok', text: 'uw eigen wachtwoordapp aanstaat.' },
       ],
       android: [
-        { type: 'path', items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op de regel die begint met ‘Wachtwoorden,’', 'Automatische invulservice (soms: ‘Voorkeursservice’)'] },
-        { type: 'p', text: 'Vindt u die regel niet? Typ dan: invul.' },
-        { type: 'p', text: 'Staat bij ‘Automatische invulservice’ uw eigen wachtwoordapp? Laat ze dan staan. Staat er een andere app? Tik erop, en kies uw eigen app.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: invul.',
+            'Meestal ziet u maar één regel. Ze heet ‘Automatische invulservice’ of ‘Voorkeursservice’, of het eerste woord is ‘Wachtwoorden’. Tik erop.',
+            'U ziet nu een scherm met meer regels. Soms gaat dat vooral over het toetsenbord: dat is in orde. Zoek ook daar ‘Automatische invulservice’ of ‘Voorkeursservice’. Bij die regel staat de naam van een app.',
+            'Is dat uw eigen wachtwoordapp? Dan hoeft u niets te doen. Is het een andere app? Tik erop, en kies uw eigen app.',
+          ],
+        },
+        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
+        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
         { type: 'tip', text: 'Vindt u die instelling niet? Open dan uw wachtwoordapp, en zoek in de instellingen van de app naar ‘Automatisch invullen’. Daar staat meestal een knop naar de juiste plaats.' },
         { type: 'ok', text: 'daar uw eigen wachtwoordapp staat.' },
       ],

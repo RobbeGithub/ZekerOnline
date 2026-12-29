@@ -102,6 +102,10 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## The app that fills in your passwords (version 0.29.8)
+
+- [ ] "Laat uw gsm uw wachtwoorden onthouden", step 3, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
+
 ## The app of your bank, and the feedback form (version 0.29.7)
 
 - [ ] "Krijg een melding bij elke betaling", step 1, with your own bank: does the button open the app that you have, and are the name and the maker the same as in the shop?
