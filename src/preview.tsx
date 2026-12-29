@@ -15,6 +15,8 @@ import { getState, update } from './storage';
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
   { label: 'Welke app bewaart?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
   { label: 'Eén wachtwoord bewaren', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
+  { label: 'Sterk wachtwoord', mission: 'wachtwoorden', step: 7, choice: 'gsm' },
+  { label: 'Nieuwe gsm', mission: 'wachtwoorden', step: 8, choice: 'gsm' },
   { label: 'Eigen app: invullen', mission: 'wachtwoorden', step: 2, choice: 'app' },
   { label: 'Eigen app: op slot', mission: 'wachtwoorden', step: 5, choice: 'app' },
 ];

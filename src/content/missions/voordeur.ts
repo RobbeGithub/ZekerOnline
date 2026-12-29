@@ -310,22 +310,43 @@ export const wachtwoorden: Mission = {
       ],
     },
     {
+      // Android: the suggestion only comes on the website itself, in Chrome (support.google.com/chrome/answer/7570435, read on 29 December 2026). Not in Google's app.
       title: 'Laat uw gsm een sterk wachtwoord maken',
       notFor: ['app'],
       blocks: [
-        { type: 'p', text: 'Maakt u ergens een nieuw account, of verandert u een wachtwoord? Dan kan uw gsm een sterk wachtwoord maken. U hoeft het niet te onthouden.' },
+        { type: 'p', text: 'Maakt u ergens een nieuw account, of verandert u een wachtwoord? Dan kan uw gsm een sterk wachtwoord voorstellen. U hoeft het niet te onthouden.' },
+        { type: 'tip', text: 'U hoeft dit nu niet te doen. Onthoud alleen dat het kan.' },
       ],
       ios: [
-        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor. Tik op de knop om dat sterke wachtwoord te gebruiken.' },
-        { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw iPhone? Pas het aan:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open de website of de app waarvoor u een nieuw wachtwoord nodig hebt.',
+            'Tik daar in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor.',
+            'Tik op de knop om dat sterke wachtwoord te gebruiken. Uw iPhone bewaart het.',
+          ],
+        },
+        { type: 'p', text: 'Krijgt u geen voorstel? Bedenk dan zelf een wachtwoord: vier losse woorden die niet bij elkaar horen, met streepjes ertussen.' },
+        { type: 'p', text: 'Hebt u een wachtwoord veranderd op een website, en staat het oude nog in uw iPhone? Pas het daar dan zelf aan:' },
         { type: 'path', items: ['Open de app Wachtwoorden', 'Alle', 'Tik op de website', 'Wijzig', 'Typ het nieuwe wachtwoord', 'Gereed'] },
-        { type: 'warn', text: 'Zo verandert u alleen wat uw iPhone onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
+        { type: 'warn', text: 'In de app past u alleen aan wat uw iPhone onthoudt. Verander het wachtwoord zelf altijd eerst op de website.' },
       ],
       android: [
-        { type: 'p', text: 'Tik in het vakje voor het nieuwe wachtwoord. Tik op ‘Sterk wachtwoord voorstellen’, en dan op ‘Wachtwoord gebruiken’. Dat werkt in Chrome en in sommige apps.' },
-        { type: 'p', text: 'Hebt u een wachtwoord veranderd, en staat het oude nog in uw gsm? Pas het aan:' },
+        { type: 'p', text: 'Dat voorstel krijgt u op de website zelf, niet in de app Wachtwoorden.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open de website in de browser Chrome.',
+            'Tik daar in het vakje voor het nieuwe wachtwoord.',
+            'Tik op ‘Sterk wachtwoord voorstellen’, en dan op ‘Wachtwoord gebruiken’. Uw gsm bewaart het.',
+          ],
+        },
+        { type: 'p', text: 'Ziet u ‘Sterk wachtwoord voorstellen’ niet? Tik dan op het sleuteltje boven het toetsenbord. Staat het daar ook niet, of gebruikt u een andere browser? Bedenk dan zelf een wachtwoord: vier losse woorden die niet bij elkaar horen, met streepjes ertussen.' },
+        { type: 'p', text: 'Hebt u een wachtwoord veranderd op een website, en staat het oude nog in uw gsm? Pas het daar dan zelf aan. U typt het wachtwoord dat u op de website koos:' },
         { type: 'path', items: ['Open de app Wachtwoorden', 'Tik op de website', 'Bewerken', 'Typ het nieuwe wachtwoord', 'Opslaan'] },
-        { type: 'warn', text: 'Zo verandert u alleen wat uw gsm onthoudt. Het wachtwoord zelf verandert u altijd eerst op de website.' },
+        { type: 'warn', text: 'In de app past u alleen aan wat uw gsm onthoudt. Verander het wachtwoord zelf altijd eerst op de website.' },
       ],
     },
     {
@@ -384,14 +405,45 @@ export const wachtwoorden: Mission = {
       ],
     },
     {
-      title: 'Zorg dat u er altijd bij kunt',
+      // Google: "you may be asked to enter the screen lock of your current or previous device" (support.google.com/android/answer/18631590).
+      // Apple: "approve with an old passcode or from another device" (support.apple.com/en-ke/109016). Both read on 29 December 2026.
+      title: 'Nieuwe gsm? Zo krijgt u uw wachtwoorden terug',
       notFor: ['app'],
-      blocks: [
-        { type: 'p', text: 'Is uw gsm kwijt of stuk? Meestal staan uw wachtwoorden ook in uw Apple- of Google-account, of in een account van het merk van uw gsm. Meldt u zich op een nieuwe gsm aan met dat account, dan komen ze terug.' },
-        { type: 'p', text: 'Twee dingen moet u dus kunnen vinden zonder uw gsm. Schrijf ze in uw wachtwoordboekje thuis:' },
-        { type: 'list', items: ['Het wachtwoord van dat account.', 'De code van uw gsm.'] },
-        { type: 'warn', text: 'Neem het boekje nooit mee. Wie uw gsm en de code heeft, kan al uw wachtwoorden zien.' },
-        { type: 'ok', text: 'die twee in uw boekje staan.' },
+      blocks: [{ type: 'p', text: 'Stel: uw gsm is kwijt of stuk, en u koopt een nieuwe. Meestal bent u uw wachtwoorden dan niet kwijt.' }],
+      ios: [
+        { type: 'p', text: 'Ze staan ook in uw Apple-account. Op uw nieuwe iPhone gaat het zo:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'U meldt zich aan met uw Apple-account. Daarvoor typt u het wachtwoord van dat account.',
+            'Soms vraagt Apple ook de code van uw oude iPhone. Dat is de code waarmee u die iPhone opende.',
+            'Daarna staan uw wachtwoorden weer in uw iPhone.',
+          ],
+        },
+        { type: 'p', text: 'In uw oude iPhone kunt u dan niets meer opzoeken. Schrijf daarom nu in uw wachtwoordboekje:' },
+        { type: 'list', items: ['Op de bladzijde ‘Apple’: uw e-mailadres en het wachtwoord van uw Apple-account.', 'Op de bladzijde ‘Gsm’: de code waarmee u uw iPhone opent.'] },
+        { type: 'tip', text: 'Kent u het wachtwoord van uw Apple-account niet meer? Kies een nieuw: Instellingen › tik bovenaan op uw naam › Inloggen en beveiliging › Wijzig wachtwoord.' },
+        { type: 'warn', text: 'Laat het boekje altijd thuis. Iemand die uw iPhone én de code heeft, kan al uw wachtwoorden zien.' },
+        { type: 'ok', text: 'het wachtwoord van uw Apple-account en de code van uw iPhone in uw boekje staan.' },
+      ],
+      android: [
+        { type: 'p', text: 'Ze staan ook in het Google-account van uw Gmail-adres. Op uw nieuwe gsm gaat het zo:' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'U meldt zich aan met uw Google-account. Daarvoor typt u het wachtwoord van dat account.',
+            'Soms vraagt Google ook de code van uw oude gsm. Dat is de code waarmee u die gsm opende.',
+            'Daarna staan uw wachtwoorden weer in uw gsm.',
+          ],
+        },
+        { type: 'p', text: 'In uw oude gsm kunt u dan niets meer opzoeken. Schrijf daarom nu in uw wachtwoordboekje:' },
+        { type: 'list', items: ['Op de bladzijde ‘Google’: uw Gmail-adres en het wachtwoord van uw Google-account.', 'Op de bladzijde ‘Gsm’: de code waarmee u uw gsm opent.'] },
+        { type: 'tip', text: 'Kent u het wachtwoord van uw Google-account niet meer? Dat geeft niet. U kiest een nieuw in de opdracht ‘Geef uw e-mail een eigen wachtwoord’. Schrijf het dan op.' },
+        { type: 'p', text: 'Bewaart een app van het merk van uw gsm uw wachtwoorden? Schrijf dan het e-mailadres en het wachtwoord van het account bij dat merk op.' },
+        { type: 'warn', text: 'Laat het boekje altijd thuis. Iemand die uw gsm én de code heeft, kan al uw wachtwoorden zien.' },
+        { type: 'ok', text: 'het wachtwoord van uw Google-account en de code van uw gsm in uw boekje staan.' },
       ],
     },
   ],

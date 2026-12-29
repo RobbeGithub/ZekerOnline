@@ -106,6 +106,8 @@ The interview guide in the project has more questions and a note sheet you can r
 
 - [ ] "Laat uw gsm uw wachtwoorden onthouden", step 2, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
 - [ ] The same task, step 3, on a phone where step 2 is done: does the phone ask to save the password after signing in?
+- [ ] The same task, step 7, in Chrome on Android with Google chosen in step 2: does a website where you make an account show "Sterk wachtwoord voorstellen"?
+- [ ] The same task, step 8: is it clear why the password and the code go in the booklet?
 - [ ] The same task with "Een aparte wachtwoordapp", step 5: do you find the lock of the app and the time? After that time, does the app ask for your finger before it fills in a password?
 
 ## The app of your bank, and the feedback form (version 0.29.7)
