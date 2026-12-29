@@ -339,6 +339,26 @@ export const wachtwoorden: Mission = {
       ],
     },
     {
+      // Words: Bitwarden's own Dutch (github.com/bitwarden/android, values-nl-rNL, 29 December 2026): 'Accountbeveiliging', 'Biometrisch ontgrendelen', 'Sessie time-out'.
+      // 1Password (Security) and Keeper (Biometric Login, Auto-Logout) have the same two settings; their Dutch words weren't found.
+      title: 'Laat uw wachtwoordapp vanzelf op slot gaan',
+      only: ['app'],
+      blocks: [
+        { type: 'p', text: 'Blijft uw wachtwoordapp open? Dan kan iemand die uw open gsm vastheeft, zich overal aanmelden als u. Laat de app daarom na een tijdje vanzelf op slot gaan.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open de instellingen van uw wachtwoordapp. Zoek daar ‘Beveiliging’ of ‘Accountbeveiliging’.',
+            'Zet aan dat u de app opent met uw vinger of gezicht. In Bitwarden heet dat ‘Biometrisch ontgrendelen’. Vraagt de app eerst uw hoofdwachtwoord? Dat is in orde: u bent zelf bezig.',
+            'Zoek de tijd waarna de app op slot gaat. In Bitwarden heet dat ‘Sessie time-out’. Kies 15 minuten of korter, en zeker niet ‘Nooit’.',
+          ],
+        },
+        { type: 'p', text: 'Voortaan vraagt de app uw vinger of gezicht voor ze een wachtwoord invult, als u ze een tijdje niet gebruikt hebt.' },
+        { type: 'ok', text: 'de app na die tijd weer uw vinger, gezicht of hoofdwachtwoord vraagt.' },
+      ],
+    },
+    {
       title: 'Zet een tweede slot op uw wachtwoordapp',
       only: ['app'],
       blocks: [

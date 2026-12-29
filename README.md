@@ -9,6 +9,7 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 ## What's new in 0.29.8
 
 - **"Laat uw gsm uw wachtwoorden onthouden", the step about the app that fills in** (both routes): people now search for "invul" instead of "wachtwoord". On a OnePlus and on standard Android 14 and 16 that gives one line. "wachtwoord" gave a whole list, with "Wachtwoord uitschakelen" in it, which is about the lock of the phone. It's the second way now, with a warning.
+- **The same task, for people with their own password app:** a new step, "Laat uw wachtwoordapp vanzelf op slot gaan". The app then asks for a finger or face before it fills in a password. Google's own check doesn't cover other apps, and nothing in De Huisbewaarder said so.
 
 ## What's new in 0.29.7
 

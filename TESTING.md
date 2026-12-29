@@ -105,6 +105,7 @@ The interview guide in the project has more questions and a note sheet you can r
 ## The app that fills in your passwords (version 0.29.8)
 
 - [ ] "Laat uw gsm uw wachtwoorden onthouden", step 3, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
+- [ ] The same task with "Een aparte wachtwoordapp", step 5: do you find the lock of the app and the time? After that time, does the app ask for your finger before it fills in a password?
 
 ## The app of your bank, and the feedback form (version 0.29.7)
 
@@ -204,7 +205,7 @@ On a Samsung:
 
 - [ ] The list of tasks: does "Laat uw gsm uw wachtwoorden onthouden" come right before "Geef uw e-mail een eigen wachtwoord"?
 - [ ] "Laat uw gsm uw wachtwoorden onthouden": is the question clear, "Wat gebruikt u nu voor uw wachtwoorden?" And the button "Ik blijf mijn boekje gebruiken"?
-- [ ] Choose "Een aparte wachtwoordapp" and follow the six steps with a real app (Bitwarden, Keeper, 1Password…). Do you find the main password, the second lock and "Automatisch invullen"?
+- [ ] Choose "Een aparte wachtwoordapp" and follow the seven steps with a real app (Bitwarden, Keeper, 1Password…). Do you find the main password, the second lock and "Automatisch invullen"?
 - [ ] iPhone with such an app: Instellingen › Algemeen › 'Vul automatisch in' en wachtwoorden. Is there a list of apps under the switch?
 - [ ] "Geef uw e-mail een eigen wachtwoord", step 3, on Android: does the app Wachtwoorden offer to replace the old password? Is the website of the email easy to find in the list?
 - [ ] A Mac: Systeeminstellingen › Privacy en beveiliging › FileVault. Does it ask how to unlock the disk, or does it show a herstelsleutel by itself?

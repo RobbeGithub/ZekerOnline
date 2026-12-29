@@ -37,6 +37,7 @@ aanzette
 aanzetten
 abonnement
 abonnementen
+accountbeveiliging
 accountcentrum
 achter
 achteraan
@@ -269,6 +270,7 @@ binnenkomen
 binnenkort
 binnenlandse
 binnenraakte
+biometrisch
 blad
 bladzijde
 blauwe
@@ -1418,6 +1420,7 @@ selfie
 sensor
 service
 services
+sessie
 sessies
 sharing
 si
@@ -1578,6 +1581,7 @@ tientallen
 tijd
 tijdelijk
 tijdens
+tijdje
 tik
 tikken
 tikt
@@ -1838,6 +1842,7 @@ waar
 waarbij
 waarin
 waarmee
+waarna
 waarom
 waarop
 waarschijnlijk

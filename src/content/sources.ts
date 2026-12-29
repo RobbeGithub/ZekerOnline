@@ -20,7 +20,7 @@ export interface MissionSource {
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
   'email-wachtwoord': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
-  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate', 'Bitwarden', 'Keeper', '1Password'], checked: '2026-12-26' },
+  wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate', 'Bitwarden', 'Keeper', '1Password'], checked: '2026-12-29' },
   'email-slot': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   'email-controle': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   hoofdaccount: { from: ['Apple', 'Google'], checked: '2026-12-23' },
