@@ -105,8 +105,6 @@ The interview guide in the project has more questions and a note sheet you can r
 
 ## The second Rita (version 0.29.9)
 
-Not live yet. In the preview, or after the release.
-
 - [ ] "Maak uw noodkaart", step 3: choose your provider. Is the number the one you know? Is it on the noodkaart?
 - [ ] Step 4: untick one number, and tap "Zet deze nummers in mijn contacten". Are only the others added?
 - [ ] Any task: "Ik zit vast", "Stap overslaan", and go on to the end. Does it say "Bijna klaar"? Does the first screen offer another task?
