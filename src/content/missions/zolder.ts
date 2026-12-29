@@ -12,7 +12,7 @@ export const oudeAccounts: Mission = {
     'Elk account dat u vergeten bent, is een deur die nog openstaat. Als die website ooit gehackt wordt, liggen uw gegevens op straat. Soms zelfs uw bankkaart.',
     'Wat u niet meer gebruikt, kunt u beter sluiten.',
   ],
-  changes: ['Accounts die u niet meer nodig hebt, verdwijnen. Wat u houdt, krijgt een eigen wachtwoord.'],
+  changes: ['Accounts die u niet meer nodig hebt, verdwijnen. Wat u houdt, krijgt een uniek wachtwoord.'],
   needs: ['Uw gsm', 'Uw e-mail', 'Een blad papier'],
   steps: [
     {
@@ -60,7 +60,7 @@ export const oudeAccounts: Mission = {
     {
       title: 'Wat u houdt',
       blocks: [
-        { type: 'p', text: 'Geef elk account dat u houdt een eigen wachtwoord, en laat uw gsm het onthouden, of schrijf het in uw boekje. Hoe u een sterk wachtwoord maakt, staat in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.' },
+        { type: 'p', text: 'Geef elk account dat u houdt een uniek wachtwoord, en laat uw gsm het onthouden, of schrijf het in uw boekje. Hoe u een sterk wachtwoord maakt, staat in de opdracht ‘Geef uw e-mail een uniek wachtwoord’.' },
         { type: 'p', text: 'Haal bij webwinkels die u zelden gebruikt uw bankkaart uit het account. Die vult u bij een volgende aankoop gewoon opnieuw in.' },
       ],
     },

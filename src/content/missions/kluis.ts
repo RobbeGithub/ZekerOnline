@@ -235,14 +235,14 @@ export const betaalapps: Mission = {
   why: [
     'Betalen met uw gsm is handig, en meestal veilig. Oplichters gebruiken het wel graag: met valse betaalverzoeken, QR-codes en webwinkels die niet bestaan.',
   ],
-  changes: ['Uw betaalapps met een eigen account krijgen een eigen wachtwoord en een tweede slot.', 'U weet wat u bevestigt in uw bankapp, en hoe u een valse webwinkel herkent.'],
+  changes: ['Uw betaalapps met een eigen account krijgen een uniek wachtwoord en een tweede slot.', 'U weet wat u bevestigt in uw bankapp, en hoe u een valse webwinkel herkent.'],
   needs: ['Uw gsm'],
   steps: [
     {
       title: 'Welke betaalapps hebt u?',
       blocks: [
         { type: 'p', text: 'Payconiq bestaat niet meer onder die naam. De app heet nu Bancontact Pay. Daarnaast is er Wero, dat in de app van de meeste banken zit. Ze werken met uw eigen bankrekening en dezelfde beveiliging. U hoeft er niets extra voor te doen.' },
-        { type: 'p', text: 'Gebruikt u PayPal of een andere betaalapp met een eigen account en wachtwoord? Geef die een eigen wachtwoord, en zet het tweede slot aan:' },
+        { type: 'p', text: 'Gebruikt u PayPal of een andere betaalapp met een eigen account en wachtwoord? Geef die een uniek wachtwoord, en zet het tweede slot aan:' },
         { type: 'path', items: ['PayPal-app', 'Tik op uw foto of het tandwiel', 'Aanmelden en beveiliging', 'Verificatie in twee stappen'] },
         { type: 'tip', text: 'Gebruikt u geen PayPal? Ga dan verder.' },
       ],

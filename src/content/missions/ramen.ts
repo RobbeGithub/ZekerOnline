@@ -610,7 +610,7 @@ export const slimmeToestellen: Mission = {
   why: [
     'Een slimme tv, camera, deurbel, babyfoon of speaker is ook een kleine computer. Met een standaardwachtwoord of zonder updates kan een vreemde soms meekijken of meeluisteren.',
   ],
-  changes: ['Uw toestellen werken zichzelf bij.', 'De app van elk toestel heeft een eigen wachtwoord, en een tweede slot als dat kan.', 'U weet wie uw camerabeelden kan zien.'],
+  changes: ['Uw toestellen werken zichzelf bij.', 'De app van elk toestel heeft een uniek wachtwoord, en een tweede slot als dat kan.', 'U weet wie uw camerabeelden kan zien.'],
   needs: ['De app van het toestel op uw gsm', 'Uw wachtwoordboekje'],
   notUsed: 'Ik heb geen slimme toestellen',
   steps: [
@@ -631,7 +631,7 @@ export const slimmeToestellen: Mission = {
       ],
     },
     {
-      title: 'Een eigen wachtwoord',
+      title: 'Een uniek wachtwoord',
       blocks: [
         { type: 'p', text: 'Uw camera of deurbel is gekoppeld aan een account in de app, met een e-mailadres en wachtwoord. Wie dat account heeft, ziet uw beelden.' },
         { type: 'list', items: ['Gebruikt het account hetzelfde wachtwoord als uw e-mail of andere websites? Verander het, in de app bij ‘Account’ of ‘Profiel’.', 'Is er een tweede slot (‘tweestapsverificatie’)? Zet het aan, net zoals bij uw e-mail.', 'Staat er op het toestel zelf nog het wachtwoord uit de doos, zoals ‘admin’ of ‘1234’? Verander het. Neem een lang wachtwoord, en voor elk toestel een ander.'] },
@@ -651,7 +651,7 @@ export const slimmeToestellen: Mission = {
     },
   ],
   doneTitle: 'Uw slimme toestellen zijn nagekeken',
-  doneText: ['Denkt u dat er iemand meekijkt? Trek de stekker van het toestel uit, en verander het wachtwoord van uw account in de app.', 'Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Koopt u een nieuw slim toestel? Zet bij de installatie meteen de updates aan en geef het account een eigen wachtwoord.'],
+  doneText: ['Denkt u dat er iemand meekijkt? Trek de stekker van het toestel uit, en verander het wachtwoord van uw account in de app.', 'Krijgt een toestel geen updates meer van de fabrikant? Koppel het dan los van internet, of vervang het.', 'Koopt u een nieuw slim toestel? Zet bij de installatie meteen de updates aan en geef het account een uniek wachtwoord.'],
   checkedOn: null,
 };
 

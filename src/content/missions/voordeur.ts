@@ -21,11 +21,11 @@ export const GOOGLE_PASSWORDS: Block[] = [
 export const emailWachtwoord: Mission = {
   id: 'email-wachtwoord',
   room: 'voordeur',
-  title: 'Geef uw e-mail een eigen wachtwoord',
+  title: 'Geef uw e-mail een uniek wachtwoord',
   minutes: 15,
   why: [
     'Uw e-mail is de sleutel van uw digitale huis. Wie in uw e-mail kan, kan bij bijna elke andere website op ‘wachtwoord vergeten’ tikken en zo binnen.',
-    'Websites worden soms gehackt. Gebruikt u hetzelfde wachtwoord op meerdere plaatsen, dan proberen oplichters het meteen ook bij uw e-mail.',
+    'Websites worden soms gehackt. Gebruikt u hetzelfde wachtwoord op meerdere plaatsen, dan proberen oplichters het meteen ook bij uw e-mail. Daarom krijgt uw e-mail een uniek wachtwoord: een wachtwoord dat u nergens anders gebruikt.',
   ],
   changes: [
     'U krijgt een nieuw, sterk wachtwoord voor uw e-mail, dat u nergens anders gebruikt.',
@@ -113,7 +113,7 @@ export const emailWachtwoord: Mission = {
       ],
     },
   ],
-  doneTitle: 'Uw e-mail heeft een eigen wachtwoord',
+  doneTitle: 'Uw e-mail heeft een uniek wachtwoord',
   doneText: [
     'Gebruik het wachtwoord van uw e-mail nergens anders.',
     'Vergeten? Tik op ‘Wachtwoord vergeten’ in de echte app of op de echte website. Nooit via een link in een mail.',
@@ -440,7 +440,7 @@ export const wachtwoorden: Mission = {
         },
         { type: 'p', text: 'In uw oude gsm kunt u dan niets meer opzoeken. Schrijf daarom nu in uw wachtwoordboekje:' },
         { type: 'list', items: ['Op de bladzijde ‘Google’: uw Gmail-adres en het wachtwoord van uw Google-account.', 'Op de bladzijde ‘Gsm’: de code waarmee u uw gsm opent.'] },
-        { type: 'tip', text: 'Kent u het wachtwoord van uw Google-account niet meer? Dat geeft niet. U kiest een nieuw in de opdracht ‘Geef uw e-mail een eigen wachtwoord’. Schrijf het dan op.' },
+        { type: 'tip', text: 'Kent u het wachtwoord van uw Google-account niet meer? Dat geeft niet. U kiest een nieuw in de opdracht ‘Geef uw e-mail een uniek wachtwoord’. Schrijf het dan op.' },
         { type: 'p', text: 'Bewaart een app van het merk van uw gsm uw wachtwoorden? Schrijf dan het e-mailadres en het wachtwoord van het account bij dat merk op.' },
         { type: 'warn', text: 'Laat het boekje altijd thuis. Iemand die uw gsm én de code heeft, kan al uw wachtwoorden zien.' },
         { type: 'ok', text: 'het wachtwoord van uw Google-account en de code van uw gsm in uw boekje staan.' },
@@ -559,7 +559,7 @@ export const emailSlot: Mission = {
               'Toont de website reservecodes? Schrijf ze meteen over. U bewaart ze straks in uw envelop.',
             ],
           },
-          { type: 'p', text: 'Vindt u nergens zo’n knop? Niet elke e-maildienst heeft een tweede slot. Zorg dan zeker voor een lang wachtwoord dat u nergens anders gebruikt (opdracht ‘Geef uw e-mail een eigen wachtwoord’), en ga verder.' },
+          { type: 'p', text: 'Vindt u nergens zo’n knop? Niet elke e-maildienst heeft een tweede slot. Zorg dan zeker voor een lang wachtwoord dat u nergens anders gebruikt (opdracht ‘Geef uw e-mail een uniek wachtwoord’), en ga verder.' },
           { type: 'ok', text: 'er staat dat de verificatie aanstaat.' },
         ],
       },
@@ -736,7 +736,7 @@ export const emailControle: Mission = {
       title: 'Vond u iets wat niet klopt?',
       blocks: [
         { type: 'p', text: 'Zag u een toestel, een doorstuuradres of een regel die u niet kent? Dan was er waarschijnlijk iemand in uw mail. Doe dan meteen:' },
-        { type: 'list', items: ['Verander uw wachtwoord (opdracht ‘Geef uw e-mail een eigen wachtwoord’).', 'Zet het tweede slot aan, als dat nog niet zo is.', 'Kijk in uw verzonden mails of er iets in uw naam verstuurd is, en waarschuw die mensen.'] },
+        { type: 'list', items: ['Verander uw wachtwoord (opdracht ‘Geef uw e-mail een uniek wachtwoord’).', 'Zet het tweede slot aan, als dat nog niet zo is.', 'Kijk in uw verzonden mails of er iets in uw naam verstuurd is, en waarschuw die mensen.'] },
         { type: 'link', label: 'Er ging iets mis: wat nu?', href: '#/hulp' },
         { type: 'ok', text: 'u alle toestellen, adressen en apps herkent.' },
       ],
@@ -813,7 +813,7 @@ export const gsmNummer: Mission = {
       title: 'Uw klantenaccount bij uw provider',
       blocks: [
         { type: 'p', text: 'Bij Proximus, Telenet, BASE, Orange, Mobile Vikings, Scarlet of een andere provider hebt u een klantenaccount, in een app of op de website. Wie daar binnen kan, kan soms een nieuwe simkaart op uw nummer bestellen.' },
-        { type: 'path', items: ['Open de app of website van uw provider (typ het adres zelf)', 'Meld u aan', 'Zoek ‘Mijn profiel’, ‘Instellingen’ of ‘Beveiliging’', 'Geef het een eigen wachtwoord, en zet een tweede slot aan als dat kan'] },
+        { type: 'path', items: ['Open de app of website van uw provider (typ het adres zelf)', 'Meld u aan', 'Zoek ‘Mijn profiel’, ‘Instellingen’ of ‘Beveiliging’', 'Geef het een uniek wachtwoord, en zet een tweede slot aan als dat kan'] },
         { type: 'tip', text: 'Hebt u geen klantenaccount? Dan hoeft u er nu geen te maken. Ga verder.' },
       ],
     },
@@ -942,7 +942,7 @@ export const lekken: Mission = {
       blocks: [
         { type: 'p', text: 'Zag u in de vorige stappen een website waar uw wachtwoord gelekt is? Of een wachtwoord dat u op meerdere plaatsen gebruikt? Dan geeft u die website een nieuw wachtwoord. Uw account blijft bestaan, alleen het wachtwoord verandert.' },
         { type: 'p', text: 'In deze volgorde:' },
-        { type: 'list', ordered: true, items: ['Uw e-mail, zoals in de opdracht ‘Geef uw e-mail een eigen wachtwoord’.', 'Webwinkels en websites waar uw bankkaart bewaard is.', 'De rest.'] },
+        { type: 'list', ordered: true, items: ['Uw e-mail, zoals in de opdracht ‘Geef uw e-mail een uniek wachtwoord’.', 'Webwinkels en websites waar uw bankkaart bewaard is.', 'De rest.'] },
         { type: 'path', items: ['Ga naar de website (typ het adres zelf)', 'Meld u aan', '‘Mijn account’ of ‘Profiel’', 'Wachtwoord wijzigen'] },
         { type: 'p', text: 'Uw gsm kan ook helpen: in de wachtwoordcheck uit de vorige stap staat bij een gelekt wachtwoord vaak een knop om het te wijzigen.' },
         { type: 'tip', text: 'Uw bank: daar meldt u zich meestal aan met itsme, uw bankapp of een kaartlezer, niet met een wachtwoord. Daar hoeft u niets te veranderen.' },
