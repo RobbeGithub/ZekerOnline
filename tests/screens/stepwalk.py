@@ -243,11 +243,18 @@ with sync_playwright() as p:
         next_(); need('Goed gedaan', 'twelfth done'); need('Volgende opdracht', 'twelfth done', False); next_ = lambda: (pg.locator('main .btn.primary').first.click(), pg.wait_for_timeout(80))
         next_(); need('Het belangrijkste is klaar', 'milestone'); need('een back-up van uw foto’s en contacten', 'milestone'); need('zijn nog 29 opdrachten', 'milestone'); scan('milestone'); shot('mijlpaal')
         next_(); need('Hebt u zin in meer?', 'home after twelve'); need('13 van 42 klaar', 'home after twelve'); scan('home after twelve'); shot('home-na-twaalf')
-        fresh(state(), '#/belangrijkste'); need('Uw volgende opdracht', 'milestone too early')
+        # Which ones are the most important? The count on the first screen opens the list
+        fresh(state(done={"noodkaart": '2026-12-20', "herstel": '2026-12-21'}, progress={"oplichting": 3}, notNeeded={"whatsapp": '2026-12-22'})); pg.click('text=3 van de 13 belangrijkste klaar'); pg.wait_for_timeout(80)
+        need('De 13 belangrijkste opdrachten', 'list'); need('U hebt er al 3 klaar', 'list'); scan('list'); shot('belangrijkste')
+        rows = [r.split('\n')[0] for r in pg.locator('main a.mission-row').all_inner_texts()]
+        if len(rows) != 13 or not rows[4].startswith('5. Maak een back-up'): problems.append(f'{w} list: {rows}')
+        for text in ('Klaar op', 'Bezig', 'Nog niet · ongeveer', 'Niet nodig voor u'): need(text, 'list')
+        pg.locator('main a.mission-row', has_text='Leer de regels').click(); pg.wait_for_timeout(80); is_step(4, 'from the list'); pg.go_back(); pg.wait_for_timeout(120); need('De 13 belangrijkste opdrachten', 'back to the list')
+        fresh(state(), '#/belangrijkste'); need('Doe ze liefst in deze volgorde', 'list, nothing done'); need('U hebt er al', 'list, nothing done', False)
         # Three text sizes
         for size in ('large', 'larger'):
             fresh(state(textSize=size, done={m: '2026-12-20' for m in FIRST}), '#/belangrijkste'); scan(f'milestone {size}'); pg.goto(BASE + '#/'); pg.wait_for_timeout(60); scan(f'home {size}')
-            fresh(state(textSize=size)); scan(f'home start {size}')
+            fresh(state(textSize=size)); scan(f'home start {size}'); pg.goto(BASE + '#/belangrijkste'); pg.wait_for_timeout(60); scan(f'list {size}')
             fresh(state(textSize=size, current='gsm-nummer', progress={"gsm-nummer": 2})); need('U was hiermee bezig', size); scan(f'busy card {size}'); pg.goto(BASE + '#/missie/gsm-nummer'); pg.wait_for_timeout(60); scan(f'easy pincode {size}')
             fresh(state(textSize=size), '#/missie/noodkaart'); pg.click('text=Ik begin'); pg.wait_for_timeout(50); pg.locator('main button.btn.primary').first.click(); pg.wait_for_timeout(50); pg.locator('main button.btn.primary').first.click(); pg.wait_for_timeout(50); scan(f'no bank {size}')
             fresh(state(textSize=size, progress={"schermslot": 0}), '#/missie/schermslot'); scan(f'exercise {size}')

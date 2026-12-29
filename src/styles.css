@@ -67,6 +67,9 @@ button { font: inherit; }
 
 /* Layout bits */
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+/* "3 van de 13 belangrijkste klaar" on the first screen: opens the list */
+.count-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: calc(17px * var(--ts)); font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.count-link svg { flex: none; }
 .row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card {
   background: var(--card);

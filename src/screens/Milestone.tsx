@@ -20,7 +20,7 @@ const WON: Record<string, string> = {
   'gsm-nummer': 'een beter beschermd gsm-nummer',
 };
 
-/** #/belangrijkste: once, after the last of the missions in FIRST_RUN. Until then the address shows the home screen. */
+/** #/belangrijkste: once, after the last of the missions in FIRST_RUN. Until then the address shows the list (Important.tsx). */
 export function Milestone() {
   const s = useAppState();
   const next = nextMission(s);

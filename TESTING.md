@@ -110,6 +110,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [x] Step 3 of that task: search "sim" in Instellingen. The line is called "Pincode voor simkaart wijzigen" on Robbe's OnePlus. (On a Samsung: not checked.)
 - [ ] Does step 3 make clear that it's about the simkaart, and not about the code of your screen?
 - [ ] Is "Maak een back-up van uw gsm" task 5, after the lock? Does the first screen count to 13?
+- [ ] Tap that count: do you see the thirteen, with the right ones marked "Klaar"? Does a tap open the task?
 - [ ] "Bescherm uw gsm-nummer", step 1, "Ik ken de pincode niet": do you see the box with help first?
 - [ ] "Leer de regels tegen oplichting", last step, "Dat doe ik later": does the task stay open?
 - [ ] Step 1 of that task: search "sim" in Instellingen. Do you find the switch "Simkaart vergrendelen", without restarting?

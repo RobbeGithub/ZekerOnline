@@ -4,8 +4,7 @@ import { useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
-import { shortDate } from '../format';
-import { almostLabel } from '../skipped';
+import { MissionRow } from '../components/MissionRow';
 
 export function RoomScreen({ id }: { id: string }) {
   const s = useAppState();
@@ -33,28 +32,9 @@ export function RoomScreen({ id }: { id: string }) {
         <span class={`chip big ${status}`}>{STATUS_LABEL[status]}</span>
 
         <div class="choice-list">
-          {missions.map((m) => {
-            const done = s.done[m.id];
-            const notNeeded = s.notNeeded[m.id];
-            const busy = s.progress[m.id] !== undefined;
-            const label = done
-              ? `Klaar op ${shortDate(done)}`
-              : notNeeded
-                ? 'Niet nodig voor u'
-                : busy
-                  ? almostLabel(s, m) || 'Bezig'
-                  : `Ongeveer ${m.minutes} minuten`;
-            const chip = done || notNeeded ? 'done' : busy ? 'busy' : 'todo';
-            return (
-              <a key={m.id} class="choice mission-row" href={`#/missie/${m.id}`}>
-                <span>
-                  {m.title}
-                  <span class={`chip ${chip}`}>{label}</span>
-                </span>
-                <Icon name={done || notNeeded ? 'check' : 'arrowRight'} size={22} strokeWidth={2.2} />
-              </a>
-            );
-          })}
+          {missions.map((m) => (
+            <MissionRow key={m.id} mission={m} />
+          ))}
         </div>
 
         {room.extras && room.extras.length > 0 && (

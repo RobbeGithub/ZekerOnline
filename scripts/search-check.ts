@@ -87,6 +87,7 @@ const CASES: [string, string][] = [
   ['payconiq', 'mission:betaalapps'],
   ['is dit oplichting', 'screen:#/oplichting'],
   ['jaarlijkse controle', 'screen:#/controle'],
+  ['belangrijkste opdrachten', 'screen:#/belangrijkste'],
   ['herinnering', 'screen:#/controle'],
   ['letters groter', 'screen:#/tekst'],
   ['tekst te klein', 'screen:#/tekst'],

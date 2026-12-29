@@ -165,9 +165,16 @@ export function Home() {
         <section class="house">
           <div class={mostDone ? 'row-between' : undefined}>
             <h2 class="h2">Uw digitale huis</h2>
-            <span class="muted small">
-              {doneCount} van {mostDone ? counted.length : `de ${counted.length} belangrijkste`} klaar
-            </span>
+            {mostDone ? (
+              <span class="muted small">
+                {doneCount} van {counted.length} klaar
+              </span>
+            ) : (
+              <a class="count-link" href="#/belangrijkste">
+                {doneCount} van de {counted.length} belangrijkste klaar
+                <Icon name="arrowRight" size={18} strokeWidth={2.4} />
+              </a>
+            )}
           </div>
           <svg class="roof" aria-hidden="true" viewBox="0 0 350 18" preserveAspectRatio="none">
             <path d="M6 17L175 2L344 17" />

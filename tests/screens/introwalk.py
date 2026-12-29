@@ -101,7 +101,7 @@ with sync_playwright() as p:
         for size in ('normal','larger'):
             pg.evaluate("s=>localStorage.setItem('zekeronline:v1',JSON.stringify({v:1,platform:'android',seenIntro:true,textSize:s,done:{noodkaart:'2026-12-20'},progress:{},choices:{},notNeeded:{},card:{bankId:'kbc',bankName:'',bankPhone:'',helperName:'',helperPhone:''}}))",size)
             pg.goto(B+'#/'); pg.reload(); pg.wait_for_selector('.rooms')
-            for route in ['#/','#/zoeken','#/over','#/uitleg','#/tekst','#/hulp','#/hulp/link','#/noodkaart','#/oplichting','#/oplichting/bericht','#/oplichting/bericht/kbc','#/oplichting/vragen','#/oplichting/plakken','#/controle','#/controle/1','#/oefenen','#/oefenen/leren','#/oefenen/leren/link','#/oefenen/vraag','#/vraaghulp','#/helpen/schermslot/1/android','#/afdrukken/schermslot','#/overzicht','#/overzetten','#/startscherm','#/bekeken','#/missie/schermslot','#/missie/email-slot']+['#/kamer/'+r for r in ROOMS]:
+            for route in ['#/','#/zoeken','#/over','#/uitleg','#/tekst','#/hulp','#/hulp/link','#/noodkaart','#/oplichting','#/oplichting/bericht','#/oplichting/bericht/kbc','#/oplichting/vragen','#/oplichting/plakken','#/controle','#/controle/1','#/oefenen','#/oefenen/leren','#/oefenen/leren/link','#/oefenen/vraag','#/vraaghulp','#/helpen/schermslot/1/android','#/afdrukken/schermslot','#/overzicht','#/belangrijkste','#/overzetten','#/startscherm','#/bekeken','#/missie/schermslot','#/missie/email-slot']+['#/kamer/'+r for r in ROOMS]:
                 pg.goto(B+route); pg.wait_for_timeout(150)
                 if not pg.locator('main').inner_text().strip(): bad(w,route,'empty screen')
                 for x in pg.evaluate(BUTTONS): bad(w,size,route,x)
