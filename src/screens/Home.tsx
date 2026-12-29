@@ -44,7 +44,7 @@ export function Home() {
   const busy = s.progress[s.current] !== undefined ? MISSIONS_BY_ID[s.current] : undefined;
   const busySteps = busy ? stepsFor(busy, choiceFor(s, busy)).length : 0;
   const next = nextMission(s);
-  // First count to twelve, the missions that matter most. "3 van 42" would only discourage people.
+  // First count only the missions that matter most. "3 van 42" would only discourage people.
   const mostDone = firstRunDone(s);
   const counted = mostDone ? MISSIONS.map((m) => m.id) : FIRST_RUN;
   const doneCount = counted.filter((id) => isSettled(s, id)).length;

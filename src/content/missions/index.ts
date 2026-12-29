@@ -55,6 +55,8 @@ export const FIRST_RUN: string[] = [
   'herstel',
   'oplichting',
   'schermslot',
+  // Before the first update, and before anything that needs a code she may have forgotten (Robbe, 29 December 2026).
+  'back-up',
   'updates',
   'wachtwoorden',
   'email-wachtwoord',
@@ -67,14 +69,14 @@ export const FIRST_RUN: string[] = [
 
 export const ORDER: string[] = [...FIRST_RUN, ...MISSIONS.map((m) => m.id).filter((id) => !FIRST_RUN.includes(id))];
 
-/** The twelve that matter most are done, or not needed for this person. */
+/** The ones that matter most (FIRST_RUN) are done, or not needed for this person. */
 export function firstRunDone(s: AppState): boolean {
   return FIRST_RUN.every((id) => isSettled(s, id));
 }
 
 /**
  * The one next mission shown on the home screen. A mission with only a skipped step left waits until the others are done:
- * those of the first twelve at the end of the twelve, the rest at the very end.
+ * those of FIRST_RUN at the end of that group, the rest at the very end.
  */
 export function nextMission(s: AppState): Mission | undefined {
   const open = ORDER.map((id) => MISSIONS_BY_ID[id]).filter((m) => m && !isSettled(s, m.id));

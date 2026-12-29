@@ -101,18 +101,18 @@ export const emailWachtwoord: Mission = {
           { type: 'p', text: 'U begint in de Gmail-app op uw gsm.' },
           { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] },
           { type: 'p', text: 'Google vraagt eerst uw huidige wachtwoord. Dat is in orde: u bent zelf op de echte pagina van Google, via uw eigen app.' },
+          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik dan op ‘Wachtwoord vergeten?’ of ‘Probeer het op een andere manier’. Google stelt een paar vragen om na te kijken of u het bent. Krijgt u een code? Typ die zelf in: u bent zelf begonnen.' },
           { type: 'p', text: 'Typ daarna twee keer uw nieuwe wachtwoord en tik op ‘Wachtwoord wijzigen’.' },
           { type: 'ok', text: 'Google zegt dat uw wachtwoord gewijzigd is.' },
-          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik dan op ‘Wachtwoord vergeten?’ of ‘Probeer het op een andere manier’. Google stelt een paar vragen om na te kijken of u het bent. Krijgt u een code? Typ die zelf in: u bent zelf begonnen. Daarna kiest u het nieuwe wachtwoord uit uw boekje.' },
-          { type: 'warn', text: 'Lukt dat niet? Stop dan, en meld u op deze gsm niet af. Uw mail blijft hier gewoon werken. Tik op ‘Later’, en doe deze opdracht samen met iemand die u vertrouwt.' },
+          { type: 'warn', text: 'Lukt het niet? Stop dan, en meld u op deze gsm niet af. Uw mail blijft hier gewoon werken. Streep het nieuwe wachtwoord in uw boekje door. Tik op ‘Later’, en doe deze opdracht samen met iemand die u vertrouwt.' },
         ],
         outlook: [
           { type: 'p', text: 'U begint op de website van Microsoft. Tik op de knop: de pagina opent in uw browser.' },
           { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
           { type: 'p', text: 'Microsoft vraagt eerst om aan te melden: typ uw Outlook- of Hotmail-adres en uw huidige wachtwoord.' },
+          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik bij het aanmelden op ‘Wachtwoord vergeten?’. Microsoft stuurt u dan een code. Typ die zelf in: u bent zelf begonnen. Daarna kiest u het nieuwe wachtwoord uit uw boekje.' },
           { type: 'p', text: 'Soms stuurt Microsoft daarna een code naar uw gsm of naar een ander e-mailadres, om te controleren dat u het bent. Die code typt u zelf in op de pagina. Dat is in orde: u hebt die pagina zelf geopend.' },
           { type: 'path', items: ['Tik op ‘Wachtwoord wijzigen’ (bij ‘Wachtwoordbeveiliging’ of ‘Aanmelden’)', 'Typ uw huidige wachtwoord', 'Typ twee keer uw nieuwe wachtwoord', 'Opslaan'] },
-          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik bij het aanmelden op ‘Wachtwoord vergeten?’. Microsoft stuurt u dan een code. Typ die zelf in: u bent zelf begonnen. Daarna kiest u het nieuwe wachtwoord uit uw boekje.' },
           { type: 'warn', text: 'Ziet u een vakje ‘Laat me elke 72 dagen mijn wachtwoord wijzigen’? Laat dat leeg. Een sterk wachtwoord hoeft u niet steeds te veranderen.' },
         ],
         icloud: [
@@ -253,7 +253,7 @@ export const wachtwoorden: Mission = {
         { type: 'p', text: 'Koos u in stap 1 een andere app dan Google? Dan staan uw wachtwoorden daar, en slaat u deze stap over. Open voortaan telkens die app. Ze ziet er wel anders uit dan in de volgende stappen.' },
         { type: 'p', text: 'Koos u Google? Dan staan ze in Google Wachtwoordmanager. U vindt die het snelst met een kleine, gratis app van Google. De app is gewoon een kortere weg: uw wachtwoorden blijven waar ze zijn.' },
         ...GOOGLE_PASSWORDS,
-        { type: 'p', text: 'Open daarna de app. Op uw gsm heet ze ‘Wachtwoorden’, en op het icoon staat een gekleurd sleuteltje. Opent u een website in de lijst, dan vraagt uw gsm uw vinger, gezicht of code.' },
+        { type: 'p', text: 'Open daarna de app. Op uw gsm heet ze ‘Wachtwoorden’, en op het icoon staat een gekleurd sleuteltje. Tikt u in de lijst op de naam van een website, dan vraagt uw gsm uw vinger, gezicht of code.' },
         {
           type: 'more',
           label: 'Liever zonder die app',
@@ -641,11 +641,12 @@ export const emailSlot: Mission = {
       title: 'Vraagt uw gsm om een ‘toegangssleutel’ te maken?',
       readOnly: true,
       blocks: [
-        { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Andere woorden zijn ‘passkey’ en, bij Microsoft, ‘wachtwoordsleutel’. Daarmee meldt u zich aan met uw vinger, uw gezicht of uw schermcode, zonder wachtwoord.' },
+        { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Een ander woord is ‘passkey’. Daarmee meldt u zich aan met uw vinger, uw gezicht of de code van uw gsm, zonder wachtwoord.' },
         { type: 'p', text: 'Mag u ja zeggen? Ja, op uw eigen gsm. Een toegangssleutel werkt niet op een valse website. Zo kan een oplichter hem niet van u afnemen.' },
         { type: 'warn', text: 'Maak er geen op een toestel van iemand anders, of op een toestel waarvan iemand anders de code kent. Wie dat toestel kan openen, kan dan ook in uw account.' },
         { type: 'tip', text: 'Het hoeft niet. Krijgt u de vraag niet, of wilt u het liever niet? Ga dan gewoon verder.' },
       ],
+      byChoice: { outlook: [{ type: 'p', text: 'Microsoft noemt een toegangssleutel ook ‘wachtwoordsleutel’.' }] },
     },
   ],
   doneTitle: 'Uw e-mail heeft nu twee sloten',
@@ -779,7 +780,8 @@ export const emailControle: Mission = {
 
 /** What the phone asks when the SIM PIN goes on. Comes after the way to that setting. */
 const SIMPINCODE: Block[] = [
-  { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje. Is het een makkelijke code? In de volgende stap kiest u een eigen code.' },
+  { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje, behalve als er ooit een andere gekozen is. Werkt ze niet? Probeer dan niet verder, en vraag hulp aan uw provider.' },
+  { type: 'p', text: 'Is het een makkelijke code? In de volgende stap kiest u een eigen code.' },
   { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Schrijf erbij waarvoor elke code is: scherm, simkaart of PUK.' },
   { type: 'ok', text: 'de schakelaar aanstaat, en de pincode en de PUK-code in uw boekje staan.' },
 ];
@@ -813,7 +815,7 @@ const NIEUWE_PINCODE: Block[] = [
 const AAN_OF_UIT: Block[] = [
   { type: 'p', text: 'Staat de schakelaar aan? Dan heeft uw simkaart al een pincode. Kent u ze? Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’, samen met de PUK-code. Ga daarna naar stap 3.' },
   { type: 'p', text: 'Staat de schakelaar uit? Dan zet u de pincode aan in de volgende stap.' },
-  { type: 'warn', text: 'Staat hij aan, maar kent u de pincode niet? Zet uw gsm dan niet uit. Zoek eerst het plastic kaartje, of vraag de PUK-code aan uw provider.' },
+  { type: 'warn', text: 'Staat hij aan, maar kent u de pincode niet? Zet uw gsm dan niet uit. Zoek eerst het plastic kaartje, of vraag de PUK-code aan uw provider. Daarmee kiest u een nieuwe pincode: uw provider legt uit hoe.' },
   { type: 'ok', text: 'u weet of de schakelaar aanstaat of uit.' },
 ];
 
@@ -835,7 +837,7 @@ export const gsmNummer: Mission = {
   steps: [
     {
       title: 'Heeft uw simkaart al een pincode?',
-      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik ken de pincode niet', steps: 3, later: true }],
+      skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik ken de pincode niet', steps: 3, later: true, help: true }],
       blocks: [{ type: 'p', text: 'Dat ziet u in Instellingen. Kijk alleen: u verandert nog niets.' }],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode'] }, ESIM, ...AAN_OF_UIT],
       android: [...simSlot('Zoek daar de schakelaar om uw simkaart te vergrendelen. Tik er nog niet op.'), ...AAN_OF_UIT],
@@ -845,6 +847,7 @@ export const gsmNummer: Mission = {
       // Without the lock, the pincode can't be changed either.
       skips: [{ label: 'Ik heb de codes nog niet', steps: 2, later: true }],
       blocks: [
+        { type: 'p', text: 'Staat de schakelaar al aan? Laat hem zo, en ga naar de volgende stap.' },
         { type: 'p', text: 'Neem eerst het plastic kaartje van uw simkaart erbij. Daarop staan de pincode en de PUK-code. Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de codes dan eerst aan uw provider, bijvoorbeeld Proximus of Telenet.' },
         { type: 'p', text: 'Hebt u de codes nog niet? Sla deze en de volgende stap dan over. Op het einde komt u hier terug.' },
         { type: 'warn', text: 'Raad de pincode nooit. Na drie foute pogingen is uw simkaart geblokkeerd.' },
@@ -886,9 +889,9 @@ export const gsmNummer: Mission = {
     {
       title: 'Geef uw voicemail een code',
       blocks: [
+        { type: 'p', text: 'Waarom? Sommige diensten bellen een code in plaats van ze te sms’en. Zonder code op uw voicemail kan een oplichter die code soms beluisteren.' },
         { type: 'p', text: 'Open de app Telefoon, en bel uw eigen voicemail: houd op het toetsenbord de 1 ingedrukt. In het keuzemenu kunt u bij de meeste providers een eigen code kiezen.' },
         { type: 'tip', text: 'Vindt u het niet? Zoek op de website van uw provider naar ‘voicemail code’, of vraag het in de winkel.' },
-        { type: 'p', text: 'Waarom? Sommige diensten bellen een code in plaats van ze te sms’en. Zonder code op uw voicemail kan een oplichter die code soms beluisteren.' },
         { type: 'ok', text: 'uw voicemail een eigen code heeft, en die in uw boekje staat.' },
       ],
     },

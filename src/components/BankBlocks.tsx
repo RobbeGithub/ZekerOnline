@@ -47,7 +47,7 @@ export function BankNumberInfo({ bank }: { bank: Bank }) {
       <Icon name="phone" size={22} />
       <span>
         <strong>
-          Fraudelijn van {bank.name}: <a href={`tel:${toTel(bank.fraud)}`}>{bank.fraud}</a>
+          Fraudelijn van {bank.name}: <a class="nowrap" href={`tel:${toTel(bank.fraud)}`}>{bank.fraud}</a>
         </strong>
         <br />
         {bank.outside
@@ -273,7 +273,7 @@ export function ContactsButton() {
           setDone(true);
         }}
       >
-        <Icon name="phone" size={22} />
+        <Icon name="person" size={22} />
         Zet deze nummers in mijn contacten
       </button>
       {done && (

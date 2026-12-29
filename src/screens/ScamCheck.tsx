@@ -49,6 +49,7 @@ function Start() {
   return (
     <Page back="#/" backLabel="Uw huis">
       <h1 class="h1">Is dit oplichting?</h1>
+      <p class="body"><strong>Hebt u iemand aan de lijn? Hang op. Dat mag altijd.</strong></p>
       <p class="body">Kreeg u iets dat u niet vertrouwt? Tik nog nergens op en bel nog niet terug. Kijk het eerst hier na.</p>
       <h2 class="h2">Wat kreeg u?</h2>
       <div class="choice-list">

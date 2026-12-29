@@ -3,12 +3,13 @@ import { isSettled, useAppState } from '../storage';
 import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
 
-/** What each of the first twelve missions gave the person. Follows "U hebt nu:". */
+/** What each of the most important missions (FIRST_RUN) gave the person. Follows "U hebt nu:". */
 const WON: Record<string, string> = {
   noodkaart: 'een noodkaart met de echte nummers',
   herstel: 'een vaste plek voor uw reservesleutels',
   oplichting: 'vijf regels die u tegen oplichting beschermen',
   schermslot: 'een slot op uw gsm',
+  'back-up': 'een back-up van uw foto’s en contacten',
   updates: 'een gsm die zichzelf bijwerkt',
   wachtwoorden: 'een goede plek voor uw wachtwoorden',
   'email-wachtwoord': 'een uniek wachtwoord voor uw e-mail',
@@ -19,7 +20,7 @@ const WON: Record<string, string> = {
   'gsm-nummer': 'een beter beschermd gsm-nummer',
 };
 
-/** #/belangrijkste: once, after the last of the first twelve missions. Until then the address shows the home screen. */
+/** #/belangrijkste: once, after the last of the missions in FIRST_RUN. Until then the address shows the home screen. */
 export function Milestone() {
   const s = useAppState();
   const next = nextMission(s);

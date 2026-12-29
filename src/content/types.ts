@@ -94,6 +94,8 @@ export interface Skip {
   steps?: number;
   /** The person still has to do it one day: the last page asks for it, and the mission stays open. Without it, the step just isn't meant for them. */
   later?: true;
+  /** First show the box of "Ik zit vast" (ask someone, call a digibank): the person doesn't know something important, such as a code. */
+  help?: true;
   /** Only on this kind of phone, or for these answers. */
   on?: 'ios' | 'android';
   only?: string[];

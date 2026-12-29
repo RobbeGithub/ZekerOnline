@@ -135,6 +135,7 @@ bankmedewerker
 bankrekening
 bankrekeningen
 bankzaken
+batterij
 be
 bedekt
 bedenk

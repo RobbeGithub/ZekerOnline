@@ -23,7 +23,7 @@ export function HowItWorks() {
           <ul class="bullets">
             <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, in de kluis zit uw geld, en de noodkit helpt als er iets misgaat.</li>
             <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
-            <li>Op het eerste scherm staat altijd uw volgende opdracht. Begin gewoon daar. U begint met een noodkaart, en doet daarna eerst de twaalf belangrijkste opdrachten.</li>
+            <li>Op het eerste scherm staat altijd uw volgende opdracht. Begin gewoon daar. U begint met een noodkaart, en doet daarna eerst de dertien belangrijkste opdrachten.</li>
             <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
           </ul>
         </section>

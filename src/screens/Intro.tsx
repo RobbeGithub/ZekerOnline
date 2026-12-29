@@ -155,7 +155,7 @@ function Help() {
   return (
     <>
       <Title>Hulp staat onderaan</Title>
-      <p class="body">Deze drie knoppen vindt u onderaan bijna elk scherm:</p>
+      <p class="body">Deze drie knoppen vindt u onderaan het eerste scherm:</p>
       <ul class="intro-list">
         {BUTTONS.map((b, i) => (
           <li key={b.name} class={`appear later-${i + 1}`} data-read data-say={`${b.name} ${b.when}`}>

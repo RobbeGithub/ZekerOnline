@@ -186,7 +186,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'codes',
     title: 'Codes, itsme en QR-codes',
-    how: 'Een code, een ‘Ja’ in itsme of een QR-code is een sleutel tot uw rekening of uw account. Oplichters hebben die sleutel nodig, en alleen u kunt ze geven. Daarom vragen ze ernaar, met een smoes.',
+    how: 'Een code, een bevestiging in itsme of een QR-code is een sleutel tot uw rekening of uw account. Oplichters hebben die sleutel nodig, en alleen u kunt ze geven. Daarom vragen ze ernaar, met een smoes.',
     signs: [
       'Iemand vraagt u een code voor te lezen of door te sturen. Ook als het een vriend lijkt.',
       'itsme, uw bankapp of een authenticator-app vraagt iets, terwijl u nergens mee bezig bent.',
@@ -198,7 +198,7 @@ export const TOPICS: Topic[] = [
       'Weiger een vraag in itsme die u niet zelf begon.',
       'Parkeert u? Gebruik de parkeerapp die u al hebt, of betaal aan de automaat.',
     ],
-    know: `Tikte u toch op ‘Ja’? Bel meteen Fraudstop: ${NUMBERS.fraudstop.value}. Blokkeer daarna ook itsme. Alleen itsme blokkeren is niet genoeg: dat houdt een betaling niet tegen.`,
+    know: `Bevestigde u toch iets? Bel meteen Fraudstop: ${NUMBERS.fraudstop.value}. Blokkeer daarna ook itsme. Alleen itsme blokkeren is niet genoeg: dat houdt een betaling niet tegen.`,
     links: [{ label: 'Er ging iets mis: wat nu?', href: '#/hulp/code' }],
     question: {
       from: 'Oproep, onbekend nummer',

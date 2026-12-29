@@ -1,6 +1,6 @@
 """Going through a mission: the phone's back button, reading steps, a missing bank, the own bank in the texts, answers that are
 remembered, someone who was halfway before the steps changed places, one step from the yearly check-up, skipped steps, the provider, the
-bottom bar, and the end of the first twelve."""
+bottom bar, and the end of the most important missions."""
 import json, sys
 from datetime import date
 from playwright.sync_api import sync_playwright
@@ -9,7 +9,7 @@ BASE = 'http://localhost:4173/'
 WIDTHS = [int(x) for x in ([a for a in sys.argv[1:] if not a.startswith('--')] or ['390,320,260'])[0].split(',')]
 SHOTS = '--shots' in sys.argv
 CARD = {"bankId": "", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}
-FIRST = ['noodkaart', 'herstel', 'oplichting', 'schermslot', 'updates', 'wachtwoorden', 'email-wachtwoord', 'email-slot', 'bank-meldingen', 'bank-limieten', 'whatsapp', 'gsm-nummer']
+FIRST = ['noodkaart', 'herstel', 'oplichting', 'schermslot', 'back-up', 'updates', 'wachtwoorden', 'email-wachtwoord', 'email-slot', 'bank-meldingen', 'bank-limieten', 'whatsapp', 'gsm-nummer']
 problems, errors = [], []
 
 
@@ -104,13 +104,13 @@ with sync_playwright() as p:
         fresh(state(done={m: '2026-12-20' for m in FIRST[:3]}), '#/missie/schermslot'); pg.click('text=Ik begin'); pg.wait_for_timeout(50)
         for _ in range(7): pg.click('text=Ik zit vast'); pg.wait_for_timeout(40); pg.locator('.stuck button', has_text='Stap overslaan').click(); pg.wait_for_timeout(60)
         need('Deze stappen sloeg u over', 'all skipped'); scan('all skipped')
-        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Houd uw gsm up-to-date', 'the others go first'); need('Zet een slot op uw gsm', 'the others go first', False)
+        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Maak een back-up van uw gsm', 'the others go first'); need('Zet een slot op uw gsm', 'the others go first', False)
         pg.goto(BASE + '#/kamer/ramen'); pg.wait_for_timeout(80); need('Nog 7 stappen te doen', 'in the room'); pg.locator('a.mission-row', has_text='Zet een slot').click(); pg.wait_for_timeout(80); need('Bijna klaar', 'opens on the list')
         pg.click('text=Deze stappen zijn niet nodig voor mij'); pg.wait_for_timeout(80); need('Goed gedaan', 'a way out')
         # A button for who may skip a step: not owed afterwards
         fresh(state(progress={"schermslot": 1}), '#/missie/schermslot'); pg.click('text=Ik heb al een goede code: naar stap 4'); pg.wait_for_timeout(60); is_step(4, 'to step 4'); pg.locator('main button', has_text='Stap overslaan').click(); pg.wait_for_timeout(60); is_step(5, 'no fingerprint')
         if saved()['skipped']: problems.append(f'{w} owed: {saved()["skipped"]}')
-        fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); need('uit en weer aan', 'no restart', False); need('Zet uw gsm dan niet uit', 'pincode not known'); scan('look at the switch'); shot('simkaart-schakelaar'); pg.click('text=Ik ken de pincode niet'); pg.wait_for_timeout(60); is_step(4, 'without the codes')
+        fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); need('uit en weer aan', 'no restart', False); need('Zet uw gsm dan niet uit', 'pincode not known'); scan('look at the switch'); shot('simkaart-schakelaar'); pg.click('text=Ik ken de pincode niet'); pg.wait_for_timeout(60); need('Geen probleem', 'help first'); need('Ziet uw scherm er anders uit?', 'help first', False); scan('help first'); shot('hulp-eerst'); pg.click('text=Sla 3 stappen over'); pg.wait_for_timeout(60); is_step(4, 'without the codes')
         if len(saved()['skipped'].get('gsm-nummer', {}).get('steps', [])) != 3: problems.append(f'{w} three steps owed: {saved()["skipped"]}')
         fresh(state(progress={"gsm-nummer": 0}), '#/missie/gsm-nummer'); pg.click('text=Ik heb er al een: naar stap 3'); pg.wait_for_timeout(60); is_step(3, 'a pincode already'); need('Een nieuwe simkaart heeft vaak een makkelijke pincode', 'easy pincode'); scan('easy pincode'); shot('pincode-android')
         pg.click('text=Mijn pincode is al goed'); pg.wait_for_timeout(60); is_step(4, 'a good pincode')
@@ -119,9 +119,20 @@ with sync_playwright() as p:
         for platform, words in (('android', 'typ: schermvergrendeling'), ('ios', 'Face ID en toegangscode')):
             fresh(state(platform=platform, progress={"updates": 0}), '#/missie/updates'); need(words, f'codes {platform}'); need('hooguit drie keer', f'codes {platform}'); scan(f'codes {platform}'); shot(f'codes-{platform}')
             pg.click('text=Heeft mijn simkaart een pincode?'); pg.wait_for_timeout(60); scan(f'codes more {platform}'); need('Open ‘Bescherm uw gsm-nummer’', 'way to the switch')
-        pg.click('text=Ik ken een van de codes niet'); pg.wait_for_timeout(60)
-        if h1() != 'Laat ook uw apps automatisch bijwerken' or len(saved()['skipped']['updates']['steps']) != 3: problems.append(f'{w} without the codes: {h1()} {saved()["skipped"]}')
-        fresh(state(progress={"schermslot": 2}), '#/missie/schermslot'); need('na een herstart werkt alleen de code', 'old code'); scan('old code'); pg.click('text=Ik ken mijn oude code niet meer'); pg.wait_for_timeout(60); is_step(4, 'old code forgotten')
+        pg.click('text=Ik ken een van de codes niet'); pg.wait_for_timeout(60); pg.click('text=Sla 5 stappen over'); pg.wait_for_timeout(60)
+        if h1() != 'Laat ook uw apps automatisch bijwerken' or len(saved()['skipped']['updates']['steps']) != 4: problems.append(f'{w} without the codes: {h1()} {saved()["skipped"]}')
+        fresh(state(progress={"schermslot": 2}), '#/missie/schermslot'); need('na een herstart werkt alleen de code', 'old code'); scan('old code'); pg.click('text=Ik ken mijn oude code niet meer'); pg.wait_for_timeout(60); pg.locator('.stuck button', has_text='Stap overslaan').click(); pg.wait_for_timeout(60); is_step(4, 'old code forgotten')
+        # The new code goes in the booklet only after the change
+        fresh(state(progress={"schermslot": 1}), '#/missie/schermslot'); need('Leg ze nooit op een briefje', 'not before the change', False); next_(); need('Gelukt? Schrijf de nieuwe code nu', 'after the change')
+        # The code word: later means later
+        fresh(state(progress={"oplichting": 6}), '#/missie/oplichting'); pg.click('text=Dat doe ik later'); pg.wait_for_timeout(60); need('Bijna klaar', 'code word later'); need('Later. Ga naar de volgende opdracht', 'code word later')
+        # Only skipped steps left everywhere: no second page like this one, but a way out
+        two = {"schermslot": {"steps": ["Zet het slot aan"], "end": True}, "gsm-nummer": {"steps": ["Zet de pincode van uw simkaart aan"], "end": False}}
+        fresh(state(done={m: '2026-12-20' for m in FIRST if m not in two}, progress={"gsm-nummer": 5, "schermslot": 2}, skipped=two), '#/missie/gsm-nummer'); next_(); need('U hebt nu alle belangrijke opdrachten gezien', 'all seen'); need('Ga naar de volgende opdracht', 'all seen', False); scan('all seen'); shot('alles-gezien')
+        # Only looked at a skipped step, and back to the list: the first screen doesn't offer it
+        pg.locator('main button.choice').first.click(); pg.wait_for_timeout(80); pg.go_back(); pg.wait_for_timeout(150); need('Bijna klaar', 'back to the list')
+        if saved()['current']: problems.append(f'{w} still busy with {saved()["current"]}')
+        pg.locator('main a.btn', has_text='Later').click(); pg.wait_for_timeout(80); need('U was hiermee bezig', 'after Later', False)
         fresh(state(progress={"oplichting": 1}), '#/missie/oplichting'); need('een code uit een authenticator-app', 'rule 2'); need('uw reservecodes', 'rule 2'); scan('rule 2'); shot('regel-2')
         fresh(state(platform='ios', progress={"gsm-nummer": 2}), '#/missie/gsm-nummer'); need('Wijzig pincode', 'iphone'); scan('easy pincode iphone'); shot('pincode-iphone')
 
@@ -148,8 +159,8 @@ with sync_playwright() as p:
 
         # The same question isn't asked twice
         fresh(state(choices={"email-wachtwoord": "gmail"}), '#/missie/email-slot'); pg.click('text=Ik begin'); pg.wait_for_timeout(60)
-        is_step(1, 'answer remembered'); need('Uitleg voor: Gmail', 'answer remembered')
-        pg.click('text=Andere keuze'); pg.wait_for_timeout(60); pg.locator('button.choice', has_text='Outlook').click(); pg.wait_for_timeout(60); need('Uitleg voor: Outlook', 'other answer')
+        is_step(1, 'answer remembered'); need('U koos: Gmail', 'answer remembered')
+        pg.click('text=Andere keuze'); pg.wait_for_timeout(60); pg.locator('button.choice', has_text='Outlook').click(); pg.wait_for_timeout(60); need('U koos: Outlook', 'other answer')
         if saved()['choices'] != {"email-wachtwoord": "gmail", "email-slot": "outlook"}: problems.append(f'{w} choices: {saved()["choices"]}')
         back('to the question'); need('Welk e-mailadres gebruikt u het meest?', 'back to the question')
 
@@ -216,8 +227,8 @@ with sync_playwright() as p:
         fresh(state(card={**CARD, "bankId": "belfius"}), '#/helpen/noodkaart/5/android'); need('Mijn bank: zelf bellen', 'helper'); need('Belfius', 'helper', False)
 
         # No bank app: settled, and the home screen goes on
-        fresh(state(done={m: '2026-12-20' for m in FIRST[:8]}), '#/missie/bank-meldingen'); pg.click('text=Ik gebruik geen bankapp'); pg.wait_for_timeout(80)
-        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Verlaag uw limieten', 'home goes on'); need('9 van de 12 belangrijkste klaar', 'home counts'); scan('home counts'); shot('home-telt')
+        fresh(state(done={m: '2026-12-20' for m in FIRST[:9]}), '#/missie/bank-meldingen'); pg.click('text=Ik gebruik geen bankapp'); pg.wait_for_timeout(80)
+        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Verlaag uw limieten', 'home goes on'); need('10 van de 13 belangrijkste klaar', 'home counts'); scan('home counts'); shot('home-telt')
 
         # One step from the yearly check-up, without the rest of the mission
         ans = {q: 'ja' for q in ('kaart', 'updates', 'toestellen', 'sleutels', 'bank', 'backup', 'codewoord')}; ans['nummer'] = 'nee'
@@ -226,12 +237,12 @@ with sync_playwright() as p:
         if h1() != 'Kloppen uw herstelgegevens?' or 'klaar' not in pg.locator('main button.btn.primary').first.inner_text(): problems.append(f'{w} check-up opens {h1()}')
         next_(); need('Alles is nagekeken', 'after the one step')
 
-        # The last of the first twelve
-        fresh(state(done={m: '2026-12-20' for m in FIRST[:11]}, progress={"gsm-nummer": 5}), '#/missie/gsm-nummer')
+        # The last of the most important ones
+        fresh(state(done={m: '2026-12-20' for m in FIRST[:12]}, progress={"gsm-nummer": 5}), '#/missie/gsm-nummer')
         if pg.locator('main button.btn.primary').first.inner_text().strip() != 'Klaar': problems.append(f'{w} last reading step should say Klaar')
         next_(); need('Goed gedaan', 'twelfth done'); need('Volgende opdracht', 'twelfth done', False); next_ = lambda: (pg.locator('main .btn.primary').first.click(), pg.wait_for_timeout(80))
-        next_(); need('Het belangrijkste is klaar', 'milestone'); need('een slot op uw gsm', 'milestone'); need('zijn nog 30 opdrachten', 'milestone'); scan('milestone'); shot('mijlpaal')
-        next_(); need('Hebt u zin in meer?', 'home after twelve'); need('12 van 42 klaar', 'home after twelve'); scan('home after twelve'); shot('home-na-twaalf')
+        next_(); need('Het belangrijkste is klaar', 'milestone'); need('een back-up van uw foto’s en contacten', 'milestone'); need('zijn nog 29 opdrachten', 'milestone'); scan('milestone'); shot('mijlpaal')
+        next_(); need('Hebt u zin in meer?', 'home after twelve'); need('13 van 42 klaar', 'home after twelve'); scan('home after twelve'); shot('home-na-twaalf')
         fresh(state(), '#/belangrijkste'); need('Uw volgende opdracht', 'milestone too early')
         # Three text sizes
         for size in ('large', 'larger'):

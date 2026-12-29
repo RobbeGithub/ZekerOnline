@@ -12,7 +12,7 @@ export const bankMeldingen: Mission = {
     'Hoe sneller u belt, hoe groter de kans dat het geld nog tegengehouden kan worden.',
   ],
   changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.'],
-  needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren', 'Om het uit te proberen: een kleine betaling met uw kaart. Dat mag ook later.'],
+  needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren'],
   notUsed: 'Ik gebruik geen bankapp',
   steps: [
     {
@@ -61,11 +61,11 @@ export const bankMeldingen: Mission = {
     },
     {
       title: 'Wat doet u bij een vreemde melding?',
+      readOnly: true,
       blocks: [
-        { type: 'p', text: 'Probeer het eens: betaal iets kleins met uw kaart, bijvoorbeeld in de winkel. Krijgt u binnen een minuut een melding? Dan werkt het.' },
+        { type: 'p', text: 'Let eens op bij uw volgende betaling. Krijgt u binnen een minuut geen melding? Kijk dan stap 3 en 4 opnieuw na.' },
         { type: 'p', text: 'Ziet u ooit een betaling die u niet deed:' },
         { type: 'list', items: ['Bel meteen Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Blokkeer ook uw kaart in de app, als dat kan.', 'Doe daarna aangifte bij de politie.'] },
-        { type: 'ok', text: 'u een melding kreeg bij uw laatste betaling. Wilt u dat later proberen? Tik toch op ‘Gelukt’, en let op bij uw volgende betaling.' },
       ],
     },
   ],
@@ -147,7 +147,7 @@ export const bankLimieten: Mission = {
       title: 'Bekijk uw limieten',
       blocks: [
         { type: 'path', items: ['Open uw bankapp en meld u aan', 'Tik op ‘Instellingen’, ‘Profiel’ of uw kaart', 'Zoek ‘Limieten’'] },
-        { type: 'p', text: 'Er is meestal een limiet voor overschrijvingen, en een voor uw kaart (betalen en geld afhalen). Noteer wat er nu staat.' },
+        { type: 'p', text: 'Er is meestal een limiet voor overschrijvingen, en een voor uw kaart (betalen en geld afhalen).' },
         { type: 'tip', text: 'Vindt u het niet? Typ ‘limiet’ in het zoekvak van de app, als er een is. Of vraag het in uw bankkantoor.' },
       ],
     },

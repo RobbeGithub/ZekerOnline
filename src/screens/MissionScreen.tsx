@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { firstRunDone, MISSIONS_BY_ID, nextMission } from '../content/missions';
+import { FIRST_RUN, firstRunDone, MISSIONS_BY_ID, nextMission } from '../content/missions';
 import { CHECK_QUESTIONS } from '../content/checkup';
 import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Skip, Step } from '../content/types';
@@ -85,6 +85,8 @@ export function MissionScreen({ id }: { id: string }) {
     if (how !== 'back') writeEntry(v, how);
     // Looking back at a finished mission isn't starting it again.
     if (typeof v === 'number' && !(how === 'back' && getState().done[id])) update((st) => ({ ...st, progress: { ...st.progress, [id]: v }, current: single ? st.current : id }));
+    // Back to the list of skipped steps: they only looked at one, so the first screen doesn't offer it.
+    if (v === 'almost' && getState().current === id) update((st) => withoutCurrent(st, id));
     setView(v);
     window.scrollTo(0, 0);
   };
@@ -337,7 +339,8 @@ function StepView(props: {
 }) {
   const { mission, steps, step, index, choice, choiceLabel, isLast, onChangeChoice, onBack, onNext, onSkip } = props;
   const platform = usePlatform();
-  const [stuck, setStuck] = useState(false);
+  /** The box "Ik zit vast": how many steps its button skips, or 0 when it's closed. `help`: opened by a button such as "Ik ken de pincode niet". */
+  const [stuck, setStuck] = useState<{ over: number; help: boolean } | null>(null);
   const total = steps.length;
   const hasVariants = Boolean(step.ios || step.android);
   const choiceBlocks = choice && step.byChoice ? step.byChoice[choice] : undefined;
@@ -347,7 +350,7 @@ function StepView(props: {
   const [asked, setAsked] = useState(false);
   const goOn = () => (noBank && !asked ? setAsked(true) : onNext());
   const skips = (step.skips ?? []).filter((k) => (!k.on || platform === 'other' || k.on === platform) && (!k.only || (choice !== undefined && k.only.includes(choice))));
-  const skipBy = (k: Skip) => onSkip(k.steps ?? 1, Boolean(k.later));
+  const skipBy = (k: Skip) => (k.help ? setStuck({ over: k.steps ?? 1, help: true }) : onSkip(k.steps ?? 1, Boolean(k.later)));
 
   return (
     <GlossaryScope>
@@ -371,7 +374,7 @@ function StepView(props: {
 
       {choiceLabel && (step.only || step.notFor || (choice && step.byChoice?.[choice]?.length)) && (
         <div class="switch">
-          <span class="muted small">Uitleg voor: {choiceLabel}</span>
+          <span class="muted small">U koos: {choiceLabel}</span>
           <button type="button" onClick={onChangeChoice}>Andere keuze</button>
         </div>
       )}
@@ -386,7 +389,7 @@ function StepView(props: {
         </div>
       ))}
 
-      {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} onSkip={() => onSkip(1, true)} onClose={() => setStuck(false)} />}
+      {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} help={stuck.help} over={stuck.over} onSkip={() => onSkip(stuck.over, true)} onClose={() => setStuck(null)} />}
 
       {noBank && asked && <NoBankPanel phoneOnly={card.bankId !== ''} onGoOn={() => onSkip(1, true)} onClose={() => setAsked(false)} />}
 
@@ -408,7 +411,7 @@ function StepView(props: {
           <button type="button" key={k.label ?? ''} class="btn secondary" onClick={() => skipBy(k)}>{k.label ?? 'Stap overslaan'}</button>
         ))}
         <div class="two-buttons">
-          <button type="button" class="btn secondary" onClick={() => setStuck(true)}>Ik zit vast</button>
+          <button type="button" class="btn secondary" onClick={() => setStuck({ over: 1, help: false })}>Ik zit vast</button>
           <a class="btn secondary quiet" href={`#/kamer/${mission.room}`} onClick={() => update((st) => withoutCurrent(st, mission.id))}>Later</a>
         </div>
       </div>
@@ -501,10 +504,17 @@ function PlatformSwitch({ platform }: { platform: Platform }) {
   );
 }
 
-function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () => void; onClose: () => void }) {
+function StuckPanel(props: { askHref: string; help: boolean; over: number; onSkip: () => void; onClose: () => void }) {
+  const { askHref, help, over, onSkip, onClose } = props;
   const helper = useAppState().card.helperName.trim();
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!help) return;
+    panel.current?.scrollIntoView({ block: 'center' });
+    panel.current?.focus({ preventScroll: true });
+  }, [help]);
   return (
-    <section class="card stuck" role="region" aria-label="Hulp">
+    <section class="card stuck" role="region" aria-label="Hulp" tabIndex={-1} ref={panel}>
       <h2 class="h3">Geen probleem. Hoe wilt u verder?</h2>
       <ul class="stuck-list">
         <li>
@@ -524,16 +534,18 @@ function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () 
             <a href={`tel:${NUMBERS.digibank.tel}`}>{NUMBERS.digibank.value}</a> en vraag naar een digibank.
           </span>
         </li>
-        <li>
-          <Icon name="arrowRight" />
-          <span>
-            <strong>Ziet uw scherm er anders uit?</strong> Zoek naar een woord dat erop lijkt. Er gaat niets stuk als u alleen kijkt. Lukt het niet? Sla deze
-            stap dan over, en kom later terug.
-          </span>
-        </li>
+        {!help && (
+          <li>
+            <Icon name="arrowRight" />
+            <span>
+              <strong>Ziet uw scherm er anders uit?</strong> Zoek naar een woord dat erop lijkt. Er gaat niets stuk als u alleen kijkt. Lukt het niet? Sla deze
+              stap dan over, en kom later terug.
+            </span>
+          </li>
+        )}
       </ul>
       <div class="two-buttons">
-        <button type="button" class="btn secondary" onClick={onSkip}>Stap overslaan</button>
+        <button type="button" class="btn secondary" onClick={onSkip}>{over > 1 ? `Sla ${over} stappen over` : 'Stap overslaan'}</button>
         <button type="button" class="btn secondary quiet" onClick={onClose}>Sluiten</button>
       </div>
     </section>
@@ -546,7 +558,9 @@ function Almost(props: { mission: Mission; steps: Step[]; left: number[]; fromCh
   const s = useAppState();
   const one = left.length === 1;
   const other = nextMission(s);
-  const next = fromCheckup || !other || other.id === mission.id ? undefined : other;
+  const next = fromCheckup || !other || other.id === mission.id || isAlmost(s, other) ? undefined : other;
+  /** All the important ones have been offered: without this, the same kind of page would follow, about another mission. */
+  const seenAll = !next && !fromCheckup && FIRST_RUN.includes(mission.id) && !firstRunDone(s);
   return (
     <>
     <main class="screen with-nav">
@@ -554,6 +568,7 @@ function Almost(props: { mission: Mission; steps: Step[]; left: number[]; fromCh
       <div class="muted strong">{mission.title}</div>
       <h1 class="h1 large">Bijna klaar</h1>
       <ReadAloud />
+      {seenAll && <p class="body">U hebt nu alle belangrijke opdrachten gezien.</p>}
       <p class="body">{one ? 'Deze stap sloeg u over:' : 'Deze stappen sloeg u over:'}</p>
       <div class="choice-list">
         {left.map((i) => (
@@ -568,10 +583,12 @@ function Almost(props: { mission: Mission; steps: Step[]; left: number[]; fromCh
       </div>
       <p class="body">Lukt het nu niet? Dat geeft niet. De Huisbewaarder onthoudt {one ? 'deze stap' : 'deze stappen'}. U vindt ze terug in de kamer ‘{roomName(mission)}’.</p>
       <div class="actions">
-        {next && (
+        {next ? (
           <a class="btn secondary" href={`#/missie/${next.id}`}>
             Later. Ga naar de volgende opdracht
           </a>
+        ) : (
+          <a class="btn secondary" href={fromCheckup ? '#/controle/klaar' : '#/'}>Later</a>
         )}
         <button type="button" class="btn secondary quiet" onClick={onNotNeeded}>{one ? 'Deze stap is niet nodig voor mij' : 'Deze stappen zijn niet nodig voor mij'}</button>
       </div>

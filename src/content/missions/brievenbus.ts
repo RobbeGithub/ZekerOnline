@@ -71,7 +71,7 @@ export const whatsapp: Mission = {
   doneTitle: 'Uw WhatsApp is beter beschermd',
   doneText: [
     'Geef de code van WhatsApp (6 cijfers per sms) nooit door. Aan niemand.',
-    'Krijgt u een bericht van een ‘nieuw nummer’ van uw kind of kleinkind? Bel het oude nummer, of vraag naar uw familiecodewoord.',
+    'Krijgt u een bericht van een ‘nieuw nummer’ van uw kind of kleinkind? Antwoord niet, en bel het oude nummer.',
   ],
   checkedOn: null,
 };

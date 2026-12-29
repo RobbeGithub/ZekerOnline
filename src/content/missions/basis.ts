@@ -51,7 +51,7 @@ export const noodkaart: Mission = {
     {
       title: 'Zet de nummers in uw contacten',
       blocks: [
-        { type: 'p', text: 'Met één tik zet u deze nummers in de contacten van uw gsm:' },
+        { type: 'p', text: 'Met deze knop zet u de nummers in de contacten van uw gsm:' },
         { type: 'contacts' },
       ],
       ios: [
@@ -151,7 +151,7 @@ export const oplichting: Mission = {
             'uw wachtwoorden',
           ],
         },
-        { type: 'p', text: 'Vraagt iemand u om op ‘Ja’ te tikken in itsme, uw bankapp of een authenticator-app? Doe het niet. Dat is hetzelfde als een code geven.' },
+        { type: 'p', text: 'Vraagt iemand u om iets te bevestigen in itsme, uw bankapp of een authenticator-app? Doe het niet. Dat is hetzelfde als een code geven.' },
         { type: 'warn', text: 'Ook niet als de beller zegt dat hij van de bank, de politie, Card Stop of Microsoft is. Zij vragen nooit een code of wachtwoord.' },
         { type: 'tip', text: 'Een code of wachtwoord intypen mag alleen als u er zelf mee begon, bijvoorbeeld om u aan te melden. Begon het met een telefoontje, een bericht of een link? Typ dan niets in, ook niet in uw eigen WhatsApp of bankapp.' },
       ],
@@ -189,7 +189,7 @@ export const oplichting: Mission = {
             'uw bank: het nummer op uw noodkaart, of op de website van uw bank, die u zelf opent;',
             'een familielid: het nummer dat al in uw contacten staat, niet het ‘nieuwe nummer’;',
             'een bedrijf of de overheid: het nummer op hun echte website, die u zelf opent;',
-            'de politie: 101.',
+            'de politie: 101, ook om na te vragen of een oproep echt is.',
           ],
         },
         { type: 'warn', text: 'Bel nooit het nummer waarmee u gebeld werd, en nooit een nummer uit het bericht zelf.' },
@@ -225,10 +225,11 @@ export const oplichting: Mission = {
     },
     {
       title: 'Spreek een familiecodewoord af',
+      skips: [{ label: 'Dat doe ik later', later: true }],
       blocks: [
         { type: 'p', text: 'Oplichters kunnen tegenwoordig een stem namaken. Spreek daarom met uw familie een geheim woord af. Belt of schrijft iemand ‘van de familie’ om geld? Vraag dan naar het codewoord. Kent die persoon het niet? Hang op, en bel het nummer dat u al had.' },
         { type: 'tip', text: 'Spreek het woord af als u elkaar ziet of aan de telefoon, nooit via een bericht. Kies iets wat niemand online kan vinden, bijvoorbeeld de naam van een oude knuffel.' },
-        { type: 'ok', text: 'u met minstens één familielid een codewoord hebt afgesproken. Wilt u dat later doen? Tik toch op ‘Gelukt’ en spreek het deze week af.' },
+        { type: 'ok', text: 'u met minstens één familielid een codewoord hebt afgesproken.' },
       ],
     },
   ],
@@ -253,7 +254,7 @@ const TERUG_NA_UPDATE: Block[] = [
  */
 const CODE_VERGETEN: Block = {
   type: 'warn',
-  text: 'Probeer hooguit drie keer. Kent u de code niet meer? Zet uw gsm dan niet uit, en installeer geen update: daarna raakt u er misschien niet meer in. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.',
+  text: 'Probeer hooguit drie keer. Kent u de code niet meer? Zet uw gsm dan niet uit, en installeer geen update: daarna raakt u er misschien niet meer in. Wacht niet te lang, want uw gsm kan ook vanzelf opnieuw opstarten, bijvoorbeeld als de batterij leeg is. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.',
 };
 
 const OOK_DE_SIMKAART: Block[] = [
@@ -268,7 +269,7 @@ const OOK_DE_SIMKAART: Block[] = [
       { type: 'link', label: 'Open ‘Bescherm uw gsm-nummer’', href: '#/missie/gsm-nummer' },
     ],
   },
-  { type: 'p', text: 'Kent u een van de twee nog niet? Sla dan de eerste drie stappen over. Op het einde komt u hier terug.' },
+  { type: 'p', text: 'Kent u een van de twee nog niet? Sla dan de eerste vijf stappen over. Op het einde komt u hier terug.' },
   { type: 'ok', text: 'u beide codes kent, en ze in uw wachtwoordboekje staan, op de bladzijde ‘Gsm’.' },
 ];
 
@@ -285,11 +286,12 @@ export const updates: Mission = {
     'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
     'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij altijd uw code.',
   ],
-  needs: ['Uw gsm', 'Een lader en wifi', 'De code van uw gsm', 'De pincode van uw simkaart, of het plastic kaartje waar ze op staat', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
+  needs: ['Uw gsm', 'Een lader en wifi', 'Het plastic kaartje van uw simkaart, als u het nog hebt', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
   steps: [
     {
       title: 'Kent u de codes van uw gsm?',
-      skips: [{ label: 'Ik ken een van de codes niet', steps: 3, later: true }],
+      // Also past the date of the last update: without the update it's old, and she'd think that she needs a new phone.
+      skips: [{ label: 'Ik ken een van de codes niet', steps: 5, later: true, help: true }],
       blocks: [
         { type: 'p', text: 'Na een update start uw gsm opnieuw op. Dan vraagt hij de code van uw gsm, en soms ook de pincode van uw simkaart. Dat zijn twee verschillende codes.' },
         { type: 'p', text: 'Gebruikt u altijd uw vinger of gezicht? Na een herstart werkt dat niet: dan hebt u de code nodig. Probeer ze nu uit.' },
@@ -348,7 +350,7 @@ export const updates: Mission = {
     },
     {
       title: 'Zet automatische updates aan',
-      blocks: [{ type: 'p', text: 'Uw gsm kan zelf naar updates zoeken en ze binnenhalen. U hoeft er dan niet meer aan te denken. Kijk of dat bij u aanstaat.' }],
+      blocks: [{ type: 'p', text: 'Uw gsm kan zelf naar updates zoeken en ze binnenhalen. U hoeft er dan niet meer aan te denken. Kijk of dat bij u aanstaat.' }, { type: 'p', text: 'Doe dit alleen als u de codes van uw gsm kent (stap 1).' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Software-update', 'Automatische updates'] },
         { type: 'p', text: 'Zet de schakelaar ‘Installeer automatisch’ aan. Aan is groen. Staat hij al aan? Dan hoeft u niets te veranderen.' },
@@ -375,21 +377,6 @@ export const updates: Mission = {
       ],
     },
     {
-      title: 'Laat ook uw apps automatisch bijwerken',
-      blocks: [{ type: 'p', text: 'Ook apps, zoals WhatsApp en uw bankapp, krijgen beveiligingsupdates.' }],
-      ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'App Store', 'App-updates: aan'] },
-        { type: 'p', text: 'Zet ‘App-updates’ aan. Op een oudere iPhone staat App Store meteen in Instellingen, zonder ‘Apps’.' },
-        { type: 'p', text: 'Staat ‘Gebruik mobiele data’ hier ook? Zet het aan als u een grote databundel hebt. Anders wachten de updates tot u op wifi zit. Beide zijn in orde.' },
-      ],
-      android: [
-        { type: 'path', drawn: true, items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
-        { type: 'p', text: 'U krijgt een paar keuzes. Dit zijn de belangrijkste (de woorden verschillen soms een beetje):' },
-        { type: 'list', items: ['Via elk netwerk: apps werken zich ook bij via uw mobiele data (4G of 5G). Updates komen sneller, maar gebruiken een deel van uw databundel.', 'Alleen via wifi: apps werken zich alleen bij op wifi, bijvoorbeeld thuis. Dat kost geen mobiele data, maar updates wachten tot u op wifi zit.'] },
-        { type: 'tip', text: 'Hebt u wifi thuis? Kies ‘Alleen via wifi’. Geen wifi thuis, of een onbeperkte databundel? Kies ‘Via elk netwerk’. Allebei zijn veilig. Alleen ‘Apps niet automatisch updaten’ is een slechte keuze.' },
-      ],
-    },
-    {
       title: 'Krijgt uw gsm nog beveiligingsupdates?',
       blocks: [
         { type: 'p', text: '‘Up-to-date’ betekent alleen dat er niets nieuws klaarstaat. Het zegt niet of de fabrikant uw gsm nog bijwerkt. Een oude gsm kan altijd ‘up-to-date’ zijn, en toch al jaren geen beveiligingsupdates meer krijgen.' },
@@ -412,7 +399,7 @@ export const updates: Mission = {
           ],
         },
         { type: 'p', text: 'Onder die woorden staat een datum, bijvoorbeeld 1 november 2026. Is die minder dan zes maanden oud? Dan is alles in orde.' },
-        { type: 'p', text: 'Is de datum ouder? Zoek dan eerst nog eens naar updates, zoals in stap 2. Blijft de datum daarna meer dan zes maanden oud? Dan krijgt uw gsm geen beveiligingsupdates meer. In de volgende stap leest u wat u dan het best doet.' },
+        { type: 'p', text: 'Is de datum ouder? Hebt u de update van stap 2 nog niet geïnstalleerd, dan zegt dat nog niets. Zoek dan eerst nog eens naar updates. Blijft de datum daarna meer dan zes maanden oud? Dan krijgt uw gsm geen beveiligingsupdates meer. In de volgende stap leest u wat u dan het best doet.' },
         { type: 'ok', text: 'u de datum gevonden hebt.' },
       ],
     },
@@ -420,11 +407,26 @@ export const updates: Mission = {
       title: 'Wat als uw gsm geen updates meer krijgt?',
       readOnly: true,
       blocks: [
-        { type: 'p', text: 'Was alles in orde in de vorige stap? Dan bent u klaar, en hoeft u dit niet te lezen.' },
+        { type: 'p', text: 'Was alles in orde in de vorige stap? Dan hoeft u dit niet te lezen, en gaat u verder.' },
         { type: 'p', text: 'Krijgt uw gsm geen updates meer? Dan is hij niet meteen onveilig, maar het risico groeit elke maand. Tot u een nieuwe hebt:' },
         { type: 'list', items: ['Installeer geen nieuwe apps meer.', 'Laat de apps die u hebt wel bijwerken.', 'Doe uw bankzaken liever op een ander toestel.'] },
         { type: 'tip', text: 'Koopt u een nieuwe gsm? In de EU moeten nieuwe modellen sinds juni 2025 minstens vijf jaar updates krijgen, gerekend vanaf het moment dat het model niet meer verkocht wordt. Vraag in de winkel hoe lang uw keuze updates krijgt.' },
         { type: 'p', text: 'Weet u niet of uw gsm nog updates krijgt? Vraag het gratis in een digibank (bel 1700) of in de winkel waar u hem kocht.' },
+      ],
+    },
+    {
+      title: 'Laat ook uw apps automatisch bijwerken',
+      blocks: [{ type: 'p', text: 'Ook apps, zoals WhatsApp en uw bankapp, krijgen beveiligingsupdates.' }],
+      ios: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Apps', 'App Store', 'App-updates: aan'] },
+        { type: 'p', text: 'Zet ‘App-updates’ aan. Op een oudere iPhone staat App Store meteen in Instellingen, zonder ‘Apps’.' },
+        { type: 'p', text: 'Staat ‘Gebruik mobiele data’ hier ook? Zet het aan als u een grote databundel hebt. Anders wachten de updates tot u op wifi zit. Beide zijn in orde.' },
+      ],
+      android: [
+        { type: 'path', drawn: true, items: ['Open de Play Store', 'Tik rechtsboven op uw foto of letter', 'Instellingen', 'Netwerkvoorkeuren', 'Apps automatisch updaten'] },
+        { type: 'p', text: 'U krijgt een paar keuzes. Dit zijn de belangrijkste (de woorden verschillen soms een beetje):' },
+        { type: 'list', items: ['Via elk netwerk: apps werken zich ook bij via uw mobiele data (4G of 5G). Updates komen sneller, maar gebruiken een deel van uw databundel.', 'Alleen via wifi: apps werken zich alleen bij op wifi, bijvoorbeeld thuis. Dat kost geen mobiele data, maar updates wachten tot u op wifi zit.'] },
+        { type: 'tip', text: 'Hebt u wifi thuis? Kies ‘Alleen via wifi’. Geen wifi thuis, of een onbeperkte databundel? Kies ‘Via elk netwerk’. Allebei zijn veilig. Alleen ‘Apps niet automatisch updaten’ is een slechte keuze.' },
       ],
     },
   ],
@@ -440,6 +442,9 @@ const TERUG_TIP: Block = { type: 'tip', text: 'Leest u De Huisbewaarder in een b
 
 /** Someone who always uses a finger or face, and never needed the code. */
 const OUDE_CODE_VERGETEN: Block = { type: 'warn', text: 'Kent u uw oude code niet meer, omdat u altijd uw vinger of gezicht gebruikt? Probeer hooguit drie keer. Zet uw gsm dan niet uit: na een herstart werkt alleen de code. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.' };
+
+/** Only after the change: otherwise the booklet can hold a code that isn't on the phone. */
+const SCHRIJF_DE_CODE: Block = { type: 'p', text: 'Gelukt? Schrijf de nieuwe code nu in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’. Leg ze nooit op een briefje bij uw gsm.' };
 
 export const schermslot: Mission = {
   id: 'schermslot',
@@ -500,21 +505,21 @@ export const schermslot: Mission = {
         { type: 'p', text: 'Anders kiest u nu een nieuwe code: 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
         { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
-        { type: 'tip', text: 'Schrijf de code in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’. Leg ze nooit op een briefje bij uw gsm.' },
       ],
     },
     {
       title: 'Zet het slot aan',
-      skips: [{ label: 'Ik ken mijn oude code niet meer', later: true }],
+      skips: [{ label: 'Ik ken mijn oude code niet meer', later: true, help: true }],
       blocks: [
         { type: 'p', text: 'Hebt u al een slot met een code van minstens 6 cijfers? Dan is deze stap klaar.' },
         { type: 'p', text: 'Hebt u een code van 4 cijfers, of tekent u een patroon? Kies dan nu een code van 6 cijfers. Die is veel moeilijker te raden.' },
+        OUDE_CODE_VERGETEN,
       ],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Zet code aan'] },
         { type: 'p', text: 'Had u al een code? Dan staat er in de plaats een regel om uw code te wijzigen. Tik daarop.' },
         { type: 'p', text: 'Typ uw nieuwe code twee keer. Uw iPhone vraagt soms eerst uw oude code: dat is in orde.' },
-        OUDE_CODE_VERGETEN,
+        SCHRIJF_DE_CODE,
         { type: 'ok', text: 'uw iPhone ‘Zet code uit’ toont. Dat betekent dat ze aanstaat.' },
       ],
       android: [
@@ -530,7 +535,7 @@ export const schermslot: Mission = {
           ],
         },
         { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Vergrendelscherm’ of ‘Beveiliging en privacy’.' },
-        OUDE_CODE_VERGETEN,
+        SCHRIJF_DE_CODE,
         { type: 'ok', text: 'er bij ‘Schermvergrendeling’ staat dat u een pincode gebruikt. Soms staat er ‘Numeriek’.' },
       ],
     },
@@ -538,6 +543,7 @@ export const schermslot: Mission = {
       title: 'Ontgrendelen met uw vingerafdruk of gezicht',
       skips: [{}],
       blocks: [
+        { type: 'p', text: 'Gebruikt u al uw vinger of gezicht? Dan is deze stap klaar.' },
         { type: 'p', text: 'Niet verplicht, wel handig: dan hoeft u niet telkens uw code te typen, en ziet niemand ze over uw schouder. Wilt u het niet? Sla deze stap dan over.' },
         { type: 'p', text: 'Uw vingerafdruk of gezicht blijft op uw gsm zelf. Ze worden nergens naartoe gestuurd.' },
         { type: 'p', text: 'Uw code blijft de reservesleutel. Uw gsm vraagt ze altijd na het opnieuw opstarten, en als uw vinger of gezicht een paar keer niet herkend wordt. Onthoud ze dus goed.' },
@@ -583,7 +589,7 @@ export const schermslot: Mission = {
             'Tik erop en kies 1 of 2 minuten. Is het korter, dan wordt het scherm donker terwijl u nog leest. Is het langer, dan blijft uw gsm te lang open.',
           ],
         },
-        { type: 'p', text: 'Probeer het meteen. Leg uw gsm neer en wacht tot het scherm donker wordt. Tel dan nog tot tien, en druk kort op de knop aan de zijkant.' },
+        { type: 'p', text: 'Probeer het meteen. Leg uw gsm neer en wacht tot het scherm donker wordt. Tel dan nog tot tien, en druk kort op de aan-uitknop aan de zijkant.' },
         { type: 'ok', text: 'uw gsm dan uw code, vinger of gezicht vraagt. Ziet u alleen de klok? Veeg dan omhoog.' },
         { type: 'p', text: 'Vraagt uw gsm niets? Dan wacht hij te lang voordat hij op slot gaat. Typ in het zoekvak van Instellingen: vergrendelen. Zoek een regel zoals ‘Automatisch vergrendelen’ of ‘Vergrendelen na time-out voor scherm’, en kies ‘Onmiddellijk’ of ‘5 seconden’.' },
       ],
@@ -607,7 +613,7 @@ export const schermslot: Mission = {
     {
       title: 'Een handige gewoonte',
       blocks: [
-        { type: 'p', text: 'Legt u uw gsm neer? Druk één keer kort op de knop aan de zijkant. Uw gsm gaat dan meteen op slot.' },
+        { type: 'p', text: 'Legt u uw gsm neer? Druk één keer kort op de aan-uitknop aan de zijkant. Uw gsm gaat dan meteen op slot.' },
         { type: 'ok', text: 'uw gsm na een tweede druk op die knop uw code, vinger of gezicht vraagt. Ziet u alleen de klok? Veeg dan omhoog.' },
       ],
     },

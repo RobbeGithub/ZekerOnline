@@ -134,7 +134,7 @@ export const herstel: Mission = {
         { type: 'p', text: 'Onder elke naam komt later: het e-mailadres of de gebruikersnaam, en het wachtwoord of de code.' },
         { type: 'warn', text: 'Schrijf de codes van uw bankkaart, uw bankapp en itsme nergens op, ook niet in dit boekje. Vergeet u er een? Dan kunt u een nieuwe instellen of aanvragen.' },
         { type: 'tip', text: 'Schrijf ‘wachtwoorden’ niet op de kaft. Een gewoon adresboekje of schrift valt minder op.' },
-        { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden al? Dan mag het boekje dun blijven. Zet er dan minstens de code van uw gsm en het wachtwoord van uw e-mail in.' },
+        { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden al? Dan mag het boekje dun blijven. Later zet u er minstens de code van uw gsm en het wachtwoord van uw e-mail in.' },
       ],
     },
     {

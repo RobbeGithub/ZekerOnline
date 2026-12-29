@@ -69,7 +69,7 @@ export const SITUATIONS: Situation[] = [
   },
   {
     id: 'code',
-    label: 'Ik gaf een code door, of tikte op “Ja” in itsme of mijn bankapp',
+    label: 'Ik gaf een code door, of bevestigde iets in itsme of mijn bankapp',
     actions: [
       fraudstop,
       {
