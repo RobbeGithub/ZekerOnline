@@ -2,16 +2,20 @@ import { useState } from 'preact/hooks';
 import type { Block } from '../content/types';
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { Icon } from './Icon';
-import { BankApp, CardForm, ContactsButton } from './BankBlocks';
+import { useAppState } from '../storage';
+import { ownBankName, withBank } from '../mybank';
+import { BankApp, BankCall, CardForm, ContactsButton } from './BankBlocks';
 import { SystemCheck } from './SystemCheck';
 import { GText } from './Glossary';
 import { MenuPath } from './MenuPath';
 
-export function Blocks({ blocks }: { blocks: Block[] }) {
+/** `bank`: the name to show instead of the person's own bank (for a helper's phone). */
+export function Blocks({ blocks, bank }: { blocks: Block[]; bank?: string }) {
+  const { card } = useAppState();
   return (
     <>
       {blocks.map((b, i) => (
-        <BlockView key={i} block={b} />
+        <BlockView key={i} block={withBank(b, bank ?? ownBankName(card))} />
       ))}
     </>
   );
@@ -84,6 +88,8 @@ function BlockView({ block }: { block: Block }) {
       return <ContactsButton />;
     case 'bank-app':
       return <BankApp />;
+    case 'bank-call':
+      return <BankCall />;
     case 'system-check':
       return <SystemCheck />;
     case 'ok':

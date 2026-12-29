@@ -24,7 +24,7 @@ export const oudeAccounts: Mission = {
           items: [
             'De wachtwoorden die uw gsm of uw wachtwoordapp bewaart: daar staat bij elke website een naam.',
             'Uw e-mail: zoek naar ‘welkom’, ‘bevestig uw account’, ‘uw bestelling’ of ‘nieuwsbrief’.',
-            'Websites waar u inlogde met ‘Inloggen met Google’, ‘met Apple’ of ‘met Facebook’.',
+            'Websites waar u zich aanmeldde met ‘Inloggen met Google’, ‘met Apple’ of ‘met Facebook’.',
           ],
         },
       ],
@@ -35,7 +35,7 @@ export const oudeAccounts: Mission = {
       android: [
         { type: 'p', text: 'Bewaart uw gsm uw wachtwoorden? Open dan de app Wachtwoorden. Hebt u die nog niet? Ze is gratis. In de Play Store heet ze ‘Google Wachtwoordmanager’:' },
         ...GOOGLE_PASSWORDS,
-        { type: 'p', text: 'Zo vindt u de websites waar u inlogde met Google:' },
+        { type: 'p', text: 'Zo vindt u de websites waar u zich aanmeldde met Google:' },
         { type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je koppelingen met apps en services van derden', 'Alle koppelingen bekijken'] },
       ],
     },
@@ -44,7 +44,7 @@ export const oudeAccounts: Mission = {
       blocks: [
         { type: 'p', text: 'Zet achter elke website ‘houden’ of ‘weg’.' },
         { type: 'list', items: ['Weg mag: een webwinkel waar u één keer iets kocht, een oud sociaal netwerk, een spelletje van vroeger, een site voor een wedstrijd.', 'Houden: wat u nog gebruikt, en alles van uw bank, uw ziekenfonds en de overheid.'] },
-        { type: 'warn', text: 'Sluit geen oud e-mailadres dat u nog gebruikt om andere accounts terug te krijgen. Kijk eerst in uw herstelgegevens (opdracht ‘Zet een tweede slot op uw e-mail’).' },
+        { type: 'warn', text: 'Sluit geen oud e-mailadres dat u nog gebruikt om andere accounts terug te krijgen. Kijk eerst in uw herstelgegevens (opdracht ‘Geef uw e-mail een uniek wachtwoord’, eerste stap).' },
         { type: 'tip', text: 'Begin met de accounts waar uw bankkaart in zit. Die zijn het belangrijkst om te sluiten, of om goed te beveiligen.' },
       ],
     },
@@ -145,6 +145,7 @@ export const gdpr: Mission = {
     },
     {
       title: 'Wat wilt u vragen?',
+      readOnly: true,
       blocks: [
         { type: 'list', items: ['Wat weet u over mij? (inzage)', 'Wis alles over mij. (wissen)', 'Stuur mij geen reclame meer. (bezwaar)'] },
         { type: 'p', text: 'Kies de brief die past, in de volgende stappen. Tik op ‘Kopieer deze brief’, open een nieuwe mail, en plak de tekst. Vul uw naam en e-mailadres in, onderaan.' },
@@ -168,6 +169,7 @@ export const gdpr: Mission = {
     },
     {
       title: 'Geen antwoord na een maand?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Stuur een herinnering, met uw eerste mail erbij. Blijft het stil, dan mag u een klacht indienen bij de Gegevensbeschermingsautoriteit (GBA). Dat is gratis.' },
         { type: 'p', text: 'Op de website van de GBA staat een klachtenformulier. Vul het in, zet uw handtekening en stuur het op via hun website. Lukt dat niet? Stuur het dan met de post naar: Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.' },

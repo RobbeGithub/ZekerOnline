@@ -14,7 +14,7 @@ export const facebook: Mission = {
   ],
   changes: [
     'Alleen uw vrienden zien uw berichten. Vreemden vinden u niet meer met uw telefoonnummer.',
-    'Logt iemand in op een nieuw toestel, dan krijgt u een melding, en is ook uw gsm nodig. Op uw eigen gsm blijft u gewoon ingelogd.',
+    'Meldt iemand zich aan op een nieuw toestel, dan krijgt u een melding, en is ook uw gsm nodig. Op uw eigen gsm blijft u gewoon aangemeld.',
   ],
   needs: ['Uw gsm met de Facebook-app', 'Uw wachtwoord van Facebook', 'Uw wachtwoordboekje'],
   notUsed: 'Ik gebruik geen Facebook',
@@ -45,7 +45,7 @@ export const facebook: Mission = {
         { type: 'path', items: ['Instellingen', 'Accountcentrum (soms: ‘Meer bekijken in Accountcentrum’)', 'Wachtwoord en beveiliging', 'Tweestapsverificatie', 'Tik op uw Facebook-account'] },
         { type: 'p', text: 'Ziet u ‘Accountcentrum’ niet? Kies dan meteen ‘Wachtwoord en beveiliging’.' },
         { type: 'p', text: 'Facebook vraagt eerst uw wachtwoord. Dat is in orde: u hebt het menu zelf geopend.' },
-        { type: 'p', text: 'Kies hoe u wilt bevestigen. Het eenvoudigst is ‘Sms of WhatsApp’: Facebook stuurt dan een code naar uw gsm als iemand op een nieuw toestel inlogt. Gebruikt u al Microsoft Authenticator of Google Authenticator? Kies dan ‘Authenticatie-app’.' },
+        { type: 'p', text: 'Kies hoe u wilt bevestigen. Het eenvoudigst is ‘Sms of WhatsApp’: Facebook stuurt dan een code naar uw gsm als iemand zich op een nieuw toestel aanmeldt. Gebruikt u al Microsoft Authenticator of Google Authenticator? Kies dan ‘Authenticatie-app’.' },
         { type: 'p', text: 'Facebook stuurt meteen een code om te testen. Typ die zelf in, op dit scherm.' },
         { type: 'p', text: 'Bewaar daarna de reservecodes:' },
         { type: 'path', items: ['Tweestapsverificatie', 'Aanvullende methoden', 'Herstelcodes', 'Codes ophalen'] },
@@ -88,7 +88,7 @@ export const socialeMedia: Mission = {
   why: [
     'Ook op andere sociale media zien vreemden meer dan u denkt. En ook daar proberen oplichters accounts over te nemen, om uw vrienden op te lichten.',
   ],
-  changes: ['Alleen mensen die u goedkeurt, zien uw berichten.', 'Uw account heeft een tweede slot: wie op een nieuw toestel inlogt, heeft ook uw gsm nodig.'],
+  changes: ['Alleen mensen die u goedkeurt, zien uw berichten.', 'Uw account heeft een tweede slot: wie zich op een nieuw toestel aanmeldt, heeft ook uw gsm nodig.'],
   needs: ['Uw gsm met de app die u gebruikt', 'Uw wachtwoordboekje'],
   notUsed: 'Ik gebruik geen van deze',
   choose: {
@@ -171,6 +171,7 @@ export const tweedehands: Mission = {
   steps: [
     {
       title: 'De belangrijkste regel',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Blijf in de chat van de website of app zelf. Wil iemand verder praten via WhatsApp, sms of mail? Dat is het eerste teken van oplichting: daar ziet de website niet mee, en daar komen de valse links.' },
         { type: 'tip', text: 'Heeft de website een eigen betaalsysteem en verzending, zoals Vinted? Gebruik dat. Dan kan de website helpen als er iets misgaat.' },
@@ -178,6 +179,7 @@ export const tweedehands: Mission = {
     },
     {
       title: 'Als u verkoopt',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Een koper die een link stuurt ‘om uw geld te ontvangen’, ‘om de verzending te regelen’ of ‘om uw rekening te verifiëren’, is altijd een oplichter. De link leidt naar een valse pagina die eruitziet als 2dehands, Vinted, bpost of uw bank.' },
         {
@@ -192,6 +194,7 @@ export const tweedehands: Mission = {
     },
     {
       title: 'Als u koopt',
+      readOnly: true,
       blocks: [
         { type: 'list', items: ['Is de prijs veel te mooi?', 'Heeft de verkoper haast, of ‘veel andere gegadigden’?', 'Wil hij dat u vooraf overschrijft, buiten de website?', 'Is het profiel heel nieuw, zonder beoordelingen?'] },
         { type: 'p', text: 'Liefst: haal het af, bekijk het, en betaal pas dan. Afspreken? Doe het op een drukke plaats, of neem iemand mee.' },
@@ -200,6 +203,7 @@ export const tweedehands: Mission = {
     },
     {
       title: 'Toch opgelicht?',
+      readOnly: true,
       blocks: [
         { type: 'list', items: ['Meld de verkoper of koper op de website, via ‘Melden’ op zijn profiel.', 'Gaf u kaartgegevens of een bankcode? Bel meteen Fraudstop: 078 170 170.', 'Doe aangifte bij de politie. Bewaar de chat en de advertentie als schermafbeelding.'] },
         ...fraudForm('Meld het profiel, het zoekertje of het rekeningnummer van de oplichter ook op fraud.safeonweb.be, een formulier van Safeonweb.'),
@@ -224,6 +228,7 @@ export const delen: Mission = {
   steps: [
     {
       title: 'Liever niet online',
+      readOnly: true,
       blocks: [
         {
           type: 'list',
@@ -238,6 +243,7 @@ export const delen: Mission = {
     },
     {
       title: 'Pas op voor leuke quizzen',
+      readOnly: true,
       blocks: [
         { type: 'p', text: '‘Wat was uw eerste huisdier? En de straat waar u opgroeide?’ Zulke vragen zijn vaak ook de veiligheidsvragen van websites.' },
         {

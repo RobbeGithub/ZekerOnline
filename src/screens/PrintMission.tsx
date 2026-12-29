@@ -13,7 +13,9 @@ import { usePlatform } from '../platform';
 import { appAddress, displayUrl, todayShort } from '../format';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
-import { stepsFor } from '../helper';
+import { ownBankName, withBank } from '../mybank';
+import { BANKS_WITH_CHECK } from '../components/BankBlocks';
+import { choiceFor, stepsFor } from '../helper';
 
 type Device = 'ios' | 'android' | 'both';
 const DEVICE_LABEL: Record<Device, string> = { ios: 'iPhone', android: 'Android-gsm', both: 'iPhone en Android-gsm' };
@@ -94,7 +96,7 @@ export function PrintMission({ id }: { id: string }) {
   const s = useAppState();
   const platform = usePlatform();
   const mission: Mission | undefined = MISSIONS_BY_ID[id];
-  const saved = s.choices[id];
+  const saved = mission && choiceFor(s, mission);
   const savedValid = Boolean(mission?.choose?.options.some((o) => o.id === saved));
   const [choice, setChoice] = useState<string | undefined>(savedValid ? saved : undefined);
   const [showChoices, setShowChoices] = useState(!savedValid);
@@ -208,7 +210,8 @@ export function PrintHelp({ iosHomeScreen }: { iosHomeScreen: boolean }) {
 
 function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string; choiceLabel?: string; device?: Device; s: AppState }) {
   const { mission, steps, choice, choiceLabel, device, s } = props;
-  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both'));
+  const bank = ownBankName(s.card);
+  const stepParts = steps.map((st) => partsFor(st, choice, device ?? 'both').map((part) => ({ ...part, blocks: part.blocks.map((b) => withBank(b, bank)) })));
   const examples: Extract<Block, { type: 'example' }>[] = [];
   for (const parts of stepParts) for (const part of parts) for (const b of part.blocks) if (b.type === 'example') examples.push(b);
   const texts = [
@@ -292,7 +295,7 @@ function PaperMission(props: { mission: Mission; steps: Step[]; choice?: string;
             </p>
           ))}
           <p class="paper-small">
-            Alles gelukt? Open de opdracht in De Huisbewaarder en tik bij elke stap op ‘Gelukt’. Dan weet de app dat deze opdracht klaar is.
+            Alles gelukt? Open de opdracht in De Huisbewaarder, en tik bij elke stap op de grote blauwe knop. Dan weet de app dat deze opdracht klaar is.
           </p>
         </section>
 
@@ -491,6 +494,19 @@ function PaperBlock({ block, exampleNumber, s }: { block: Block; exampleNumber: 
         <p>Zoek in de App Store of de Play Store naar de naam van uw bank. Kijk bij de maker: daar moet de naam van uw bank staan.</p>
       );
     }
+    case 'bank-call': {
+      const bank = bankById(s.card.bankId);
+      if (bank && !bank.callCheck) return <p>Bij {bank.name} vonden we zo’n knop niet. U hoeft dus niets op te zoeken.</p>;
+      return (
+        <ul>
+          {(bank ? [bank] : BANKS_WITH_CHECK).map((b) => (
+            <li key={b.id}>
+              <strong>{b.name}:</strong> {b.callCheck!.ready}
+            </li>
+          ))}
+        </ul>
+      );
+    }
     case 'system-check':
       return <p class="paper-note">In de app ziet u hier meteen welke versie uw gsm heeft. Op papier kijkt u het zelf na, zoals hieronder.</p>;
     case 'link':
@@ -545,8 +561,8 @@ function paperContacts(s: AppState): [string, string][] {
   const list: [string, string][] = [['Fraudstop (bank en kaart)', NUMBERS.fraudstop.value]];
   const bank = bankById(s.card.bankId);
   if (bank) {
-    list.push([`${bank.name} fraudelijn`, bank.fraud]);
-    if (bank.outside) list.push([`${bank.name} fraudelijn buiten de kantooruren`, bank.outside]);
+    list.push([`${bank.name} fraude: zelf bellen`, bank.fraud]);
+    if (bank.outside) list.push([`${bank.name} fraude buiten kantooruren: zelf bellen`, bank.outside]);
   } else if (s.card.bankPhone.trim()) {
     list.push([s.card.bankName.trim() || 'Mijn bank', s.card.bankPhone.trim()]);
   } else {

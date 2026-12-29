@@ -1,7 +1,7 @@
 import json
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
-st={"v":1,"platform":"android","done":{},"progress":{},"choices":{},"notNeeded":{},"card":{"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""},"seenIntro":True}
+st={"v":1,"stepsRev":2,"platform":"android","done":{},"progress":{},"choices":{},"notNeeded":{},"card":{"bankId":"","bankName":"","bankPhone":"","helperName":"","helperPhone":""},"seenIntro":True}
 problems=0; errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch()

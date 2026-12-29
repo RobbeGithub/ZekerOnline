@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Platform } from './content/types';
-import { MOVED } from './content/moved';
+import { MOVED, NEW_STEPS } from './content/moved';
 
 /**
  * Everything De Huisbewaarder knows about the person lives here, on their own device.
@@ -57,6 +57,8 @@ export interface AppState {
   done: Record<string, string>;
   /** missionId -> index of the step the person was on, to resume later. */
   progress: Record<string, number>;
+  /** Which order of steps `progress` counts in (see NEW_STEPS in moved.ts). Missing: before 0.29.8. */
+  stepsRev?: number;
   /** missionId -> chosen option (e.g. email provider). */
   choices: Record<string, string>;
   /** missionId -> date the person said "I don't use this". */
@@ -77,8 +79,10 @@ export interface AppState {
 /** The app's first name. Never change it: everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
+const STEPS_REV = 2;
+
 function emptyState(): AppState {
-  return { v: 1, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
+  return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };
 }
 
 /** Missions that became topics in the practice corner: who had finished one keeps the tick. */
@@ -94,6 +98,14 @@ function keepMovedTicks(s: AppState): AppState {
   return { ...s, done, practice: { ...s.practice, learned } };
 }
 
+/** Someone who was halfway through a mission whose steps changed places, goes on where nothing important is skipped. */
+function moveProgress(s: AppState, rev: number | undefined): AppState {
+  if ((rev ?? 1) >= STEPS_REV) return s;
+  const progress = { ...s.progress };
+  for (const [id, to] of Object.entries(NEW_STEPS)) if (progress[id] !== undefined) progress[id] = to(progress[id], s.choices[id]);
+  return { ...s, progress, stepsRev: STEPS_REV };
+}
+
 function load(): AppState {
   try {
     const raw = localStorage.getItem(KEY);
@@ -101,7 +113,7 @@ function load(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>;
     if (parsed.v !== 1) return emptyState();
     const base = emptyState();
-    return keepMovedTicks({ ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } });
+    return moveProgress(keepMovedTicks({ ...base, ...parsed, card: { ...base.card, ...(parsed.card ?? {}) }, checkup: { ...base.checkup, ...(parsed.checkup ?? {}) }, practice: { ...base.practice, ...(parsed.practice ?? {}) } }), parsed.stepsRev);
   } catch {
     return emptyState();
   }

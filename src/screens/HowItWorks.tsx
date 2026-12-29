@@ -23,7 +23,7 @@ export function HowItWorks() {
           <ul class="bullets">
             <li>Alles wat u online hebt, is samen een huis met negen kamers. De voordeur is uw e-mail, in de kluis zit uw geld, en de noodkit helpt als er iets misgaat.</li>
             <li>In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten. Elke opdracht legt eerst uit waarom, en wat er voor u verandert.</li>
-            <li>Op het eerste scherm staat altijd één volgende stap. Begin gewoon daar.</li>
+            <li>Op het eerste scherm staat altijd één volgende stap. Begin gewoon daar. U begint met een noodkaart, en doet daarna eerst de twaalf belangrijkste opdrachten.</li>
             <li>U mag altijd stoppen. De Huisbewaarder onthoudt waar u was.</li>
           </ul>
         </section>
@@ -32,6 +32,7 @@ export function HowItWorks() {
           <h2 class="h3">Zoekt u iets, of lukt iets niet?</h2>
           <ul class="bullets">
             <li>Tik bovenaan het eerste scherm op ‘Waar zoekt u hulp bij?’ en typ in uw eigen woorden, bijvoorbeeld ‘mijn bank belt’.</li>
+            <li>Moet u even naar een andere app, zoals Instellingen? De Huisbewaarder blijft openstaan. Hoe u terugkomt, oefent u in de opdracht ‘Zet een slot op uw gsm’.</li>
             <li>Lukt een stap niet? Tik op ‘Ik zit vast’. Dan kunt u iemand die u vertrouwt een bericht sturen, hulp in uw buurt zoeken, of die stap overslaan.</li>
             <li>Liever op papier? Elke opdracht kunt u afdrukken.</li>
           </ul>

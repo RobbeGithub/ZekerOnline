@@ -38,6 +38,7 @@ python3 checkupwalk.py 390           # yearly check-up, reminder, and every kind
 python3 helperwalk.py 390            # asking for help, and every step as the helper sees it; --quick, --shots
 python3 practicewalk.py 390          # whole rounds in the practice corner; --quick, --shots
 python3 learnwalk.py 390              # "Leren": every topic, wrong and right answers, old links and ticks; --shots
+python3 stepwalk.py 390              # going through a task: back button, no bank, remembered answers, old progress, after twelve; --shots
 python3 menuwalk.py 390              # every drawn menu in two text sizes, brands, the helper's screen; --shots
 python3 feedbackwalk.py             # FormSubmit is mocked, nothing is sent
 python3 glosswalk.py

@@ -34,7 +34,7 @@ const accept = process.argv.includes('--accept');
 function texts(): { mission: string; text: string }[] {
   const out: { mission: string; text: string }[] = [];
   for (const m of MISSIONS) {
-    const add = (t?: string) => t && out.push({ mission: m.id, text: t });
+    const add = (t?: string) => t && out.push({ mission: m.id, text: t.replace(/\{bank\}/g, 'uw bank') });
     m.why.forEach(add);
     m.changes?.forEach(add);
     m.needs.forEach(add);

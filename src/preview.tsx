@@ -13,14 +13,15 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'Regel 2', mission: 'oplichting', step: 2 },
-  { label: 'E-mail: daarna', mission: 'email-wachtwoord', step: 4, choice: 'gmail' },
+  { label: 'Bank in contacten', mission: 'noodkaart', step: 3 },
+  { label: 'Heen en terug', mission: 'schermslot', step: 1 },
+  { label: 'Updates', mission: 'updates', step: 1 },
   { label: 'Welke app bewaart?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
-  { label: 'Eén wachtwoord bewaren', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
-  { label: 'Sterk wachtwoord', mission: 'wachtwoorden', step: 7, choice: 'gsm' },
-  { label: 'Nieuwe gsm', mission: 'wachtwoorden', step: 8, choice: 'gsm' },
-  { label: 'Eigen app: invullen', mission: 'wachtwoorden', step: 2, choice: 'app' },
-  { label: 'Eigen app: op slot', mission: 'wachtwoorden', step: 5, choice: 'app' },
+  { label: 'Extra controle', mission: 'wachtwoorden', step: 3, choice: 'gsm' },
+  { label: 'Herstelgegevens', mission: 'email-wachtwoord', step: 1, choice: 'gmail' },
+  { label: 'Eerst opschrijven', mission: 'email-wachtwoord', step: 2, choice: 'gmail' },
+  { label: 'Reservecodes', mission: 'email-slot', step: 3, choice: 'gmail' },
+  { label: 'Belt uw bank?', mission: 'bank-controle', step: 2 },
 ];
 
 function open(c: { mission: string; step: number; choice?: string }): void {

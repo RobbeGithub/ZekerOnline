@@ -1,5 +1,4 @@
 import type { Mission } from '../types';
-import { BANKS } from '../banks';
 
 /** Kluis: bank, payments, investments. Belgian context: Fraudstop 078 170 170, name check on transfers, Wero. */
 
@@ -7,13 +6,14 @@ export const bankMeldingen: Mission = {
   id: 'bank-meldingen',
   room: 'kluis',
   title: 'Krijg een melding bij elke betaling',
-  minutes: 15,
+  minutes: 10,
   why: [
     'Met een melding bij elke betaling ziet u een vreemde betaling binnen de minuut, en niet pas weken later op uw rekeninguittreksel.',
     'Hoe sneller u belt, hoe groter de kans dat het geld nog tegengehouden kan worden.',
   ],
-  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U weet welke bedrijven zelf geld van uw rekening mogen halen.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.', 'U weet hoe u nakijkt of het echt uw bank is die belt.'],
-  needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren'],
+  changes: ['U krijgt een berichtje van uw bankapp bij elke betaling of overschrijving.', 'U meldt zich aan met uw vingerafdruk of gezicht, zodat niemand uw code ziet.'],
+  needs: ['Uw gsm', 'De app van uw bank, of uw bankkaart en kaartlezer om ze te installeren', 'Om het uit te proberen: een kleine betaling met uw kaart. Dat mag ook later.'],
+  notUsed: 'Ik gebruik geen bankapp',
   steps: [
     {
       title: 'Gebruik de echte app van uw bank',
@@ -60,6 +60,37 @@ export const bankMeldingen: Mission = {
       ],
     },
     {
+      title: 'Wat doet u bij een vreemde melding?',
+      blocks: [
+        { type: 'p', text: 'Probeer het eens: betaal iets kleins met uw kaart, bijvoorbeeld in de winkel. Krijgt u binnen een minuut een melding? Dan werkt het.' },
+        { type: 'p', text: 'Ziet u ooit een betaling die u niet deed:' },
+        { type: 'list', items: ['Blokkeer uw kaart in de app, als dat kan.', 'Bel Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Doe daarna aangifte bij de politie.'] },
+        { type: 'ok', text: 'u een melding kreeg bij uw laatste betaling. Wilt u dat later proberen? Tik toch op ‘Gelukt’, en let op bij uw volgende betaling.' },
+      ],
+    },
+  ],
+  doneTitle: 'U ziet elke betaling meteen',
+  doneText: [
+    'Krijgt u een melding van een betaling die u niet deed? Bel meteen Fraudstop: 078 170 170. Dag en nacht.',
+    'Een melding is geen reden om ergens op te tikken. Open zelf uw bankapp om te kijken.',
+  ],
+  checkedOn: null,
+};
+
+export const bankControle: Mission = {
+  id: 'bank-controle',
+  room: 'kluis',
+  title: 'Twee controles in uw bankapp',
+  minutes: 10,
+  why: [
+    'Bedrijven met een domiciliëring halen zelf geld van uw rekening. Zit er een bij die u niet kent, dan betaalt u misschien al maanden voor niets.',
+    'Oplichters bellen vaak in naam van een bank. Bij enkele banken ziet u in de app of het echt uw bank is die belt. Dan moet u wel weten waar u dat vindt.',
+  ],
+  changes: ['U weet welke bedrijven zelf geld van uw rekening mogen halen.', 'U weet hoe u nakijkt of het echt uw bank is die belt.'],
+  needs: ['Uw gsm met de app van uw bank'],
+  notUsed: 'Ik gebruik geen bankapp',
+  steps: [
+    {
       title: 'Kent u al uw domiciliëringen?',
       blocks: [
         { type: 'p', text: 'Met een domiciliëring haalt een bedrijf zelf geld van uw rekening, bijvoorbeeld voor uw elektriciteit. Kijk één keer of u ze allemaal kent.' },
@@ -81,27 +112,17 @@ export const bankMeldingen: Mission = {
       title: 'Belt uw bank echt? Zoek de knop in uw bankapp',
       blocks: [
         { type: 'p', text: 'Oplichters bellen vaak in naam van een bank. Soms staat zelfs het echte nummer van de bank op uw scherm. Bij enkele banken kijkt u in de app na of de bank u op dat moment echt belt.' },
-        { type: 'p', text: 'Zoek die knop nu al op. Dan vindt u ze meteen als er ooit iemand belt.' },
-        { type: 'list', items: BANKS.flatMap((b) => (b.callCheck ? [`${b.name}: ${b.callCheck.ready}`] : [])) },
-        { type: 'p', text: 'Hebt u een andere bank, of vindt u de knop niet? Hang op als er iemand van ‘de bank’ belt, en bel zelf het nummer op uw noodkaart. Dat is altijd goed, bij elke bank.' },
+        { type: 'bank-call' },
+        { type: 'p', text: 'Belt er iemand van ‘de bank’, en kunt u het niet nakijken? Hang op, en bel zelf het nummer op uw noodkaart. Dat is altijd goed, bij elke bank.' },
         { type: 'warn', text: 'Bevestigt de app dat het uw bank is? Geef dan toch nooit een code of uw pincode. Uw bank vraagt die niet aan de telefoon.' },
         { type: 'ok', text: 'u weet waar de knop staat, of weet dat u ophangt en zelf belt.' },
       ],
     },
-    {
-      title: 'Wat doet u bij een vreemde melding?',
-      blocks: [
-        { type: 'p', text: 'Probeer het eens: betaal iets kleins met uw kaart, bijvoorbeeld in de winkel. Krijgt u binnen een minuut een melding? Dan werkt het.' },
-        { type: 'p', text: 'Ziet u ooit een betaling die u niet deed:' },
-        { type: 'list', items: ['Blokkeer uw kaart in de app, als dat kan.', 'Bel Fraudstop: 078 170 170, of de fraudelijn van uw bank (op uw noodkaart).', 'Doe daarna aangifte bij de politie.'] },
-        { type: 'ok', text: 'u een melding kreeg bij uw laatste betaling.' },
-      ],
-    },
   ],
-  doneTitle: 'U ziet elke betaling meteen',
+  doneTitle: 'Uw bankapp is nagekeken',
   doneText: [
-    'Krijgt u een melding van een betaling die u niet deed? Bel meteen Fraudstop: 078 170 170. Dag en nacht.',
-    'Een melding is geen reden om ergens op te tikken. Open zelf uw bankapp om te kijken.',
+    'Kijk uw domiciliëringen één keer per jaar opnieuw na.',
+    'Belt er iemand van ‘de bank’? Hang op, en bel zelf het nummer op uw noodkaart.',
   ],
   checkedOn: null,
 };
@@ -120,6 +141,7 @@ export const bankLimieten: Mission = {
     'U weet hoe u uw kaart zelf blokkeert.',
   ],
   needs: ['Uw gsm met de app van uw bank'],
+  notUsed: 'Ik gebruik geen bankapp',
   steps: [
     {
       title: 'Bekijk uw limieten',
@@ -162,6 +184,7 @@ export const bankLimieten: Mission = {
     },
     {
       title: 'In een noodgeval',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Is uw kaart kwijt of gestolen, of ziet u een betaling die u niet deed? Dan blokkeert u ze meteen in de app.' },
         { type: 'p', text: 'Lukt dat niet, bijvoorbeeld omdat uw gsm ook gestolen is? Bel dan Fraudstop: 078 170 170. Dag en nacht.' },
@@ -187,6 +210,7 @@ export const naamcheck: Mission = {
   steps: [
     {
       title: 'Wat ziet u bij een overschrijving?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'U vult de naam en het rekeningnummer in. Nog voor u bevestigt, toont uw bank een van deze drie berichten. De woorden verschillen per bank:' },
         {
@@ -202,6 +226,7 @@ export const naamcheck: Mission = {
     },
     {
       title: 'De regel: klopt het niet, dan stopt u',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Bel de ontvanger zelf op, op een nummer dat al in uw contacten staat, of dat u zelf opzoekt op hun echte website. Vraag of het rekeningnummer klopt.' },
         { type: 'warn', text: 'Gaat u toch verder na een waarschuwing, en blijkt het oplichting? Dan krijgt u uw geld meestal niet terug. U werd immers gewaarschuwd.' },
@@ -210,6 +235,7 @@ export const naamcheck: Mission = {
     },
     {
       title: 'Een nieuw rekeningnummer?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Krijgt u een mail of brief van een firma, uw verhuurder of een vakman: ‘Ons rekeningnummer is veranderd’? Bel hen dan eerst op, op het nummer dat al in uw contacten of op een oude factuur staat. Niet op het nummer in die mail.' },
         {
@@ -249,6 +275,7 @@ export const betaalapps: Mission = {
     },
     {
       title: 'Lees wat u bevestigt',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Koopt u iets online, dan vraagt uw bankapp vaak om de betaling te bevestigen. Lees dan eerst twee dingen: het bedrag, en de naam van de winkel. Klopt een van de twee niet? Tik op ‘Weigeren’.' },
         { type: 'warn', text: 'Bevestig nooit iets in uw bankapp dat u niet zelf, op dat moment, gestart hebt. Ook niet ‘om een terugbetaling te ontvangen’ of ‘om uw rekening te beveiligen’.' },
@@ -256,6 +283,7 @@ export const betaalapps: Mission = {
     },
     {
       title: 'Om geld te ontvangen, doet u niets',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Verkoopt u iets? De koper betaalt u. U hoeft daarvoor nooit een code te scannen, een link te openen, kaartgegevens in te vullen of iets te bevestigen.' },
         {
@@ -269,6 +297,7 @@ export const betaalapps: Mission = {
     },
     {
       title: 'Is die webwinkel echt?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Drie vragen voor u betaalt bij een winkel die u niet kent:' },
         { type: 'list', items: ['Is de prijs veel te mooi, of staat er ‘alles moet weg’?', 'Kent niemand de winkel, of bestaat hij pas sinds kort?', 'Moet u overschrijven, liefst naar een buitenlandse rekening, in plaats van met uw kaart te betalen?'] },
@@ -277,6 +306,7 @@ export const betaalapps: Mission = {
     },
     {
       title: 'Let op met QR-codes',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Oplichters plakken soms een valse QR-code over een echte, bijvoorbeeld op een parkeerautomaat of een laadpaal. Of ze sturen er een per brief of mail.' },
         { type: 'p', text: 'Kijk na het scannen welke website of welke naam er verschijnt, vóór u iets invult of betaalt. Parkeert u? Gebruik liever de parkeerapp die u al hebt, of betaal aan de automaat.' },
@@ -288,4 +318,4 @@ export const betaalapps: Mission = {
   checkedOn: null,
 };
 
-export const KLUIS: Mission[] = [bankMeldingen, bankLimieten, naamcheck, betaalapps];
+export const KLUIS: Mission[] = [bankMeldingen, bankLimieten, bankControle, naamcheck, betaalapps];

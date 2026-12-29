@@ -1,5 +1,6 @@
 import type { Block } from '../content/types';
 import { displayUrl } from '../format';
+import { SOME_BANK } from '../mybank';
 import { Blocks } from './Blocks';
 
 /**
@@ -36,7 +37,7 @@ function HelperBlock({ block }: { block: Block }) {
     case 'letter':
     case 'numbers':
     case 'example':
-      return <Blocks blocks={[block]} />;
+      return <Blocks blocks={[block]} bank={SOME_BANK} />;
     case 'link':
       return (
         <OnTheirPhone>
@@ -51,6 +52,8 @@ function HelperBlock({ block }: { block: Block }) {
       return <OnTheirPhone>Op die gsm staat hier een knop om de noodnummers in de contacten te zetten.</OnTheirPhone>;
     case 'bank-app':
       return <OnTheirPhone>Op die gsm staat hier de naam van de echte app van de eigen bank, met een knop naar de App Store of de Play Store.</OnTheirPhone>;
+    case 'bank-call':
+      return <OnTheirPhone>Op die gsm staat hier of de app van de eigen bank kan tonen dat de bank echt belt, en waar die knop staat.</OnTheirPhone>;
     case 'system-check':
       return <OnTheirPhone>Op die gsm staat hier welke versie van het systeem erop staat, en of die te oud is.</OnTheirPhone>;
   }

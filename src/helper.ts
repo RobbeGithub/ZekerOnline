@@ -17,6 +17,17 @@ export function stepsFor(mission: Mission, choice: string | undefined): Step[] {
   return mission.steps.filter((st) => (!st.only || (choice !== undefined && st.only.includes(choice))) && !(choice !== undefined && st.notFor?.includes(choice)));
 }
 
+/**
+ * The person's answer to the question of this mission, such as their email provider. The same question isn't asked twice:
+ * an answer in another mission counts too, the last one first. Someone can still change it, per mission.
+ */
+export function choiceFor(s: Pick<AppState, 'choices'>, mission: Mission): string | undefined {
+  const options = mission.choose?.options;
+  if (!options) return undefined;
+  const ids = [mission.id, ...Object.keys(s.choices).reverse().filter((id) => id !== mission.id && MISSIONS_BY_ID[id]?.choose?.options === options)];
+  return ids.map((id) => s.choices[id]).find((c) => options.some((o) => o.id === c));
+}
+
 const PLATFORM_WORDS: Record<Platform, string> = { ios: 'iphone', android: 'android', other: 'computer' };
 
 export interface HelpTarget {
@@ -81,7 +92,7 @@ export function progressMessage(s: AppState, platform: Platform, base: string): 
       after: AFTER,
     };
   }
-  const choice = next.choose?.options.some((o) => o.id === s.choices[next.id]) ? s.choices[next.id] : undefined;
+  const choice = choiceFor(s, next);
   const last = stepsFor(next, choice).length - 1;
   const index = Math.min(s.progress[next.id] ?? 0, last);
   return {

@@ -163,11 +163,11 @@ export const PRACTICE: PracticeQuestion[] = [
       ['Ik zet het geld over, want het nummer klopt', 'Oplichters kunnen het echte nummer van uw bank op uw scherm laten verschijnen.'],
       ['Ik blijf aan de lijn en vraag om bewijs', 'Een oplichter heeft altijd een antwoord klaar. Hoe langer u luistert, hoe moeilijker het wordt.'],
     ], 'Een ‘veilige rekening’ bestaat niet. Uw bank vraagt nooit om uw geld over te zetten.'),
-  choose('adres-vals', 2, 'links', {}, 'Twee adressen zijn echt. Welk adres is vals?',
-    'proximus-factuur.com', [
-      ['telenet.be', 'Dit is het echte adres van Telenet.'],
-      ['vlaanderen.be', 'Dit is het echte adres van de Vlaamse overheid.'],
-    ], 'Het echte adres van Proximus is proximus.be. Een extra woord met een streepje, zoals ‘-factuur’, is vaak een alarmsignaal.'),
+  choose('zelfde-wachtwoord', 2, 'wachtwoord', { story: 'U maakt een account bij een nieuwe webwinkel. U moet een wachtwoord kiezen.' }, 'Welk wachtwoord neemt u?',
+    'Een lang wachtwoord dat ik nergens anders gebruik', [
+      ['Hetzelfde als van mijn e-mail, dan vergeet ik het niet', 'Wordt de webwinkel gehackt? Dan kunnen dieven ook in uw e-mail.'],
+      ['De naam van mijn kleinkind en een geboortejaar', 'Zulke wachtwoorden zijn makkelijk te raden.'],
+    ], 'Uw gsm kan het voor u maken en onthouden. Of neem vier losse woorden, en schrijf ze in uw boekje.'),
   choose('zelf-typen', 2, 'links', { story: 'U wilt naar de website van uw bank, Belfius.' }, 'Wat is de veiligste manier?',
     'Ik typ zelf belfius.be in, of ik open de app', [
       ['Ik tik op een link in een mail van Belfius', 'Die mail kan vals zijn, ook als hij er echt uitziet.'],
@@ -345,11 +345,11 @@ export const PRACTICE: PracticeQuestion[] = [
       ['Ja, het slotje betekent dat de website echt is', 'Iedereen kan een slotje krijgen voor zijn website, ook een oplichter.'],
       ['Ja, maar alleen op een computer', 'Op een computer en op een gsm betekent het slotje hetzelfde.'],
     ], 'Het slotje zegt alleen dat niemand onderweg kan meelezen. Het zegt niet van wie de website is. Kijk daarvoor naar het adres.'),
-  choose('adres-itsme', 4, 'links', {}, 'Welk adres is echt van itsme?',
-    'itsme-id.com', [
-      ['itsme-verlengen.be', 'itsme vraagt u nooit om iets te verlengen via een link.'],
-      ['itsme-id.com.itsme-verlengen.be', 'Het begint goed, maar het einde telt. Dat is hier itsme-verlengen.be.'],
-    ], 'Een adres met een streepje is soms toch echt. Niet zeker? Open dan de app zelf, of kijk het adres na bij ‘Is dit oplichting?’.'),
+  choose('gsm-vult-niets-in', 4, 'wachtwoord', { story: 'U opent een webwinkel via een link in een mail. Uw gsm vult daar anders altijd uw wachtwoord in. Nu niet.' }, 'Wat betekent dat misschien?',
+    'Dat het adres niet klopt, en de website vals is', [
+      ['Dat ik mijn wachtwoord zelf moet typen', 'Doe dat niet. Zo geeft u het misschien aan een oplichter.'],
+      ['Dat mijn gsm stuk is', 'Uw gsm kijkt naar het adres. Is dat anders dan vroeger, dan vult hij niets in.'],
+    ], 'Sluit de pagina, en open de webwinkel zelf. Vult uw gsm uw wachtwoord daar wel in? Dan was de link bijna zeker vals.'),
   choose('zelfde-gesprek', 4, 'links', { story: 'U krijgt een sms over uw bankkaart. Hij staat in hetzelfde gesprek als de echte berichten van uw bank.' }, 'Is die sms dan zeker echt?',
     'Nee, oplichters kunnen dezelfde naam gebruiken', [
       ['Ja, want hij staat bij de echte berichten', 'Uw gsm zet alle berichten met dezelfde naam bij elkaar, ook valse.'],

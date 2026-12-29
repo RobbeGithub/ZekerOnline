@@ -25,6 +25,7 @@ export const itsme: Mission = {
   steps: [
     {
       title: 'Wat is het verschil?',
+      readOnly: true,
       blocks: [
         { type: 'list', items: [
           'itsme werkt bij de overheid, maar ook bij uw bank, uw ziekenfonds, uw verzekeraar en veel andere diensten. Het werd gemaakt door Belgische banken en telecombedrijven.',
@@ -77,6 +78,7 @@ export const itsme: Mission = {
     },
     {
       title: 'Aanmelden met een QR-code',
+      readOnly: true,
       only: ['itsme', 'mygov', 'beide'],
       blocks: [
         { type: 'p', text: 'Meldt u zich aan op een computer? Dan toont de website een QR-code: een vierkantje met zwarte blokjes. U opent de app op uw gsm, scant de code, kijkt welke dienst het is, en bevestigt met uw code.' },
@@ -87,6 +89,7 @@ export const itsme: Mission = {
     },
     {
       title: 'Bevestig alleen wat u zelf begon',
+      readOnly: true,
       only: ['itsme', 'mygov', 'beide'],
       blocks: [
         { type: 'p', text: 'Vraagt de app om iets te bevestigen? Lees twee dingen: wat het is (aanmelden, ondertekenen, gegevens delen) en voor wie. Begon u er niet zelf mee, op dit moment? Tik dan op ‘Weigeren’.' },
@@ -109,6 +112,7 @@ export const itsme: Mission = {
     },
     {
       title: 'Gsm kwijt of gestolen?',
+      readOnly: true,
       only: ['itsme', 'mygov', 'beide'],
       blocks: [],
       byChoice: {
@@ -133,6 +137,7 @@ export const itsme: Mission = {
     },
     {
       title: 'Een nieuwe gsm?',
+      readOnly: true,
       only: ['itsme', 'mygov', 'beide'],
       blocks: [
         { type: 'p', text: 'itsme en MyGov.be werken maar op één gsm. Op een nieuwe gsm installeert u de app opnieuw uit de App Store of de Play Store, en activeert u ze opnieuw. De app legt uit hoe.' },
@@ -183,6 +188,7 @@ export const overheid: Mission = {
   steps: [
     {
       title: 'Waar staat echte overheidspost?',
+      readOnly: true,
       blocks: [
         {
           type: 'list',
@@ -192,7 +198,7 @@ export const overheid: Mission = {
             'MyMinfin: uw belastingen.',
           ],
         },
-        { type: 'p', text: 'U logt daar in met itsme, MyGov.be of uw identiteitskaart. Een sms of mail met een link naar ‘uw terugbetaling’ is vals.' },
+        { type: 'p', text: 'U meldt zich daar aan met itsme, MyGov.be of uw identiteitskaart. Een sms of mail met een link naar ‘uw terugbetaling’ is vals.' },
       ],
     },
     {
@@ -210,11 +216,12 @@ export const overheid: Mission = {
         { type: 'p', text: 'In My eBox kunt u uw e-mailadres invullen. Dan krijgt u een mail als er nieuwe post is.' },
         { type: 'path', items: ['My eBox', 'Tik op uw naam of ‘Profiel’ rechtsboven', 'Meldingen (of: Instellingen)', 'Vul uw e-mailadres in en bevestig'] },
         { type: 'p', text: 'U krijgt daarna een mail om uw adres te bevestigen. U vroeg er zelf om, dus u mag ze openen.' },
-        { type: 'tip', text: 'Die meldingsmail bevat zelf geen geheime informatie. Om te lezen, logt u altijd zelf in.' },
+        { type: 'tip', text: 'Die meldingsmail bevat zelf geen geheime informatie. Om te lezen, meldt u zich altijd zelf aan.' },
       ],
     },
     {
       title: 'Typ het adres altijd zelf',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Open overheidswebsites door het adres zelf te typen, of via een bladwijzer die u zelf maakte. Echte Belgische overheidswebsites eindigen meestal op .be en vaak op .fgov.be of vlaanderen.be.' },
         { type: 'link', label: 'Open MyGov.be', href: 'https://www.mygov.be' },
@@ -224,7 +231,7 @@ export const overheid: Mission = {
     },
   ],
   doneTitle: 'U weet waar echte overheidspost staat',
-  doneText: ['Vraagt een brief of bericht ‘van de overheid’ om te betalen, gegevens in te vullen of op een link te tikken? Log zelf in op My eBox, of bel de dienst op het nummer van hun echte website.'],
+  doneText: ['Vraagt een brief of bericht ‘van de overheid’ om te betalen, gegevens in te vullen of op een link te tikken? Meld u zelf aan bij My eBox, of bel de dienst op het nummer van hun echte website.'],
   checkedOn: null,
 };
 
@@ -241,6 +248,7 @@ export const eid: Mission = {
   steps: [
     {
       title: 'Een kopie? Altijd met een vermelding',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Moet u een kopie geven, bijvoorbeeld aan een verhuurder of een notaris? Schrijf er schuin over, dwars door de foto: ‘Kopie voor [naam], [datum], enkel voor [waarvoor]’.' },
         { type: 'tip', text: 'Is uw rijksregisternummer niet nodig? Maak het onleesbaar op de kopie. Vraag het bij twijfel.' },
@@ -249,6 +257,7 @@ export const eid: Mission = {
     },
     {
       title: 'Nooit naar onbekenden',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Een koper op 2dehands, een ‘werkgever’ die u nooit zag, of een ‘verhuurder’ die vooraf een foto van uw kaart én een selfie vraagt? Dat is identiteitsfraude. Met die foto’s openen ze rekeningen in uw naam.' },
         { type: 'p', text: 'Staat er een foto van uw kaart op uw gsm? Verwijder hem, of zet hem achter een extra slot (opdracht ‘Uw foto’s: wie ziet wat?’, in het Bureau).' },
@@ -266,6 +275,7 @@ export const eid: Mission = {
     },
     {
       title: 'Kwijt of gestolen?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Bel meteen DOC STOP: 00800 2123 2123. Gratis, dag en nacht. Uw kaart wordt dan geblokkeerd, zodat niemand ze nog kan gebruiken.' },
         { type: 'p', text: 'Lukt dat nummer niet, bijvoorbeeld in het buitenland? Bel +32 2 518 21 23. Ga daarna naar uw gemeente voor een nieuwe kaart. Gestolen? Doe ook aangifte bij de politie.' },
@@ -274,8 +284,9 @@ export const eid: Mission = {
     },
     {
       title: 'De pincode van uw kaart',
+      readOnly: true,
       blocks: [
-        { type: 'p', text: 'Bij uw identiteitskaart hoort een pincode van 4 cijfers, en een PUK-code. Die kreeg u per brief. U hebt de pincode nodig om met een kaartlezer in te loggen, of om itsme of MyGov.be te activeren.' },
+        { type: 'p', text: 'Bij uw identiteitskaart hoort een pincode van 4 cijfers, en een PUK-code. Die kreeg u per brief. U hebt de pincode nodig om u aan te melden met een kaartlezer, of om itsme of MyGov.be te activeren.' },
         { type: 'p', text: 'Bewaar de pincode niet bij de kaart, en niet in uw portefeuille. Schrijf ze in uw wachtwoordboekje thuis.' },
         { type: 'tip', text: 'Pincode vergeten, of drie keer fout getypt? Ga naar uw gemeente. Daar vraagt u nieuwe codes aan.' },
       ],

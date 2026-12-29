@@ -2,7 +2,7 @@ import json, cv2, numpy as np, zxingcpp  # OpenCV's own QR reader fails on about
 from playwright.sync_api import sync_playwright
 JS=open('overflow_js.txt').read()
 done={m:'2026-12-20' for m in ['noodkaart','herstel','oplichting','updates','schermslot','email-wachtwoord','email-slot','bank-meldingen','bank-limieten','bank-nooit']}
-st={"v":1,"platform":"android","done":done,"progress":{"whatsapp":2},"choices":{"itsme":"beide"},"notNeeded":{"slimme-toestellen":"2026-12-19"},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
+st={"v":1,"stepsRev":2,"platform":"android","done":done,"progress":{"whatsapp":2},"choices":{"itsme":"beide"},"notNeeded":{"slimme-toestellen":"2026-12-19"},"card":{"bankId":"kbc","bankName":"","bankPhone":"","helperName":"Jan Peeters","helperPhone":"0470 12 34 56"},"seenIntro":True}
 problems=0; errors=[]
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         B.on('pageerror', lambda e: errors.append(str(e)))
         B.goto(url); B.wait_for_timeout(600)
         t=B.inner_text('main')
-        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','10 van 41','stap 3']:
+        for must in ['Gegevens overzetten','KBC','Jan Peeters','0470 12 34 56','10 van 42','stap 3']:
             if must not in t: problems+=1; print(w,'receive missing',must)
         if B.evaluate(JS): problems+=1; print(w,'overflow receive', B.evaluate(JS))
         if w==320: B.screenshot(path='v8_receive.png', full_page=True)

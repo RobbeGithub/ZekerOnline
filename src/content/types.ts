@@ -28,7 +28,10 @@ export interface Room {
   extras?: { label: string; href: string }[];
 }
 
-/** A piece of content inside a mission step. Keep text short: one idea per block. */
+/**
+ * A piece of content inside a mission step. Keep text short: one idea per block.
+ * "{bank}" in a `p` or an `example` becomes the name of the person's own bank (see mybank.ts).
+ */
 export type Block =
   | { type: 'p'; text: string }
   /** A settings path, shown as "Instellingen › Algemeen › Software-update". */
@@ -60,6 +63,8 @@ export type Block =
   | { type: 'contacts' }
   /** The official app of the person's bank, with a direct store link. Lets them pick their bank if they haven't yet. */
   | { type: 'bank-app' }
+  /** Where the person's own bank shows, in its app, whether it's really the bank that is calling. */
+  | { type: 'bank-call' }
   /** On-device check of the system version (iOS / Android). Never says "safe". */
   | { type: 'system-check' }
   /** What success looks like: shown as a green 'Gelukt als: …' note. */
@@ -67,6 +72,8 @@ export type Block =
 
 export interface Step {
   title: string;
+  /** Nothing to do here, only to read: the button says "Verder" instead of "Gelukt, volgende". */
+  readOnly?: true;
   /** Shown on every platform. */
   blocks: Block[];
   /** Shown after `blocks`, only on that platform. On a computer, both are shown with a heading. */

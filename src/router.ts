@@ -20,6 +20,7 @@ export type Route =
   | { name: 'overview' }
   | { name: 'checkup'; step?: string }
   | { name: 'textsize' }
+  | { name: 'milestone' }
   | { name: 'install' }
   | { name: 'practice'; step?: string; topic?: string }
   | { name: 'askhelp'; id?: string; step?: string }
@@ -68,6 +69,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'checkup', step: second };
     case 'tekst':
       return { name: 'textsize' };
+    case 'belangrijkste':
+      return { name: 'milestone' };
     case 'startscherm':
       return { name: 'install' };
     case 'oefenen':

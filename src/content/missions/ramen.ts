@@ -73,6 +73,7 @@ export const toestelKwijt: Mission = {
     },
     {
       title: 'Wat doet u als hij echt kwijt is?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Het adres van de zoekwebsite staat op uw noodkaart. Doe dit, in deze volgorde:' },
         {
@@ -264,7 +265,7 @@ export const computer: Mission = {
         ],
         mac: [
           { type: 'path', items: ['Apple-logo', 'Systeeminstellingen', 'Netwerk', 'Firewall'] },
-          { type: 'p', text: 'Zet de firewall aan. Uw Mac vraagt misschien uw wachtwoord: dat is het wachtwoord waarmee u op uw Mac inlogt.' },
+          { type: 'p', text: 'Zet de firewall aan. Uw Mac vraagt misschien uw wachtwoord: dat is het wachtwoord waarmee u zich op uw Mac aanmeldt.' },
           { type: 'ok', text: 'de firewall aanstaat.' },
         ],
       },
@@ -293,6 +294,7 @@ export const computer: Mission = {
     },
     {
       title: 'Staat er op uw scherm ‘Uw computer is besmet’?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Herken het. Een echte waarschuwing van uw computer verschijnt klein, in een hoekje, en toont nooit een telefoonnummer, sirenes of een stem. Een scherm dat alles bedekt en zegt ‘Bel Microsoft’ of ‘Bel Apple’ is een gewone website die u bang wil maken. Uw computer is niet besmet en niet geblokkeerd.' },
         { type: 'warn', text: 'Bel het nummer niet. Draai het geluid zacht als het lawaai u stoort.' },
@@ -326,6 +328,7 @@ export const computer: Mission = {
     },
     {
       title: 'Na het scherm',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Opent u de browser opnieuw en vraagt hij of hij de vorige pagina’s moet herstellen? Klik niet op ‘Herstellen’, maar sluit die vraag met het kruisje. Anders komt de valse pagina terug.' },
         { type: 'warn', text: 'Hebt u toch gebeld en iemand toegang gegeven, of uw bankgegevens genoemd? Zet de computer uit en bel uw bank of Fraudstop: 078 170 170.' },
@@ -590,6 +593,7 @@ export const wifi: Mission = {
     },
     {
       title: 'Wifi buitenshuis',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Op café, in het station of in een hotel: kies alleen het netwerk met de naam die het personeel u geeft. Oplichters maken soms een netwerk met een gelijkaardige naam.' },
         { type: 'p', text: 'Opent er bij het verbinden een pagina die vraagt om het wachtwoord van uw e-mail, of om uw bankkaart? Vul niets in en verbreek de verbinding.' },
@@ -616,6 +620,7 @@ export const slimmeToestellen: Mission = {
   steps: [
     {
       title: 'Welke slimme toestellen hebt u?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Denk aan: een tv met internet, een camera of deurbel met app, een babyfoon met app, een slimme speaker, een slimme thermostaat, zonnepanelen met app.' },
         { type: 'tip', text: 'Neem ze één voor één, en begin met camera’s, deurbellen en babyfoons: die zien en horen het meest. Doe de stappen hieronder per toestel.' },
@@ -695,6 +700,7 @@ export const toestelWeg: Mission = {
     },
     {
       title: 'Wacht nog een week',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Leg het oude toestel een week in de kast. Hebt u het in die week niet nodig gehad? Dan mag u het wissen.' },
         { type: 'p', text: 'U vindt deze opdracht dan terug bij de Ramen, op de plaats waar u gebleven was.' },
@@ -779,6 +785,7 @@ export const toestelWeg: Mission = {
     },
     {
       title: 'Gaat het toestel niet meer aan?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Dan kunt u het niet wissen. Maar uw gegevens staan er nog wel op. Geef het toestel dus niet weg, en verkoop het niet.' },
         { type: 'tip', text: 'Is het wissen gelukt? Dan is deze stap niet voor u. Ga verder.' },
@@ -800,4 +807,4 @@ export const toestelWeg: Mission = {
   checkedOn: null,
 };
 
-export const RAMEN: Mission[] = [updates, schermslot, toestelKwijt, appsOpruimen, computer, browser, wifi, slimmeToestellen, toestelWeg];
+export const RAMEN: Mission[] = [schermslot, updates, toestelKwijt, appsOpruimen, computer, browser, wifi, slimmeToestellen, toestelWeg];

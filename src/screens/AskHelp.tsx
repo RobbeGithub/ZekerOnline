@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { NUMBERS } from '../content/numbers';
-import { helperTel, mailLink, messageText, parseHelp, progressMessage, smsLink, stepMessage, whatsappLink } from '../helper';
+import { MISSIONS_BY_ID } from '../content/missions';
+import { choiceFor, helperTel, mailLink, messageText, parseHelp, progressMessage, smsLink, stepMessage, whatsappLink } from '../helper';
 import { detectPlatform, usePlatform } from '../platform';
 import { useAppState } from '../storage';
 import { BackLink, BottomNav } from '../components/BottomNav';
@@ -16,7 +17,8 @@ export function AskHelp({ id, step }: { id?: string; step?: string }) {
   const platform = usePlatform();
   const [copied, setCopied] = useState<'yes' | 'no' | null>(null);
 
-  const found = parseHelp(id, step, undefined, id ? s.choices[id] : undefined);
+  const mission = id ? MISSIONS_BY_ID[id] : undefined;
+  const found = parseHelp(id, step, undefined, mission && choiceFor(s, mission));
   const target = found && { ...found, platform };
   const base = `${location.origin}${location.pathname}`;
   const message = target ? stepMessage(target, base) : progressMessage(s, platform, base);

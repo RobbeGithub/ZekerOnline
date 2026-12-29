@@ -139,7 +139,7 @@ function SmallSteps() {
         ))}
       </div>
       <p class="body">In elke kamer staan korte opdrachten. De meeste duren 10 tot 15 minuten.</p>
-      <p class="body">Op het startscherm staat altijd één volgende stap. Begin gewoon daar.</p>
+      <p class="body">Op het startscherm staat altijd één volgende stap. We beginnen met een noodkaart. Dan hebt u hulp bij de hand als er iets misgaat.</p>
       <p class="body">Stoppen mag altijd. De Huisbewaarder onthoudt waar u was.</p>
     </>
   );

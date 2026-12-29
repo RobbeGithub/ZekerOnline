@@ -114,13 +114,14 @@ export const herstel: Mission = {
     'U hebt thuis één envelop met uw reservesleutels. Die vult u gaandeweg aan.',
     'Eén persoon die u vertrouwt, weet waar die envelop ligt.',
   ],
-  needs: ['Een klein boekje of schrift', 'Een envelop', 'Een pen'],
+  needs: ['Een klein boekje of schrift', 'Een envelop', 'Een pen', 'Het plastic kaartje waar uw simkaart in zat, als u het nog hebt'],
   steps: [
     {
       title: 'Wat zijn reservesleutels?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Reservesleutels zijn alles wat u nodig hebt als u een wachtwoord vergeet, of als uw gsm kwijt of stuk is. U krijgt ze in de volgende opdrachten:' },
-        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en PUK-code van uw simkaart (opdracht ‘Bescherm uw gsm-nummer’)', 'de herstelsleutel van uw computer, als u er een krijgt', 'de herstelzin van uw crypto (12 of 24 woorden), als u crypto hebt'] },
+        { type: 'list', items: ['uw wachtwoorden, als u ze op papier bewaart (in het boekje)', 'de reservecodes van uw e-mail (opdracht ‘Zet een tweede slot op uw e-mail’)', 'de pincode en de PUK-code van uw simkaart (die staan op het plastic kaartje dat u bij uw simkaart kreeg)'] },
         { type: 'p', text: 'U hoeft ze nu nog niet te hebben. U maakt alleen de plek klaar.' },
       ],
     },
@@ -138,6 +139,7 @@ export const herstel: Mission = {
       title: 'Kies één vaste plek thuis',
       blocks: [
         { type: 'p', text: 'Steek het boekje in een envelop. Schrijf erop: Noodkit. Leg de envelop bij uw andere belangrijke papieren, en bij uw papieren noodkaart.' },
+        { type: 'p', text: 'Hebt u het plastic kaartje van uw simkaart nog? Steek het ook in de envelop. U hebt het nodig als uw gsm na een herstart de pincode van uw simkaart vraagt.' },
         { type: 'warn', text: 'Niet in uw portefeuille, uw handtas of uw auto: daar kan het samen met uw gsm gestolen worden. En niet naast uw computer.' },
         { type: 'ok', text: 'het boekje in de envelop zit, en u weet waar de envelop ligt.' },
       ],
@@ -236,6 +238,7 @@ export const verzekering: Mission = {
     },
     {
       title: 'Bewaar bewijs als het misgaat',
+      readOnly: true,
       blocks: [
         { type: 'list', items: ['Schermafbeeldingen van berichten, het nummer dat belde, en de betalingen in uw bankapp.', 'Het nummer van uw aangifte bij de politie (het pv-nummer).', 'Datum en uur van wat er gebeurde, en met wie u sprak.'] },
         { type: 'p', text: 'Dat hebt u nodig voor uw bank en voor uw verzekeraar. Verwijder de berichten niet, ook al schaamt u zich.' },
@@ -243,6 +246,7 @@ export const verzekering: Mission = {
     },
     {
       title: 'Gaat uw bank niet akkoord?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Weigert uw bank terug te betalen, en vindt u dat niet terecht? Dien eerst een klacht in bij de klachtendienst van uw bank, schriftelijk. Krijgt u na een maand geen goed antwoord? Dan kunt u gratis terecht bij Ombudsfin, de ombudsman voor banken.' },
         { type: 'link', label: 'Open ombudsfin.be', href: 'https://www.ombudsfin.be/nl/' },

@@ -1,12 +1,14 @@
-import { useState } from 'preact/hooks';
-import { MISSIONS_BY_ID, nextMission } from '../content/missions';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { firstRunDone, MISSIONS_BY_ID, nextMission } from '../content/missions';
+import { CHECK_QUESTIONS } from '../content/checkup';
 import { ROOMS } from '../content/rooms';
 import type { Block, Mission, Platform, Step } from '../content/types';
 import { NUMBERS } from '../content/numbers';
 import { sourceLines } from '../content/sources';
-import { today, update, useAppState } from '../storage';
+import { getState, today, update, useAppState } from '../storage';
+import { hasBank } from '../mybank';
 import { withoutTodo } from '../checkup';
-import { stepsFor } from '../helper';
+import { choiceFor, stepsFor } from '../helper';
 import { PLATFORM_NAMES, usePlatform } from '../platform';
 import { Blocks } from '../components/Blocks';
 import { BackLink } from '../components/BottomNav';
@@ -15,16 +17,88 @@ import { StepFeedback } from '../components/StepFeedback';
 import { GlossaryScope, GText } from '../components/Glossary';
 import { ReadAloud } from '../components/ReadAloud';
 
-type Phase = 'intro' | 'choose' | 'steps' | 'done';
+/** What the screen shows: the first page, the question, a step (from 0) or the last page. */
+type View = 'intro' | 'choose' | 'done' | number;
+
+/**
+ * Every view is an entry in the browser's history, so that the phone's own back button goes to the previous step
+ * instead of leaving the mission (found on 29 December 2026). The address stays the same: links and saved progress work as before.
+ * `depth`: how many entries of this mission come before this one.
+ */
+interface Entry {
+  mission: string;
+  view: View;
+  depth: number;
+}
+
+function entryOf(id: string): Entry | null {
+  const e = history.state as Entry | null;
+  return e && typeof e === 'object' && e.mission === id ? e : null;
+}
+
+function firstView(id: string): View {
+  const s = getState();
+  const e = entryOf(id);
+  // Back from another screen, in a mission that was finished already.
+  if (s.done[id] && e && (e.view === 'done' || typeof e.view === 'number')) return e.view;
+  if (s.progress[id] === undefined) return 'intro';
+  return !s.done[id] || onlyStep(id) ? s.progress[id] : 'intro';
+}
+
+/** From the yearly check-up, someone who did this mission before only looks at one step of it. */
+function onlyStep(id: string): boolean {
+  const s = getState();
+  return Boolean(s.done[id]) && s.checkup.todo.includes(id) && CHECK_QUESTIONS.some((q) => q.mission === id && q.stepOnly);
+}
 
 export function MissionScreen({ id }: { id: string }) {
   const s = useAppState();
   const mission: Mission | undefined = MISSIONS_BY_ID[id];
-  const saved = s.progress[id];
-  const [phase, setPhase] = useState<Phase>(saved !== undefined && !s.done[id] ? 'steps' : 'intro');
-  const [index, setIndex] = useState<number>(saved ?? 0);
+  const [view, setView] = useState<View>(() => firstView(id));
   /** This mission was on the list of the yearly check-up: go back there afterwards. */
   const [fromCheckup] = useState<boolean>(s.checkup.todo.includes(id));
+  const [single] = useState<boolean>(() => onlyStep(id));
+  const [hadFirstRun] = useState<boolean>(() => firstRunDone(s));
+
+  const choice = mission && choiceFor(s, mission);
+  const steps = mission ? stepsFor(mission, choice) : [];
+
+  const writeEntry = (v: View, how: 'push' | 'replace') => {
+    const depth = (entryOf(id)?.depth ?? 0) + (how === 'push' ? 1 : 0);
+    const entry: Entry = { mission: id, view: v, depth };
+    try {
+      if (how === 'push') history.pushState(entry, '');
+      else history.replaceState(entry, '');
+    } catch {
+      // Not allowed here (some previews). The buttons on the screen still work.
+    }
+  };
+
+  /** `push`: a new page. `replace`: instead of this one. `back`: the browser already went there. */
+  const show = (v: View, how: 'push' | 'replace' | 'back' = 'push') => {
+    if (how !== 'back') writeEntry(v, how);
+    // Looking back at a finished mission isn't starting it again.
+    if (typeof v === 'number' && !(how === 'back' && getState().done[id])) update((st) => ({ ...st, progress: { ...st.progress, [id]: v } }));
+    setView(v);
+    window.scrollTo(0, 0);
+  };
+
+  useLayoutEffect(() => {
+    writeEntry(view, 'replace');
+    // Every step starts at the top, also after going back. New entries take this over, so give it back when leaving.
+    history.scrollRestoration = 'manual';
+    return () => {
+      history.scrollRestoration = 'auto';
+    };
+  }, []);
+  useEffect(() => {
+    const onPop = () => {
+      const e = entryOf(id);
+      if (e) show(e.view, 'back');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  });
 
   if (!mission) {
     return (
@@ -35,13 +109,12 @@ export function MissionScreen({ id }: { id: string }) {
     );
   }
 
-  const choice = s.choices[id];
-  const steps = stepsFor(mission, choice);
+  const index = Math.min(typeof view === 'number' ? view : (s.progress[id] ?? 0), steps.length - 1);
 
-  const goToStep = (i: number) => {
-    setIndex(i);
-    update((st) => ({ ...st, progress: { ...st.progress, [id]: i } }));
-    window.scrollTo(0, 0);
+  /** "Vorige" on the screen does the same as the phone's back button, unless the person came straight to this step. */
+  const back = () => {
+    if ((entryOf(id)?.depth ?? 0) > 0) history.back();
+    else show(typeof view !== 'number' ? 'intro' : index > 0 ? index - 1 : mission.choose ? 'choose' : 'intro', 'replace');
   };
 
   const finish = () => {
@@ -52,8 +125,8 @@ export function MissionScreen({ id }: { id: string }) {
       delete notNeeded[id];
       return withoutTodo({ ...st, done: { ...st.done, [id]: today() }, progress, notNeeded }, id);
     });
-    setPhase('done');
-    window.scrollTo(0, 0);
+    if (single) location.hash = '#/controle/klaar';
+    else show('done');
   };
 
   const markNotNeeded = () => {
@@ -62,52 +135,40 @@ export function MissionScreen({ id }: { id: string }) {
       delete progress[id];
       return withoutTodo({ ...st, notNeeded: { ...st.notNeeded, [id]: today() }, progress }, id);
     });
-    location.hash = fromCheckup ? '#/controle/klaar' : `#/kamer/${mission.room}`;
+    location.hash = fromCheckup ? '#/controle/klaar' : !hadFirstRun && firstRunDone(getState()) ? '#/belangrijkste' : `#/kamer/${mission.room}`;
   };
 
-  const start = () => {
-    if (mission.choose && !choice) {
-      setPhase('choose');
-      window.scrollTo(0, 0);
-    } else {
-      setPhase('steps');
-      goToStep(Math.min(index, steps.length - 1));
-    }
-  };
-
-  if (phase === 'intro') return <Intro mission={mission} onStart={start} onNotUsed={markNotNeeded} />;
-  if (phase === 'choose' && mission.choose) {
+  if (view === 'intro') return <Intro mission={mission} onStart={() => show(mission.choose && !choice ? 'choose' : index)} onNotUsed={markNotNeeded} />;
+  if (view === 'choose' && mission.choose) {
     return (
       <ChooseView
         mission={mission}
         current={choice}
-        onBack={() => setPhase('intro')}
+        onBack={back}
         onChoose={(optionId) => {
           update((st) => ({ ...st, choices: { ...st.choices, [id]: optionId } }));
-          setPhase('steps');
-          goToStep(0);
+          show(0);
         }}
       />
     );
   }
-  if (phase === 'done') return <Done mission={mission} fromCheckup={fromCheckup} />;
+  if (view === 'done') return <Done mission={mission} fromCheckup={fromCheckup} milestone={!hadFirstRun && !fromCheckup && firstRunDone(s)} />;
 
-  const safeIndex = Math.min(index, steps.length - 1);
-  const step = steps[safeIndex];
-  const isLast = safeIndex === steps.length - 1;
+  const step = steps[index];
+  const isLast = single || index === steps.length - 1;
   const chosen = mission.choose?.options.find((o) => o.id === choice);
   return (
     <StepView
-      key={`${safeIndex}-${choice ?? ''}`}
+      key={`${index}-${choice ?? ''}`}
       mission={mission}
       steps={steps}
       step={step}
-      index={safeIndex}
+      index={index}
       choice={choice}
       choiceLabel={chosen?.label}
-      onChangeChoice={() => setPhase('choose')}
-      onBack={() => (safeIndex === 0 ? setPhase(mission.choose ? 'choose' : 'intro') : goToStep(safeIndex - 1))}
-      onNext={() => (isLast ? finish() : goToStep(safeIndex + 1))}
+      onChangeChoice={() => show('choose')}
+      onBack={back}
+      onNext={() => (isLast ? finish() : show(index + 1))}
       isLast={isLast}
     />
   );
@@ -233,6 +294,11 @@ function StepView(props: {
   const total = steps.length;
   const hasVariants = Boolean(step.ios || step.android);
   const choiceBlocks = choice && step.byChoice ? step.byChoice[choice] : undefined;
+  const { card } = useAppState();
+  const noBank = step.blocks.some((b) => b.type === 'card-form') && !hasBank(card);
+  /** Asked once whether the person really wants to go on without a bank. */
+  const [asked, setAsked] = useState(false);
+  const goOn = () => (noBank && !asked ? setAsked(true) : onNext());
 
   return (
     <GlossaryScope>
@@ -273,10 +339,21 @@ function StepView(props: {
 
       {stuck && <StuckPanel askHref={`#/vraaghulp/${mission.id}/${index + 1}`} onSkip={onNext} onClose={() => setStuck(false)} />}
 
+      {noBank && asked && <NoBankPanel phoneOnly={card.bankId !== ''} onGoOn={onNext} onClose={() => setAsked(false)} />}
+
       <div class="actions">
-        <button type="button" class="btn primary" onClick={onNext}>
-          <Icon name="check" size={22} strokeWidth={2.4} />
-          {isLast ? 'Gelukt, klaar' : 'Gelukt, volgende'}
+        <button type="button" class="btn primary" onClick={goOn}>
+          {step.readOnly && !isLast ? (
+            <>
+              Verder
+              <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+            </>
+          ) : (
+            <>
+              <Icon name="check" size={22} strokeWidth={2.4} />
+              {step.readOnly ? 'Klaar' : isLast ? 'Gelukt, klaar' : 'Gelukt, volgende'}
+            </>
+          )}
         </button>
         <div class="two-buttons">
           <button type="button" class="btn secondary" onClick={() => setStuck(true)}>Ik zit vast</button>
@@ -302,6 +379,31 @@ function StepView(props: {
       />
     </main>
     </GlossaryScope>
+  );
+}
+
+/** The bank's number is half of the emergency card, so nobody should skip it without noticing. */
+function NoBankPanel({ phoneOnly, onGoOn, onClose }: { phoneOnly: boolean; onGoOn: () => void; onClose: () => void }) {
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    panel.current?.scrollIntoView({ block: 'center' });
+    panel.current?.focus({ preventScroll: true });
+  }, []);
+  const choose = () => {
+    onClose();
+    const field = document.querySelector<HTMLElement>('main .form select');
+    field?.scrollIntoView({ block: 'center' });
+    field?.focus({ preventScroll: true });
+  };
+  return (
+    <section class="card stuck" role="region" aria-label="Uw bank" tabIndex={-1} ref={panel}>
+      <h2 class="h3">{phoneOnly ? 'Er staat nog geen nummer van uw bank. Toch verdergaan?' : 'U koos nog geen bank. Toch verdergaan?'}</h2>
+      <p class="body">Dan staat het nummer van uw bank niet op uw noodkaart, en ook niet in uw contacten. U kunt het later nog aanvullen.</p>
+      <div class="two-buttons">
+        <button type="button" class="btn secondary" onClick={choose}>{phoneOnly ? 'Nummer invullen' : 'Ik kies mijn bank'}</button>
+        <button type="button" class="btn secondary quiet" onClick={onGoOn}>Ga toch verder</button>
+      </div>
+    </section>
   );
 }
 
@@ -385,9 +487,9 @@ function StuckPanel({ askHref, onSkip, onClose }: { askHref: string; onSkip: () 
   );
 }
 
-function Done({ mission, fromCheckup }: { mission: Mission; fromCheckup: boolean }) {
+function Done({ mission, fromCheckup, milestone }: { mission: Mission; fromCheckup: boolean; milestone: boolean }) {
   const s = useAppState();
-  const next = fromCheckup ? undefined : nextMission(s);
+  const next = fromCheckup || milestone ? undefined : nextMission(s);
   return (
     <GlossaryScope>
     <main class="screen center">
@@ -416,12 +518,18 @@ function Done({ mission, fromCheckup }: { mission: Mission; fromCheckup: boolean
             </a>
           </>
         ) : null}
+        {milestone && (
+          <a class="btn primary" href="#/belangrijkste">
+            Verder
+            <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+          </a>
+        )}
         {fromCheckup && (
           <a class="btn primary" href="#/controle/klaar">
             Terug naar uw jaarlijkse controle
           </a>
         )}
-        <a class={`btn ${next || fromCheckup ? 'secondary' : 'primary'}`} href={`#/kamer/${mission.room}`}>
+        <a class={`btn ${next || fromCheckup || milestone ? 'secondary' : 'primary'}`} href={`#/kamer/${mission.room}`}>
           Terug naar {roomName(mission)}
         </a>
       </div>

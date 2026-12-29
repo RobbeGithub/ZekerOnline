@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { BANKS, OTHER_BANK, bankById, storeLink, toTel, type Bank } from '../content/banks';
 import { NUMBERS } from '../content/numbers';
 import { update, useAppState, type AppState } from '../storage';
+import { ownBankName } from '../mybank';
 import { usePlatform } from '../platform';
 import { downloadVCard, type Contact } from '../vcard';
 import { Icon } from './Icon';
@@ -112,6 +113,12 @@ export function CardForm() {
   );
 }
 
+/**
+ * Never call a contact "(echt)": scammers can show the bank's own number, and then this name appears on the screen
+ * during their call (found on 29 December 2026). "zelf bellen" says what to do instead.
+ */
+const CALL_YOURSELF = 'Belt dit nummer u op? Hang op, en bel zelf terug. Uit De Huisbewaarder.';
+
 export function contactsFor(s: AppState): Contact[] {
   const list: Contact[] = [
     { name: 'Fraudstop (bank en kaart)', tel: toTel(NUMBERS.fraudstop.value), note: 'Dag en nacht. Fraude met bank of kaart. Verbindt u door met uw eigen bank.' },
@@ -119,10 +126,10 @@ export function contactsFor(s: AppState): Contact[] {
   const bank = bankById(s.card.bankId);
   if (bank) {
     // Some banks use Fraudstop itself: one contact is enough.
-    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraudelijn (echt)`, tel: toTel(bank.fraud), note: 'Echt nummer van mijn bank, uit De Huisbewaarder.' });
-    if (bank.outside) list.push({ name: `${bank.name} fraudelijn buiten kantooruren`, tel: toTel(bank.outside) });
+    if (bank.fraud !== NUMBERS.fraudstop.value) list.push({ name: `${bank.name} fraude: zelf bellen`, tel: toTel(bank.fraud), note: CALL_YOURSELF });
+    if (bank.outside) list.push({ name: `${bank.name} fraude buiten kantooruren: zelf bellen`, tel: toTel(bank.outside), note: CALL_YOURSELF });
   } else if (s.card.bankPhone.trim()) {
-    list.push({ name: `${s.card.bankName.trim() || 'Mijn bank'} (echt)`, tel: toTel(s.card.bankPhone), note: 'Echt nummer van mijn bank.' });
+    list.push({ name: `${ownBankName(s.card)} fraude: zelf bellen`, tel: toTel(s.card.bankPhone), note: CALL_YOURSELF });
   }
   if (s.card.helperPhone.trim()) {
     list.push({ name: s.card.helperName.trim() ? `${s.card.helperName.trim()} (vertrouwenspersoon)` : 'Vertrouwenspersoon', tel: toTel(s.card.helperPhone) });
@@ -198,5 +205,41 @@ export function BankApp() {
       <p class="muted">Andere bank? Kies hieronder opnieuw.</p>
       <BankSelect />
     </div>
+  );
+}
+
+/** The banks whose app shows whether it's really the bank that is calling. */
+export const BANKS_WITH_CHECK = BANKS.filter((b) => b.callCheck);
+
+/** Where to find that in the app of the person's own bank. Only without a chosen bank, all of them are named. */
+export function BankCall() {
+  const s = useAppState();
+  const bank = bankById(s.card.bankId);
+  if (bank?.callCheck) {
+    return (
+      <>
+        <p class="body">
+          Uw bank, {bank.name}, heeft zo’n knop. Zoek ze nu al op. Dan vindt u ze meteen als er ooit iemand belt.
+        </p>
+        <p class="body">
+          <strong>{bank.name}:</strong> {bank.callCheck.ready}
+        </p>
+      </>
+    );
+  }
+  if (bank || s.card.bankId === OTHER_BANK) {
+    return <p class="body">Bij {bank ? bank.name : 'uw bank'} vonden we zo’n knop niet. U hoeft dus niets op te zoeken.</p>;
+  }
+  return (
+    <>
+      <p class="body">Bent u klant bij een van deze banken? Zoek de knop dan nu al op.</p>
+      <ul class="bullets">
+        {BANKS_WITH_CHECK.map((b) => (
+          <li key={b.id}>
+            {b.name}: {b.callCheck!.ready}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

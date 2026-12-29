@@ -16,6 +16,7 @@ aanklagen
 aankoop
 aankrijgen
 aanmeld
+aanmeldde
 aanmelden
 aanmelding
 aanmeldingen
@@ -149,6 +150,7 @@ begin
 beginscherm
 begint
 begon
+begonnen
 behalve
 beheer
 beheert
@@ -272,6 +274,7 @@ binnenkort
 binnenlandse
 binnenraakte
 biometrisch
+blaadje
 blad
 bladzijde
 blauwe
@@ -311,6 +314,7 @@ buitengesloten
 buitenland
 buitenlands
 buitenlandse
+buitensluiten
 bureau
 buren
 burgerprofiel
@@ -675,6 +679,7 @@ goedkeurt
 goedkoop
 good
 google-app
+gooi
 graag
 gratis
 grist
@@ -812,6 +817,7 @@ instelling
 instellingen
 internet
 intrekken
+intussen
 intypen
 invul
 invulde
@@ -834,6 +840,7 @@ kaart
 kaart-app
 kaartgegevens
 kaartje
+kaartjes
 kaartnummer
 kabel
 kabeltje
@@ -846,6 +853,7 @@ kast
 kbc-veilig-online.com
 kbc.be
 keer
+kende
 kennen
 kent
 keuze
@@ -883,11 +891,13 @@ kloppen
 klopt
 kluis
 knop
+knoppen
 knowledge
 knuffel
 kocht
 koerier
 koeriers
+kom
 komen
 komt
 kon
@@ -1052,6 +1062,7 @@ methoden
 mevrouw
 microfoon
 microsoft-account
+middelste
 midden
 mij
 mijn-netwerk
@@ -1074,6 +1085,7 @@ modellen
 models
 modems
 moeilijk
+moeilijker
 moet
 moeten
 mogelijk
@@ -1144,6 +1156,7 @@ nummer
 nummerplaat
 nummers
 nuttig
+oefen
 oefenen
 oefent
 of
@@ -1162,6 +1175,7 @@ onbekends
 onbeperkte
 onder
 onderaan
+onderrand
 ondersteuning
 ondersteunt
 ondertekenen
@@ -1231,6 +1245,7 @@ opstart
 opstarten
 optie
 opties
+optilt
 opzeggen
 opzij
 opzoeken
@@ -1273,6 +1288,7 @@ pakje
 pakket
 papier
 papieren
+papiertje
 paribas
 parkeerapp
 parkeerautomaat
@@ -1281,6 +1297,7 @@ partner
 pas
 paspoort
 past
+patroon
 pc
 peeters
 pen
@@ -1447,6 +1464,7 @@ sleutel-icoon
 sleuteltje
 slim
 slimme
+sloeg
 sloten
 slotje
 sluit
@@ -1502,6 +1520,7 @@ stelt
 stemwedstrijd
 sterk
 sterke
+stevig
 sticker
 stil
 stilaan
@@ -1542,6 +1561,7 @@ tegenhouden
 tegenwoordig
 teken
 tekens
+tekent
 tekentje
 tekst
 tel
@@ -1679,6 +1699,7 @@ verbeterde
 verbeteren
 verbinden
 verbinding
+verbindt
 verbonden
 verborgen
 verbreek
@@ -1878,6 +1899,7 @@ weergave
 weet
 weg
 wegdoen
+weggaat
 weggeeft
 weggeven
 weggooit

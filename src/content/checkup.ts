@@ -12,6 +12,8 @@ export interface CheckQuestion {
   mission: string;
   /** Title of the step where this starts, for people who did the mission before. */
   step?: string;
+  /** Only that step: the rest of the mission is about something else. Afterwards back to the list. */
+  stepOnly?: true;
 }
 
 export const CHECK_QUESTIONS: CheckQuestion[] = [
@@ -36,8 +38,9 @@ export const CHECK_QUESTIONS: CheckQuestion[] = [
     question: 'Kloppen de herstelgegevens van uw e-mail nog?',
     text: 'Dat zijn uw gsm-nummer en een tweede e-mailadres. Vergeet u ooit uw wachtwoord, dan krijgt u daar een code. Hebt u een nieuw nummer of adres? Dan moet u het ook bij uw e-mail aanpassen.',
     fix: 'Kijk de herstelgegevens van uw e-mail na',
-    mission: 'email-slot',
+    mission: 'email-wachtwoord',
     step: 'Kloppen uw herstelgegevens?',
+    stepOnly: true,
   },
   {
     id: 'toestellen',

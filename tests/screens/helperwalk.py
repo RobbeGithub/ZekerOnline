@@ -15,7 +15,7 @@ problems, errors = [], []
 
 
 def state(**kw):
-    s = {"v": 1, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
+    s = {"v": 1, "stepsRev": 2, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
     s.update(kw)
     return json.dumps(s)
 

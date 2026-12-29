@@ -9,3 +9,15 @@ export const MOVED: Record<string, string> = {
   'email-spam': 'links',
   'ai-nooit': 'chatbot',
 };
+
+/**
+ * 0.29.8 changed the order of the steps in these missions: old step (from 0) and choice -> new step.
+ * Never past something that people have to do, such as writing down the reserve codes.
+ */
+export const NEW_STEPS: Record<string, (step: number, choice?: string) => number> = {
+  schermslot: (i) => (i === 0 ? 0 : i + 1),
+  wachtwoorden: (i, choice) => (choice === 'app' ? [0, 1, 2, 2, 3, 5] : [0, 1, 1, 2, 4, 5, 6, 6])[i] ?? 0,
+  'email-wachtwoord': (i) => (i < 2 ? 0 : i + 1),
+  'email-slot': (i, choice) => Math.min(i, choice === 'outlook' ? 4 : 2),
+  'bank-meldingen': (i) => Math.min(i, 4),
+};

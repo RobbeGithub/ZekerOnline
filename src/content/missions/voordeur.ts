@@ -18,44 +18,92 @@ export const GOOGLE_PASSWORDS: Block[] = [
   { type: 'warn', text: 'Er bestaan namaak-apps. Kijk bij de maker: daar moet ‘Google LLC’ staan. Klopt dat? Tik dan op ‘Installeren’.' },
 ];
 
+/** Not for Outlook: Microsoft is phasing out codes by sms, so there a phone number isn't enough. */
+const TWEEDE_ADRES: Block = { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer genoeg, samen met de reservecodes op papier uit de volgende opdracht.' };
+
+/** What to do with the recovery details. Comes after the way to that page. */
+const HERSTEL_NAKIJKEN: Block[] = [
+  { type: 'list', items: ['Staat er een nummer of adres dat u niet meer gebruikt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. Zo zit u nooit zonder weg terug.', 'Staat er iets dat u niet kent? Verwijder het. Daarna is een nieuw wachtwoord extra belangrijk.', 'Voegt u iets toe? Dan stuurt uw e-maildienst een code naar dat nummer of adres. Die typt u zelf in. Dat is in orde.'] },
+  { type: 'ok', text: 'er een gsm-nummer of e-mailadres staat dat u nu nog gebruikt.' },
+];
+
 export const emailWachtwoord: Mission = {
   id: 'email-wachtwoord',
   room: 'voordeur',
   title: 'Geef uw e-mail een uniek wachtwoord',
-  minutes: 15,
+  minutes: 20,
   why: [
     'Uw e-mail is de sleutel van uw digitale huis. Wie in uw e-mail kan, kan bij bijna elke andere website op ‘wachtwoord vergeten’ tikken en zo binnen.',
     'Websites worden soms gehackt. Gebruikt u hetzelfde wachtwoord op meerdere plaatsen, dan proberen oplichters het meteen ook bij uw e-mail. Daarom krijgt uw e-mail een uniek wachtwoord: een wachtwoord dat u nergens anders gebruikt.',
   ],
   changes: [
     'U krijgt een nieuw, sterk wachtwoord voor uw e-mail, dat u nergens anders gebruikt.',
-    'Uw gsm onthoudt het voor u, of het staat in uw wachtwoordboekje thuis.',
+    'Het staat in uw wachtwoordboekje thuis, en uw gsm onthoudt het voor u.',
     'Op uw andere toestellen, zoals een tablet of computer, typt u het nieuwe wachtwoord één keer in.',
     'Uw e-maildienst stuurt u daarna een bericht dat uw wachtwoord veranderd is. Dat is normaal.',
   ],
-  needs: ['Uw gsm', 'Uw huidige wachtwoord van uw e-mail', 'Uw wachtwoordboekje, als u wachtwoorden op papier bewaart'],
+  needs: ['Uw gsm', 'Uw huidige wachtwoord van uw e-mail, als u het nog kent', 'Uw wachtwoordboekje en een pen'],
   choose: { question: 'Welk e-mailadres gebruikt u het meest?', options: MAIL_PROVIDERS },
   steps: [
     {
-      title: 'Bedenk een sterk wachtwoord',
+      title: 'Kloppen uw herstelgegevens?',
       blocks: [
-        { type: 'p', text: 'Het nieuwe wachtwoord van uw e-mail hoeft u niet uit het hoofd te kennen. U bewaart het straks in uw gsm, in uw wachtwoordapp of in uw wachtwoordboekje. Nog niets gekozen? Doe dan eerst de opdracht ‘Laat uw gsm uw wachtwoorden onthouden’.' },
+        { type: 'p', text: 'Voor u iets verandert, kijkt u eerst uw herstelgegevens na: uw gsm-nummer en een tweede e-mailadres. Dat is uw weg terug, als u ooit uw wachtwoord vergeet of uw gsm kwijt bent.' },
+      ],
+      byChoice: {
+        gmail: [
+          { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] },
+          { type: 'p', text: '‘Beveiliging en inloggen’ staat in een rij bovenaan. Ziet u het niet? Veeg die rij opzij.' },
+          { type: 'p', text: 'Vraagt Google uw wachtwoord? Dat is in orde: u bent zelf op de echte pagina, via uw eigen app. Kent u het niet meer? Sla deze stap dan over. In stap 3 leest u wat u doet.' },
+          ...HERSTEL_NAKIJKEN,
+          TWEEDE_ADRES,
+        ],
+        outlook: [
+          { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
+          { type: 'p', text: 'Meld u aan met uw Outlook- of Hotmail-adres en uw wachtwoord. Kent u het niet meer? Sla deze stap dan over. In stap 3 leest u wat u doet.' },
+          { type: 'path', items: ['Beveiliging', 'Beheren hoe ik me aanmeld'] },
+          { type: 'p', text: 'Daar ziet u alles waarmee Microsoft kan nakijken of u het bent. Staat er alleen een gsm-nummer? Voeg dan zeker een tweede e-mailadres toe, want Microsoft stopt stap voor stap met codes via sms. Dat doet u met ‘Een nieuwe manier toevoegen’.' },
+          ...HERSTEL_NAKIJKEN,
+          { type: 'tip', text: 'Dat tweede adres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u er geen? Maak dan een gratis adres bij Gmail, en bewaar het wachtwoord goed.' },
+        ],
+        icloud: [
+          { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] },
+          { type: 'p', text: 'Onder de lijst met uw toestellen ziet u uw vertrouwde telefoonnummers. Kloppen ze nog?' },
+          ...HERSTEL_NAKIJKEN,
+        ],
+        andere: [
+          { type: 'p', text: 'Ga naar de website van uw e-maildienst. Typ het adres zelf in, en meld u aan. Kent u uw wachtwoord niet meer? Sla deze stap dan over. In stap 3 leest u wat u doet.' },
+          { type: 'p', text: 'Zoek in de instellingen naar ‘herstel’, ‘beveiliging’ of ‘contactgegevens’.' },
+          ...HERSTEL_NAKIJKEN,
+          TWEEDE_ADRES,
+        ],
+      },
+    },
+    {
+      title: 'Bedenk een sterk wachtwoord, en schrijf het op',
+      blocks: [
+        { type: 'p', text: 'U hoeft het nieuwe wachtwoord van uw e-mail niet uit het hoofd te kennen. U schrijft het op vóór u iets verandert. Zo kunt u het niet meer kwijtraken.' },
         { type: 'p', text: 'Een goed wachtwoord is lang: minstens 12 tekens. Het makkelijkste is vier losse woorden die niet bij elkaar horen, met streepjes ertussen.' },
         { type: 'p', text: 'Bijvoorbeeld: fiets-wolk-tomaat-lantaarn. Maar kies uw eigen woorden, niet deze.' },
         { type: 'warn', text: 'Gebruik geen naam, verjaardag, adres, het woord ‘wachtwoord’, of een wachtwoord dat u ergens anders al gebruikt.' },
-        { type: 'tip', text: 'Bewaart uw gsm of een app uw wachtwoorden? Dan krijgt u in de volgende stap misschien een sterk wachtwoord voorgesteld. Dat mag u gebruiken.' },
+        { type: 'p', text: 'Schrijf het nu in uw wachtwoordboekje, op de bladzijde van uw e-mail (bijvoorbeeld ‘Gmail’). Zet uw e-mailadres erbij. Schrijf duidelijk, zodat u een 1 en een l niet verwart.' },
+        { type: 'p', text: 'Staat uw oude wachtwoord daar ook? Streep het nog niet door: u hebt het in de volgende stap nog nodig.' },
+        { type: 'tip', text: 'Gebruikt u geen boekje, maar een aparte wachtwoordapp? Schrijf het dan eerst op een papiertje. Gooi dat pas weg als het nieuwe wachtwoord in uw app staat.' },
+        { type: 'ok', text: 'uw nieuwe wachtwoord op papier staat.' },
       ],
     },
     {
       title: 'Verander het wachtwoord',
-      blocks: [],
+      blocks: [{ type: 'p', text: 'Leg uw boekje open naast uw gsm. U typt het nieuwe wachtwoord straks over. Stelt uw gsm zelf een ander wachtwoord voor? Kies dan toch uw eigen wachtwoord: dat staat al op papier.' }],
       byChoice: {
         gmail: [
           { type: 'p', text: 'U begint in de Gmail-app op uw gsm.' },
           { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] },
-          { type: 'p', text: '‘Beveiliging en inloggen’ staat in een rij bovenaan. Ziet u het niet? Veeg die rij opzij.' },
           { type: 'p', text: 'Google vraagt eerst uw huidige wachtwoord. Dat is in orde: u bent zelf op de echte pagina van Google, via uw eigen app.' },
           { type: 'p', text: 'Typ daarna twee keer uw nieuwe wachtwoord en tik op ‘Wachtwoord wijzigen’.' },
+          { type: 'ok', text: 'Google zegt dat uw wachtwoord gewijzigd is.' },
+          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik dan op ‘Wachtwoord vergeten?’ of ‘Probeer het op een andere manier’. Google stelt een paar vragen om na te kijken of u het bent. Krijgt u een code? Typ die zelf in: u bent zelf begonnen. Daarna kiest u het nieuwe wachtwoord uit uw boekje.' },
+          { type: 'warn', text: 'Lukt dat niet? Stop dan, en meld u op deze gsm niet af. Uw mail blijft hier gewoon werken. Tik op ‘Later’, en doe deze opdracht samen met iemand die u vertrouwt.' },
         ],
         outlook: [
           { type: 'p', text: 'U begint op de website van Microsoft. Tik op de knop: de pagina opent in uw browser.' },
@@ -63,6 +111,7 @@ export const emailWachtwoord: Mission = {
           { type: 'p', text: 'Microsoft vraagt eerst om aan te melden: typ uw Outlook- of Hotmail-adres en uw huidige wachtwoord.' },
           { type: 'p', text: 'Soms stuurt Microsoft daarna een code naar uw gsm of naar een ander e-mailadres, om te controleren dat u het bent. Die code typt u zelf in op de pagina. Dat is in orde: u hebt die pagina zelf geopend.' },
           { type: 'path', items: ['Tik op ‘Wachtwoord wijzigen’ (bij ‘Wachtwoordbeveiliging’ of ‘Aanmelden’)', 'Typ uw huidige wachtwoord', 'Typ twee keer uw nieuwe wachtwoord', 'Opslaan'] },
+          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Tik bij het aanmelden op ‘Wachtwoord vergeten?’. Microsoft stuurt u dan een code. Typ die zelf in: u bent zelf begonnen. Daarna kiest u het nieuwe wachtwoord uit uw boekje.' },
           { type: 'warn', text: 'Ziet u een vakje ‘Laat me elke 72 dagen mijn wachtwoord wijzigen’? Laat dat leeg. Een sterk wachtwoord hoeft u niet steeds te veranderen.' },
         ],
         icloud: [
@@ -73,21 +122,22 @@ export const emailWachtwoord: Mission = {
         andere: [
           { type: 'p', text: 'Ga naar de website van uw e-maildienst, bijvoorbeeld Telenet of Proximus. Typ het adres zelf in de adresbalk van uw browser.' },
           { type: 'p', text: 'Meld u aan en zoek naar ‘Mijn account’, ‘Instellingen’ of ‘Beveiliging’, en daar naar ‘Wachtwoord wijzigen’.' },
+          { type: 'p', text: 'Kent u uw huidige wachtwoord niet meer? Zoek op die website naar ‘Wachtwoord vergeten’, en volg de stappen.' },
           { type: 'warn', text: 'Gebruik nooit een link uit een mail om uw wachtwoord te veranderen.' },
         ],
       },
     },
     {
-      title: 'Bewaar het nieuwe wachtwoord meteen',
+      title: 'Laat uw gsm het nieuwe wachtwoord onthouden',
       blocks: [
+        { type: 'p', text: 'Is uw wachtwoord veranderd? Streep het oude in uw boekje nu door.' },
         { type: 'p', text: 'Terwijl u het nieuwe wachtwoord typt of opslaat, vraagt uw gsm vaak of hij het mag bewaren. Tik dan op ‘Bewaar’ of ‘Opslaan’. Vraagt hij of hij het oude wachtwoord mag vervangen? Zeg ook dan ja.' },
-        { type: 'p', text: 'Gebruikt u een aparte wachtwoordapp? Kijk dan of het nieuwe wachtwoord daar staat. Zo niet, zet het er zelf in.' },
-        { type: 'p', text: 'Gebruikt u een boekje? Schrijf het er nu in: welke dienst (bijvoorbeeld Gmail), uw e-mailadres, en het wachtwoord. Schrijf duidelijk, zodat u een 1 en een l niet verwart. Staat het oude wachtwoord er nog in? Streep het door.' },
+        { type: 'p', text: 'Gebruikt u een aparte wachtwoordapp? Kijk dan of het nieuwe wachtwoord daar staat. Zo niet, zet het er zelf in. Bewaart u wachtwoorden alleen in uw boekje? Ga dan verder.' },
         { type: 'warn', text: 'Zet wachtwoorden nooit in een gewone notitie, een sms, een e-mail aan uzelf of een foto.' },
       ],
       byChoice: {
-        gmail: [{ type: 'tip', text: 'Het wachtwoord van Gmail is ook het wachtwoord van uw Google-account. Staat dat in uw boekje? Pas het daar ook aan.' }],
-        icloud: [{ type: 'tip', text: 'Het wachtwoord van iCloud is ook het wachtwoord van uw Apple-account. Staat dat in uw boekje? Pas het daar ook aan.' }],
+        gmail: [{ type: 'tip', text: 'Het wachtwoord van Gmail is ook het wachtwoord van uw Google-account. U hebt het dus ook nodig als u ooit een nieuwe gsm koopt.' }],
+        icloud: [{ type: 'tip', text: 'Het wachtwoord van iCloud is ook het wachtwoord van uw Apple-account. U hebt het dus ook nodig als u ooit een nieuwe iPhone koopt.' }],
       },
       ios: [
         { type: 'p', text: 'Zag u de vraag van uw iPhone niet, of tikte u ze weg? Zet het wachtwoord er dan zelf in:' },
@@ -106,9 +156,11 @@ export const emailWachtwoord: Mission = {
     },
     {
       title: 'Wat u daarna kunt verwachten',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Uw e-maildienst stuurt u een bericht dat uw wachtwoord gewijzigd is. Dat bericht is alleen ter informatie: u hoeft niets te doen.' },
-        { type: 'p', text: 'Op uw tablet of computer vraagt uw e-mail misschien om het nieuwe wachtwoord. Typ het in, of laat uw gsm het invullen.' },
+        { type: 'p', text: 'Op uw tablet of computer vraagt uw e-mail misschien om het nieuwe wachtwoord. Zoek het op in uw boekje of uw gsm, en typ het over.' },
+        { type: 'p', text: 'Sloeg u stap 1 over, omdat u uw wachtwoord niet kende? Ga dan nu terug naar stap 1, en kijk uw herstelgegevens na.' },
       ],
     },
   ],
@@ -125,7 +177,7 @@ export const wachtwoorden: Mission = {
   id: 'wachtwoorden',
   room: 'voordeur',
   title: 'Laat uw gsm uw wachtwoorden onthouden',
-  minutes: 15,
+  minutes: 25,
   why: [
     'Overal een ander wachtwoord is veilig, maar niemand onthoudt er tientallen. Uw gsm kan dat wel.',
     'Het helpt ook tegen oplichters. Uw gsm onthoudt bij elk wachtwoord het echte adres van de website. Op een valse website vult hij uw wachtwoord dus niet in.',
@@ -153,7 +205,7 @@ export const wachtwoorden: Mission = {
         { type: 'p', text: 'Op een iPhone is dat de app Wachtwoorden. In deze stap kijkt u alleen. Uw iPhone vraagt eerst uw gezicht, vinger of code.' },
         { type: 'path', drawn: true, items: ['Open de app Wachtwoorden', 'Alle'] },
         { type: 'p', text: 'Hebt u die app niet? Dan is uw iPhone ouder. Kijk dan in Instellingen › Wachtwoorden.' },
-        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 3 bewaart u uw eerste wachtwoord.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 4 bewaart u uw eerste wachtwoord.' },
       ],
       android: [
         { type: 'p', text: 'Op een Android-gsm is dat Google Wachtwoordmanager. U vindt die het snelst met een kleine, gratis app van Google. De app is gewoon een kortere weg: uw wachtwoorden blijven waar ze zijn.' },
@@ -163,7 +215,7 @@ export const wachtwoorden: Mission = {
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik op het vergrootglas of het zoekvak bovenaan', 'Typ: wachtwoord', 'Tik op ‘Wachtwoordmanager’'] },
         { type: 'p', text: 'Staat ‘Wachtwoordmanager’ er niet bij? Typ dan: manager.' },
         { type: 'p', text: 'Is de lijst leeg, terwijl uw gsm toch wachtwoorden invult? Dan staan ze misschien in een andere app, van het merk van uw gsm. Dat is ook goed. Gebruik één van de twee, anders zoekt u later op twee plaatsen. In die andere app zien de volgende stappen er wel anders uit.' },
-        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 3 bewaart u uw eerste wachtwoord.' },
+        { type: 'ok', text: 'u de lijst met uw wachtwoorden ziet. Is die nog leeg? Dat geeft niet: in stap 4 bewaart u uw eerste wachtwoord.' },
       ],
     },
     {
@@ -188,11 +240,27 @@ export const wachtwoorden: Mission = {
             'Staat er ‘Geen’, of een app die u niet gebruikt? Tik erop, en kies ‘Google’. Vraagt uw gsm of u die app vertrouwt? Zeg ja: u kiest ze zelf.',
           ],
         },
-        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
-        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
-        { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Algemeen beheer’. Zoek daar een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
+        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt. Tik niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’: die regels gaan over het slot van uw gsm.' },
+        { type: 'p', text: 'Ook dat niet? Kijk dan in Instellingen onder ‘Algemeen beheer’, bij een regel met ‘Wachtwoorden’, en dan ‘Voorkeursservice’.' },
         { type: 'tip', text: 'Staat er Microsoft Authenticator? Kies dan een andere app, want Authenticator vult geen wachtwoorden meer in. De codes in Authenticator blijven gewoon werken.' },
         { type: 'ok', text: 'daar ‘Google’ staat, of de andere app waarin u uw wachtwoorden bewaart.' },
+      ],
+    },
+    {
+      // iPhone: "tap Face ID & Passcode and turn on Password AutoFill" (support.apple.com/en-us/108411, read on 29 December 2026). The Dutch name of the line wasn't found.
+      title: 'Laat uw gsm eerst vragen of u het bent',
+      notFor: ['app'],
+      blocks: [{ type: 'p', text: 'Straks vult uw gsm wachtwoorden voor u in. Met deze extra controle vraagt hij telkens eerst uw vinger, gezicht of code. Zo kan iemand die uw open gsm vastheeft, zich niet zomaar aanmelden als u.' }],
+      ios: [
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)'] },
+        { type: 'p', text: 'Uw iPhone vraagt eerst uw code. Zoek daarna de regel over het invullen van wachtwoorden, en zet die aan. Staat hij al aan? Dan hoeft u niets te veranderen.' },
+        { type: 'ok', text: 'de schakelaar groen is.' },
+      ],
+      android: [
+        { type: 'p', text: 'Koos u in de vorige stap een andere app dan Google? Sla deze stap dan over.' },
+        { type: 'path', items: ['Open de app Wachtwoorden', 'Tik rechtsonder op ‘Instellingen’', 'Schuif naar beneden', 'Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen: aan'] },
+        { type: 'p', text: 'In de browser Chrome werkt die controle misschien nog niet.' },
+        { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
     },
     {
@@ -201,6 +269,7 @@ export const wachtwoorden: Mission = {
       blocks: [
         { type: 'p', text: 'Kies een website of app die u vaak gebruikt, zoals een webwinkel. Nog niet uw e-mail: die krijgt een nieuw wachtwoord in een aparte opdracht. Staat de website al in de lijst van stap 1? Dan is deze stap klaar.' },
         { type: 'p', text: 'Staat ze er nog niet in? Open de website of app zelf, niet via een link in een bericht. Meld u aan zoals altijd.' },
+        { type: 'p', text: 'Kent u uw wachtwoord daar niet? Kies een andere website, of sla deze stap over.' },
       ],
       ios: [
         { type: 'p', text: 'Uw iPhone vraagt daarna of hij het wachtwoord mag bewaren. Zeg ja.' },
@@ -246,14 +315,14 @@ export const wachtwoorden: Mission = {
             'Is dat uw eigen wachtwoordapp? Dan hoeft u niets te doen. Staat er een andere app, of ‘Geen’? Tik erop, en kies uw eigen app. Vraagt uw gsm of u die app vertrouwt? Zeg ja: u kiest ze zelf.',
           ],
         },
-        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. U krijgt een lijst. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt.' },
-        { type: 'warn', text: 'Tik in die lijst niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’. Die regels gaan over het slot van uw gsm.' },
+        { type: 'p', text: 'Vindt u niets met ‘invul’? Typ dan: wachtwoord. Tik op de regel ‘Wachtwoorden, sleutels en dataservices’, of een naam die daar sterk op lijkt. Tik niet op ‘Wachtwoord wijzigen’ of ‘Wachtwoord uitschakelen’: die regels gaan over het slot van uw gsm.' },
         { type: 'tip', text: 'Vindt u die instelling niet? Open dan uw wachtwoordapp, en zoek in de instellingen van de app naar ‘Automatisch invullen’. Daar staat meestal een knop naar de juiste plaats.' },
         { type: 'ok', text: 'daar uw eigen wachtwoordapp staat.' },
       ],
     },
     {
       title: 'Zo meldt u zich voortaan aan',
+      readOnly: true,
       notFor: ['app'],
       blocks: [
         { type: 'p', text: 'Moet u zich ergens aanmelden waar uw gsm het wachtwoord van kent? Dan gaat het zo:' },
@@ -267,29 +336,10 @@ export const wachtwoorden: Mission = {
             'Vraagt uw gsm uw vinger, gezicht of code? Dat is in orde. Daarna staat het wachtwoord er.',
           ],
         },
-        { type: 'p', text: 'Ziet u uw naam niet? Tik dan op het sleuteltje boven het toetsenbord, als dat er staat. Het werkt niet op elke website. Dan zoekt u het wachtwoord op, zoals in stap 6.' },
+        { type: 'p', text: 'Ziet u uw naam niet? Tik dan op het sleuteltje boven het toetsenbord, als dat er staat. Het werkt niet op elke website. Dan zoekt u het wachtwoord op, zoals in de volgende stap.' },
+        { type: 'warn', text: 'Vult uw gsm niets in, en kwam u er via een link in een bericht? Typ uw wachtwoord dan ook niet zelf in. Het kan een valse website zijn.' },
+        { type: 'link', label: 'Lees er meer over in de oefenhoek', href: '#/oefenen/leren/wachtwoord' },
         { type: 'tip', text: 'U hoeft dit nu niet te proberen. Kijk hoe het gaat als u zich de volgende keer ergens aanmeldt.' },
-      ],
-      android: [
-        { type: 'p', text: 'Zet nu wel een extra controle aan. Dan vraagt uw gsm eerst uw vinger, gezicht of code. Zo kan iemand die uw open gsm vastheeft, zich niet zomaar aanmelden als u.' },
-        { type: 'path', items: ['Open de app Wachtwoorden', 'Tik rechtsonder op ‘Instellingen’', 'Schuif naar beneden', 'Laten verifiëren dat jij het bent om wachtwoorden automatisch in te vullen: aan'] },
-        { type: 'p', text: 'In de browser Chrome werkt die controle misschien nog niet.' },
-        { type: 'ok', text: 'de schakelaar aanstaat.' },
-      ],
-    },
-    {
-      title: 'Vult uw gsm niets in? Let dan op',
-      blocks: [
-        { type: 'p', text: 'Uw gsm vult een wachtwoord alleen in op de echte website. Vulde hij op een website vroeger wel iets in, en nu niet? Kijk dan goed na of het de echte website is:' },
-        {
-          type: 'list',
-          items: [
-            'Kwam u er via een link in een sms, mail of WhatsApp? Stop. Typ uw wachtwoord ook niet zelf in. Sluit de pagina.',
-            'Hebt u de website zelf geopend? Kijk het adres na, letter per letter, voor u iets typt.',
-          ],
-        },
-        { type: 'p', text: 'Vulde uw gsm daar nog nooit iets in? Dan zegt het niet veel, want het werkt niet op elke website. Kwam u er via een link? Sluit de pagina toch, en open de website zelf.' },
-        { type: 'link', label: 'Kijk het bericht na bij ‘Is dit oplichting?’', href: '#/oplichting' },
       ],
     },
     {
@@ -306,46 +356,6 @@ export const wachtwoorden: Mission = {
         { type: 'path', items: ['Open de app Wachtwoorden', 'Typ de naam van de website bij ‘Zoeken’', 'Tik op de website', 'Uw gsm vraagt uw vinger, gezicht of code', 'Tik op het oogje (‘Wachtwoord tonen’)'] },
         { type: 'warn', text: 'Lees een wachtwoord nooit voor aan de telefoon, en stuur het niet door. Laat een computer van iemand anders uw wachtwoord niet bewaren.' },
         { type: 'ok', text: 'u het wachtwoord kunt lezen.' },
-      ],
-    },
-    {
-      // Android: the suggestion only comes on the website itself, in Chrome (support.google.com/chrome/answer/7570435, read on 29 December 2026). Not in Google's app.
-      title: 'Laat uw gsm een sterk wachtwoord maken',
-      notFor: ['app'],
-      blocks: [
-        { type: 'p', text: 'Maakt u ergens een nieuw account, of verandert u een wachtwoord? Dan kan uw gsm een sterk wachtwoord voorstellen. U hoeft het niet te onthouden.' },
-        { type: 'tip', text: 'U hoeft dit nu niet te doen. Onthoud alleen dat het kan.' },
-      ],
-      ios: [
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Open de website of de app waarvoor u een nieuw wachtwoord nodig hebt.',
-            'Tik daar in het vakje voor het nieuwe wachtwoord. Uw iPhone stelt er meestal zelf een voor.',
-            'Tik op de knop om dat sterke wachtwoord te gebruiken. Uw iPhone bewaart het.',
-          ],
-        },
-        { type: 'p', text: 'Krijgt u geen voorstel? Bedenk dan zelf een wachtwoord: vier losse woorden die niet bij elkaar horen, met streepjes ertussen.' },
-        { type: 'p', text: 'Hebt u een wachtwoord veranderd op een website, en staat het oude nog in uw iPhone? Pas het daar dan zelf aan:' },
-        { type: 'path', items: ['Open de app Wachtwoorden', 'Alle', 'Tik op de website', 'Wijzig', 'Typ het nieuwe wachtwoord', 'Gereed'] },
-        { type: 'warn', text: 'In de app past u alleen aan wat uw iPhone onthoudt. Verander het wachtwoord zelf altijd eerst op de website.' },
-      ],
-      android: [
-        { type: 'p', text: 'Dat voorstel krijgt u op de website zelf, niet in de app Wachtwoorden.' },
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Open de website in de browser Chrome.',
-            'Tik daar in het vakje voor het nieuwe wachtwoord.',
-            'Tik op ‘Sterk wachtwoord voorstellen’, en dan op ‘Wachtwoord gebruiken’. Uw gsm bewaart het.',
-          ],
-        },
-        { type: 'p', text: 'Ziet u ‘Sterk wachtwoord voorstellen’ niet? Tik dan op het sleuteltje boven het toetsenbord. Staat het daar ook niet, of gebruikt u een andere browser? Bedenk dan zelf een wachtwoord: vier losse woorden die niet bij elkaar horen, met streepjes ertussen.' },
-        { type: 'p', text: 'Hebt u een wachtwoord veranderd op een website, en staat het oude nog in uw gsm? Pas het daar dan zelf aan. U typt het wachtwoord dat u op de website koos:' },
-        { type: 'path', items: ['Open de app Wachtwoorden', 'Tik op de website', 'Bewerken', 'Typ het nieuwe wachtwoord', 'Opslaan'] },
-        { type: 'warn', text: 'In de app past u alleen aan wat uw gsm onthoudt. Verander het wachtwoord zelf altijd eerst op de website.' },
       ],
     },
     {
@@ -419,11 +429,10 @@ export const wachtwoorden: Mission = {
             'Daarna staan uw wachtwoorden weer in uw iPhone.',
           ],
         },
-        { type: 'p', text: 'In uw oude iPhone kunt u dan niets meer opzoeken. Schrijf daarom nu in uw wachtwoordboekje:' },
-        { type: 'list', items: ['Op de bladzijde ‘Apple’: uw e-mailadres en het wachtwoord van uw Apple-account.', 'Op de bladzijde ‘Gsm’: de code waarmee u uw iPhone opent.'] },
-        { type: 'tip', text: 'Kent u het wachtwoord van uw Apple-account niet meer? Kies een nieuw: Instellingen › tik bovenaan op uw naam › Inloggen en beveiliging › Wijzig wachtwoord.' },
+        { type: 'p', text: 'In uw oude iPhone kunt u dan niets meer opzoeken. Daarom hebt u twee dingen op papier nodig. Het eerste schrijft u nu op:' },
+        { type: 'list', items: ['Nu: de code waarmee u uw iPhone opent. Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’.', 'Later: het wachtwoord van uw Apple-account. Is uw e-mailadres van iCloud? Dan krijgt het een nieuw wachtwoord in de volgende opdracht. Hebt u een ander e-mailadres? Dan schrijft u het op in de opdracht ‘Controleer uw Apple- of Google-account’.'] },
         { type: 'warn', text: 'Laat het boekje altijd thuis. Iemand die uw iPhone én de code heeft, kan al uw wachtwoorden zien.' },
-        { type: 'ok', text: 'het wachtwoord van uw Apple-account en de code van uw iPhone in uw boekje staan.' },
+        { type: 'ok', text: 'de code van uw iPhone in uw boekje staat.' },
       ],
       android: [
         { type: 'p', text: 'Ze staan ook in het Google-account van uw Gmail-adres. Op uw nieuwe gsm gaat het zo:' },
@@ -436,12 +445,11 @@ export const wachtwoorden: Mission = {
             'Daarna staan uw wachtwoorden weer in uw gsm.',
           ],
         },
-        { type: 'p', text: 'In uw oude gsm kunt u dan niets meer opzoeken. Schrijf daarom nu in uw wachtwoordboekje:' },
-        { type: 'list', items: ['Op de bladzijde ‘Google’: uw Gmail-adres en het wachtwoord van uw Google-account.', 'Op de bladzijde ‘Gsm’: de code waarmee u uw gsm opent.'] },
-        { type: 'tip', text: 'Kent u het wachtwoord van uw Google-account niet meer? Dat geeft niet. U kiest een nieuw in de opdracht ‘Geef uw e-mail een uniek wachtwoord’. Schrijf het dan op.' },
-        { type: 'p', text: 'Bewaart een app van het merk van uw gsm uw wachtwoorden? Schrijf dan het e-mailadres en het wachtwoord van het account bij dat merk op.' },
+        { type: 'p', text: 'In uw oude gsm kunt u dan niets meer opzoeken. Daarom hebt u twee dingen op papier nodig. Het eerste schrijft u nu op:' },
+        { type: 'list', items: ['Nu: de code waarmee u uw gsm opent. Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’.', 'Later: het wachtwoord van uw Google-account. Dat is hetzelfde als het wachtwoord van uw Gmail. Gebruikt u Gmail het meest? Dan krijgt het een nieuw wachtwoord in de volgende opdracht. Hebt u een ander e-mailadres? Dan schrijft u het op in de opdracht ‘Controleer uw Apple- of Google-account’.'] },
+        { type: 'p', text: 'Bewaart een app van het merk van uw gsm uw wachtwoorden? Schrijf dan ook het e-mailadres en het wachtwoord van het account bij dat merk op.' },
         { type: 'warn', text: 'Laat het boekje altijd thuis. Iemand die uw gsm én de code heeft, kan al uw wachtwoorden zien.' },
-        { type: 'ok', text: 'het wachtwoord van uw Google-account en de code van uw gsm in uw boekje staan.' },
+        { type: 'ok', text: 'de code van uw gsm in uw boekje staat.' },
       ],
     },
   ],
@@ -454,22 +462,26 @@ export const wachtwoorden: Mission = {
   checkedOn: null,
 };
 
-/** Not for Outlook: Microsoft is phasing out codes by sms, so there a phone number isn't enough. */
-const TWEEDE_ADRES: Block = { type: 'tip', text: 'Een tweede e-mailadres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u geen tweede adres? Dan is uw gsm-nummer samen met de reservecodes op papier genoeg.' };
+/** What to do with the codes. Comes after the way to that page. */
+const CODES_BEWAREN: Block[] = [
+  { type: 'p', text: 'Schrijf de codes over. Steek het papier in uw envelop met reservesleutels thuis.' },
+  { type: 'warn', text: 'Deze codes zijn alleen voor uzelf. Niemand mag ze ooit van u vragen.' },
+  { type: 'ok', text: 'uw codes op papier in uw envelop zitten.' },
+];
 
 export const emailSlot: Mission = {
   id: 'email-slot',
   room: 'voordeur',
   title: 'Zet een tweede slot op uw e-mail',
-  minutes: 20,
+  minutes: 15,
   why: [
     'Een wachtwoord alleen is niet meer genoeg. Wachtwoorden lekken uit bij gehackte websites, worden afgetroggeld met valse mails, of worden geraden.',
     'Met een tweede slot (‘verificatie in twee stappen’) heeft een oplichter ook uw gsm nodig. Zelfs als hij uw wachtwoord kent, komt hij niet binnen.',
     'Het is zoals met uw bankkaart: de kaart alleen is niet genoeg, u hebt ook uw pincode nodig.',
   ],
   changes: [
-    'Op uw eigen gsm verandert er bijna niets. U blijft gewoon ingelogd.',
-    'Logt u in op een nieuw toestel? Dan vraagt uw gsm: ‘Probeert u in te loggen?’ U tikt op ‘Ja’, alleen als u het zelf bent.',
+    'Op uw eigen gsm verandert er bijna niets. U blijft gewoon aangemeld.',
+    'Meldt u zich aan op een nieuw toestel? Dan vraagt uw gsm of u dat bent. U tikt alleen op ‘Ja’ als u het zelf bent.',
     'U krijgt reservecodes op papier, voor als uw gsm kwijt is.',
   ],
   needs: ['Uw gsm', 'Het wachtwoord van uw e-mail', 'Pen en papier, en uw envelop met reservesleutels'],
@@ -530,12 +542,14 @@ export const emailSlot: Mission = {
       blocks: [],
       byChoice: {
         gmail: [
-          { type: 'p', text: 'Tik op ‘Verificatie in 2 stappen aanzetten’ en volg de stappen. Google vraagt uw gsm-nummer en stuurt een code per sms. Typ die code zelf in: u bent zelf bezig.' },
+          { type: 'p', text: 'Staat er al dat de verificatie in 2 stappen aanstaat? Dan hebt u al een tweede slot. U hoeft in deze stap niets te doen.' },
+          { type: 'p', text: 'Staat ze nog uit? Tik op ‘Verificatie in 2 stappen aanzetten’ en volg de stappen. Google vraagt uw gsm-nummer en stuurt een code per sms. Typ die code zelf in: u bent zelf bezig.' },
           { type: 'p', text: 'Daarna gebruikt Google meestal een melding op uw gsm: ‘Probeer je in te loggen?’ Dat werkt via de Gmail- of Google-app die al op uw gsm staat. U hoeft geen extra app te installeren.' },
           { type: 'ok', text: 'er staat dat de verificatie in 2 stappen aanstaat.' },
         ],
         outlook: [
-          { type: 'p', text: 'Ga terug naar de pagina van Microsoft. Tik bij ‘Verificatie in twee stappen’ op ‘Inschakelen’ en volg de stappen.' },
+          { type: 'p', text: 'Ga terug naar de pagina van Microsoft. Staat er bij ‘Verificatie in twee stappen’ al dat ze aanstaat? Dan hoeft u niets aan te zetten. Lees wel de waarschuwing over sms hieronder.' },
+          { type: 'p', text: 'Staat ze nog uit? Tik bij ‘Verificatie in twee stappen’ op ‘Inschakelen’ en volg de stappen.' },
           { type: 'p', text: 'Vraagt Microsoft hoe u wilt bevestigen? Kies de app Microsoft Authenticator. Gebruikt u die app niet? Kies dan een tweede e-mailadres van uzelf.' },
           { type: 'warn', text: 'Kies geen sms, ook als die keuze er nog staat. Microsoft stopt stap voor stap met codes via sms. Kreeg u uw codes tot nu toe via sms? Voeg dan nu de app of een tweede e-mailadres toe, zodat u later niet buitengesloten raakt.' },
           { type: 'tip', text: 'Toont Microsoft een vierkante code om te scannen? Dat lukt niet met de gsm waarop u ze ziet. Open de pagina dan op een computer of tablet. Tik in de app op + › Persoonlijk account › ‘Een QR-code scannen’.' },
@@ -546,6 +560,7 @@ export const emailSlot: Mission = {
           { type: 'ok', text: 'bij ‘Twee-factor-authenticatie’ het woord ‘Aan’ staat.' },
         ],
         andere: [
+          { type: 'p', text: 'Staat er al dat het tweede slot aanstaat? Dan hoeft u in deze stap niets te doen.' },
           { type: 'p', text: 'U zet het aan op de website van uw e-maildienst, op de pagina die u in de eerste stap zocht. Elke dienst doet het een beetje anders, maar meestal gaat het zo:' },
           {
             type: 'list',
@@ -563,21 +578,45 @@ export const emailSlot: Mission = {
       },
     },
     {
-      title: 'Zo bevestigt u voortaan een aanmelding',
+      title: 'Bewaar uw reservecodes op papier',
       blocks: [
-        { type: 'p', text: 'Logt u in op een nieuw toestel, of na een tijd opnieuw? Dan typt u eerst uw wachtwoord. Daarna vraagt uw gsm of u het bent.' },
-        { type: 'warn', text: 'Tik alleen op ‘Ja’ of ‘Goedkeuren’ als u zelf op dat moment aan het inloggen bent. Kreeg u die vraag terwijl u niets deed? Tik op ‘Nee’ en verander uw wachtwoord: iemand kent het.' },
+        { type: 'p', text: 'Doe dit nu meteen. Reservecodes zijn eenmalige sleutels, voor als uw gsm kwijt of stuk is. Zonder die codes kunt u uzelf buitensluiten.' },
+      ],
+      byChoice: {
+        gmail: [
+          { type: 'path', drawn: true, items: ['Open de Gmail-app', 'Tik rechtsboven op uw foto of letter', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Verificatie in 2 stappen', 'Back-upcodes'] },
+          { type: 'p', text: 'Staat ‘Verificatie in 2 stappen’ nog open op uw scherm? Dan hoeft u daar alleen ‘Back-upcodes’ te zoeken.' },
+          { type: 'p', text: 'Tik op ‘Codes ophalen’ of iets dat daarop lijkt. U krijgt een lijst met codes.' },
+          ...CODES_BEWAREN,
+        ],
+        outlook: [
+          { type: 'p', text: 'Bij Microsoft is dat één lange herstelcode. Kreeg u ze te zien bij het aanzetten? Dan hebt u ze al. Zo niet, dan maakt u er een:' },
+          { type: 'path', items: ['Beheren hoe ik me aanmeld', 'Schuif naar beneden tot ‘Herstelcode’', 'Een nieuwe code genereren'] },
+          { type: 'p', text: 'Schrijf er de datum bij. Maakt u later een nieuwe? Dan werkt de oude niet meer, en mag dat papier weg.' },
+          ...CODES_BEWAREN,
+        ],
+        icloud: [{ type: 'p', text: 'Bij Apple krijgt u geen reservecodes. Uw reservesleutels zijn daar een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de opdracht ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
+        andere: [{ type: 'p', text: 'Kreeg u bij het aanzetten reservecodes of een herstelcode? Niet elke e-maildienst geeft ze. Kreeg u er geen? Ga dan verder.' }, ...CODES_BEWAREN],
+      },
+    },
+    {
+      title: 'Zo bevestigt u voortaan een aanmelding',
+      readOnly: true,
+      blocks: [
+        { type: 'p', text: 'Meldt u zich aan op een nieuw toestel, of na een tijd opnieuw? Dan typt u eerst uw wachtwoord. Daarna vraagt uw gsm of u het bent.' },
+        { type: 'warn', text: 'Tik alleen op ‘Ja’ of ‘Goedkeuren’ als u zich op dat moment zelf aanmeldt. Kreeg u die vraag terwijl u niets deed? Tik op ‘Nee’ en verander uw wachtwoord: iemand kent het.' },
         { type: 'warn', text: 'Geef zo’n code nooit door aan iemand anders, ook niet aan iemand die zegt dat hij van Google, Microsoft of de bank is.' },
       ],
       byChoice: {
-        gmail: [{ type: 'p', text: 'Uw gsm toont ‘Probeer je in te loggen?’, met het toestel en de plaats. Soms toont het scherm waar u inlogt een getal: tik dan op uw gsm op datzelfde getal.' }],
-        outlook: [{ type: 'p', text: 'Uw gsm toont ‘Aanmelding goedkeuren?’. Het scherm waar u inlogt toont een getal van twee cijfers. Typ dat getal in de app op uw gsm. Zo weet Microsoft zeker dat de persoon die inlogt en de persoon met de gsm dezelfde zijn.' }, { type: 'p', text: 'Koos u een tweede e-mailadres in plaats van de app? Dan krijgt u daar een code. Die typt u zelf over op de pagina waar u inlogt.' }],
+        gmail: [{ type: 'p', text: 'Uw gsm toont ‘Probeer je in te loggen?’, met het toestel en de plaats. Soms toont het scherm waar u zich aanmeldt een getal: tik dan op uw gsm op datzelfde getal.' }],
+        outlook: [{ type: 'p', text: 'Uw gsm toont ‘Aanmelding goedkeuren?’. Het scherm waar u zich aanmeldt, toont een getal van twee cijfers. Typ dat getal in de app op uw gsm. Zo weet Microsoft zeker dat de persoon die zich aanmeldt en de persoon met de gsm dezelfde zijn.' }, { type: 'p', text: 'Koos u een tweede e-mailadres in plaats van de app? Dan krijgt u daar een code. Die typt u zelf over op de pagina waar u zich aanmeldt.' }],
         icloud: [{ type: 'p', text: 'Uw andere Apple-toestellen tonen ‘Inloggen met Apple Account gevraagd’ en daarna een code van 6 cijfers. Die typt u zelf over op het nieuwe toestel.' }],
-        andere: [{ type: 'p', text: 'U krijgt een code per sms. Die typt u zelf over op de pagina waar u inlogt.' }],
+        andere: [{ type: 'p', text: 'U krijgt een code per sms. Die typt u zelf over op de pagina waar u zich aanmeldt.' }],
       },
     },
     {
       title: 'Vraagt uw gsm om een ‘toegangssleutel’ te maken?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Google, Apple en Microsoft stellen soms voor om een toegangssleutel te maken. Andere woorden zijn ‘passkey’ en, bij Microsoft, ‘wachtwoordsleutel’. Daarmee meldt u zich aan met uw vinger, uw gezicht of uw schermcode, zonder wachtwoord.' },
         { type: 'p', text: 'Mag u ja zeggen? Ja, op uw eigen gsm. Een toegangssleutel werkt niet op een valse website. Zo kan een oplichter hem niet van u afnemen.' },
@@ -585,47 +624,11 @@ export const emailSlot: Mission = {
         { type: 'tip', text: 'Het hoeft niet. Krijgt u de vraag niet, of wilt u het liever niet? Ga dan gewoon verder.' },
       ],
     },
-    {
-      title: 'Bewaar uw reservecodes op papier',
-      blocks: [
-        { type: 'p', text: 'Reservecodes zijn eenmalige sleutels, voor als uw gsm kwijt of stuk is. Schrijf ze over en steek ze in uw envelop met reservesleutels thuis.' },
-        { type: 'warn', text: 'Deze codes zijn alleen voor uzelf. Niemand mag ze ooit van u vragen.' },
-      ],
-      byChoice: {
-        gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Verificatie in 2 stappen', 'Back-upcodes'] }, { type: 'p', text: 'Tik daar op ‘Codes ophalen’ of iets dat daarop lijkt. U krijgt een lijst met codes.' }],
-        outlook: [
-          { type: 'p', text: 'Bij Microsoft is dat één lange herstelcode. Kreeg u ze te zien bij het aanzetten? Schrijf ze over. Zo niet, dan maakt u er een:' },
-          { type: 'path', items: ['Beheren hoe ik me aanmeld', 'Schuif naar beneden tot ‘Herstelcode’', 'Een nieuwe code genereren'] },
-          { type: 'p', text: 'Schrijf er de datum bij. Maakt u later een nieuwe? Dan werkt de oude niet meer, en mag dat papier weg.' },
-        ],
-        icloud: [{ type: 'p', text: 'Bij Apple zijn uw reservesleutels: een tweede vertrouwd telefoonnummer en een herstelcontact. Die stelt u in bij de opdracht ‘Controleer uw Apple- of Google-account’. Ga hier gewoon verder.' }],
-        andere: [{ type: 'p', text: 'Krijgt u reservecodes of een herstelcode? Schrijf ze over.' }],
-      },
-    },
-    {
-      title: 'Kloppen uw herstelgegevens?',
-      blocks: [
-        { type: 'p', text: 'Herstelgegevens zijn uw weg terug in uw account, als u ooit uw wachtwoord vergeet of uw gsm kwijt bent. Zonder herstelgegevens kunt u uw e-mail voorgoed kwijtraken, en daarmee de toegang tot veel andere accounts.' },
-        { type: 'p', text: 'Er zijn twee soorten: een gsm-nummer, en een tweede e-mailadres. Kijk of ze kloppen:' },
-        { type: 'list', items: ['Staat er een nummer of adres dat u niet meer gebruikt? Voeg eerst het nieuwe toe, en verwijder pas daarna het oude. Zo zit u nooit zonder weg terug.', 'Staat er iets dat u niet kent? Verwijder het en verander uw wachtwoord.', 'Voegt u iets toe? Dan stuurt uw e-maildienst een code naar dat nummer of adres. Die typt u zelf in. Dat is in orde.'] },
-      ],
-      byChoice: {
-        gmail: [{ type: 'path', drawn: { inside: true }, items: ['Je Google-account beheren', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Inloggen bij Google', 'Hersteltelefoonnummer of Herstelmailadres'] }, TWEEDE_ADRES],
-        outlook: [
-          { type: 'link', label: 'Open uw Microsoft-account', href: 'https://account.microsoft.com/security' },
-          { type: 'path', items: ['Beveiliging', 'Beheren hoe ik me aanmeld'] },
-          { type: 'p', text: 'Daar ziet u alles waarmee Microsoft kan nakijken of u het bent. Staat er alleen een gsm-nummer? Voeg dan zeker een tweede e-mailadres toe, want Microsoft stopt stap voor stap met codes via sms. Dat doet u met ‘Een nieuwe manier toevoegen’.' },
-          { type: 'tip', text: 'Dat tweede adres moet ook van uzelf zijn. Gebruik niet het adres van een familielid: wie dat adres beheert, kan in uw account. Hebt u er geen? Maak dan een gratis adres bij Gmail, en bewaar het wachtwoord goed.' },
-        ],
-        icloud: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Twee-factor-authenticatie'] }, { type: 'p', text: 'Onder de lijst met uw toestellen ziet u uw vertrouwde telefoonnummers. Kloppen ze nog?' }, TWEEDE_ADRES],
-        andere: [{ type: 'p', text: 'Zoek in de instellingen van uw e-maildienst naar ‘herstel’, ‘beveiliging’ of ‘contactgegevens’.' }, TWEEDE_ADRES],
-      },
-    },
   ],
   doneTitle: 'Uw e-mail heeft nu twee sloten',
   doneText: [
     'Op uw eigen gsm verandert er niets.',
-    'Op een nieuw toestel typt u uw wachtwoord. Daarna vraagt uw gsm of u het bent. U tikt op ‘Ja’ alleen als u zelf aan het inloggen bent.',
+    'Op een nieuw toestel typt u uw wachtwoord. Daarna vraagt uw gsm of u het bent. U tikt alleen op ‘Ja’ als u zich op dat moment zelf aanmeldt.',
     'Kreeg u die vraag terwijl u zelf niets deed? Tik op ‘Nee’ en verander uw wachtwoord. Iemand anders kent het.',
     'Gsm kwijt? Gebruik een reservecode uit uw envelop.',
   ],
@@ -642,16 +645,16 @@ export const emailControle: Mission = {
     'Dat ziet u niet als u gewoon mailt. Daarom kijkt u het één keer rustig na.',
   ],
   changes: [
-    'Toestellen en apps die u niet kent, worden afgemeld. Op uw eigen toestellen blijft u ingelogd.',
+    'Toestellen en apps die u niet kent, worden afgemeld. Op uw eigen toestellen blijft u aangemeld.',
     'Uw mails gaan nergens anders meer naartoe.',
   ],
   needs: ['Uw gsm', 'Voor één stap bij Gmail: een computer of tablet. Hebt u die niet? Dan slaat u die stap over.'],
   choose: { question: 'Welk e-mailadres gebruikt u het meest?', options: MAIL_PROVIDERS },
   steps: [
     {
-      title: 'Bekijk waar u bent ingelogd',
+      title: 'Bekijk waar u aangemeld bent',
       blocks: [
-        { type: 'p', text: 'U ziet een lijst met toestellen en plaatsen waar iemand met uw account ingelogd is. Kijk of u ze allemaal herkent: uw gsm, uw tablet, uw computer.' },
+        { type: 'p', text: 'U ziet een lijst met toestellen en plaatsen waar iemand met uw account aangemeld is. Kijk of u ze allemaal herkent: uw gsm, uw tablet, uw computer.' },
         { type: 'p', text: 'Staat er een toestel dat u niet kent, of een oude gsm die u niet meer hebt? Tik erop en kies ‘Afmelden’ of ‘Verwijderen’.' },
         { type: 'tip', text: 'De plaats klopt niet altijd precies. Brussel in plaats van uw eigen gemeente is normaal: dat is waar uw internetprovider zit.' },
       ],
@@ -696,7 +699,7 @@ export const emailControle: Mission = {
       blocks: [
         { type: 'p', text: 'Misschien gaf u een app of website ooit toegang tot uw account. Dat gebeurt bijvoorbeeld als u ergens koos voor ‘Inloggen met Google’. U bekijkt nu welke dat zijn.' },
         { type: 'p', text: 'Kent u een app of website niet, of gebruikt u ze niet meer? Haal de toegang dan weg. Met uw mails gebeurt er niets.' },
-        { type: 'p', text: 'Gebruikt u ze nog? Laat ze dan staan. Zonder die toegang kunt u er misschien niet meer inloggen.' },
+        { type: 'p', text: 'Gebruikt u ze nog? Laat ze dan staan. Zonder die toegang kunt u zich er misschien niet meer aanmelden.' },
       ],
       byChoice: {
         gmail: [
@@ -751,6 +754,13 @@ export const emailControle: Mission = {
   checkedOn: null,
 };
 
+/** What the phone asks when the SIM PIN goes on. Comes after the way to that setting. */
+const SIMPINCODE: Block[] = [
+  { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt. Neem niet de code van uw bankkaart.' },
+  { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’.' },
+  { type: 'ok', text: 'uw gsm na het opnieuw opstarten de SIM-pincode vraagt, en de pincode en de PUK-code in uw boekje staan.' },
+];
+
 export const gsmNummer: Mission = {
   id: 'gsm-nummer',
   room: 'voordeur',
@@ -764,25 +774,26 @@ export const gsmNummer: Mission = {
     'Start uw gsm opnieuw op, dan vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
     'Uw voicemail en uw klantenaccount bij uw provider krijgen een eigen code of wachtwoord.',
   ],
-  needs: ['Uw gsm', 'Het plastic kaartje waar uw simkaart in zat (met de pincode en de PUK-code), als u het nog hebt', 'Uw wachtwoordboekje'],
+  needs: ['Uw gsm', 'Het plastic kaartje waar uw simkaart in zat, met de pincode en de PUK-code. Misschien zit het al in uw envelop.', 'Uw wachtwoordboekje'],
   steps: [
     {
       title: 'Heeft uw simkaart al een pincode?',
       blocks: [
-        { type: 'p', text: 'Zet uw gsm eens uit en weer aan. Vraagt hij, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. Ga dan naar de stap over de voicemail.' },
-        { type: 'p', text: 'Vraagt hij niets? Dan zet u de pincode aan in de volgende stap. Daarvoor hebt u de huidige pincode nodig. Die staat op het plastic kaartje van uw simkaart.' },
-        { type: 'warn', text: 'Weet u de huidige pincode niet zeker? Raad niet. Na drie foute pogingen is uw simkaart geblokkeerd. Vraag de code in de winkel of bij de klantendienst van uw provider, of sla deze stap over.' },
+        { type: 'p', text: 'Neem eerst het plastic kaartje van uw simkaart erbij. Daarop staan de pincode en de PUK-code. Hebt u geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag de codes dan eerst aan uw provider.' },
+        { type: 'warn', text: 'Raad de pincode nooit. Na drie foute pogingen is uw simkaart geblokkeerd.' },
+        { type: 'p', text: 'Hebt u de codes? Zet uw gsm dan eens uit en weer aan. Open daarna De Huisbewaarder weer: u gaat verder waar u was.' },
+        { type: 'p', text: 'Vroeg uw gsm, nog voor uw gewone code, een ‘SIM-pincode’ of ‘PIN’? Dan hebt u er al een. De volgende stap hebt u niet nodig: tik twee keer op ‘Gelukt, volgende’.' },
+        { type: 'p', text: 'Vroeg hij niets? Dan zet u de pincode aan in de volgende stap.' },
+        { type: 'tip', text: 'Hebt u de codes nog niet? Sla deze en de volgende stap dan over, en kom later terug.' },
       ],
     },
     {
       title: 'Zet de pincode van uw simkaart aan',
-      blocks: [
-        { type: 'p', text: 'Uw gsm vraagt de huidige pincode. Daarna kunt u een eigen code van 4 cijfers kiezen, via ‘Wijzig pincode’ of iets dat daarop lijkt. Neem niet de code van uw bankkaart.' },
-        { type: 'p', text: 'Schrijf de nieuwe pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’.' },
-      ],
+      blocks: [],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Simpincode: aan'] },
         { type: 'p', text: 'Hebt u een eSIM (geen kaartje in uw gsm)? Dan staat Simpincode soms onder de naam van uw abonnement in Mobiel netwerk.' },
+        ...SIMPINCODE,
       ],
       android: [
         {
@@ -792,11 +803,11 @@ export const gsmNummer: Mission = {
             'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: simkaart.',
             'Tik op de regel over het vergrendelen van uw simkaart. Die heet bijvoorbeeld ‘Simkaart vergrendelen’, ‘Simkaartvergrendeling’ of ‘Vergrendeling simkaart instellen’.',
             'Ziet u alleen ‘Simkaarten’? Dat is iets anders. Typ dan gewoon: sim. Tik op ‘Simlock’.',
-            'Zet daar het slot van uw simkaart aan. Uw gsm vraagt de huidige pincode.',
+            'Zet daar het slot van uw simkaart aan.',
           ],
         },
         { type: 'p', text: 'Vindt u zo niets? Kijk dan in Instellingen onder ‘Beveiliging en privacy’. Het zit daar vaak achter een regel die met ‘Meer’ begint.' },
-        { type: 'ok', text: 'het slot van uw simkaart aanstaat.' },
+        ...SIMPINCODE,
       ],
     },
     {
@@ -817,11 +828,11 @@ export const gsmNummer: Mission = {
     },
     {
       title: 'Herken een simswap',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Heeft uw gsm plots geen bereik meer (‘Geen service’), terwijl anderen in de buurt wel bereik hebben? Of krijgt u een sms dat uw simkaart vervangen is, terwijl u niets vroeg?' },
         { type: 'p', text: 'Bel dan meteen uw provider vanaf een andere telefoon. Bel daarna Fraudstop: 078 170 170.' },
         { type: 'warn', text: 'Geef nooit een code door aan iemand die zegt dat hij van uw provider is. Uw provider vraagt nooit om een code uit een sms.' },
-        { type: 'ok', text: 'uw gsm na het opnieuw opstarten de SIM-pincode vraagt, en de pincode en PUK-code in uw boekje staan.' },
       ],
     },
   ],
@@ -849,11 +860,11 @@ export const hoofdaccount: Mission = {
       title: 'Kent u het wachtwoord van dit account?',
       blocks: [
         { type: 'p', text: 'Veel mensen kennen het wachtwoord van hun Apple- of Google-account niet meer: het werd ooit in de winkel ingesteld. U hebt het nodig als uw gsm kwijt is, of als u een nieuwe koopt.' },
-        { type: 'p', text: 'Weet u het niet meer? Verander het dan nu, terwijl uw gsm nog werkt. Uw gsm vraagt daarbij alleen uw schermcode.' },
-        { type: 'p', text: 'Schrijf het in uw wachtwoordboekje, op de bladzijde ‘Apple’ of ‘Google’.' },
+        { type: 'p', text: 'Weet u het niet meer? Verander het dan nu, terwijl uw gsm nog werkt. Schrijf het nieuwe eerst op, en typ het daarna over.' },
+        { type: 'p', text: 'Zet het in uw wachtwoordboekje, op de bladzijde ‘Apple’ of ‘Gmail’. Het wachtwoord van uw Google-account is hetzelfde als dat van uw Gmail.' },
       ],
-      ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Wijzig wachtwoord'] }],
-      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] }],
+      ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Inloggen en beveiliging', 'Wijzig wachtwoord'] }, { type: 'p', text: 'Uw iPhone vraagt daarbij alleen de code van uw iPhone.' }],
+      android: [{ type: 'path', drawn: true, items: ['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Wachtwoord'] }, { type: 'p', text: 'Google vraagt eerst uw huidige wachtwoord. Kent u het niet meer? Tik dan op ‘Wachtwoord vergeten?’ of ‘Probeer het op een andere manier’. Lukt dat niet? Meld u op deze gsm niet af, en vraag hulp aan iemand die u vertrouwt.' }],
     },
     {
       title: 'Kijk naar uw toestellen',
@@ -942,6 +953,7 @@ export const lekken: Mission = {
         { type: 'p', text: 'In deze volgorde:' },
         { type: 'list', ordered: true, items: ['Uw e-mail, zoals in de opdracht ‘Geef uw e-mail een uniek wachtwoord’.', 'Webwinkels en websites waar uw bankkaart bewaard is.', 'De rest.'] },
         { type: 'path', items: ['Ga naar de website (typ het adres zelf)', 'Meld u aan', '‘Mijn account’ of ‘Profiel’', 'Wachtwoord wijzigen'] },
+        { type: 'p', text: 'Uw gsm kan een sterk wachtwoord voor u maken. Tik op de website in het vakje voor het nieuwe wachtwoord, en gebruik het voorstel. Op een Android-gsm lukt dat in de browser Chrome. Krijgt u geen voorstel? Neem dan vier losse woorden, met streepjes ertussen.' },
         { type: 'p', text: 'Uw gsm kan ook helpen: in de wachtwoordcheck uit de vorige stap staat bij een gelekt wachtwoord vaak een knop om het te wijzigen.' },
         { type: 'tip', text: 'Uw bank: daar meldt u zich meestal aan met itsme, uw bankapp of een kaartlezer, niet met een wachtwoord. Daar hoeft u niets te veranderen.' },
         { type: 'p', text: 'Een website die u niet meer gebruikt? Dan is het beter om uw account daar te sluiten (opdracht ‘Ruim oude accounts op’, op de Zolder).' },
@@ -961,6 +973,7 @@ export const lekken: Mission = {
     },
     {
       title: 'U krijgt een bericht: ‘Uw gegevens zijn gelekt’',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Zo’n bericht kan echt zijn: een bedrijf of een overheidsdienst moet u verwittigen als een lek gevaarlijk is voor u. Maar oplichters sturen het ook. Tik dus niet op een link in het bericht. Open zelf de website van het bedrijf of de dienst, en kijk of het lek daar ook staat.' },
         { type: 'p', text: 'Gaat het om een overheidsdienst, bijvoorbeeld de belastingen? Die stuurt een brief, of een bericht in My eBox. Typ zelf myebox.be in om dat na te kijken.' },

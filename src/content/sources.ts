@@ -19,7 +19,7 @@ export interface MissionSource {
 
 export const SOURCES: Record<string, MissionSource> = {
   // Voordeur
-  'email-wachtwoord': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
+  'email-wachtwoord': { from: ['Google', 'Apple', 'Microsoft', 'Androidworld'], checked: '2026-12-27' },
   wachtwoorden: { from: ['Google', 'Apple', 'Samsung', 'Microsoft', 'OnePlus', 'iCreate', 'Bitwarden', 'Keeper', '1Password'], checked: '2026-12-29' },
   'email-slot': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
   'email-controle': { from: ['Google', 'Apple', 'Microsoft'], checked: '2026-12-27' },
@@ -37,7 +37,8 @@ export const SOURCES: Record<string, MissionSource> = {
   'slimme-toestellen': { from: ['Safeonweb', 'Besafe (de federale overheid)'], checked: '2026-12-26' },
   'toestel-weg': { from: ['Apple', 'Microsoft', 'Google', 'Samsung', 'Motorola'], checked: '2026-12-27' },
   // Kluis
-  'bank-meldingen': { from: ['Wikifin', 'BNP Paribas Fortis', 'ING', 'KBC', 'CBC', 'Google', 'Samsung'], checked: '2026-12-24' },
+  'bank-meldingen': { from: ['Google', 'Samsung', 'de App Store', 'de Play Store'], checked: '2026-12-24' },
+  'bank-controle': { from: ['Wikifin', 'BNP Paribas Fortis', 'ING', 'KBC', 'CBC'], checked: '2026-12-26' },
   'bank-limieten': { from: ['Febelfin', 'BNP Paribas Fortis', 'Belfius', 'KBC', 'ING', 'Argenta'], checked: '2026-12-26' },
   naamcheck: { from: ['Febelfin', 'KBC', 'Test Aankoop'], checked: '2026-12-24' },
   betaalapps: { from: ['Bancontact'], checked: '2026-12-22' },

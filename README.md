@@ -8,10 +8,40 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 ## What's new in 0.29.8
 
+Claude went through the introduction and the first twelve tasks as "Rita", 62, with an Android phone, Gmail and Belfius. All 37 findings are in this version, together with what Robbe found in the password tasks.
+
+**So that nobody locks themselves out**
+
+- **Before the first restart** ("Houd uw gsm up-to-date", step 1): look for the plastic card of your simkaart, and don't guess the pincode. That card now goes in the envelope in "Maak een vaste plek voor uw reservesleutels". Also for people with an eSIM.
+- **"Geef uw e-mail een uniek wachtwoord":** first check the recovery details, then write the new password down, and only then change it. New: what to do when you don't know your current password.
+- **"Zet een tweede slot op uw e-mail":** the reserve codes come right after the lock goes on, before the explanation. The "toegangssleutel" is last.
+- **The bank's contact** is called "Belfius fraude: zelf bellen", no longer "Belfius fraudelijn (echt)": scammers can make that name appear on your screen.
+- **Android 13** gets the warning about old versions too: Google's bulletin of December 2026 only lists Android 14 to 17 (`SystemCheck.tsx`).
+
+**A better order**
+
+- The lock of the phone comes before the updates. Its first step practises going to Instellingen and back to De Huisbewaarder.
+- In the password task: the check before filling in has its own step, and two steps to remember became the topic "Uw gsm vult uw wachtwoord niet in" in the practice corner (14 topics now, two new test questions in the place of two others).
+- New task "Twee controles in uw bankapp" (42 tasks now): the domiciliëringen and the button that shows whether your bank is really calling. They were in "Krijg een melding bij elke betaling". People see only their own bank.
+- Everywhere: first the way to a screen, then what to do there.
+
+**How the app itself works**
+
+- **The phone's back button goes to the previous step.** It used to leave the task (`MissionScreen.tsx`: every step is an entry in the browser's history, the address stays the same).
+- "Verder" instead of "Gelukt, volgende" on steps that are only for reading (`readOnly` on a step).
+- The question about your email provider is asked once (`choiceFor` in `helper.ts`).
+- "U koos nog geen bank. Toch verdergaan?", once, in "Maak uw noodkaart". Texts there name your own bank (`{bank}`, `mybank.ts`).
+- "Ik gebruik geen bankapp" in the bank tasks.
+- The home screen counts to twelve first. After the twelfth task there is a screen "Het belangrijkste is klaar" (`#/belangrijkste`).
+- Someone who was halfway through a task whose steps changed places goes on at a step that skips nothing important (`NEW_STEPS` in `content/moved.ts`).
+- "Aanmelden" everywhere, "inloggen" only where a menu says so.
+
+**From Robbe's own round**
+
 - **"Laat uw gsm uw wachtwoorden onthouden", the step about the app that fills in** (both routes): people now search for "invul" instead of "wachtwoord". On a OnePlus and on standard Android 14 and 16 that gives one line. "wachtwoord" gave a whole list, with "Wachtwoord uitschakelen" in it, which is about the lock of the phone. It's the second way now, with a warning.
 - **The same task, in a better order:** first choose the app that saves and fills in, and only then save the first password. The phone doesn't offer to save anything when that setting says "Geen", and the step never mentioned that.
-- **The same task, the step about a strong password** says where the suggestion comes: on the website itself, on Android in Chrome, and never in the app Wachtwoorden. New: what to do when there is no suggestion.
-- **The same task, the last step** says when you need what: how you get your passwords back on a new phone, and what to write on which page of the booklet. It has its own text for iPhone and Android now.
+- **A strong password** (now in the practice corner and in "Is uw e-mailadres gelekt?"): the suggestion comes on the website itself, on Android in Chrome, and never in the app Wachtwoorden. New: what to do when there is no suggestion.
+- **The same task, the last step** says when you need what: how you get your passwords back on a new phone, and what to write down. It has its own text for iPhone and Android now.
 - **"Geef uw e-mail een uniek wachtwoord"** is the new name of the task about the email password. "Een eigen wachtwoord" can also mean "my own password", which everyone thinks they have. The same words changed in the other tasks, and the word list explains "uniek wachtwoord".
 - **The email task and the password task** no longer repeat the warning about messages that ask for your password. It belongs in "Leer de regels tegen oplichting", where rule 2 now also covers passwords; before, it only spoke of codes.
 - **The same task, for people with their own password app:** a new step, "Laat uw wachtwoordapp vanzelf op slot gaan". The app then asks for a finger or face before it fills in a password. Google's own check doesn't cover other apps, and nothing in De Huisbewaarder said so.

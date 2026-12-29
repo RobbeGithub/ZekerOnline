@@ -41,9 +41,11 @@ export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIO
  * 1. Safety net first: the emergency card (with the bank's real number) and a fixed place for reserve keys,
  *    BEFORE any mission creates passwords, PINs or backup codes that need to go somewhere.
  * 2. The scam rules: the biggest everyday risk, and nothing can go wrong.
- * 3. The phone itself: updates, then a lock (the phone will hold passwords, so it must be locked first).
+ * 3. The phone itself: a lock first, then updates. An update restarts the phone, and then it asks for that code. The lock mission also
+ *    practises going to another app and back, because it's the first one that needs it.
  * 4. Where passwords live from now on (the phone, the person's own password app, or the booklet), so the next one has a place to go.
- *    Then the email front door: own password, and a second lock (backup codes go into the envelope from step 1).
+ *    Then the email front door: recovery details, a new password that is on paper before anything changes, and a second lock with its
+ *    backup codes right after it (they go into the envelope from step 1).
  * 5. The bank's safety nets, WhatsApp, and the SIM PIN.
  * After that, the rest follows room by room.
  */
@@ -51,8 +53,8 @@ export const FIRST_RUN: string[] = [
   'noodkaart',
   'herstel',
   'oplichting',
-  'updates',
   'schermslot',
+  'updates',
   'wachtwoorden',
   'email-wachtwoord',
   'email-slot',
@@ -63,6 +65,11 @@ export const FIRST_RUN: string[] = [
 ];
 
 export const ORDER: string[] = [...FIRST_RUN, ...MISSIONS.map((m) => m.id).filter((id) => !FIRST_RUN.includes(id))];
+
+/** The twelve that matter most are done, or not needed for this person. */
+export function firstRunDone(s: AppState): boolean {
+  return FIRST_RUN.every((id) => isSettled(s, id));
+}
 
 /** The one "next step" shown on the home screen. */
 export function nextMission(s: AppState): Mission | undefined {

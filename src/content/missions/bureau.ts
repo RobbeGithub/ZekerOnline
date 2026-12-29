@@ -120,7 +120,7 @@ export const aiApps: Mission = {
     {
       title: 'Een tweede slot op uw account',
       blocks: [
-        { type: 'p', text: 'Logt u in op de AI-app met uw Google-, Microsoft- of Apple-account? Dan beschermt het tweede slot van dat account ook uw AI-app. Dat hebt u al gedaan in de Voordeur.' },
+        { type: 'p', text: 'Meldt u zich aan bij de AI-app met uw Google-, Microsoft- of Apple-account? Dan beschermt het tweede slot van dat account ook uw AI-app. Dat hebt u al gedaan in de Voordeur.' },
         { type: 'p', text: 'Hebt u een apart account, met een eigen wachtwoord? Zoek in de instellingen naar ‘Beveiliging’ en zet de verificatie in twee stappen aan. Schrijf de reservecodes in uw boekje.' },
         { type: 'ok', text: 'uw AI-app beschermd is met een tweede slot.' },
       ],
@@ -255,6 +255,7 @@ export const locatie: Mission = {
     },
     {
       title: 'Een melding gekregen?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Tik op de melding. Uw gsm kan de tracker een geluid laten maken, zodat u hem vindt. Soms is het gewoon de tracker van iemand met wie u reist.' },
         { type: 'p', text: 'Vindt u een tracker die niet van u of uw reisgenoten is? Bel de politie: 101. Voelt u zich in gevaar? Bel 112.' },

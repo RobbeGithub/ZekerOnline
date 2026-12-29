@@ -20,6 +20,14 @@ The main purpose of De Huisbewaarder is securing people's assets. Ask this about
 3. **The path, one tap per line** (`path` block). Use the exact button names when they are the same on every phone.
 4. **What success looks like** (`ok` block, shown as "Gelukt als: …").
 
+**First the way there, then what to do there** (29 December 2026): someone who hasn't opened the screen yet can't picture "tik erop en kies ‘Afmelden’". The reason comes before the path, the explanation of the screen after it.
+
+**Nothing to do, only to read?** Set `readOnly: true` on the step. The button then says "Verder" instead of "Gelukt, volgende".
+
+**Before anything that can lock someone out** (a password, a lock, a restart): first the way back on paper, then the change, and the reserve codes right after it. And say what to do when they don't know the old password or code.
+
+**The person's own bank:** write `{bank}` in a `p` or an `example`, never the name of one bank as an example.
+
 These four parts are the minimum. "Op dezelfde pagina staat vaak …, zet het aan" isn't a step (Robbe, 27 December 2026: "way too concise"): people need to know which page, which word, and what they should see.
 
 **One explanation for every Android phone** (Robbe, 28 December 2026: "I do not want brand specific instructions"). Never "Samsung: …, andere merken: …". Where menus differ, write a numbered list instead of a path:

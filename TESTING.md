@@ -102,13 +102,28 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Rita's findings (version 0.29.8)
+
+On your own phone:
+
+- [ ] In any task: go three steps on, then use the phone's back button (or the back gesture). Do you see the previous step each time, and after step 1 the first page?
+- [ ] "Zet een slot op uw gsm", step 1: does the explanation bring you to Instellingen and back? Also from the icon on the home screen.
+- [ ] "Zet een slot op uw gsm", step 1, on a phone with three buttons at the bottom, and on one without.
+- [ ] "Geef uw e-mail een uniek wachtwoord", step 1: do "Hersteltelefoonnummer" and "Herstelmailadres" open, and does Google ask for your password first?
+- [ ] The same task, step 3: what does Google show when you tap "Wachtwoord vergeten?" there? Look only, and go back. Which words are on the screen?
+- [ ] "Zet een tweede slot op uw e-mail", step 3: is "Back-upcodes" on the page "Verificatie in 2 stappen"?
+- [ ] "Maak uw noodkaart", step 3: change the old contact "… fraudelijn (echt)" in your phone, or delete it. The new name is "… fraude: zelf bellen".
+- [ ] After the twelfth task: does "Het belangrijkste is klaar" appear, and does the home screen then count to 42?
+
+On an iPhone: "Laat uw gsm uw wachtwoorden onthouden", step 3: what is the line about filling in passwords called, under "Face ID en toegangscode"? And is it on already?
+
 ## The app that fills in your passwords (version 0.29.8)
 
 - [ ] "Laat uw gsm uw wachtwoorden onthouden", step 2, on another phone than a OnePlus: does "invul" give one line, and is it clear what to tap after that?
-- [ ] The same task, step 3, on a phone where step 2 is done: does the phone ask to save the password after signing in?
-- [ ] The same task, step 7, in Chrome on Android with Google chosen in step 2: does a website where you make an account show "Sterk wachtwoord voorstellen"?
-- [ ] The same task, step 8: is it clear why the password and the code go in the booklet?
-- [ ] The same task with "Een aparte wachtwoordapp", step 5: do you find the lock of the app and the time? After that time, does the app ask for your finger before it fills in a password?
+- [ ] The same task, step 4, on a phone where step 2 is done: does the phone ask to save the password after signing in?
+- [ ] In Chrome on Android with Google chosen in step 2: does a website where you make an account show "Sterk wachtwoord voorstellen"?
+- [ ] The same task, step 7: is it clear why the code goes in the booklet now, and the password later?
+- [ ] The same task with "Een aparte wachtwoordapp", step 4: do you find the lock of the app and the time? After that time, does the app ask for your finger before it fills in a password?
 
 ## The app of your bank, and the feedback form (version 0.29.7)
 

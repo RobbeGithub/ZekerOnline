@@ -87,6 +87,39 @@ export const TOPICS: Topic[] = [
     keywords: ['phishing', 'valse sms', 'valse mail', 'valse link', 'pakje', 'boete', 'hotel', 'booking', 'slotje', 'valse website herkennen', 'mail van bank', 'bpost mail', 'afzender', 'link in mail', 'spam'],
   },
   {
+    id: 'wachtwoord',
+    title: 'Uw gsm vult uw wachtwoord niet in',
+    how: 'Bewaart uw gsm uw wachtwoorden? Dan onthoudt hij bij elk wachtwoord het echte adres van de website. Een oplichter kan een website precies namaken, maar niet het adres. Op een valse website vult uw gsm uw wachtwoord daarom niet in.',
+    signs: [
+      'Uw gsm vulde uw wachtwoord op die website vroeger wel in, en nu niet.',
+      'U kwam er via een link in een sms, een mail of een WhatsApp-bericht.',
+      'Het adres is een beetje anders dan u gewoon bent.',
+    ],
+    todo: [
+      'Typ uw wachtwoord ook niet zelf in. Sluit de pagina.',
+      'Open zelf de app, of typ zelf het adres van de website in.',
+      'Vulde u het toch al in? Verander uw wachtwoord meteen, op de echte website.',
+      'Vulde uw gsm daar nog nooit iets in? Dan zegt het niet veel, want het werkt niet op elke website. Kijk dan het adres na, letter per letter.',
+    ],
+    know: 'Een nieuw wachtwoord nodig? Uw gsm kan een sterk wachtwoord voor u maken. Tik op de website in het vakje voor het nieuwe wachtwoord. Op een Android-gsm lukt dat in de browser Chrome. Krijgt u geen voorstel? Neem vier losse woorden, met streepjes ertussen, en gebruik ze nergens anders.',
+    links: [
+      { label: 'Kijk het bericht na bij ‘Is dit oplichting?’', href: '#/oplichting' },
+      { label: 'Wachtwoord al ingevuld? Wat nu?', href: '#/hulp/wachtwoord' },
+    ],
+    question: {
+      story: 'U krijgt een sms over een pakje. De link opent een pagina waar u zich moet aanmelden. Uw gsm vult niets in.',
+      question: 'Wat doet u?',
+      right: 'Ik sluit de pagina en open zelf de app',
+      wrong: [
+        w('Ik typ mijn wachtwoord dan maar zelf', 'Is de pagina vals, dan geeft u uw wachtwoord aan de oplichter.'),
+        w('Ik kies ‘wachtwoord vergeten’ op die pagina', 'Ook dan vult u gegevens in op een pagina die misschien vals is.'),
+      ],
+      why: 'U kwam er via een link, en uw gsm kent het adres niet. Dat zijn twee alarmsignalen samen.',
+    },
+    missions: ['wachtwoorden', 'lekken'],
+    keywords: ['wachtwoord wordt niet ingevuld', 'gsm vult niets in', 'vult niet in', 'sterk wachtwoord maken', 'sterk wachtwoord voorstellen', 'valse website wachtwoord', 'zelfde wachtwoord'],
+  },
+  {
     id: 'bijlage',
     title: 'Valse facturen en bijlagen',
     how: 'U krijgt een mail met een bestand erbij: een factuur, een herinnering of een foto. Zo’n bestand heet een bijlage. Er kan een virus in zitten, of een factuur met het rekeningnummer van de oplichter.',
@@ -235,7 +268,7 @@ export const TOPICS: Topic[] = [
         w('Ik stem, want het is voor een kind', 'De wedstrijd bestaat niet. Op de valse pagina geeft u uw wachtwoord weg.'),
         w('Ik stuur de link door naar de hele familie', 'Dan lopen zij ook gevaar.'),
       ],
-      why: 'Een wedstrijd waarvoor u moet inloggen via een link, is een bekende truc. Het account van uw neef is misschien gestolen.',
+      why: 'Een wedstrijd waarvoor u zich moet aanmelden via een link, is een bekende truc. Het account van uw neef is misschien gestolen.',
     },
     missions: ['oplichting', 'whatsapp'],
     keywords: ['nepaccount', 'nep profiel', 'vriendschapsverzoek', 'vriend vraagt geld', 'facebook gehackt', 'account overgenomen', 'gekopieerd profiel', 'stemwedstrijd', 'nieuw nummer', 'mama', 'kleinkind', 'nagemaakte stem', 'stem nagemaakt', 'stemkloon', 'deepfake', 'profiel melden'],
@@ -357,7 +390,7 @@ export const TOPICS: Topic[] = [
       ],
       why: 'Met die kleine betaling geeft u ook uw kaartgegevens. Hangt er een abonnement aan vast, dan betaalt u daarna elke maand.',
     },
-    missions: ['betaalapps', 'bank-meldingen'],
+    missions: ['betaalapps', 'bank-controle'],
     keywords: ['webshop', 'webwinkel', 'online winkelen', 'abonnement', 'proefpakket', 'gratis', 'opzeggen', 'terugsturen', 'kbo', 'consumerconnect', 'niets gekregen', 'valse winkel'],
   },
   {

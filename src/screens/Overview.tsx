@@ -9,7 +9,7 @@ import { NUMBERS } from '../content/numbers';
 import { BackLink } from '../components/BottomNav';
 import { Icon } from '../components/Icon';
 import { roomStatus, STATUS_LABEL } from './Home';
-import { stepsFor } from '../helper';
+import { choiceFor, stepsFor } from '../helper';
 import { PrintHelp } from './PrintMission';
 
 /** All rooms and missions on one sheet: what is done, what is busy, what is still to do. */
@@ -80,7 +80,7 @@ export function Overview() {
                     const notNeeded = s.notNeeded[m.id];
                     const at = s.progress[m.id];
                     const settled = Boolean(done || notNeeded);
-                    const total = stepsFor(m, s.choices[m.id]).length;
+                    const total = stepsFor(m, choiceFor(s, m)).length;
                     const label = done
                       ? shortDate(done)
                       : notNeeded

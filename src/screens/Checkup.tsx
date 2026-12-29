@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon';
 import { ReadAloud } from '../components/ReadAloud';
 import { Reminder } from '../components/Reminder';
 import { GlossaryScope, GText } from '../components/Glossary';
-import { stepsFor } from '../helper';
+import { choiceFor, stepsFor } from '../helper';
 
 /**
  * The yearly check-up: #/controle (start), #/controle/1 to /8 (one question per screen), #/controle/klaar (the list and the reminder).
@@ -186,8 +186,8 @@ function TodoLink({ q }: { q: CheckQuestion }) {
   const open = () =>
     update((st) => {
       if (!q.step || !st.done[q.mission]) return st;
-      const at = stepsFor(mission, st.choices[q.mission]).findIndex((x) => x.title === q.step);
-      return at > 0 ? { ...st, progress: { ...st.progress, [q.mission]: at } } : st;
+      const at = stepsFor(mission, choiceFor(st, mission)).findIndex((x) => x.title === q.step);
+      return at >= 0 ? { ...st, progress: { ...st.progress, [q.mission]: at } } : st;
     });
   return (
     <a class="choice" href={`#/missie/${q.mission}`} onClick={open}>

@@ -1,5 +1,5 @@
 import { ROOMS } from '../content/rooms';
-import { MISSIONS, nextMission } from '../content/missions';
+import { FIRST_RUN, firstRunDone, MISSIONS, nextMission } from '../content/missions';
 import type { Room } from '../content/types';
 import { isSettled, today, update, useAppState, type AppState } from '../storage';
 import { hasStarted, offerIcon } from '../install';
@@ -39,7 +39,10 @@ function greeting(): string {
 export function Home() {
   const s = useAppState();
   const next = nextMission(s);
-  const doneCount = MISSIONS.filter((m) => isSettled(s, m.id)).length;
+  // First count to twelve, the missions that matter most. "3 van 42" would only discourage people.
+  const mostDone = firstRunDone(s);
+  const counted = mostDone ? MISSIONS.map((m) => m.id) : FIRST_RUN;
+  const doneCount = counted.filter((id) => isSettled(s, id)).length;
   const check = checkupStatus(s, today());
   const open = s.checkup.todo.length;
   const platform = usePlatform();
@@ -118,6 +121,7 @@ export function Home() {
 
         {next ? (
           <section class="card next-step">
+            {mostDone && <p class="body">Het belangrijkste is klaar. Hebt u zin in meer?</p>}
             <div class="eyebrow">Uw volgende stap</div>
             <div class="next-title">{next.title}</div>
             <div class="muted">
@@ -140,10 +144,10 @@ export function Home() {
         {!iconFirst && iconCard}
 
         <section class="house">
-          <div class="row-between">
+          <div class={mostDone ? 'row-between' : undefined}>
             <h2 class="h2">Uw digitale huis</h2>
             <span class="muted small">
-              {doneCount} van {MISSIONS.length} klaar
+              {doneCount} van {mostDone ? counted.length : `de ${counted.length} belangrijkste`} klaar
             </span>
           </div>
           <svg class="roof" aria-hidden="true" viewBox="0 0 350 18" preserveAspectRatio="none">

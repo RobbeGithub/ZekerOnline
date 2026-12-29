@@ -11,7 +11,7 @@ import { Icon } from './Icon';
  * Android: Chrome-based browsers give the real version through User-Agent Client Hints. Firefox and some others don't.
  */
 const LATEST_IOS = 27; // December 2026. Update when Apple releases a new major version.
-const OLD_ANDROID = 12; // Android 12 and older: Google stopped security updates for these versions.
+const OLD_ANDROID = 13; // Android 13 and older: not in Google's security bulletin any more (source.android.com, December 2026: only 14 to 17).
 
 type Result =
   | { kind: 'ios'; major: number }
@@ -76,7 +76,7 @@ export function SystemCheck() {
     const model = result.model ? ` (${result.model})` : '';
     if (result.major <= OLD_ANDROID) {
       tone = 'warn';
-      text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is oud: gsm’s met deze versie krijgen geen beveiligingsupdates meer.`;
+      text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is oud: Google maakt voor deze versie geen beveiligingsupdates meer. Kijk eerst of er een update klaarstaat, zoals in de eerste stap. Kijk daarna hieronder naar de datum.`;
     } else {
       text = `Uw gsm${model} gebruikt Android ${result.major}. Dat is recent genoeg, maar het zegt niet alles: kijk hieronder naar de datum van de laatste beveiligingsupdate.`;
     }

@@ -63,10 +63,9 @@ export const whatsapp: Mission = {
       title: 'Kijk welke toestellen meelezen',
       blocks: [
         { type: 'p', text: 'WhatsApp kan ook openstaan op een computer of tablet. Wie daar zit, leest al uw berichten mee.' },
-        { type: 'p', text: 'Ziet u een toestel dat u niet kent, of dat niet meer van u is? Tik erop en kies ‘Uitloggen’ (iPhone: ‘Meld af’). Staat er niets? Dan is het goed.' },
       ],
-      ios: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Gekoppelde apparaten'] }],
-      android: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Gekoppelde apparaten'] }],
+      ios: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsonder op ‘Jij’ (oudere versie: ‘Instellingen’)', 'Gekoppelde apparaten'] }, { type: 'p', text: 'U ziet nu een lijst met toestellen. Kent u er een niet, of is het niet meer van u? Tik erop, en kies ‘Meld af’.' }, { type: 'ok', text: 'u elk toestel in de lijst kent, of als er geen lijst is.' }],
+      android: [{ type: 'path', drawn: true, items: ['Open WhatsApp', 'Tik rechtsboven op de drie puntjes ⋮', 'Gekoppelde apparaten'] }, { type: 'p', text: 'U ziet nu een lijst met toestellen. Kent u er een niet, of is het niet meer van u? Tik erop, en kies ‘Uitloggen’.' }, { type: 'ok', text: 'u elk toestel in de lijst kent, of als er geen lijst is.' }],
     },
   ],
   doneTitle: 'Uw WhatsApp is beter beschermd',
@@ -162,6 +161,7 @@ export const smsOproepen: Mission = {
     },
     {
       title: 'Al op een link getikt?',
+      readOnly: true,
       blocks: [
         { type: 'p', text: 'Alleen een link geopend en niets ingevuld? Sluit de pagina. Meestal is er dan niets aan de hand.' },
         { type: 'p', text: 'Toch iets ingevuld, zoals uw kaartgegevens, een code of een wachtwoord? Of een app geïnstalleerd? Bel dan meteen Fraudstop: 078 170 170, en verander het wachtwoord dat u invulde.' },

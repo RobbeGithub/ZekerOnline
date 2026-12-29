@@ -12,7 +12,7 @@ problems, errors = [], []
 
 
 def state(**kw):
-    s = {"v": 1, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
+    s = {"v": 1, "stepsRev": 2, "platform": "android", "done": {}, "progress": {}, "choices": {}, "notNeeded": {}, "card": CARD, "seenIntro": True}
     s.update(kw)
     return json.dumps(s)
 
@@ -38,7 +38,7 @@ with sync_playwright() as p:
         shot = lambda name: SHOTS and pg.screenshot(path=f'shots/{w}-{name}.png', full_page=True)
 
         # Opens and closes, and never asks for a brand
-        step(1, 'ios')
+        step(2, 'ios')
         if pg.locator('.menu-screen').count() and pg.locator('.menu-screen').first.is_visible():
             problems.append(f'{w} the drawing is open before anyone asked')
         pg.click('text=Toon het menu'); pg.wait_for_timeout(60)
@@ -81,7 +81,7 @@ with sync_playwright() as p:
         # On a helper's phone
         ctx2 = b.new_context(viewport={'width': w, 'height': 800})
         hp = ctx2.new_page(); hp.on('pageerror', lambda e: errors.append(str(e)))
-        hp.goto(BASE + '#/helpen/schermslot/2/ios'); hp.wait_for_function('navigator.serviceWorker.controller !== null'); hp.wait_for_timeout(600)
+        hp.goto(BASE + '#/helpen/schermslot/3/ios'); hp.wait_for_function('navigator.serviceWorker.controller !== null'); hp.wait_for_timeout(600)
         hp.click('text=Toon het menu'); hp.wait_for_timeout(60)
         if not hp.locator('.menu-screen').count():
             problems.append(f'{w} helper: nothing drawn')

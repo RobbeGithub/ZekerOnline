@@ -11,7 +11,7 @@ OVERFLOW_JS = open('overflow_js.txt').read()
 os.makedirs('pdf', exist_ok=True)
 
 def state(platform, choices=None, card=None):
-    return json.dumps({"v": 1, "platform": platform, "done": {}, "progress": {}, "choices": choices or {}, "notNeeded": {},
+    return json.dumps({"v": 1, "stepsRev": 2, "platform": platform, "done": {}, "progress": {}, "choices": choices or {}, "notNeeded": {},
         "card": card or {"bankId": "", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}, "seenIntro": True, "readRate": "normal"})
 
 problems, errors, pages = [], [], {}

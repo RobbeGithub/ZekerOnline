@@ -13,6 +13,8 @@ import { Search } from './screens/Search';
 import { Transfer } from './screens/Transfer';
 import { Receive } from './screens/Receive';
 import { Install } from './screens/Install';
+import { Milestone } from './screens/Milestone';
+import { firstRunDone } from './content/missions';
 import { useAppState } from './storage';
 import { GlossaryProvider } from './components/Glossary';
 import { Glossary } from './screens/Glossary';
@@ -72,6 +74,8 @@ function Screen() {
       return <Checkup key={route.step ?? ''} step={route.step} />;
     case 'textsize':
       return <TextSizeScreen />;
+    case 'milestone':
+      return firstRunDone(s) ? <Milestone /> : <Home />;
     case 'install':
       return <Install />;
     case 'practice':
