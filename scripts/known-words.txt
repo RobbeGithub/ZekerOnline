@@ -442,6 +442,7 @@ downloadt
 draai
 dreigt
 drie
+driehoekje
 dringend
 druk
 drukke
@@ -1329,6 +1330,7 @@ persoon
 persoonlijk
 persoonlijke
 persoonlijks
+pijltje
 pincode
 pincodes
 pixel
@@ -1949,6 +1951,7 @@ wet
 weten
 wie
 wifi-versterkers
+wijst
 wijzig
 wijzigen
 wil

@@ -107,6 +107,7 @@ The interview guide in the project has more questions and a note sheet you can r
 
 - [ ] "Maak uw noodkaart", last step: open your noodkaart and scroll down. Does "Terug naar de opdracht" bring you back to that step?
 - [ ] On the noodkaart, "Gegevens aanpassen": do you get the step where you choose your bank?
+- [ ] "Zet een slot op uw gsm", step 1: do the exercise once. Is it clear which of the three buttons you need, both times?
 - [ ] "Leer de regels tegen oplichting", regel 5: are the trick with the new number and the line about the police clear now?
 
 ## Another order (version 0.29.11)

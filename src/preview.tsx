@@ -15,6 +15,7 @@ import { getState, update } from './storage';
 const CHANGED: { label: string; mission: string; step: number; choice?: string; page?: string }[] = [
   { label: 'Noodkaart: terug naar de opdracht', mission: 'noodkaart', step: 6, page: '#/noodkaart' },
   { label: 'Regel 5', mission: 'oplichting', step: 5 },
+  { label: 'Naar Instellingen, en terug', mission: 'schermslot', step: 1 },
 ];
 
 function open(c: (typeof CHANGED)[number]): void {

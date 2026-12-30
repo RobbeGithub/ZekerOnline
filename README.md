@@ -10,6 +10,7 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 - **"Uw noodkaart":** a button "Terug naar de opdracht" at the bottom, for who is in the middle of "Maak uw noodkaart". The link at the top was out of sight there, and said "Uw huis" to someone who did the task again.
 - **"Gegevens aanpassen"** on that page opens the step with the bank. Before, it opened the step where people had left off.
+- **"Zet een slot op uw gsm", step 1:** "Zo gaat u naar uw startscherm: …" instead of two sentences that read as two things to do. And the button that shows the open apps is described by its place: a square is that button on some phones, and the home button on others.
 - **"Leer de regels tegen oplichting", regel 5:** explains the trick with the "nieuw nummer" of a child, and what to ask when you call 101.
 
 ## What's new in 0.29.11

@@ -474,6 +474,7 @@ export const schermslot: Mission = {
   steps: [
     {
       // The first task that sends people to another app. Android: support.google.com/android/answer/9079646 and 9079644 (Dutch). iPhone: support.apple.com/118408. Read on 29 December 2026.
+      // The middle button is always the home button. The other two can change places, and the shapes differ: a square is 'home' on one phone and 'open apps' on another (samsung.com/nl, and Robbe's phone, 30 December 2026). So never name a shape for it.
       title: 'Oefen eerst: naar Instellingen, en terug',
       blocks: [
         { type: 'p', text: 'In veel opdrachten gaat u even naar een andere app, zoals Instellingen. De Huisbewaarder blijft intussen openstaan. Oefen nu één keer hoe u weggaat, en hoe u terugkomt. Lees eerst alles.' },
@@ -483,9 +484,9 @@ export const schermslot: Mission = {
           type: 'list',
           ordered: true,
           items: [
-            'Ga naar uw beginscherm. Veeg daarvoor vanaf de onderrand van het scherm omhoog. Heeft uw iPhone een ronde knop onderaan? Druk daar één keer op.',
+            'Zo gaat u naar uw beginscherm: veeg vanaf de onderrand van het scherm omhoog. Heeft uw iPhone een ronde knop onderaan? Druk daar één keer op.',
             'Open de app Instellingen (het tandwiel). Verander er niets.',
-            'Kom nu terug. Veeg vanaf de onderrand omhoog tot in het midden van het scherm, en houd uw vinger daar even stil. Met een ronde knop: druk er twee keer snel na elkaar op.',
+            'Zo komt u terug: veeg vanaf de onderrand omhoog tot in het midden van het scherm, en houd uw vinger daar even stil. Met een ronde knop: druk er twee keer snel na elkaar op.',
             'U ziet de apps die openstaan, als kaartjes naast elkaar. Veeg tot u De Huisbewaarder ziet, en tik erop.',
           ],
         },
@@ -497,9 +498,9 @@ export const schermslot: Mission = {
           type: 'list',
           ordered: true,
           items: [
-            'Ga naar uw startscherm. Staan er onderaan uw scherm drie knoppen? Tik op de middelste. Geen knoppen? Veeg dan vanaf de onderrand van het scherm omhoog.',
+            'Zo gaat u naar uw startscherm: tik op de middelste van de drie knoppen, helemaal onderaan uw scherm. Staan daar geen knoppen? Veeg dan vanaf de onderrand van het scherm omhoog.',
             'Open de app Instellingen (het tandwiel). Verander er niets.',
-            'Kom nu terug. Met drie knoppen: tik op de knop met een vierkantje of met drie streepjes. Geen knoppen? Veeg vanaf de onderrand omhoog, en houd uw vinger even stil voor u hem optilt.',
+            'Zo komt u terug: kijk naar de knop links en de knop rechts van het midden. Eén van die twee is een pijltje of een driehoekje dat naar links wijst. Tik op de andere. Geen knoppen? Veeg vanaf de onderrand omhoog, en houd uw vinger even stil voor u hem optilt.',
             'U ziet de apps die openstaan, als kaartjes naast elkaar. Veeg tot u De Huisbewaarder ziet, en tik erop.',
           ],
         },

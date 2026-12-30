@@ -28,7 +28,7 @@ export const SOURCES: Record<string, MissionSource> = {
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
   updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-29' },
-  schermslot: { from: ['Google', 'Apple', 'Samsung', 'OnePlus', 'iCulture', 'iCreate'], checked: '2026-12-27' },
+  schermslot: { from: ['Google', 'Apple', 'Samsung', 'OnePlus', 'iCulture', 'iCreate'], checked: '2026-12-30' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
   computer: { from: ['Microsoft', 'Apple'], checked: '2026-12-27' },
