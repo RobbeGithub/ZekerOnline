@@ -84,6 +84,21 @@ with sync_playwright() as p:
         fresh(state(progress={"noodkaart": 3})); pg.locator('main a.btn', has_text='Verder').first.click(); pg.wait_for_timeout(80); is_step(4, 'resume')
         pg.click('button.back'); pg.wait_for_timeout(120); is_step(3, 'Vorige after resuming')
 
+        # The card, from the last step: a button back to the task at the bottom, and "Gegevens aanpassen" opens the step with the bank. Also
+        # for who does the finished task again (Robbe, 30 December 2026)
+        for what, kw in (('first time', {}), ('again', {'done': {"noodkaart": '2026-12-20'}})):
+            here = dict(progress={"noodkaart": 5}, current='noodkaart', card={**CARD, "bankId": "belfius"}, **kw)
+            fresh(state(**here), '#/missie/noodkaart'); is_step(6, f'card, {what}'); pg.locator('main a.btn', has_text='Open uw noodkaart').click(); pg.wait_for_timeout(100)
+            if pg.locator('main a', has_text='Terug naar de opdracht').count() != 2: problems.append(f'{w} card, {what}: a link back at the top and at the bottom')
+            scan(f'card, {what}'); shot('noodkaart-terug')
+            pg.locator('main .actions a.btn', has_text='Terug naar de opdracht').click(); pg.wait_for_timeout(100); is_step(6, f'back to the task, {what}')
+            fresh(state(**here), '#/noodkaart'); pg.locator('main a.btn', has_text='Gegevens aanpassen').click(); pg.wait_for_timeout(100); is_step(2, f'change the details, {what}'); need('Belfius', f'change the details, {what}')
+        # Finished, and not in the middle of it: no way "back", and straight to the form
+        fresh(state(done={"noodkaart": '2026-12-20'}, card={**CARD, "bankId": "belfius"}), '#/noodkaart'); need('Terug naar de opdracht', 'card of a finished task', False)
+        pg.locator('main a.btn', has_text='Gegevens aanpassen').click(); pg.wait_for_timeout(100); is_step(2, 'change the details of a finished task')
+        # Never been in the task: its first page
+        fresh(state(), '#/noodkaart'); need('Terug naar de opdracht', 'card, no task yet', False); pg.locator('main a.btn', has_text='Eigen gegevens toevoegen').click(); pg.wait_for_timeout(100); need('Ik begin', 'card, no task yet')
+
         # No bank: asked once
         fresh(state(), '#/missie/noodkaart'); pg.click('text=Ik begin'); pg.wait_for_timeout(50); next_(); next_(); is_step(2, 'no bank')
         need('U koos nog geen bank. Toch verdergaan?', 'no bank'); scan('no bank'); shot('geen-bank')

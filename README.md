@@ -6,6 +6,12 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.12
+
+- **"Uw noodkaart":** a button "Terug naar de opdracht" at the bottom, for who is in the middle of "Maak uw noodkaart". The link at the top was out of sight there, and said "Uw huis" to someone who did the task again.
+- **"Gegevens aanpassen"** on that page opens the step with the bank. Before, it opened the step where people had left off.
+- **"Leer de regels tegen oplichting", regel 5:** explains the trick with the "nieuw nummer" of a child, and what to ask when you call 101.
+
 ## What's new in 0.29.11
 
 - **Another order for the thirteen most important tasks,** after comparing all 42 with Belgian figures: the scam rules second, the two bank tasks right after the lock (after about an hour of tasks instead of more than two), WhatsApp before the passwords.

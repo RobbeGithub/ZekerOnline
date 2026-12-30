@@ -1,14 +1,20 @@
 import { CARD_NUMBERS, NUMBERS } from '../content/numbers';
 import { bankById } from '../content/banks';
 import { MISSIONS_BY_ID } from '../content/missions';
-import { useAppState } from '../storage';
+import { update, useAppState } from '../storage';
 import { ownProvider } from '../mybank';
 import { BackLink, BottomNav } from '../components/BottomNav';
 import { ContactsButton } from '../components/BankBlocks';
 import { Icon } from '../components/Icon';
 
+/** Open the task at the step where people fill in their bank, and not where they left off. */
+function toForm() {
+  const step = MISSIONS_BY_ID.noodkaart.steps.findIndex((x) => x.blocks.some((b) => b.type === 'card-form'));
+  update((st) => ({ ...st, progress: { ...st.progress, noodkaart: step }, current: 'noodkaart' }));
+}
+
 export function EmergencyCard() {
-  const { card, platform, choices, progress, done } = useAppState();
+  const { card, platform, choices, progress, done, current } = useAppState();
   const key = choices['itsme'];
   const bank = bankById(card.bankId);
   const bankName = bank?.name ?? card.bankName;
@@ -16,8 +22,10 @@ export function EmergencyCard() {
   const hasOwn = Boolean(bankName || bankPhone || card.helperName || card.helperPhone || card.providerId);
   const provider = ownProvider(card);
   const [fraudstop, ...rest] = CARD_NUMBERS;
-  /** Halfway through the task that makes this card, at the step that sends people here: go back to it. */
-  const fromTask = !done.noodkaart && progress.noodkaart === MISSIONS_BY_ID.noodkaart.steps.length - 1;
+  /** In the middle of the task that makes this card, also for the second time: its last step sends people here. */
+  const fromTask = current === 'noodkaart' && progress.noodkaart !== undefined;
+  /** Never been in the task: start at its first page. */
+  const started = hasOwn || progress.noodkaart !== undefined || Boolean(done.noodkaart);
 
   return (
     <>
@@ -83,9 +91,16 @@ export function EmergencyCard() {
             Afdrukken
           </button>
           <ContactsButton />
-          <a class="btn secondary" href="#/missie/noodkaart">
+          <a class="btn secondary" href="#/missie/noodkaart" onClick={started ? toForm : undefined}>
             {hasOwn ? 'Gegevens aanpassen' : 'Eigen gegevens toevoegen'}
           </a>
+          {/* The link at the top is out of sight here (Robbe, 30 December 2026). */}
+          {fromTask && (
+            <a class="btn secondary" href="#/missie/noodkaart">
+              <Icon name="arrowLeft" size={22} strokeWidth={2.2} />
+              Terug naar de opdracht
+            </a>
+          )}
         </div>
       </main>
       <div class="no-print">

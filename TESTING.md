@@ -103,6 +103,12 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## Back from the noodkaart (version 0.29.12)
+
+- [ ] "Maak uw noodkaart", last step: open your noodkaart and scroll down. Does "Terug naar de opdracht" bring you back to that step?
+- [ ] On the noodkaart, "Gegevens aanpassen": do you get the step where you choose your bank?
+- [ ] "Leer de regels tegen oplichting", regel 5: are the trick with the new number and the line about the police clear now?
+
 ## Another order (version 0.29.11)
 
 - [ ] Tap "x van de 13 belangrijkste klaar": is the order right for you? Are your finished tasks still marked "Klaar"?
@@ -115,7 +121,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] Tap "Later" in that step, and go to the first screen. Is the card gone?
 - [x] Step 3 of that task: search "sim" in Instellingen. The line is called "Pincode voor simkaart wijzigen" on Robbe's OnePlus. (On a Samsung: not checked.)
 - [ ] Does step 3 make clear that it's about the simkaart, and not about the code of your screen?
-- [ ] Is "Maak een back-up van uw gsm" task 5, after the lock? Does the first screen count to 13?
+- [ ] Is "Maak een back-up van uw gsm" task 7 (since 0.29.11), before the updates? Does the first screen count to 13?
 - [ ] Tap that count: do you see the thirteen, with the right ones marked "Klaar"? Does a tap open the task?
 - [ ] "Bescherm uw gsm-nummer", step 1, "Ik ken de pincode niet": do you see the box with help first?
 - [ ] "Leer de regels tegen oplichting", last step, "Dat doe ik later": does the task stay open?

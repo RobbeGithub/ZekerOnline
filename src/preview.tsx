@@ -12,29 +12,18 @@ import { getState, update } from './storage';
  * Only for `npm run build:preview`: the whole app in one page, for Robbe to look at before a version goes live.
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
-const CHANGED: { label: string; mission: string; step: number; choice?: string }[] = [
-  { label: 'Uw provider', mission: 'noodkaart', step: 3 },
-  { label: 'Contacten', mission: 'noodkaart', step: 4 },
-  { label: 'Goede code', mission: 'schermslot', step: 2 },
-  { label: 'Kent u de codes?', mission: 'updates', step: 1 },
-  { label: 'Update', mission: 'updates', step: 2 },
-  { label: 'Welke app?', mission: 'wachtwoorden', step: 1, choice: 'gsm' },
-  { label: 'Waar bewaard?', mission: 'wachtwoorden', step: 2, choice: 'gsm' },
-  { label: 'Herstelgegevens', mission: 'email-wachtwoord', step: 1, choice: 'gmail' },
-  { label: 'Reservecodes', mission: 'email-slot', step: 3, choice: 'gmail' },
-  { label: 'Noodgeval kaart', mission: 'bank-limieten', step: 5 },
-  { label: 'Regel 2', mission: 'oplichting', step: 2 },
-  { label: 'Pincode simkaart', mission: 'gsm-nummer', step: 1 },
-  { label: 'Makkelijke pincode?', mission: 'gsm-nummer', step: 3 },
+const CHANGED: { label: string; mission: string; step: number; choice?: string; page?: string }[] = [
+  { label: 'Noodkaart: terug naar de opdracht', mission: 'noodkaart', step: 6, page: '#/noodkaart' },
+  { label: 'Regel 5', mission: 'oplichting', step: 5 },
 ];
 
-function open(c: { mission: string; step: number; choice?: string }): void {
+function open(c: (typeof CHANGED)[number]): void {
   update((s) => {
     const done = { ...s.done };
     delete done[c.mission];
-    return { ...s, done, progress: { ...s.progress, [c.mission]: c.step - 1 }, choices: c.choice ? { ...s.choices, [c.mission]: c.choice } : s.choices };
+    return { ...s, done, progress: { ...s.progress, [c.mission]: c.step - 1 }, current: c.mission, choices: c.choice ? { ...s.choices, [c.mission]: c.choice } : s.choices };
   });
-  location.hash = `#/missie/${c.mission}`;
+  location.hash = c.page ?? `#/missie/${c.mission}`;
 }
 
 function Preview() {
