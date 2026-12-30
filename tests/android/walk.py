@@ -82,6 +82,13 @@ print('@@ STARTED AGAIN', booted(), '|', sh('getprop persist.sys.locale'), flush
 time.sleep(15)
 sh('input keyevent 82; input keyevent 4')
 
+# What stands under the icons of Google's apps (the drawings show that name).
+sh('input keyevent 3'); time.sleep(3)
+show('HOME')
+sh('input swipe 540 1900 540 500 300'); time.sleep(3)
+show('APPS', scroll=3)
+sh('input keyevent 3')
+
 for name, action in PAGES.items():
     sh('am force-stop com.android.settings')
     sh(f'am start -W -a {action}')
