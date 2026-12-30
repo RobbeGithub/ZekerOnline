@@ -84,6 +84,7 @@ for (const m of MISSIONS)
     stepsFor(m, choice).forEach((st, i, all) => {
       check(`${m.id} ${st.title}: titles are unique`, all.filter((x) => x.title === st.title).length === 1);
       for (const k of st.skips ?? []) {
+        if (k.only && !(choice && k.only.includes(choice))) continue; // Not shown for this answer.
         check(`${m.id} ${st.title}: skips too far`, i + (k.steps ?? 1) <= all.length);
         const to = k.label?.match(/naar stap (\d+)/)?.[1];
         check(`${m.id} ${st.title}: "${k.label}" goes to that step`, !to || Number(to) === i + (k.steps ?? 1) + 1);

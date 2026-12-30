@@ -782,7 +782,7 @@ export const emailControle: Mission = {
 const SIMPINCODE: Block[] = [
   { type: 'p', text: 'Uw gsm vraagt nu de huidige pincode. Die staat op het plastic kaartje, behalve als er ooit een andere gekozen is. Werkt ze niet? Probeer dan niet verder, en vraag hulp aan uw provider.' },
   { type: 'p', text: 'Is het een makkelijke code? In de volgende stap kiest u een eigen code.' },
-  { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Schrijf erbij waarvoor elke code is: scherm, simkaart of PUK.' },
+  { type: 'p', text: 'Schrijf de pincode én de PUK-code meteen in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Schrijf erbij waarvoor elke code is: gsm, simkaart of PUK.' },
   { type: 'ok', text: 'de schakelaar aanstaat, en de pincode en de PUK-code in uw boekje staan.' },
 ];
 
@@ -829,7 +829,7 @@ export const gsmNummer: Mission = {
     'Is uw gsm gestolen, en heeft uw simkaart geen pincode? Dan kan de dief de simkaart in een andere gsm steken, en daar uw sms-codes ontvangen.',
   ],
   changes: [
-    'Telkens als uw gsm opnieuw opstart, vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die van uw scherm.',
+    'Telkens als uw gsm opnieuw opstart, vraagt hij eerst de pincode van uw simkaart. Dat is een andere code dan die waarmee u uw gsm opent.',
     'Zolang u die pincode niet intypt, kan niemand u bellen. Soms start uw gsm ’s nachts opnieuw op, na een update. Kijk dus ’s morgens even naar uw gsm.',
     'Uw voicemail en uw klantenaccount bij uw provider krijgen een eigen code of wachtwoord.',
   ],
@@ -838,7 +838,10 @@ export const gsmNummer: Mission = {
     {
       title: 'Heeft uw simkaart al een pincode?',
       skips: [{ label: 'Ik heb er al een: naar stap 3', steps: 2 }, { label: 'Ik ken de pincode niet', steps: 3, later: true, help: true }],
-      blocks: [{ type: 'p', text: 'Dat ziet u in Instellingen. Kijk alleen: u verandert nog niets.' }],
+      blocks: [
+        { type: 'p', text: 'Het gaat hier niet om de code waarmee u uw gsm opent. Ook uw simkaart kan een code hebben: de pincode. Uw gsm vraagt die alleen na het opstarten.' },
+        { type: 'p', text: 'Of uw simkaart er een heeft, ziet u in Instellingen. Kijk alleen: u verandert nog niets.' },
+      ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode'] }, ESIM, ...AAN_OF_UIT],
       android: [...simSlot('Zoek daar de schakelaar om uw simkaart te vergrendelen. Tik er nog niet op.'), ...AAN_OF_UIT],
     },
@@ -866,8 +869,8 @@ export const gsmNummer: Mission = {
       skips: [{ label: 'Mijn pincode is al goed' }],
       blocks: [
         { type: 'p', text: 'Een nieuwe simkaart heeft vaak een makkelijke pincode, zoals 0000, 1111 of 1234. Een dief probeert die eerst.' },
-        { type: 'p', text: 'Hebt u zo’n code? Kies dan nu een eigen code van 4 cijfers. Is uw pincode niet makkelijk te raden? Dan mag u ze houden, en slaat u deze stap over.' },
-        { type: 'warn', text: 'Niet: uw geboortejaar, uw huisnummer, of een code die u al gebruikt voor uw scherm, uw bankkaart of itsme.' },
+        { type: 'p', text: 'Hebt u zo’n code? Kies dan nu een eigen code van 4 cijfers. Is uw pincode niet makkelijk te raden? Dan mag u ze houden. Schrijf ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’, met ‘simkaart’ erbij. Sla dan deze stap over.' },
+        { type: 'warn', text: 'Niet: uw geboortejaar, uw huisnummer, of een code die u al gebruikt voor uw gsm, uw bankkaart of itsme.' },
         { type: 'p', text: 'Schrijf de nieuwe code eerst in uw wachtwoordboekje, op de bladzijde ‘Gsm’. Zet erbij: simkaart.' },
       ],
       ios: [{ type: 'path', drawn: true, items: ['Instellingen', 'Mobiel netwerk', 'Simpincode', 'Wijzig pincode'] }, ESIM, ...NIEUWE_PINCODE],

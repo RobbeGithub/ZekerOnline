@@ -33,4 +33,6 @@ export const NEW_STEPS: Record<number, Record<string, (step: number, choice?: st
     'gsm-nummer': (i) => Math.min(i, 2),
     updates: () => 0,
   },
+  // 0.29.12: the back-up of a computer is a task of its own.
+  5: { 'back-up': (i) => Math.min(i, 3) },
 };

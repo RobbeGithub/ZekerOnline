@@ -15,7 +15,7 @@
  * - "Tik bovenaan op uw naam": the person's own name, first line of the iPhone settings and of Google's settings.
  * - "Schuif naar beneden: a": something to look at, further down the screen.
  * - "Tik op het vergrootglas…" and then "Typ: A": the search field, with A in it.
- * - "Typ uw schermcode": the screen where the phone asks for a code.
+ * - "Typ de code van uw gsm": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
  * In an app:
  * - "Open WhatsApp", "Open de Gmail-app" or "Open de app Wachtwoorden", as the first item: that app on the home screen. What stands in
@@ -160,7 +160,7 @@ function screens(items: string[], { app, inside, look }: MenuOptions): MenuScree
       title = names;
       return;
     }
-    if (/^Typ uw /.test(names)) {
+    if (/^Typ (?:uw|de code) /.test(names)) {
       out.push({ kind: 'code', title: names, tap });
       return; // The next screen still belongs to the line before the code.
     }

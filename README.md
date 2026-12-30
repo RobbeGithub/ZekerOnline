@@ -8,6 +8,10 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 
 ## What's new in 0.29.12
 
+- **New task "Maak een back-up van uw computer"** (43 tasks now), right after the most important ones. It says first that it's only for who has photos or papers on a computer. Three ways, each with its own steps: Windows with an external disk (Bestandsgeschiedenis), Windows with OneDrive, and a Mac (Time Machine). The computer copies by itself, instead of the copying by hand in the last step of the phone's back-up, which is gone.
+- **"Bescherm uw gsm-nummer" comes right before "Houd uw gsm up-to-date"** (fourteen most important tasks now). An update restarts the phone, and then it asks for both codes: that task is where people find and write down the second one.
+- **"Kent u deze twee codes?"**, the first step of "Houd uw gsm up-to-date", has a third of the text: the two codes with their full names, and the help behind two buttons. Everywhere in the app it's now "de code van uw gsm" or "de pincode van uw simkaart", no more "schermcode".
+
 - **"Uw noodkaart":** a button "Terug naar de opdracht" at the bottom, for who is in the middle of "Maak uw noodkaart". The link at the top was out of sight there, and said "Uw huis" to someone who did the task again.
 - **"Gegevens aanpassen"** on that page opens the step with the bank. Before, it opened the step where people had left off.
 - **"Zet een slot op uw gsm", step 1:** "Zo gaat u naar uw startscherm: …" instead of two sentences that read as two things to do. And the button that shows the open apps is described by its place: a square is that button on some phones, and the home button on others.

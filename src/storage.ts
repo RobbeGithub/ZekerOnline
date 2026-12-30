@@ -98,7 +98,7 @@ export interface AppState {
 /** The app's first name. Never change it: everyone would lose their progress. */
 const KEY = 'zekeronline:v1';
 
-const STEPS_REV = 4;
+const STEPS_REV = 5;
 
 function emptyState(): AppState {
   return { v: 1, stepsRev: STEPS_REV, platform: null, done: {}, progress: {}, current: '', skipped: {}, choices: {}, notNeeded: {}, card: { bankId: '', bankName: '', bankPhone: '', helperName: '', helperPhone: '', providerId: '', providerName: '', providerPhone: '' }, seenIntro: false, readRate: 'normal', textSize: 'normal', checkup: { answers: {}, last: '', todo: [] }, practice: { done: '', rounds: 0, seen: {}, round: null, learned: {} }, homeIcon: '' };

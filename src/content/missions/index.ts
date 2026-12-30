@@ -46,7 +46,8 @@ export const MISSIONS_BY_ID: Record<string, Mission> = Object.fromEntries(MISSIO
  *    The lock mission also practises going to another app and back, because it's the first one that needs it.
  * 3. The bank: an alert shows a strange payment at once, a low limit caps the damage. After the lock, because the fingerprint in the bank
  *    app needs it. The alerts first: that mission checks that it's the real app, or installs it.
- * 4. The back-up, before the first update and before anything that needs a code they may have forgotten. An update restarts the phone.
+ * 4. The back-up, before anything that needs a code they may have forgotten. Then the pincode of the simkaart, right before the first update:
+ *    an update restarts the phone, and then it asks for both codes (Robbe, 30 December 2026).
  * 5. WhatsApp: ten easy minutes before the longest part.
  * 6. Where passwords live from now on, then the email: recovery details, a new password that is on paper before anything changes, and a
  *    second lock with its backup codes right after it.
@@ -60,6 +61,7 @@ export const FIRST_RUN: string[] = [
   'bank-meldingen',
   'bank-limieten',
   'back-up',
+  'gsm-nummer',
   'updates',
   'whatsapp',
   'wachtwoorden',
@@ -69,7 +71,7 @@ export const FIRST_RUN: string[] = [
 ];
 
 /** Right after them; the rest follows room by room. */
-const NEXT: string[] = ['gsm-nummer'];
+const NEXT: string[] = ['computer-back-up'];
 
 export const ORDER: string[] = [...new Set([...FIRST_RUN, ...NEXT, ...MISSIONS.map((m) => m.id)])];
 

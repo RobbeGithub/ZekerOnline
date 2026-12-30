@@ -13,16 +13,27 @@ import { getState, update } from './storage';
  * The bar at the top jumps to the steps that changed. Update CHANGED for every version. Never part of the live app.
  */
 const CHANGED: { label: string; mission: string; step: number; choice?: string; page?: string }[] = [
-  { label: 'Noodkaart: terug naar de opdracht', mission: 'noodkaart', step: 6, page: '#/noodkaart' },
+  { label: 'Twee codes', mission: 'updates', step: 1 },
+  { label: 'Welke code?', mission: 'schermslot', step: 2 },
+  { label: 'Computer: begin', mission: 'computer-back-up', step: 0 },
+  { label: 'Computer: Windows', mission: 'computer-back-up', step: 3, choice: 'windows' },
+  { label: 'Computer: OneDrive', mission: 'computer-back-up', step: 2, choice: 'onedrive' },
+  { label: 'Computer: Mac', mission: 'computer-back-up', step: 2, choice: 'mac' },
+  { label: 'Google Foto’s', mission: 'back-up', step: 2 },
+  { label: 'Genoeg plaats?', mission: 'back-up', step: 4 },
   { label: 'Regel 5', mission: 'oplichting', step: 5 },
-  { label: 'Naar Instellingen, en terug', mission: 'schermslot', step: 1 },
+  { label: 'Drie knoppen', mission: 'schermslot', step: 1 },
+  { label: 'Noodkaart', mission: 'noodkaart', step: 6, page: '#/noodkaart' },
 ];
 
 function open(c: (typeof CHANGED)[number]): void {
   update((s) => {
     const done = { ...s.done };
     delete done[c.mission];
-    return { ...s, done, progress: { ...s.progress, [c.mission]: c.step - 1 }, current: c.mission, choices: c.choice ? { ...s.choices, [c.mission]: c.choice } : s.choices };
+    const progress = { ...s.progress };
+    if (c.step) progress[c.mission] = c.step - 1;
+    else delete progress[c.mission]; // step 0: the first page of the task
+    return { ...s, done, progress, current: c.step ? c.mission : '', choices: c.choice ? { ...s.choices, [c.mission]: c.choice } : s.choices };
   });
   location.hash = c.page ?? `#/missie/${c.mission}`;
 }

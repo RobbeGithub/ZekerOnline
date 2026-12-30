@@ -1,4 +1,4 @@
-import type { Mission } from '../types';
+import type { Block, Mission } from '../types';
 import { noodkaart } from './basis';
 
 /** Noodkit: emergency card, backups, recovery keys, digital legacy, insurance. */
@@ -66,43 +66,198 @@ export const backup: Mission = {
         { type: 'warn', text: 'Een mail of sms ‘Uw opslag is vol, betaal hier om uw foto’s niet te verliezen’? Dat is oplichting. Kijk alleen in de instellingen van uw gsm.' },
       ],
     },
-    {
-      title: 'Een computer? Ook een back-up',
-      skips: [{}],
-      blocks: [
-        { type: 'p', text: 'Hebt u geen computer, of staat er niets op dat u wilt bewaren? Sla deze stap dan over.' },
-        { type: 'p', text: 'Staan er op uw computer foto’s, brieven of andere bestanden die u niet kwijt wilt? Zet er een kopie van op een externe schijf. Dat is een klein doosje dat u met een kabeltje aansluit. U koopt het in een winkel met computers.' },
-        { type: 'p', text: 'Op een Windows-computer:' },
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Sluit de schijf aan. Open de Verkenner: het gele mapje onderaan op uw scherm.',
-            'Links staan ‘Documenten’ en ‘Afbeeldingen’. Klik met de rechtermuisknop op ‘Afbeeldingen’, en kies ‘Kopiëren’.',
-            'Klik links op de externe schijf. Klik dan in het grote vak rechts met de rechtermuisknop op een lege plek, en kies ‘Plakken’.',
-            'Wacht tot alles gekopieerd is. Dat kan lang duren als u veel foto’s hebt. Doe daarna hetzelfde met ‘Documenten’.',
-            'Open op de schijf eens één foto. Zo weet u dat de kopie werkt.',
-            'Klik links met de rechtermuisknop op de schijf, kies ‘Uitwerpen’, en haal de kabel los.',
-          ],
-        },
-        { type: 'p', text: 'Op een Mac:' },
-        {
-          type: 'list',
-          ordered: true,
-          items: [
-            'Sluit de schijf aan. Open de Finder: het blauwe gezichtje onderaan op uw scherm.',
-            'Zoek de mappen ‘Documenten’ en ‘Afbeeldingen’. Sleep ze één voor één naar de schijf, links in het venster. Uw Mac maakt dan een kopie: de mappen zelf blijven staan.',
-            'Wacht tot alles gekopieerd is. Open dan op de schijf eens één foto. Zo weet u dat de kopie werkt.',
-            'Klik op het tekentje ⏏ naast de naam van de schijf. Daarmee wist u niets: u koppelt de schijf alleen veilig los. Haal daarna de kabel los.',
-          ],
-        },
-        { type: 'warn', text: 'Laat de schijf niet altijd aan uw computer hangen. Raakt uw computer ooit besmet, dan kan ook de kopie beschadigd worden. Leg de schijf op een veilige plek, en maak om de paar maanden een nieuwe kopie.' },
-        { type: 'ok', text: 'u uw foto’s en documenten ook op de schijf ziet staan.' },
-      ],
-    },
   ],
   doneTitle: 'Uw gsm heeft een back-up',
-  doneText: ['Laat uw gsm ’s nachts opladen op wifi. Dan maakt hij vanzelf zijn kopie.'],
+  doneText: ['Laat uw gsm ’s nachts opladen op wifi. Dan maakt hij vanzelf zijn kopie.', 'Staan er ook foto’s of papieren op een computer? Daarvoor is er een aparte opdracht: ‘Maak een back-up van uw computer’.'],
+  checkedOn: null,
+};
+
+/** Not next to the computer: a virus, a fire or a burglar would take both. */
+const SCHIJF_WEG: Block = { type: 'warn', text: 'Laat de schijf niet altijd aan uw computer hangen, en leg ze niet ernaast. Een virus, een dief of een brand neemt anders ook de kopie mee.' };
+
+/**
+ * On its own since 0.29.12 (Robbe, 30 December 2026): it was a step of the phone's back-up, with copying by hand.
+ * Words of Windows: Microsoft's own files (tests/windows) and support.microsoft.com/nl-nl/help/17119. OneDrive: support.microsoft.com, "Een back-up maken van uw mappen met OneDrive",
+ * and "Storage limits in Outlook.com" for the mail that stops when the 5 GB are full. Mac: Apple's own files (tests/iphone/mac.py). Read on 30 December 2026.
+ */
+export const computerBackup: Mission = {
+  id: 'computer-back-up',
+  room: 'noodkit',
+  title: 'Maak een back-up van uw computer',
+  minutes: 20,
+  why: [
+    'Dit is alleen nodig als er iets op uw computer staat dat u niet kwijt wilt: foto’s, brieven of belangrijke papieren. Staat er niets op? Dan slaat u deze opdracht over.',
+    'Een computer kan stukgaan, gestolen worden of een virus krijgen. Zonder back-up is alles wat erop staat dan weg. Met een tweede kopie, op een andere plek, zet u het terug.',
+  ],
+  changes: ['Uw computer maakt voortaan zelf een kopie. U hoeft niets meer met de hand te kopiëren.', 'Kiest u een externe schijf? Dan sluit u die elke maand eens aan.'],
+  needs: ['Uw computer', 'Een externe schijf. Of, bij Windows, een Microsoft-account.', 'Ongeveer 20 minuten. De eerste kopie zelf kan een paar uur duren.'],
+  notUsed: 'Er staat niets belangrijks op een computer',
+  choose: {
+    question: 'Welke computer hebt u, en waar komt de kopie?',
+    options: [
+      { id: 'windows', label: 'Windows, met een externe schijf', hint: 'Het best als u veel foto’s hebt. De schijf koopt u één keer.' },
+      { id: 'onedrive', label: 'Windows, met OneDrive', hint: 'Op het internet, bij Microsoft. Gratis tot 5 GB: genoeg voor brieven en papieren, meestal niet voor veel foto’s.' },
+      { id: 'mac', label: 'Mac, met een externe schijf', hint: 'Een computer van Apple' },
+    ],
+  },
+  steps: [
+    {
+      title: 'Neem een externe schijf',
+      notFor: ['onedrive'],
+      skips: [
+        { label: 'Ik heb nog geen schijf', steps: 5, later: true, only: ['windows'] },
+        { label: 'Ik heb nog geen schijf', steps: 4, later: true, only: ['mac'] },
+      ],
+      blocks: [{ type: 'p', text: 'Een externe schijf is een klein doosje dat u met een kabeltje aansluit. Uw computer zet er een kopie op. U koopt ze in een winkel met computers. Zeg erbij of u Windows of een Mac hebt.' }],
+      byChoice: {
+        windows: [
+          { type: 'p', text: 'Een schijf van 1 TB (1000 GB) is voor de meeste mensen ruim genoeg.' },
+          { type: 'p', text: 'Hebt u al een schijf, en staat er iets op? Dat mag. Windows laat het staan, en zet de kopie in een eigen map.' },
+        ],
+        mac: [
+          { type: 'p', text: 'Neem een schijf die minstens dubbel zo groot is als wat er op uw Mac staat. Dat ziet u onder het Apple-logo linksboven › Systeeminstellingen › Algemeen › Opslag.' },
+          { type: 'warn', text: 'Neem een lege schijf. Uw Mac vraagt misschien om ze eerst te wissen, en dan is alles weg wat erop stond.' },
+        ],
+      },
+    },
+    {
+      title: 'Kijk waar uw foto’s en papieren staan',
+      notFor: ['mac'],
+      blocks: [
+        { type: 'p', text: 'Windows maakt een kopie van een paar vaste mappen. Kijk dus eerst of uw foto’s en papieren daar staan.' },
+        {
+          type: 'list',
+          ordered: true,
+          items: [
+            'Open de Verkenner: het gele mapje onderaan op uw scherm.',
+            'Klik links op ‘Afbeeldingen’. Ziet u daar uw foto’s?',
+            'Klik links op ‘Documenten’. Ziet u daar uw brieven en papieren?',
+            'Klik links op ‘Downloads’. Daar staat wat u van het internet of uit een mail haalde. Die map zit niet altijd in de kopie. Wilt u er iets van bewaren? Kijk hieronder hoe u het verplaatst.',
+          ],
+        },
+        {
+          type: 'more',
+          label: 'Er staat iets op een andere plek',
+          blocks: [
+            { type: 'p', text: 'Klik met de rechtermuisknop op het bestand of op de hele map, en kies ‘Kopiëren’. Klik dan links op ‘Afbeeldingen’ of ‘Documenten’. Klik rechts met de rechtermuisknop op een lege plek, en kies ‘Plakken’.' },
+            { type: 'p', text: 'Weet u niet waar uw foto’s staan? Vraag iemand die u vertrouwt om even mee te kijken.' },
+            { type: 'p', text: 'Ziet u uw foto’s alleen op uw gsm? Dan zitten ze in de back-up van uw gsm, niet hier.' },
+          ],
+        },
+        { type: 'ok', text: 'uw foto’s in ‘Afbeeldingen’ staan, en uw papieren in ‘Documenten’.' },
+      ],
+    },
+    {
+      title: 'Zet de back-up aan',
+      blocks: [],
+      byChoice: {
+        windows: [
+          { type: 'p', text: 'Windows heeft een eigen back-up. Die heet ‘Bestandsgeschiedenis’. U zet hem één keer aan.' },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Sluit de externe schijf aan. Opent er een venster? Sluit het met het kruisje.',
+              'Klik onderaan op Start (het Windows-logo), en typ: bestandsgeschiedenis.',
+              'Klik in de lijst op ‘Bestandsgeschiedenis’.',
+              'Ziet u de naam van uw schijf? Klik op ‘Inschakelen’. Ziet u ze niet? Klik eerst links op ‘Station selecteren’, kies uw schijf, en klik op ‘OK’.',
+              'Windows maakt nu de eerste kopie. Dat kan een paar uur duren. Laat uw computer en de schijf intussen aan.',
+            ],
+          },
+          {
+            type: 'more',
+            label: 'Ik vind ‘Bestandsgeschiedenis’ niet',
+            blocks: [{ type: 'p', text: 'Klik op Start, en typ: configuratiescherm. Open het. Klik op ‘Systeem en beveiliging’, en daarna op ‘Bestandsgeschiedenis’.' }],
+          },
+          { type: 'ok', text: 'er staat dat Bestandsgeschiedenis is ingeschakeld.' },
+        ],
+        onedrive: [
+          { type: 'warn', text: 'Gratis krijgt u 5 GB. Is dat vol, dan kunt u ook geen mails meer sturen of krijgen op een adres van Outlook of Hotmail. Hebt u veel foto’s? Neem dan een externe schijf, of zet alleen ‘Documenten’ aan.' },
+          { type: 'p', text: 'OneDrive staat al op de meeste computers met Windows 10 of 11.' },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Kijk rechtsonder op uw scherm, bij het uur. Staat daar een wolkje? Klik erop. Ziet u het niet? Klik eerst op het pijltje omhoog, naast het uur.',
+              'Vraagt OneDrive om u aan te melden? Doe dat met uw Microsoft-account. U hebt OneDrive zelf geopend, dus dat is in orde.',
+              'Klik op het tandwiel, en dan op ‘Instellingen’.',
+              'Klik op de regel die begint met ‘Synchroniseren en back-up’, en dan op ‘Back-up beheren’.',
+              'Zet ‘Documenten’ aan. Hebt u niet veel foto’s? Zet dan ook ‘Afbeeldingen’ aan.',
+              'Klik op ‘Wijzigingen opslaan’. Laat uw computer aan tot alles gekopieerd is.',
+            ],
+          },
+          {
+            type: 'more',
+            label: 'Ik vind het wolkje niet',
+            blocks: [{ type: 'p', text: 'Klik onderaan op Start (het Windows-logo), typ: onedrive, en klik op ‘OneDrive’. Daarna staat het wolkje er wel.' }],
+          },
+          { type: 'ok', text: 'er bij ‘Documenten’ staat dat er een back-up van gemaakt is.' },
+        ],
+        mac: [
+          { type: 'p', text: 'Uw Mac heeft een eigen back-up. Die heet Time Machine, en maakt een kopie van uw hele Mac. U hoeft dus niet te weten waar uw foto’s staan.' },
+          { type: 'p', text: 'Sluit de schijf aan. Vraagt uw Mac of u ze wilt gebruiken voor Time Machine? Dat is goed. Vraagt hij niets? Ga dan zo:' },
+          { type: 'path', items: ['Klik op het Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Time Machine', 'Voeg reservekopieschijf toe'] },
+          { type: 'p', text: 'Kies uw schijf, en volg wat er op het scherm staat. Vraagt uw Mac een wachtwoord om de kopie te versleutelen? Kies er een, en schrijf het in uw wachtwoordboekje, op de bladzijde ‘Computer’. Zonder dat wachtwoord kunt u de kopie later niet openen.' },
+          { type: 'p', text: 'De eerste kopie begint vanzelf, en kan een paar uur duren. Laat uw Mac en de schijf intussen aan.' },
+          { type: 'ok', text: 'uw schijf op de pagina van Time Machine staat.' },
+        ],
+      },
+    },
+    {
+      title: 'Kijk of de kopie werkt',
+      blocks: [],
+      byChoice: {
+        windows: [
+          { type: 'p', text: 'Doe dit als de eerste kopie klaar is, bijvoorbeeld een paar uur later. U verandert niets.' },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Open ‘Bestandsgeschiedenis’ opnieuw: klik op Start, en typ: bestandsgeschiedenis.',
+              'Klik links op ‘Persoonlijke bestanden terugzetten’. Er opent een venster met uw mappen.',
+              'Dubbelklik op ‘Afbeeldingen’ of ‘Documenten’, en open eens één foto of brief.',
+              'Ziet u ze? Dan werkt de kopie. Sluit het venster met het kruisje. Klik niet op de grote ronde knop onderaan: die zet oude bestanden terug.',
+            ],
+          },
+          { type: 'ok', text: 'u een foto of brief uit de kopie kunt openen.' },
+        ],
+        onedrive: [
+          { type: 'p', text: 'Doe dit een paar uur later. Kijk of uw papieren ook op het internet staan:' },
+          { type: 'path', items: ['Open uw internetbrowser', 'Typ zelf: onedrive.com', 'Meld u aan met uw Microsoft-account', 'Open de map ‘Documenten’'] },
+          { type: 'ok', text: 'u daar dezelfde brieven en papieren ziet als op uw computer.' },
+        ],
+        mac: [
+          { type: 'p', text: 'Doe dit een paar uur later. Open de pagina van Time Machine opnieuw:' },
+          { type: 'path', items: ['Klik op het Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Time Machine'] },
+          { type: 'ok', text: 'er staat dat de laatste reservekopie van vandaag is.' },
+        ],
+      },
+    },
+    {
+      title: 'Zo houdt u de kopie bij',
+      readOnly: true,
+      blocks: [],
+      byChoice: {
+        windows: [
+          { type: 'p', text: 'Sluit de schijf elke maand eens aan, en laat ze een paar uur hangen. Windows maakt dan vanzelf een nieuwe kopie. Zet het in uw agenda.' },
+          { type: 'p', text: 'Klaar? Open de Verkenner, klik links met de rechtermuisknop op de schijf, kies ‘Uitwerpen’, en haal de kabel los.' },
+          SCHIJF_WEG,
+        ],
+        onedrive: [
+          { type: 'p', text: 'OneDrive werkt vanzelf, zolang uw computer op het internet zit. U hoeft niets meer te doen.' },
+          { type: 'p', text: 'Wist u een bestand op uw computer? Dan verdwijnt het ook uit OneDrive. U vindt het nog 30 dagen terug in de prullenbak op onedrive.com.' },
+          { type: 'warn', text: 'Wilt u later stoppen met OneDrive? Vraag dan eerst hulp aan iemand die u vertrouwt. Met een verkeerde keuze staan uw papieren alleen nog op het internet, en niet meer op uw computer.' },
+        ],
+        mac: [
+          { type: 'p', text: 'Sluit de schijf elke maand eens aan, en laat ze een paar uur hangen. Uw Mac maakt dan vanzelf een nieuwe kopie. Zet het in uw agenda.' },
+          { type: 'p', text: 'Klaar? Open de Finder: het blauwe gezichtje onderaan op uw scherm. Klik op het tekentje ⏏ naast de naam van de schijf. Daarmee wist u niets: u koppelt de schijf alleen veilig los. Haal daarna de kabel los.' },
+          SCHIJF_WEG,
+        ],
+      },
+    },
+  ],
+  doneTitle: 'Uw computer heeft een back-up',
+  doneText: ['Gaat uw computer stuk? Dan staan uw foto’s en papieren nog op een andere plek.', 'Koopt u een nieuwe computer? Sluit de schijf aan, of meld u aan bij OneDrive. Vraag gerust hulp om alles terug te zetten.'],
   checkedOn: null,
 };
 
@@ -264,4 +419,4 @@ export const verzekering: Mission = {
   checkedOn: null,
 };
 
-export const NOODKIT: Mission[] = [noodkaart, herstel, backup, nalatenschap, verzekering];
+export const NOODKIT: Mission[] = [noodkaart, herstel, backup, computerBackup, nalatenschap, verzekering];

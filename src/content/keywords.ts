@@ -45,6 +45,7 @@ export const MISSION_KEYWORDS: Record<string, string[]> = {
   noodkaart: ['noodnummers', 'nummers', 'fraudstop', 'card stop', 'bank nummer', 'contacten', 'printen', 'afdrukken'],
   herstel: ['wachtwoordboekje', 'boekje', 'envelop', 'reservesleutels', 'reservecodes', 'bewaren', 'wachtwoorden opschrijven'],
   'back-up': ['backup', 'back up', 'reservekopie', 'icloud', 'google one', 'fotos bewaren', 'whatsapp back-up', 'nieuwe gsm', 'opslag vol'],
+  'computer-back-up': ['externe schijf', 'externe harde schijf', 'harde schijf', 'onedrive', 'one drive', 'time machine', 'bestandsgeschiedenis', 'backup computer', 'backup pc', 'backup laptop', 'computer stuk', 'fotos computer', 'usb stick', 'bestanden bewaren'],
   nalatenschap: ['overlijden', 'dood', 'sterven', 'erfenis', 'testament', 'nabestaanden', 'digitaal erfgoed', 'erfeniscontact', 'inactief account'],
   verzekering: ['verzekering', 'familiale', 'cyberverzekering', 'terugbetaling', 'ombudsman', 'ombudsfin', 'schade', 'rechtsbijstand'],
 };

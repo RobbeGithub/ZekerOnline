@@ -145,7 +145,7 @@ export const TOPICS: Topic[] = [
       ],
       why: 'U kocht daar niets, dus u hoeft niets na te kijken. Stuur de mail door naar verdacht@safeonweb.be, en verwijder ze daarna.',
     },
-    missions: ['computer', 'back-up'],
+    missions: ['computer', 'computer-back-up'],
     keywords: ['bijlage', 'factuur', 'valse factuur', 'bestand', 'virus in mail', 'document', 'inhoud inschakelen', 'gedownload'],
   },
   {

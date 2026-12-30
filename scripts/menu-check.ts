@@ -29,8 +29,8 @@ same(['Instellingen', 'Apps', 'Alle apps (soms: ‘Alle apps bekijken’)'], ['|
 same(['Instellingen', 'Algemeen', 'Over (oudere iOS: ‘Info’)', 'iOS-versie'], ['|Instellingen > Algemeen > Over{Oudere iOS: ‘Info’} > iOS-versie[kijk]'], { look: true });
 same(['Instellingen', 'Privacycontrole'], ['|Privacycontrole'], { app: 'Facebook' });
 check(drawMenu(['Instellingen', 'Privacycontrole'], { app: 'Facebook' }).screens[0].title === 'Instellingen van Facebook', 'an app: starts in its own settings');
-const code = drawMenu(['Instellingen', 'Face ID en toegangscode', 'Typ uw schermcode', 'Schuif naar ‘Bescherming’']);
-check(short(code) === '|Instellingen > Face ID en toegangscode > code:Typ uw schermcode > Bescherming' && code.screens[3].title === 'Face ID en toegangscode', 'after the code, the same screen goes on');
+const code = drawMenu(['Instellingen', 'Face ID en toegangscode', 'Typ de code van uw gsm', 'Schuif naar ‘Bescherming’']);
+check(short(code) === '|Instellingen > Face ID en toegangscode > code:Typ de code van uw gsm > Bescherming' && code.screens[3].title === 'Face ID en toegangscode', 'after the code, the same screen goes on');
 const google = drawMenu(['Instellingen', 'Google (soms: ‘Google services’)', 'Tik bovenaan op uw naam', 'Je Google-account beheren (soms: ‘Google-account’)', 'Beveiliging en inloggen (soms: ‘Beveiliging’)', 'Je apparaten', 'Alle apparaten beheren']);
 check(short(google) === '|Instellingen > Google{Soms: ‘Google services’} > Uw naam > Je Google-account beheren{Soms: ‘Google-account’} > tabs:Beveiliging en inloggen{Soms: ‘Beveiliging’} > #Je apparaten# Alle apparaten beheren' && google.screens.map((s) => s.title).join() === 'Uw startscherm,Instellingen,Google,Google,Je Google-account beheren,Beveiliging en inloggen', `Google account: a tab and a heading (${short(google)})`);
 
@@ -88,7 +88,7 @@ for (const { where, path } of drawn) {
       check(s.title.length > 0, `${who}: every screen has a name`);
       for (const t of s.tap) {
         check(text.toLowerCase().includes(t.label.toLowerCase()), `${who}: "${t.label}" is in the text`);
-        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! uw schermcode)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || ['Zet code aan', 'Zet over of stel iPhone opnieuw in'].includes(t.label) || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
+        check(!/[()›:,‘]|’(?!s\b)| of |Samsung|^(Tik|Typ|Schuif|Open|Zet|Vul)\b(?! de code van uw gsm)|^Zoek (?!mijn)|⋮|☰|bovenaan|onderaan|rechts|links/.test(t.label) || ['Zet code aan', 'Zet over of stel iPhone opnieuw in'].includes(t.label) || Boolean(t.icon), `${who}: "${t.label}" is one plain menu line`);
       }
     }
   }

@@ -261,26 +261,20 @@ const TERUG_NA_UPDATE: Block[] = [
 /**
  * After a restart only the code works, not a finger or a face. Who forgot it can only have the phone wiped (Robbe, 29 December 2026).
  * Tapping 'Schermvergrendeling' asks for the code before anything else: ChooseLockGeneric.java in Android's own code.
+ * Short on purpose, and always the full name: "de code van uw gsm" or "de pincode van uw simkaart" (Robbe, 30 December 2026).
  */
-const CODE_VERGETEN: Block = {
-  type: 'warn',
-  text: 'Probeer hooguit drie keer. Kent u de code niet meer? Zet uw gsm dan niet uit, en installeer geen update: daarna raakt u er misschien niet meer in. Wacht niet te lang, want uw gsm kan ook vanzelf opnieuw opstarten, bijvoorbeeld als de batterij leeg is. Maak eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt.',
-};
-
-const OOK_DE_SIMKAART: Block[] = [
-  CODE_VERGETEN,
-  { type: 'p', text: 'Kent u ook de pincode van uw simkaart? Die staat op het plastic kaartje van uw simkaart, behalve als er ooit een andere gekozen is. Geen kaartje, bijvoorbeeld omdat u een eSIM hebt? Vraag ze aan uw provider, bijvoorbeeld Proximus of Telenet.' },
-  { type: 'warn', text: 'Raad de pincode van uw simkaart nooit: na drie foute pogingen is de kaart geblokkeerd.' },
+const CODE_ONBEKEND: Block[] = [
+  { type: 'warn', text: 'Kent u er een niet? Installeer dan nog geen update, en zet uw gsm niet uit. Anders raakt u er misschien niet meer in.' },
   {
     type: 'more',
-    label: 'Heeft mijn simkaart een pincode?',
+    label: 'Ik ken een code niet: wat nu?',
     blocks: [
-      { type: 'p', text: 'Dat ziet u in Instellingen, zonder uw gsm uit te zetten. Stap 1 van de opdracht ‘Bescherm uw gsm-nummer’ toont waar. Heeft uw simkaart geen pincode? Dan hebt u hier alleen de code van uw gsm nodig.' },
+      { type: 'p', text: 'De code van uw gsm: probeer hooguit drie keer. Lukt het niet? Maak dan eerst een back-up (opdracht ‘Maak een back-up van uw gsm’), en vraag hulp aan iemand die u vertrouwt. Wacht niet te lang: uw gsm kan ook vanzelf opnieuw opstarten, bijvoorbeeld als de batterij leeg is.' },
+      { type: 'p', text: 'De pincode van uw simkaart: raad ze nooit. Na drie foute pogingen is uw simkaart geblokkeerd. In de opdracht ‘Bescherm uw gsm-nummer’ leest u waar u ze vindt, en of uw simkaart er een heeft.' },
       { type: 'link', label: 'Open ‘Bescherm uw gsm-nummer’', href: '#/missie/gsm-nummer' },
     ],
   },
-  { type: 'p', text: 'Kent u een van de twee nog niet? Sla dan de eerste vijf stappen over. Op het einde komt u hier terug.' },
-  { type: 'ok', text: 'u beide codes kent, en ze in uw wachtwoordboekje staan, op de bladzijde ‘Gsm’.' },
+  { type: 'ok', text: 'u de code van uw gsm kent, en ook de pincode van uw simkaart, als ze er een heeft.' },
 ];
 
 export const updates: Mission = {
@@ -294,36 +288,57 @@ export const updates: Mission = {
   ],
   changes: [
     'Uw gsm en uw apps werken zichzelf voortaan bij, meestal ’s nachts aan de lader.',
-    'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij altijd uw code.',
+    'Af en toe start uw gsm daarvoor opnieuw op. Dat is normaal. Daarna vraagt hij altijd de code van uw gsm, en soms ook de pincode van uw simkaart.',
   ],
-  needs: ['Uw gsm', 'Een lader en wifi', 'Het plastic kaartje van uw simkaart, als u het nog hebt', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
+  needs: ['Uw gsm', 'Een lader en wifi', 'Uw wachtwoordboekje', 'Ongeveer 15 minuten. Een update zelf kan langer duren.'],
   steps: [
     {
-      title: 'Kent u de codes van uw gsm?',
+      title: 'Kent u deze twee codes?',
       // Also past the date of the last update: without the update it's old, and she'd think that she needs a new phone.
       skips: [{ label: 'Ik ken een van de codes niet', steps: 5, later: true, help: true }],
       blocks: [
-        { type: 'p', text: 'Na een update start uw gsm opnieuw op. Dan vraagt hij de code van uw gsm, en soms ook de pincode van uw simkaart. Dat zijn twee verschillende codes.' },
-        { type: 'p', text: 'Gebruikt u altijd uw vinger of gezicht? Na een herstart werkt dat niet: dan hebt u de code nodig. Probeer ze nu uit.' },
-      ],
-      ios: [
-        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)'] },
-        { type: 'p', text: 'Uw iPhone vraagt meteen uw code. Typ ze, en ga daarna terug. U verandert niets.' },
-        ...OOK_DE_SIMKAART,
-      ],
-      android: [
+        { type: 'p', text: 'Na een update start uw gsm opnieuw op. Dan hebt u twee codes nodig:' },
         {
           type: 'list',
           ordered: true,
           items: [
-            'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: schermvergrendeling.',
-            // On a OnePlus the search opens 'Apparaatontgrendeling' first, with the same line again (Robbe's phone, 29 December 2026).
-            'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’. Ziet u daarna weer die regel? Tik er nog eens op.',
-            'Uw gsm vraagt uw code. Typ ze, en ga daarna terug. U verandert niets.',
+            'De code van uw gsm. Daarmee opent u uw gsm. Na het opstarten werkt uw vinger of gezicht nog niet.',
+            'De pincode van uw simkaart. Uw gsm vraagt die alleen na het opstarten. Niet elke simkaart heeft er een.',
           ],
         },
-        { type: 'p', text: 'Vraagt uw gsm niets? Zet dan het scherm uit en weer aan, en typ uw code in plaats van uw vinger te gebruiken.' },
-        ...OOK_DE_SIMKAART,
+        { type: 'p', text: 'U vindt ze in uw wachtwoordboekje, op de bladzijde ‘Gsm’. U schreef ze op bij ‘Zet een slot op uw gsm’ en bij ‘Bescherm uw gsm-nummer’.' },
+        { type: 'p', text: 'Gebruikt u altijd uw vinger of gezicht? Probeer de code van uw gsm dan nu eerst uit.' },
+      ],
+      ios: [
+        {
+          type: 'more',
+          label: 'Zo probeert u de code van uw gsm uit',
+          blocks: [
+            { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)'] },
+            { type: 'p', text: 'Uw iPhone vraagt meteen die code. Typ ze, en ga daarna terug. U verandert niets.' },
+          ],
+        },
+        ...CODE_ONBEKEND,
+      ],
+      android: [
+        {
+          type: 'more',
+          label: 'Zo probeert u de code van uw gsm uit',
+          blocks: [
+            {
+              type: 'list',
+              ordered: true,
+              items: [
+                'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: schermvergrendeling.',
+                // On a OnePlus the search opens 'Apparaatontgrendeling' first, with the same line again (Robbe's phone, 29 December 2026).
+                'Tik op de regel ‘Schermvergrendeling’. Soms staat er nog een woord bij, zoals ‘Type schermvergrendeling’. Ziet u daarna weer die regel? Tik er nog eens op.',
+                'Uw gsm vraagt nu die code. Typ ze, en ga daarna terug. U verandert niets.',
+              ],
+            },
+            { type: 'p', text: 'Vraagt uw gsm niets? Zet dan het scherm uit en weer aan, en typ uw code in plaats van uw vinger te gebruiken.' },
+          ],
+        },
+        ...CODE_ONBEKEND,
       ],
     },
     {

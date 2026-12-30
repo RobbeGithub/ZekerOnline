@@ -109,6 +109,7 @@ apparaatbeheer
 apparaatontgrendeling
 apparaatvergrendeling
 appeltje
+apple-logo
 apple-toestellen
 appwinkels
 assistent
@@ -306,6 +307,7 @@ boven
 bovenaan
 bpost-pakket-info.com
 bpost.be
+brand
 brandverzekering
 breng
 brengen
@@ -346,6 +348,7 @@ collecties
 computer
 computers
 computerwinkel
+configuratiescherm
 connecties
 contact
 contactadres
@@ -439,6 +442,7 @@ dossier
 douane
 download
 downloaden
+downloads
 downloadt
 draai
 dreigt
@@ -451,6 +455,8 @@ drukken
 drukpersstraat
 drukt
 drukte
+dubbel
+dubbelklik
 duidelijk
 duidelijke
 duimen
@@ -709,6 +715,7 @@ gsm-winkel
 gsms
 haak
 haal
+haalde
 haalt
 haar
 haast
@@ -1206,6 +1213,7 @@ ondertekenen
 onderweg
 onderwerp
 onderwerpen
+onedrive.com
 ongedaan
 ongeldig
 ongeluk
@@ -1378,6 +1386,7 @@ profielfoto
 programma
 programmas
 proximus-app
+prullenbak
 puntjes
 pwnage
 q
@@ -1454,6 +1463,7 @@ schermvergrendeling
 schermvullende
 school
 schouder
+schreef
 schrift
 schriftelijk
 schrijf
@@ -1463,6 +1473,7 @@ schuif
 schuin
 schuld
 seconden
+selecteren
 selfie
 sensor
 service
@@ -1573,8 +1584,10 @@ stuur
 stuurde
 stuurt
 support
+synchroniseren
 systeem
 systeemherstel
+systeeminstellingen
 taak
 taal
 taalfouten
@@ -1757,6 +1770,7 @@ verifieren
 verifiez
 verjaardag
 verjaardagen
+verkeerde
 verkeersboete
 verkenner
 verkocht
@@ -1779,6 +1793,7 @@ vermelding
 vermoedelijke
 vernietigen
 verplaats
+verplaatst
 verplicht
 verplichting
 verraadt
@@ -1958,6 +1973,7 @@ wifi-versterkers
 wijst
 wijzig
 wijzigen
+wijzigingen
 wil
 wilde
 willekeurig
@@ -1972,6 +1988,7 @@ wis
 wisassistent
 wissen
 wist
+wolkje
 woning
 woont
 woord

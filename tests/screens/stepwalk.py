@@ -9,7 +9,7 @@ BASE = 'http://localhost:4173/'
 WIDTHS = [int(x) for x in ([a for a in sys.argv[1:] if not a.startswith('--')] or ['390,320,260'])[0].split(',')]
 SHOTS = '--shots' in sys.argv
 CARD = {"bankId": "", "bankName": "", "bankPhone": "", "helperName": "", "helperPhone": ""}
-FIRST = ['noodkaart', 'oplichting', 'herstel', 'schermslot', 'bank-meldingen', 'bank-limieten', 'back-up', 'updates', 'whatsapp', 'wachtwoorden', 'email-wachtwoord', 'email-slot', 'computer']
+FIRST = ['noodkaart', 'oplichting', 'herstel', 'schermslot', 'bank-meldingen', 'bank-limieten', 'back-up', 'gsm-nummer', 'updates', 'whatsapp', 'wachtwoorden', 'email-wachtwoord', 'email-slot', 'computer']
 problems, errors = [], []
 
 
@@ -132,8 +132,9 @@ with sync_playwright() as p:
         if saved()['skipped']: problems.append(f'{w} a good pincode is owed: {saved()["skipped"]}')
         # Before a restart: do they know the codes? Without them no update, but the apps can go on
         for platform, words in (('android', 'typ: schermvergrendeling'), ('ios', 'Face ID en toegangscode')):
-            fresh(state(platform=platform, progress={"updates": 0}), '#/missie/updates'); need(words, f'codes {platform}'); need('hooguit drie keer', f'codes {platform}'); scan(f'codes {platform}'); shot(f'codes-{platform}')
-            pg.click('text=Heeft mijn simkaart een pincode?'); pg.wait_for_timeout(60); scan(f'codes more {platform}'); need('Open ‘Bescherm uw gsm-nummer’', 'way to the switch')
+            fresh(state(platform=platform, progress={"updates": 0}), '#/missie/updates'); need('De pincode van uw simkaart. Uw gsm vraagt die alleen na het opstarten', f'codes {platform}'); need(words, f'codes {platform}', False); scan(f'codes {platform}'); shot(f'codes-{platform}')
+            pg.click('text=Zo probeert u de code van uw gsm uit'); pg.wait_for_timeout(60); need(words, f'codes {platform}')
+            pg.click('text=Ik ken een code niet: wat nu?'); pg.wait_for_timeout(60); need('hooguit drie keer', f'codes {platform}'); scan(f'codes more {platform}'); shot(f'codes-meer-{platform}'); need('Open ‘Bescherm uw gsm-nummer’', 'way to the switch')
         pg.click('text=Ik ken een van de codes niet'); pg.wait_for_timeout(60); pg.click('text=Sla 5 stappen over'); pg.wait_for_timeout(60)
         if h1() != 'Laat ook uw apps automatisch bijwerken' or len(saved()['skipped']['updates']['steps']) != 4: problems.append(f'{w} without the codes: {h1()} {saved()["skipped"]}')
         fresh(state(progress={"schermslot": 2}), '#/missie/schermslot'); need('na een herstart werkt alleen de code', 'old code'); scan('old code'); pg.click('text=Ik ken mijn oude code niet meer'); pg.wait_for_timeout(60); pg.locator('.stuck button', has_text='Stap overslaan').click(); pg.wait_for_timeout(60); is_step(4, 'old code forgotten')
@@ -191,7 +192,7 @@ with sync_playwright() as p:
             fresh(state(stepsRev=None, progress={mission: old}, choices={mission: choice} if choice else {}), f'#/missie/{mission}')
             if h1() != title: problems.append(f'{w} old step {old} of {mission} opens "{h1()}"')
         fresh(state(stepsRev=None, progress={"schermslot": 2}), '#/missie/schermslot'); next_(); pg.reload(); pg.wait_for_selector('h1')
-        if h1() != 'Laat uw gsm snel op slot gaan' or saved().get('stepsRev') != 4: problems.append(f'{w} moved twice: {h1()}')
+        if h1() != 'Laat uw gsm snel op slot gaan' or saved().get('stepsRev') != 5: problems.append(f'{w} moved twice: {h1()}')
 
         for mission, old, title in (('noodkaart', 4, 'Bewaar uw kaart op papier'), ('wachtwoorden', 1, 'Kies welke app uw wachtwoorden bewaart'), ('wachtwoorden', 3, 'Laat uw gsm één wachtwoord bewaren')):
             fresh(state(stepsRev=2, progress={mission: old}, choices={"wachtwoorden": "gsm"}), f'#/missie/{mission}')
@@ -201,7 +202,7 @@ with sync_playwright() as p:
             fresh(state(stepsRev=3, progress={"gsm-nummer": old}), '#/missie/gsm-nummer')
             if h1() != title: problems.append(f'{w} 0.29.9 step {old} of gsm-nummer opens "{h1()}"')
         fresh(state(stepsRev=3, progress={"updates": 2}), '#/missie/updates')
-        if h1() != 'Kent u de codes van uw gsm?': problems.append(f'{w} 0.29.9 updates opens "{h1()}"')
+        if h1() != 'Kent u deze twee codes?': problems.append(f'{w} 0.29.9 updates opens "{h1()}"')
 
         # What they were doing is on top of the first screen, also after a restart and when it isn't the next one in the order
         busy = 'U was hiermee bezig'
@@ -243,7 +244,7 @@ with sync_playwright() as p:
 
         # No bank app: settled, and the home screen goes on
         fresh(state(done={m: '2026-12-20' for m in FIRST[:4]}), '#/missie/bank-meldingen'); pg.click('text=Ik gebruik geen bankapp'); pg.wait_for_timeout(80)
-        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Verlaag uw limieten', 'home goes on'); need('5 van de 13 belangrijkste klaar', 'home counts'); scan('home counts'); shot('home-telt')
+        pg.goto(BASE + '#/'); pg.wait_for_timeout(80); need('Verlaag uw limieten', 'home goes on'); need('5 van de 14 belangrijkste klaar', 'home counts'); scan('home counts'); shot('home-telt')
 
         # One step from the yearly check-up, without the rest of the mission
         ans = {q: 'ja' for q in ('kaart', 'updates', 'toestellen', 'sleutels', 'bank', 'backup', 'codewoord')}; ans['nummer'] = 'nee'
@@ -252,19 +253,37 @@ with sync_playwright() as p:
         if h1() != 'Kloppen uw herstelgegevens?' or 'klaar' not in pg.locator('main button.btn.primary').first.inner_text(): problems.append(f'{w} check-up opens {h1()}')
         next_(); need('Alles is nagekeken', 'after the one step')
 
+        # The back-up of a computer: on its own, only for who has something on it. Three ways, each with its own steps
+        fresh(state(progress={"back-up": 4}, current='back-up', stepsRev=4), '#/missie/back-up'); is_step(4, 'the old fifth step of the back-up')
+        fresh(state(done={m: '2026-12-20' for m in FIRST})); need('Maak een back-up van uw computer', 'next after the most important ones')
+        pg.goto(BASE + '#/missie/computer-back-up'); pg.wait_for_timeout(80); need('Dit is alleen nodig als er iets op uw computer staat dat u niet kwijt wilt', 'who needs it'); scan('computer back-up'); shot('computer-back-up')
+        pg.click('text=Er staat niets belangrijks op een computer'); pg.wait_for_timeout(80)
+        if 'computer-back-up' not in saved()['notNeeded']: problems.append(f'{w} nothing on the computer: {saved()["notNeeded"]}')
+        for choice, n, words in (('windows', 5, ('Bestandsgeschiedenis', 'Persoonlijke bestanden terugzetten', 'Uitwerpen')), ('onedrive', 4, ('Back-up beheren', 'onedrive.com', '30 dagen')), ('mac', 4, ('Time Machine', 'laatste reservekopie', '⏏'))):
+            seen = ''
+            for i in range(n):
+                fresh(state(choices={"computer-back-up": choice}, progress={"computer-back-up": i}, current='computer-back-up'), '#/missie/computer-back-up'); is_step(i + 1, f'computer {choice}')
+                for more in pg.locator('main button.more-toggle, main button[aria-expanded="false"]').all(): more.click()
+                seen += pg.locator('main').inner_text(); scan(f'computer {choice} {i + 1}'); shot(f'cb-{choice}-{i + 1}')
+            if f'van {n}' not in seen: problems.append(f'{w} computer {choice}: not {n} steps')
+            for x in words:
+                if x not in seen: problems.append(f'{w} computer {choice}: no "{x}"')
+        for choice in ('windows', 'mac'):
+            fresh(state(choices={"computer-back-up": choice}, progress={"computer-back-up": 0}, current='computer-back-up'), '#/missie/computer-back-up'); pg.click('text=Ik heb nog geen schijf'); pg.wait_for_timeout(80); need('Bijna klaar', f'no disk yet, {choice}')
+
         # The last of the most important ones
-        fresh(state(done={m: '2026-12-20' for m in FIRST[:12]}, choices={"computer": "windows"}, progress={"computer": 5}), '#/missie/computer')
+        fresh(state(done={m: '2026-12-20' for m in FIRST[:13]}, choices={"computer": "windows"}, progress={"computer": 5}), '#/missie/computer')
         if pg.locator('main button.btn.primary').first.inner_text().strip() != 'Klaar': problems.append(f'{w} last reading step should say Klaar')
         next_(); need('Goed gedaan', 'twelfth done'); need('Volgende opdracht', 'twelfth done', False); next_ = lambda: (pg.locator('main .btn.primary').first.click(), pg.wait_for_timeout(80))
-        next_(); need('Het belangrijkste is klaar', 'milestone'); need('een back-up van uw foto’s en contacten', 'milestone'); need('zijn nog 29 opdrachten', 'milestone'); need('Volgende opdracht: Bescherm uw gsm-nummer', 'right after them'); scan('milestone'); shot('mijlpaal')
-        next_(); need('Hebt u zin in meer?', 'home after twelve'); need('13 van 42 klaar', 'home after twelve'); scan('home after twelve'); shot('home-na-twaalf')
+        next_(); need('Het belangrijkste is klaar', 'milestone'); need('een back-up van uw foto’s en contacten', 'milestone'); need('zijn nog 29 opdrachten', 'milestone'); need('Volgende opdracht: Maak een back-up van uw computer', 'right after them'); scan('milestone'); shot('mijlpaal')
+        next_(); need('Hebt u zin in meer?', 'home after twelve'); need('14 van 43 klaar', 'home after twelve'); scan('home after twelve'); shot('home-na-twaalf')
         # Which ones are the most important? The count on the first screen opens the list
-        fresh(state(done={"noodkaart": '2026-12-20', "herstel": '2026-12-21'}, progress={"oplichting": 3}, notNeeded={"whatsapp": '2026-12-22'})); pg.click('text=3 van de 13 belangrijkste klaar'); pg.wait_for_timeout(80)
-        need('De 13 belangrijkste opdrachten', 'list'); need('U hebt er al 3 klaar', 'list'); scan('list'); shot('belangrijkste')
+        fresh(state(done={"noodkaart": '2026-12-20', "herstel": '2026-12-21'}, progress={"oplichting": 3}, notNeeded={"whatsapp": '2026-12-22'})); pg.click('text=3 van de 14 belangrijkste klaar'); pg.wait_for_timeout(80)
+        need('De 14 belangrijkste opdrachten', 'list'); need('U hebt er al 3 klaar', 'list'); scan('list'); shot('belangrijkste')
         rows = [r.split('\n')[0] for r in pg.locator('main a.mission-row').all_inner_texts()]
-        if len(rows) != 13 or not rows[4].startswith('5. Krijg een melding'): problems.append(f'{w} list: {rows}')
+        if len(rows) != 14 or not rows[4].startswith('5. Krijg een melding'): problems.append(f'{w} list: {rows}')
         for text in ('Klaar op', 'Bezig', 'Nog niet · ongeveer', 'Niet nodig voor u'): need(text, 'list')
-        pg.locator('main a.mission-row', has_text='Leer de regels').click(); pg.wait_for_timeout(80); is_step(4, 'from the list'); pg.go_back(); pg.wait_for_timeout(120); need('De 13 belangrijkste opdrachten', 'back to the list')
+        pg.locator('main a.mission-row', has_text='Leer de regels').click(); pg.wait_for_timeout(80); is_step(4, 'from the list'); pg.go_back(); pg.wait_for_timeout(120); need('De 14 belangrijkste opdrachten', 'back to the list')
         fresh(state(), '#/belangrijkste'); need('Doe ze liefst in deze volgorde', 'list, nothing done'); need('U hebt er al', 'list, nothing done', False)
         # Three text sizes
         for size in ('large', 'larger'):

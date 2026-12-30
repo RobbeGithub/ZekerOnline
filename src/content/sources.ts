@@ -27,7 +27,7 @@ export const SOURCES: Record<string, MissionSource> = {
   'gsm-nummer': { from: ['Apple', 'Samsung', 'Androidworld', 'het forum van Samsung', 'BASE', 'Mobile Vikings'], checked: '2026-12-29' },
   lekken: { from: ['de Europese Commissie', 'de FOD Financiën', 'Google', 'Apple'], checked: '2026-12-24' },
   // Ramen
-  updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-29' },
+  updates: { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-30' },
   schermslot: { from: ['Google', 'Apple', 'Samsung', 'OnePlus', 'iCulture', 'iCreate'], checked: '2026-12-30' },
   'toestel-kwijt': { from: ['Apple', 'Google'], checked: '2026-12-23' },
   'apps-opruimen': { from: ['Apple', 'Google', 'Samsung', 'OnePlus'], checked: '2026-12-27' },
@@ -67,6 +67,7 @@ export const SOURCES: Record<string, MissionSource> = {
   noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid', 'de websites van de providers'], checked: '2026-12-24' },
   herstel: { from: ['Safeonweb', 'Wikifin'], checked: '2026-12-26' },
   'back-up': { from: ['Apple', 'Google'], checked: '2026-12-30' },
+  'computer-back-up': { from: ['Microsoft', 'Apple', 'Coolblue', 'ID.nl', 'iCreate'], checked: '2026-12-30' },
   nalatenschap: { from: ['Apple'], checked: '2026-12-23' },
   verzekering: { from: ['Ombudsfin'], checked: '2026-12-21' },
 };

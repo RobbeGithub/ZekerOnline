@@ -10,6 +10,7 @@ const WON: Record<string, string> = {
   oplichting: 'vijf regels die u tegen oplichting beschermen',
   schermslot: 'een slot op uw gsm',
   'back-up': 'een back-up van uw foto’s en contacten',
+  'gsm-nummer': 'een simkaart waar een dief niets mee kan',
   updates: 'een gsm die zichzelf bijwerkt',
   wachtwoorden: 'een goede plek voor uw wachtwoorden',
   'email-wachtwoord': 'een uniek wachtwoord voor uw e-mail',

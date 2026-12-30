@@ -168,7 +168,7 @@ export const fotoCloud: Mission = {
         { type: 'ok', text: 'de foto alleen nog in ‘Verborgen’ staat, en dat album op slot is.' },
       ],
       android: [
-        { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger. De eerste keer stelt u hem in:' },
+        { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt de code van uw gsm, of uw vinger. De eerste keer stelt u hem in:' },
         { type: 'path', drawn: true, items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'] },
         { type: 'p', text: 'Zet daarna uw foto’s erin. Ga terug naar uw foto’s:' },
         { type: 'path', items: ['Houd uw vinger op een foto, tot er een vinkje bij staat', 'Tik onderaan op ‘Toevoegen aan’', 'Verplaatsen naar vergrendelde map', 'Verplaatsen'] },

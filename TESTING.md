@@ -103,6 +103,15 @@ The interview guide in the project has more questions and a note sheet you can r
 - **Over De Huisbewaarder › Alles wissen** really clears progress and the emergency card.
 - Chrome DevTools › Lighthouse: accessibility score, and no errors in the console.
 
+## A back-up of the computer, and the two codes (version 0.29.12)
+
+- [ ] "Houd uw gsm up-to-date", step 1: is it clear now which two codes, and what to do when you don't know one?
+- [ ] The list of the most important tasks: "Bescherm uw gsm-nummer" is number 8, right before the updates.
+- [ ] "Maak een back-up van uw computer": is it clear at the start whether you need it?
+- [ ] On a real Windows computer with an external disk: does searching for "bestandsgeschiedenis" open the right window? Is "Station selecteren" at the left? Does "Persoonlijke bestanden terugzetten" show your folders?
+- [ ] OneDrive on a private computer: the cloud at the bottom right, the gear, "Synchroniseren en back-up…", "Back-up beheren". Look only.
+- [ ] A Mac: Systeeminstellingen, Algemeen, Time Machine.
+
 ## Back from the noodkaart (version 0.29.12)
 
 - [ ] "Maak uw noodkaart", last step: open your noodkaart and scroll down. Does "Terug naar de opdracht" bring you back to that step?

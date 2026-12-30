@@ -21,7 +21,7 @@ export const toestelKwijt: Mission = {
   steps: [
     {
       title: 'Zet de zoekfunctie aan',
-      blocks: [{ type: 'p', text: 'Uw gsm vraagt misschien uw schermcode. Dat is normaal: u verandert een instelling op uw eigen gsm.' }],
+      blocks: [{ type: 'p', text: 'Uw gsm vraagt misschien de code van uw gsm. Dat is normaal: u verandert een instelling op uw eigen gsm.' }],
       ios: [
         { type: 'path', drawn: true, items: ['Instellingen', 'Tik bovenaan op uw naam', 'Zoek mijn', 'Zoek mijn iPhone'] },
         { type: 'p', text: 'Zet alle drie de schakelaars aan: ‘Zoek mijn iPhone’, ‘Zoek mijn-netwerk’ en ‘Stuur laatste locatie’.' },
@@ -39,7 +39,7 @@ export const toestelKwijt: Mission = {
       blocks: [],
       ios: [
         { type: 'p', text: 'Op een iPhone heet dit ‘Bescherming voor gestolen apparaat’. Sinds iOS 26.4 staat het meestal vanzelf aan. Kijk het even na.' },
-        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Typ uw schermcode', 'Schuif naar ‘Bescherming voor gestolen apparaat’'] },
+        { type: 'path', drawn: true, items: ['Instellingen', 'Face ID en toegangscode (of Touch ID en toegangscode)', 'Typ de code van uw gsm', 'Schuif naar ‘Bescherming voor gestolen apparaat’'] },
         { type: 'p', text: 'Staat het uit? Zet het aan.' },
         { type: 'p', text: 'Wat verandert er? Buiten uw vertrouwde plaatsen, zoals thuis, vraagt uw iPhone uw gezicht of vinger voor gevoelige dingen, zoals uw wachtwoorden bekijken. Voor de belangrijkste instellingen, zoals het wachtwoord van uw Apple-account veranderen, wacht hij dan ook een uur.' },
         { type: 'ok', text: 'er bij ‘Bescherming voor gestolen apparaat’ ‘Aan’ staat.' },
@@ -738,7 +738,7 @@ export const toestelWeg: Mission = {
         iphone: [
           { type: 'path', drawn: true, items: ['Instellingen', 'Algemeen', 'Zet over of stel iPhone opnieuw in', 'Wis alle content en instellingen (oudere iOS: ‘Wis alle inhoud en instellingen’)'] },
           { type: 'p', text: 'Op een iPad staat er ‘iPad’ in plaats van ‘iPhone’.' },
-          { type: 'p', text: 'Het toestel vraagt uw schermcode, en misschien het wachtwoord van uw Apple-account. Dat is in orde: zo weet Apple dat u de eigenaar bent, en gaat ‘Zoek mijn’ uit.' },
+          { type: 'p', text: 'Het toestel vraagt de code waarmee u het opent, en misschien het wachtwoord van uw Apple-account. Dat is in orde: zo weet Apple dat u de eigenaar bent, en gaat ‘Zoek mijn’ uit.' },
           { type: 'warn', text: 'Ziet u ook ‘Herstel alle instellingen’? Kies dat niet. Dan blijven uw foto’s en apps staan.' },
           { type: 'ok', text: 'er ‘Hallo’ op het scherm staat, zoals bij een nieuw toestel.' },
         ],
@@ -750,7 +750,7 @@ export const toestelWeg: Mission = {
               'Open Instellingen. Tik bovenaan op het vergrootglas of het zoekvak, en typ: wissen.',
               'Tik op ‘Alle gegevens wissen’. Soms staat daar nog ‘(fabrieksinstellingen terugzetten)’ achter.',
               'Staat die regel er niet? Typ dan: resetten. Kies ‘Fabrieksgegevens resetten’ of ‘Fabrieksgegevens herstellen’. Soms tikt u eerst op ‘Resetten’.',
-              'Schuif naar beneden en bevestig. Het toestel vraagt uw schermcode, en soms het wachtwoord van een account. Dat is in orde.',
+              'Schuif naar beneden en bevestig. Het toestel vraagt de code waarmee u het opent, en soms het wachtwoord van een account. Dat is in orde.',
             ],
           },
           { type: 'warn', text: 'Gaat een regel alleen over het netwerk, de instellingen of de voorkeuren van apps? Kies die niet. Dan blijven uw foto’s en berichten op het toestel staan.' },
