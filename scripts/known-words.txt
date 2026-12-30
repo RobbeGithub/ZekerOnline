@@ -283,6 +283,7 @@ biometrisch
 blaadje
 blad
 bladzijde
+blauw
 blauwe
 blijf
 blijft
@@ -899,6 +900,7 @@ kleinkind
 kleinkinderen
 kleins
 kleur
+kleuren
 klik
 klikken
 klinken
@@ -1110,8 +1112,10 @@ moeten
 mogelijk
 mogelijkheid
 mogen
+molentje
 moment
 mooi
+morgen
 morgens
 myebox.be
 na

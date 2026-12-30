@@ -66,7 +66,7 @@ export const SOURCES: Record<string, MissionSource> = {
   // Noodkit
   noodkaart: { from: ['Febelfin', 'de politie', 'Card Stop', 'de Vlaamse overheid', 'de websites van de providers'], checked: '2026-12-24' },
   herstel: { from: ['Safeonweb', 'Wikifin'], checked: '2026-12-26' },
-  'back-up': { from: ['Apple', 'Google'], checked: '2026-12-23' },
+  'back-up': { from: ['Apple', 'Google'], checked: '2026-12-30' },
   nalatenschap: { from: ['Apple'], checked: '2026-12-23' },
   verzekering: { from: ['Ombudsfin'], checked: '2026-12-21' },
 };
