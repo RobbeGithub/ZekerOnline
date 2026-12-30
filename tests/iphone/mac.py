@@ -10,9 +10,10 @@ WANT = {
     'Security': 'Beveiliging', 'Warn when visiting a fraudulent website': 'Waarschuw bij bezoek aan frauduleuze website', 'Transfer or Reset': 'Zet over of stel opnieuw in',
     'Erase All Content and Settings': 'Wis alle inhoud en instellingen', 'Erase All Content and Settings…': '', 'Erase Assistant': 'Wisassistent', 'Settings…': 'Instellingen…', 'Turn On FileVault…': '', 'Turn On…': '',
     'Uninstall': 'Verwijder', 'Deny': 'Weiger', 'Allow': 'Sta toe', 'Eject': 'Verwijder', 'Copy': 'Kopieer', 'Paste': 'Plak', 'Paste Item': 'Plak onderdeel', 'Edit': 'Wijzig', 'Locations': 'Locaties', 'Remove': 'Verwijder', 'Back Up Now': 'Maak nu back-up', 'Time Machine': 'Time Machine', 'Add Backup Disk…': 'Voeg reservekopieschijf toe…', 'Pictures': 'Afbeeldingen', 'Documents': 'Documenten',
+    'Add Backup Disk': '', 'Set Up Disk…': '', 'Back up automatically': '', 'Backup Frequency': '', 'Browse Time Machine Backups': '', 'Erase Disk': '', 'Encrypt Backup': '',
 }
 PART = ['about this mac', 'account to unlock', 'recovery key', 'require password', 'mac is up to date', 'fraudulent', 'erase all content', 'erase assistant', 'transfer or reset', 'install macos updates', 'install security responses',
-        'automatic updates', 'automatically install', 'force quit', 'turn on filevault', 'firewall is', 'eject', 'paste item', 'websites have asked', 'permission to show', 'extensions']
+        'automatic updates', 'automatically install', 'force quit', 'turn on filevault', 'firewall is', 'eject', 'paste item', 'websites have asked', 'permission to show', 'extensions', 'backup disk', 'time machine', 'latest backup']
 ROOTS = ['/System/Library/ExtensionKit', '/System/Library/PreferencePanes', '/System/Library/PrivateFrameworks', '/System/Library/Frameworks', '/System/Library/CoreServices', '/System/Applications', '/Applications/Safari.app',
          '/System/Cryptexes/App/System/Applications', '/System/Cryptexes/App/System/Library', '/System/Volumes/Preboot/Cryptexes/App/System/Applications']
 
@@ -93,3 +94,10 @@ for root in ROOTS:
                     print(f'@@ SAFARI {plain(str(d))[:160]} | {key} | {"/".join(os.path.join(base, f).split("/")[-5:])}')
 for base in ('/Applications/Safari.app', '/System/Cryptexes/App/System/Applications/Safari.app', '/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app'):
     print('@@ PATH', base, os.path.exists(base), len(os.listdir(base + '/Contents/Resources')) if os.path.exists(base + '/Contents/Resources') else '-')
+
+# Every line of the page and the menu of Time Machine.
+for path, others in jobs:
+    if 'timemachine' not in path.lower().replace(' ', ''): continue
+    for kind, v, d, w in rows((path, others)):
+        if ('tm', v, d) not in seen and len(v) < 150:
+            seen.add(('tm', v, d)); print(f'@@ TM {v} = {d} | {"/".join(path.split("/")[-4:])}')
