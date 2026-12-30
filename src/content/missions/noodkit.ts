@@ -78,7 +78,7 @@ const SCHIJF_WEG: Block = { type: 'warn', text: 'Laat de schijf niet altijd aan 
 /**
  * On its own since 0.29.12 (Robbe, 30 December 2026): it was a step of the phone's back-up, with copying by hand.
  * Words of Windows: Microsoft's own files (tests/windows) and support.microsoft.com/nl-nl/help/17119. OneDrive: support.microsoft.com, "Een back-up maken van uw mappen met OneDrive",
- * and "Storage limits in Outlook.com" for the mail that stops when the 5 GB are full. Mac: Apple's own files (tests/iphone/mac.py). Read on 30 December 2026.
+ * and "Storage limits in Outlook.com" for the mail that stops when the 5 GB are full. Mac: Apple's own files say "back-up" in macOS 27 (tests/iphone/mac.py); the button itself comes from iCreate and MacPaw. Read on 30 December 2026.
  */
 export const computerBackup: Mission = {
   id: 'computer-back-up',
@@ -196,7 +196,7 @@ export const computerBackup: Mission = {
         mac: [
           { type: 'p', text: 'Uw Mac heeft een eigen back-up. Die heet Time Machine, en maakt een kopie van uw hele Mac. U hoeft dus niet te weten waar uw foto’s staan.' },
           { type: 'p', text: 'Sluit de schijf aan. Vraagt uw Mac of u ze wilt gebruiken voor Time Machine? Dat is goed. Vraagt hij niets? Ga dan zo:' },
-          { type: 'path', items: ['Klik op het Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Time Machine', 'Voeg reservekopieschijf toe'] },
+          { type: 'path', items: ['Klik op het Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Time Machine', 'Voeg back-upschijf toe (oudere macOS: ‘Voeg reservekopieschijf toe’)'] },
           { type: 'p', text: 'Kies uw schijf, en volg wat er op het scherm staat. Vraagt uw Mac een wachtwoord om de kopie te versleutelen? Kies er een, en schrijf het in uw wachtwoordboekje, op de bladzijde ‘Computer’. Zonder dat wachtwoord kunt u de kopie later niet openen.' },
           { type: 'p', text: 'De eerste kopie begint vanzelf, en kan een paar uur duren. Laat uw Mac en de schijf intussen aan.' },
           { type: 'ok', text: 'uw schijf op de pagina van Time Machine staat.' },
@@ -229,7 +229,7 @@ export const computerBackup: Mission = {
         mac: [
           { type: 'p', text: 'Doe dit een paar uur later. Open de pagina van Time Machine opnieuw:' },
           { type: 'path', items: ['Klik op het Apple-logo linksboven', 'Systeeminstellingen', 'Algemeen', 'Time Machine'] },
-          { type: 'ok', text: 'er staat dat de laatste reservekopie van vandaag is.' },
+          { type: 'ok', text: 'er een back-up van vandaag staat.' },
         ],
       },
     },

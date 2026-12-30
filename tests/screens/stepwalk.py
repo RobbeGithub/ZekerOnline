@@ -259,7 +259,7 @@ with sync_playwright() as p:
         pg.goto(BASE + '#/missie/computer-back-up'); pg.wait_for_timeout(80); need('Dit is alleen nodig als er iets op uw computer staat dat u niet kwijt wilt', 'who needs it'); scan('computer back-up'); shot('computer-back-up')
         pg.click('text=Er staat niets belangrijks op een computer'); pg.wait_for_timeout(80)
         if 'computer-back-up' not in saved()['notNeeded']: problems.append(f'{w} nothing on the computer: {saved()["notNeeded"]}')
-        for choice, n, words in (('windows', 5, ('Bestandsgeschiedenis', 'Persoonlijke bestanden terugzetten', 'Uitwerpen')), ('onedrive', 4, ('Back-up beheren', 'onedrive.com', '30 dagen')), ('mac', 4, ('Time Machine', 'laatste reservekopie', '⏏'))):
+        for choice, n, words in (('windows', 5, ('Bestandsgeschiedenis', 'Persoonlijke bestanden terugzetten', 'Uitwerpen')), ('onedrive', 4, ('Back-up beheren', 'onedrive.com', '30 dagen')), ('mac', 4, ('Time Machine', 'Voeg back-upschijf toe', 'back-up van vandaag', '⏏'))):
             seen = ''
             for i in range(n):
                 fresh(state(choices={"computer-back-up": choice}, progress={"computer-back-up": i}, current='computer-back-up'), '#/missie/computer-back-up'); is_step(i + 1, f'computer {choice}')

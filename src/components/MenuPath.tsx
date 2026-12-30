@@ -32,8 +32,8 @@ export function MenuPath({ items, options = {} }: { items: string[]; options?: M
   );
 }
 
-/** What stands under the icon, when that isn't the app's full name. Seen on a real phone. */
-const UNDER_ICON: Record<string, string> = { 'Google Foto’s': 'Foto’s' };
+/** What stands under the icon, when that isn't the app's full name. Seen on a real phone, and on standard Android (tests/android). */
+const UNDER_ICON: Record<string, string> = { 'Google Foto’s': 'Foto’s', 'Google Maps': 'Maps' };
 
 function DrawnScreen({ screen }: { screen: MenuScreen }) {
   const { kind, title, heading, swipe, tap } = screen;
