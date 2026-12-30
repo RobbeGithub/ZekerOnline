@@ -32,22 +32,27 @@ export function MenuPath({ items, options = {} }: { items: string[]; options?: M
   );
 }
 
+/** What stands under the icon, when that isn't the app's full name. Seen on a real phone. */
+const UNDER_ICON: Record<string, string> = { 'Google Foto’s': 'Foto’s' };
+
 function DrawnScreen({ screen }: { screen: MenuScreen }) {
   const { kind, title, heading, swipe, tap } = screen;
   const names = tap.map((t) => (t.gear ? `het tandwiel naast ‘${t.label}’` : `‘${t.label}’`)).join(' of ');
 
   if (kind === 'home') {
+    const name = UNDER_ICON[tap[0].label] ?? tap[0].label;
     return (
-      <div class="menu-screen" role="img" aria-label={`${title}. Tik op de app ${names}.`}>
+      <div class="menu-screen" role="img" aria-label={`${title}. Tik op de app ‘${name}’. ${tap[0].note ?? ''}`}>
         <div class="menu-title">{title}</div>
         <div class="menu-apps">
           <span class="menu-app" />
           {/* The first letter, not the maker's logo. */}
-          <span class="menu-app menu-tap">{tap[0].app ? <b>{tap[0].label[0]}</b> : <Icon name="gear" size={26} />}</span>
+          <span class="menu-app menu-tap">{tap[0].app ? <b>{name[0]}</b> : <Icon name="gear" size={26} />}</span>
           <span class="menu-app" />
           <span class="menu-app" />
         </div>
-        <div class="menu-app-name">{tap[0].label}</div>
+        <div class="menu-app-name">{name}</div>
+        <Note text={tap[0].note} />
       </div>
     );
   }

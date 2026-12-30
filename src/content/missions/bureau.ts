@@ -151,7 +151,10 @@ export const fotoCloud: Mission = {
         { type: 'p', text: 'Vindt u een foto die niemand mag zien? Verwijder hem, of zet hem achter een extra slot (volgende stap).' },
       ],
       ios: [{ type: 'path', items: ['Foto’s', 'Tik op het vergrootglas', 'Typ het woord'] }],
-      android: [{ type: 'path', items: ['Open Google Foto’s', 'Tik onderaan op ‘Zoeken’', 'Typ het woord'] }],
+      android: [
+        { type: 'p', text: 'Op uw gsm heet deze app gewoon ‘Foto’s’. Vaak staat er nog een andere foto-app op, soms met dezelfde naam. U hebt die van Google nodig: het molentje in vier kleuren (rood, geel, groen en blauw).' },
+        { type: 'path', items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik onderaan op ‘Zoeken’', 'Typ het woord'] },
+      ],
     },
     {
       title: 'Een extra slot voor wat u wilt bewaren',
@@ -166,7 +169,7 @@ export const fotoCloud: Mission = {
       ],
       android: [
         { type: 'p', text: 'In Google Foto’s heet dit de ‘Vergrendelde map’. Die vraagt uw schermcode of vinger. De eerste keer stelt u hem in:' },
-        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'] },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik onderaan op ‘Collecties’', 'Vergrendeld', 'Vergrendelde map instellen'] },
         { type: 'p', text: 'Zet daarna uw foto’s erin. Ga terug naar uw foto’s:' },
         { type: 'path', items: ['Houd uw vinger op een foto, tot er een vinkje bij staat', 'Tik onderaan op ‘Toevoegen aan’', 'Verplaatsen naar vergrendelde map', 'Verplaatsen'] },
         { type: 'warn', text: 'De foto’s in de Vergrendelde map staan meestal alleen op deze gsm. Ook de kopie in uw back-up verdwijnt. Gaat uw gsm stuk, dan zijn die foto’s weg. Bewaar hier dus alleen wat u ook kwijt mag, of maak er een papieren kopie van.' },
@@ -179,10 +182,10 @@ export const fotoCloud: Mission = {
       blocks: [{ type: 'p', text: 'Stop met delen wat niet meer nodig is, of verwijder mensen die er niet meer bij horen. Uw eigen foto’s blijven op uw gsm.' }],
       ios: [{ type: 'path', items: ['Foto’s', 'Tik onderaan op ‘Verzamelingen’', 'Schuif naar ‘Gedeelde albums’', 'Tik op een album', 'Tik op de mensen bovenaan om iemand te verwijderen'] }],
       android: [
-        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Albums'] },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik onderaan op ‘Collecties’', 'Albums'] },
         { type: 'p', text: 'Open een album dat u deelt. Tik op de drie puntjes ⋮, en dan op ‘Delen’. Zet ‘Link delen’ uit. Wilt u iemand uit het album halen? Tik naast die naam op ⋮ › ‘Persoon verwijderen’.' },
         { type: 'p', text: 'U kunt ook al uw foto’s met één persoon delen, een ‘partner’. Kijk of dat aanstaat, en of u dat nog wilt:' },
-        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Delen', 'Delen met partner'] },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Delen', 'Delen met partner'] },
       ],
     },
     {
@@ -196,7 +199,7 @@ export const fotoCloud: Mission = {
       ],
       android: [
         { type: 'p', text: 'Deelt u een album met Google Foto’s? Kijk dan na of de locatie meegaat:' },
-        { type: 'path', items: ['Open Google Foto’s', 'Tik onderaan op ‘Collecties’', 'Albums', 'Tik op een album dat u deelt', 'Delen', 'Opties', 'Fotolocaties delen: uit', 'Gereed'] },
+        { type: 'path', items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik onderaan op ‘Collecties’', 'Albums', 'Tik op een album dat u deelt', 'Delen', 'Opties', 'Fotolocaties delen: uit', 'Gereed'] },
         { type: 'p', text: 'Doe dit voor elk album dat u deelt. Deelt u geen albums? Dan hoeft u hier niets te veranderen.' },
         { type: 'p', text: 'Deelt u al uw foto’s met een partner? Dan gaat de locatie wel altijd mee.' },
         { type: 'tip', text: 'Stuurt u een foto met een andere app, bijvoorbeeld uw mail? Dan kan de locatie meegaan. Maak een schermafbeelding van de foto, en stuur die: daar zit geen locatie in.' },

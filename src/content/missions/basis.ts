@@ -509,11 +509,13 @@ export const schermslot: Mission = {
       ],
     },
     {
-      title: 'Kies een goede code',
-      skips: [{ label: 'Ik heb al een goede code: naar stap 4', steps: 2 }],
+      title: 'Kies een goede code voor uw gsm',
+      // Only for a code that is on the phone: someone who just has one in mind still has to do the next step (Robbe, 30 December 2026).
+      skips: [{ label: 'Er staat al een goede code op mijn gsm: naar stap 4', steps: 2 }],
       blocks: [
-        { type: 'p', text: 'Hebt u al een code van 6 cijfers of meer, die niemand kan raden en die u nog kent? Houd die. Schrijf ze in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’, en ga naar stap 4.' },
-        { type: 'p', text: 'Anders kiest u nu een nieuwe code: 6 cijfers die niemand kan raden, maar die u wel onthoudt.' },
+        { type: 'p', text: 'Het gaat om de code waarmee u uw gsm opent. Die bestaat ook als u meestal uw vinger of gezicht gebruikt.' },
+        { type: 'p', text: 'Staat er al een code op uw gsm? Is ze minstens 6 cijfers lang, kan niemand ze raden, en kent u ze nog? Houd ze dan. Schrijf ze in uw wachtwoordboekje thuis, op de bladzijde ‘Gsm’, en ga naar stap 4.' },
+        { type: 'p', text: 'Staat er nog geen code op, of is ze te kort of makkelijk te raden? Kies dan nu een nieuwe: 6 cijfers die niemand kan raden, maar die u wel onthoudt. In de volgende stap zet u ze op uw gsm.' },
         { type: 'warn', text: 'Niet: 123456, 000000, 111111, uw geboortejaar, uw huisnummer of uw bankkaartcode.' },
         { type: 'p', text: 'Neem voor uw gsm, uw bankkaart, uw bankapp en itsme telkens een andere code. Kent iemand er één, dan blijft de rest op slot.' },
       ],
@@ -522,8 +524,7 @@ export const schermslot: Mission = {
       title: 'Zet het slot aan',
       skips: [{ label: 'Ik ken mijn oude code niet meer', later: true, help: true }],
       blocks: [
-        { type: 'p', text: 'Hebt u al een slot met een code van minstens 6 cijfers? Dan is deze stap klaar.' },
-        { type: 'p', text: 'Hebt u een code van 4 cijfers, of tekent u een patroon? Kies dan nu een code van 6 cijfers. Die is veel moeilijker te raden.' },
+        { type: 'p', text: 'Zet nu de code die u net koos op uw gsm. Had u al een code of een patroon? Dan vervangt u die.' },
         OUDE_CODE_VERGETEN,
       ],
       ios: [

@@ -11,6 +11,9 @@ It covers all nine rooms of the digital home: a web app that can be added to a p
 - **"Uw noodkaart":** a button "Terug naar de opdracht" at the bottom, for who is in the middle of "Maak uw noodkaart". The link at the top was out of sight there, and said "Uw huis" to someone who did the task again.
 - **"Gegevens aanpassen"** on that page opens the step with the bank. Before, it opened the step where people had left off.
 - **"Zet een slot op uw gsm", step 1:** "Zo gaat u naar uw startscherm: …" instead of two sentences that read as two things to do. And the button that shows the open apps is described by its place: a square is that button on some phones, and the home button on others.
+- **"Zet een slot op uw gsm", steps 2 and 3:** say which code it is about. The button to skip is only for a code that is already on the phone: someone who only had a code in mind skipped the step that puts it there, and ended without a lock. Step 3 no longer says that it's done with any code of 6 digits, so an easy one gets replaced too.
+- **Google Foto's:** is just called "Foto's" on the phone, and often there is a second app with that name. The steps and the drawing say which one to open.
+- **"Maak een back-up van uw gsm", step 4:** where to see tomorrow whether the back-up worked, instead of "in de stappen hierboven staat geen datum van vandaag".
 - **"Leer de regels tegen oplichting", regel 5:** explains the trick with the "nieuw nummer" of a child, and what to ask when you call 101.
 
 ## What's new in 0.29.11

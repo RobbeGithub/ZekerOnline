@@ -39,7 +39,8 @@ export const backup: Mission = {
         { type: 'ok', text: 'de schakelaar aanstaat.' },
       ],
       android: [
-        { type: 'path', drawn: true, items: ['Open Google Foto’s', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Back-up', 'Back-up: aan'] },
+        { type: 'p', text: 'Op uw gsm heet deze app gewoon ‘Foto’s’. Vaak staat er nog een andere foto-app op, soms met dezelfde naam. U hebt die van Google nodig: het molentje in vier kleuren (rood, geel, groen en blauw).' },
+        { type: 'path', drawn: true, items: ['Open Google Foto’s (het molentje in vier kleuren)', 'Tik rechtsboven op uw foto of letter', 'Instellingen voor Foto’s', 'Back-up', 'Back-up: aan'] },
         { type: 'p', text: 'Ga daarna terug, en tik nog eens op uw foto of letter. Daar ziet u hoe ver de back-up is. De eerste keer kan dat een nacht duren, op wifi.' },
         { type: 'ok', text: 'er ‘Back-up voltooid’ staat.' },
       ],
@@ -57,8 +58,10 @@ export const backup: Mission = {
     },
     {
       title: 'Is er genoeg plaats?',
+      readOnly: true,
       blocks: [
-        { type: 'p', text: 'Bij Apple krijgt u gratis 5 GB, bij Google 15 GB. Is dat vol, dan stopt de back-up. Uw gsm toont dan een melding, en in de stappen hierboven staat geen datum van vandaag.' },
+        { type: 'p', text: 'Bij Apple krijgt u gratis 5 GB opslag, bij Google 15 GB. Is die vol, dan stopt de back-up, en toont uw gsm een melding.' },
+        { type: 'p', text: 'Kijk morgen nog eens op de pagina uit stap 1, waar u de back-up aanzette. Daar staat wanneer uw gsm de laatste back-up maakte. Was dat pas? Dan is er genoeg plaats. Is het al dagen geleden, of staat er niets? Dan is uw opslag misschien vol.' },
         { type: 'tip', text: 'Extra opslag kost een paar euro per maand (iCloud+ of Google One). Of vraag iemand die u vertrouwt om uw foto’s op een computer of externe schijf te zetten, en ze daarna van uw gsm te halen.' },
         { type: 'warn', text: 'Een mail of sms ‘Uw opslag is vol, betaal hier om uw foto’s niet te verliezen’? Dat is oplichting. Kijk alleen in de instellingen van uw gsm.' },
       ],

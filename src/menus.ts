@@ -18,7 +18,8 @@
  * - "Typ uw schermcode": the screen where the phone asks for a code.
  * - "Het tandwiel naast ‘A’": the gear next to that line.
  * In an app:
- * - "Open WhatsApp", "Open de Gmail-app" or "Open de app Wachtwoorden", as the first item: that app on the home screen.
+ * - "Open WhatsApp", "Open de Gmail-app" or "Open de app Wachtwoorden", as the first item: that app on the home screen. What stands in
+ *   brackets behind it ("het molentje in vier kleuren") comes in small print below it.
  * - "Instellingen van WhatsApp", as the first item: the person already has that screen open.
  * - "Tik rechtsboven op uw foto of letter" and "Tik rechtsboven op de drie puntjes ⋮": a button at the top right.
  * - "Tik rechtsboven op het tandwiel", and "Staat er rechtsboven een tandwiel? Tik erop" for a gear that not everyone has.
@@ -73,7 +74,7 @@ export interface MenuOptions {
 
 const SEARCH = /^Typ: (.+)$/;
 const BELOW = /^Schuif naar beneden: (.+)$/;
-const OPEN = /^Open (?:de )?(?:app )?(.+?)(?:-app)?$/;
+const OPEN = /^Open (?:de )?(?:app )?(.+?)(?:-app)?(?: \((.+)\))?$/;
 const CORNER: [RegExp, MenuLine][] = [
   [/^Tik rechtsboven op uw foto of letter$/, { label: 'Uw foto of letter', icon: 'photo' }],
   [/^Tik rechtsboven op de drie puntjes ⋮$/, { label: 'De drie puntjes', icon: 'dots' }],
@@ -118,7 +119,7 @@ function taps(item: string): MenuLine[][] {
   const bottom = item.match(BOTTOM);
   if (bottom) return [[{ label: bottom[2], bottom: bottom[1] === 'rechtsonder' ? 'right' : 'row' }]];
   const open = item.match(OPEN);
-  if (open) return [[{ label: open[1], app: true }]];
+  if (open) return [[{ label: open[1], app: true, ...(open[2] ? { note: capital(open[2]) } : {}) }]];
   return item
     .split(' › ')
     .flatMap((i) => (/: (aan|uit)$/.test(i) ? [i] : i.split(': ')))
