@@ -108,6 +108,7 @@ The interview guide in the project has more questions and a note sheet you can r
 - [ ] "Houd uw gsm up-to-date", step 1: is it clear now which two codes, and what to do when you don't know one?
 - [ ] The list of the most important tasks: "Bescherm uw gsm-nummer" is number 8, right before the updates.
 - [ ] "Maak een back-up van uw computer": is it clear at the start whether you need it?
+- [x] The window "Bestandsgeschiedenis" on a real Windows 11 in English: "Select drive" and "Restore personal files" at the left, "Turn on" at the right, grey without a disk (30 December 2026).
 - [ ] On a real Windows computer with an external disk: does searching for "bestandsgeschiedenis" open the right window? Is "Station selecteren" at the left? Does "Persoonlijke bestanden terugzetten" show your folders?
 - [ ] OneDrive on a private computer: the cloud at the bottom right, the gear, "Synchroniseren en back-up…", "Back-up beheren". Look only.
 - [ ] A Mac: Systeeminstellingen, Algemeen, Time Machine.

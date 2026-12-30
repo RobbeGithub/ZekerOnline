@@ -132,7 +132,7 @@ export const computerBackup: Mission = {
             'Open de Verkenner: het gele mapje onderaan op uw scherm.',
             'Klik links op ‘Afbeeldingen’. Ziet u daar uw foto’s?',
             'Klik links op ‘Documenten’. Ziet u daar uw brieven en papieren?',
-            'Klik links op ‘Downloads’. Daar staat wat u van het internet of uit een mail haalde. Die map zit niet altijd in de kopie. Wilt u er iets van bewaren? Kijk hieronder hoe u het verplaatst.',
+            'Klik links op ‘Downloads’. Daar staat wat u van het internet of uit een mail haalde. Die map zit niet in de kopie. Wilt u er iets van bewaren? Kijk hieronder hoe u het verplaatst.',
           ],
         },
         {
@@ -160,14 +160,18 @@ export const computerBackup: Mission = {
               'Sluit de externe schijf aan. Opent er een venster? Sluit het met het kruisje.',
               'Klik onderaan op Start (het Windows-logo), en typ: bestandsgeschiedenis.',
               'Klik in de lijst op ‘Bestandsgeschiedenis’.',
-              'Ziet u de naam van uw schijf? Klik op ‘Inschakelen’. Ziet u ze niet? Klik eerst links op ‘Station selecteren’, kies uw schijf, en klik op ‘OK’.',
+              'Ziet u de naam van uw schijf? Klik rechts daaronder op ‘Inschakelen’. Ziet u ze niet? Klik eerst links op ‘Station selecteren’, kies uw schijf, en klik op ‘OK’.',
               'Windows maakt nu de eerste kopie. Dat kan een paar uur duren. Laat uw computer en de schijf intussen aan.',
             ],
           },
           {
             type: 'more',
-            label: 'Ik vind ‘Bestandsgeschiedenis’ niet',
-            blocks: [{ type: 'p', text: 'Klik op Start, en typ: configuratiescherm. Open het. Klik op ‘Systeem en beveiliging’, en daarna op ‘Bestandsgeschiedenis’.' }],
+            label: 'Ik vind ‘Bestandsgeschiedenis’ niet, of ‘Inschakelen’ is grijs',
+            // Seen on a real Windows 11, 30 December 2026: without a disk that it can use, the button is grey.
+            blocks: [
+              { type: 'p', text: 'Vindt u ‘Bestandsgeschiedenis’ niet? Klik op Start, en typ: configuratiescherm. Open het. Klik op ‘Systeem en beveiliging’, en daarna op ‘Bestandsgeschiedenis’.' },
+              { type: 'p', text: 'Is de knop ‘Inschakelen’ grijs? Dan vindt Windows geen schijf die het kan gebruiken. Haal de kabel van de schijf los, steek hem opnieuw in, en open ‘Bestandsgeschiedenis’ opnieuw.' },
+            ],
           },
           { type: 'ok', text: 'er staat dat Bestandsgeschiedenis is ingeschakeld.' },
         ],

@@ -6,6 +6,10 @@ Live: https://dehuisbewaarder.be/
 
 It covers all nine rooms of the digital home: a web app that can be added to a phone's home screen. Everything stays on the device: no accounts, no server, no tracking.
 
+## What's new in 0.29.13
+
+- **"Maak een back-up van uw computer",** compared with a real Windows 11: what to do when "Inschakelen" is grey (Windows finds no disk that it can use), where that button is, and that the folder Downloads isn't in the copy.
+
 ## What's new in 0.29.12
 
 - **New task "Maak een back-up van uw computer"** (43 tasks now), right after the most important ones. It says first that it's only for who has photos or papers on a computer. Three ways, each with its own steps: Windows with an external disk (Bestandsgeschiedenis), Windows with OneDrive, and a Mac (Time Machine). The computer copies by itself, instead of the copying by hand in the last step of the phone's back-up, which is gone.

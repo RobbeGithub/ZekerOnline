@@ -16,6 +16,7 @@ const CHANGED: { label: string; mission: string; step: number; choice?: string; 
   { label: 'Twee codes', mission: 'updates', step: 1 },
   { label: 'Welke code?', mission: 'schermslot', step: 2 },
   { label: 'Computer: begin', mission: 'computer-back-up', step: 0 },
+  { label: 'Computer: uw bestanden', mission: 'computer-back-up', step: 2, choice: 'windows' },
   { label: 'Computer: Windows', mission: 'computer-back-up', step: 3, choice: 'windows' },
   { label: 'Computer: OneDrive', mission: 'computer-back-up', step: 2, choice: 'onedrive' },
   { label: 'Computer: Mac', mission: 'computer-back-up', step: 2, choice: 'mac' },
